@@ -257,7 +257,7 @@ export async function validateArtworkAdvance(
   }>
   if (
     !Array.isArray(entries) ||
-    !['operators', 'skins', 'integrated-strategies'].every((name) =>
+    !['operators', 'integrated-strategies'].every((name) =>
       entries.some((entry) => entry.name === name && entry.type === 'dir'),
     ) ||
     !entries.some((entry) => entry.name === 'current.json' && entry.type === 'file')

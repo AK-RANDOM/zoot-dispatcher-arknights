@@ -15,6 +15,13 @@ import {
 
 export const OPERATOR_APPEARANCE_EVENT = 'arknights-randomizer:operator-appearance-changed'
 
+export function skinAppearance(choice: string): { skinId: string; artVariant: 1 | 2 } {
+  const id = choice.startsWith('skin:') ? choice.slice(5) : choice
+  return id.endsWith('::art:2')
+    ? { skinId: id.slice(0, -7), artVariant: 2 }
+    : { skinId: id, artVariant: 1 }
+}
+
 const AMIYA_E2_DEFAULT_FORM_IDS = new Set(['char_1001_amiya2', 'char_1037_amiya3'])
 
 export type ResolvedOperatorAppearanceChoice = Exclude<
@@ -111,7 +118,7 @@ export function appearanceAvailableInRegion(
   region: ReleaseServer,
 ): boolean {
   if (!choice.startsWith('skin:')) return true
-  const skin = operator.skins?.find((candidate) => candidate.id === choice.slice(5))
+  const skin = operator.skins?.find((candidate) => candidate.id === skinAppearance(choice).skinId)
   return Boolean(skin && skinAvailableInRegion(skin, region))
 }
 
@@ -184,15 +191,19 @@ export function appearanceLabel(
     if (!accountResolution.recognized) return 'Account equipped · unknown skin · E2 fallback'
     if (resolved === 'e1' || resolved === 'e2')
       return `Account equipped · ${resolved.toUpperCase()}`
-    const skin = operator.skins?.find((candidate) => `skin:${candidate.id}` === resolved)
+    const skin = operator.skins?.find(
+      (candidate) => candidate.id === skinAppearance(resolved).skinId,
+    )
     return skin
       ? `Account equipped · ${skinDisplayName(skin, locale)}`
       : 'Account equipped · E2 fallback'
   }
   if (resolved === 'e1') return 'E1'
   if (resolved === 'e2') return 'E2'
-  const skin = operator.skins?.find((candidate) => `skin:${candidate.id}` === resolved)
-  return skin ? skinDisplayName(skin, locale) : 'E2'
+  const skin = operator.skins?.find((candidate) => candidate.id === skinAppearance(resolved).skinId)
+  return skin
+    ? skinDisplayName(skin, locale) + (skinAppearance(resolved).artVariant === 2 ? ' #2' : '')
+    : 'E2'
 }
 
 export function notifyOperatorAppearanceChanged(): void {
@@ -263,10 +274,10 @@ export function useOperatorAppearanceImage(operator: Operator, override?: Appear
       if (resolved === 'e1' || resolved === 'e2') {
         portrait = await window.desktop.getOperatorPortrait(operator.id, resolved).catch(() => null)
       } else {
-        const skinId = resolved.slice(5)
+        const { skinId, artVariant } = skinAppearance(resolved)
         if (operator.skins?.some((skin) => skin.id === skinId)) {
           portrait = await window.desktop
-            .getOperatorSkinPortrait(operator.id, skinId)
+            .getOperatorSkinPortrait(operator.id, skinId, ...(artVariant === 2 ? [2 as const] : []))
             .catch(() => null)
         }
       }
@@ -334,13 +345,17 @@ export function useOperatorAppearanceAvatar(
         return
       }
 
-      const skinId = resolved.slice(5)
+      const { skinId, artVariant } = skinAppearance(resolved)
       const skin = operator.skins?.find((candidate) => candidate.id === skinId)
       if (!skin) {
         await fallback()
         return
       }
-      const avatar = await window.desktop.getOperatorSkinAvatar(operator.id, skin.id)
+      const avatar = await window.desktop.getOperatorSkinAvatar(
+        operator.id,
+        skin.id,
+        ...(artVariant === 2 ? [2 as const] : []),
+      )
       if (!active) return
       if (avatar) {
         setImageUrl(avatar)

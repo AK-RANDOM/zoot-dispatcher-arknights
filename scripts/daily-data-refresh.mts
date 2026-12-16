@@ -5,6 +5,8 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
 import { ARTWORK_SOURCE } from '../src/shared/artworkSources.ts'
+import { validateArtworkManifest, validateArtworkPointer } from '../src/shared/artworkManifest.ts'
+import { requiredOperatorArtwork } from '../src/shared/artworkRequirements.ts'
 import { fetchLatestDataPackageSources } from '../src/shared/dataPackageInputs.ts'
 import { canonicalPackageJson, dataSha256 } from '../src/shared/dataPackageJson.ts'
 import {
@@ -143,6 +145,26 @@ async function main() {
         await fs.readFile(join(preparedRoot, 'capture/snapshot.json'), 'utf8'),
       ) as DataPackageInputSnapshot)
     : previous
+  // Upstream may advance between the two daily jobs. Never activate metadata whose
+  // required images have not yet been mirrored; retry on the next scheduled run.
+  const mirrorBase = `https://raw.githubusercontent.com/${ARTWORK_SOURCE.repository}`
+  const getJson = async (url: string) => {
+    const response = await fetch(url, { signal: AbortSignal.timeout(60_000) })
+    if (!response.ok) throw new Error(`Artwork coverage request failed (${response.status}).`)
+    return response.json()
+  }
+  const pointer = validateArtworkPointer(
+    await getJson(`${mirrorBase}/${artworkRevision}/current.json`),
+  )
+  const mirror = await validateArtworkManifest(
+    await getJson(`${mirrorBase}/${pointer.revision}/manifest.json`),
+  )
+  if (mirror.manifestId !== pointer.manifestId)
+    throw new Error('Artwork coverage snapshot mismatch.')
+  const absent = requiredOperatorArtwork(JSON.parse(artifact.files['operators.json'])).filter(
+    (key) => !mirror.assets[key],
+  )
+  if (absent.length) throw new Error(`Metadata requires unmirrored artwork: ${absent.join(', ')}`)
   // Check each target using its OWN current reader and previous roster, before publishing anything.
   for (const { root } of targets.slice(0, 2)) {
     runNode(root, 'scripts/install-data-package.mts', ['--store', store, '--skip-ui-assets'])

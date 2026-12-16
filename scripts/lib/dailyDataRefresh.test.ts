@@ -229,7 +229,6 @@ describe('daily artwork selection', () => {
       if (url.includes('/compare/')) return Response.json({ status: 'ahead' })
       return Response.json([
         { name: 'operators', type: 'dir' },
-        { name: 'skins', type: 'dir' },
         { name: 'integrated-strategies', type: 'dir' },
         { name: 'current.json', type: 'file' },
       ])

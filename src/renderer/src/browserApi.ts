@@ -73,13 +73,20 @@ export const browserApi: DesktopApi = {
     }
     return null
   },
-  async getOperatorSkinPortrait(id, skinId) {
+  async getOperatorSkinPortrait(id, skinId, artVariant = 1) {
     const skin = (await findOperator(id))?.skins?.find(({ id }) => id === skinId)
-    return skin ? imageUrl(PORTRAIT_SOURCE.baseUrl, skinPortraitFilename(skin.portraitId)) : null
+    return skin
+      ? mirroredImage(
+          artworkReference(`portrait/${skinPortraitFilename(skin.portraitId)}`),
+          artVariant,
+        )
+      : null
   },
-  async getOperatorSkinAvatar(id, skinId) {
+  async getOperatorSkinAvatar(id, skinId, artVariant = 1) {
     const skin = (await findOperator(id))?.skins?.find(({ id }) => id === skinId)
-    return skin?.avatarId ? avatar(skin.avatarId) : null
+    return skin?.avatarId
+      ? mirroredImage(artworkReference(`avatar/${skinAvatarFilename(skin.avatarId)}`), artVariant)
+      : null
   },
   getClassIcon: async (operatorClass) =>
     bundledIconUrl('class-icons', CLASS_ICON_FILES[operatorClass]),

@@ -15,8 +15,11 @@ const manifest = new ArtworkManifestClient({
 })
 const requests = new Map<string, Promise<string | null>>()
 export const refreshMirroredArtwork = () => manifest.refresh(true)
-export async function mirroredImage(reference: string): Promise<string | null> {
-  const key = await manifest.referenceKey(reference)
+export const mirroredVariantKeys = (key: string) => manifest.variantKeys(key)
+export async function mirroredImage(reference: string, variant = 1): Promise<string | null> {
+  let key = await manifest.referenceKey(reference)
+  if (!key) return null
+  if (variant !== 1) key = (await manifest.variantKeys(key))[variant - 2] ?? null
   if (!key) return null
   const entry = await manifest.resolve(key)
   if (!entry) return null

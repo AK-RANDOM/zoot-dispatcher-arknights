@@ -15,6 +15,7 @@ export interface ArtworkManifest {
   manifestId: string
   publishedAt: string
   assets: Record<string, MirroredArtwork>
+  variants?: Record<string, string[]>
 }
 export function canonicalArtwork(value: unknown): string {
   const sort = (v: unknown): unknown =>
@@ -39,6 +40,16 @@ export function validArtworkKey(key: string): boolean {
   return (
     /^[a-zA-Z0-9_@#+.() /-]+\.png$/.test(key) &&
     !key.split('/').some((p) => !p || p === '.' || p === '..')
+  )
+}
+export function validArtworkPath(path: string): boolean {
+  return (
+    typeof path === 'string' &&
+    path.length <= 1024 &&
+    path.endsWith('.png') &&
+    !/[<>:"\\|?*]/.test(path) &&
+    ![...path].some((char) => char.codePointAt(0)! < 32 || char.codePointAt(0) === 127) &&
+    !path.split('/').some((part) => !part || part === '.' || part === '..' || /[. ]$/.test(part))
   )
 }
 export function artworkReference(key: string): string {
@@ -102,15 +113,39 @@ export async function validateArtworkManifest(value: unknown): Promise<ArtworkMa
       !Number.isSafeInteger(asset.bytes) ||
       asset.bytes <= 0 ||
       asset.bytes > MAX_ARTWORK_BYTES ||
-      !validArtworkKey(asset.path) ||
+      !validArtworkPath(asset.path) ||
       !/^(operators|skins|integrated-strategies|account-avatars|ui|other-art)\//.test(asset.path) ||
       typeof asset.source !== 'string'
     )
       throw new Error('Invalid artwork manifest entry')
   }
+  if (manifest.variants !== undefined) {
+    if (
+      !manifest.variants ||
+      typeof manifest.variants !== 'object' ||
+      Array.isArray(manifest.variants)
+    )
+      throw new Error('Invalid artwork variants')
+    for (const [base, extras] of Object.entries(manifest.variants)) {
+      if (
+        !manifest.assets[base] ||
+        !Array.isArray(extras) ||
+        extras.length > 8 ||
+        extras.some((key) => typeof key !== 'string' || key === base || !manifest.assets[key]) ||
+        new Set(extras).size !== extras.length
+      )
+        throw new Error('Invalid artwork variants')
+    }
+  }
   if (
     'sha256:' +
-      (await artworkHash(canonicalArtwork({ schemaVersion: 1, assets: manifest.assets }))) !==
+      (await artworkHash(
+        canonicalArtwork({
+          schemaVersion: 1,
+          assets: manifest.assets,
+          ...(manifest.variants ? { variants: manifest.variants } : {}),
+        }),
+      )) !==
     manifest.manifestId
   )
     throw new Error('Artwork manifest checksum mismatch')
@@ -196,6 +231,10 @@ export class ArtworkManifestClient {
             : {}),
         }
       : null
+  }
+  async variantKeys(key: string): Promise<string[]> {
+    await this.refresh()
+    return [...(this.manifest?.variants?.[key] ?? [])]
   }
   async referenceKey(url: string): Promise<string | null> {
     const key = artworkReferenceKey(url)

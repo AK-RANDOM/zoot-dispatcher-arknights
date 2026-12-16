@@ -9,6 +9,7 @@ import {
   validateArtworkManifest,
   validMirroredBytes,
   mirroredArtworkUrl,
+  validArtworkPath,
   type ArtworkManifest,
 } from './artworkManifest'
 
@@ -39,6 +40,43 @@ async function fixture(date = '2026-12-16T05:00:00Z'): Promise<ArtworkManifest> 
 }
 
 describe('owned runtime artwork manifest', () => {
+  it('supports exact operator names, Unicode skin names and encoded second-art paths', async () => {
+    const manifest = await fixture()
+    const base = 'avatar/char_test.png',
+      extra = 'avatar/sp_char_test.png'
+    manifest.assets[extra] = {
+      ...manifest.assets[base],
+      path: "operators/Kal'tsit Esperanta/avatar_触及星辰#2.png",
+    }
+    manifest.variants = { [base]: [extra] }
+    manifest.manifestId =
+      'sha256:' +
+      (await artworkHash(
+        canonicalArtwork({
+          schemaVersion: 1,
+          assets: manifest.assets,
+          variants: manifest.variants,
+        }),
+      ))
+    await expect(validateArtworkManifest(manifest)).resolves.toBe(manifest)
+    const client = new ArtworkManifestClient({
+      load: async () => manifest,
+      fetchImpl: async () => {
+        throw new Error('offline')
+      },
+    })
+    expect(await client.variantKeys(base)).toEqual([extra])
+    expect(mirroredArtworkUrl(manifest.assets[extra])).toContain('%23' + '2.png')
+    for (const path of [
+      'operators/../x.png',
+      'operators/x\\y.png',
+      'operators/x /y.png',
+      'operators/x\u0000/y.png',
+    ])
+      expect(validArtworkPath(path)).toBe(false)
+    manifest.variants[base] = ['avatar/missing.png']
+    await expect(validateArtworkManifest(manifest)).rejects.toThrow(/variants/)
+  })
   it('validates complete identities, constrained object paths, PNG checksums and byte sizes', async () => {
     const manifest = await fixture()
     expect(await validateArtworkManifest(manifest)).toBe(manifest)

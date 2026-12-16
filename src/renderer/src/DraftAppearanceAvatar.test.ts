@@ -14,7 +14,7 @@ const avatarHookSource = appearanceSource.slice(
 describe('Draft square appearance avatars', () => {
   it('resolves the selected appearance through square avatar endpoints only', () => {
     expect(avatarHookSource).toContain('getOperatorPromotionAvatar(operator.id, resolved)')
-    expect(avatarHookSource).toContain('getOperatorSkinAvatar(operator.id, skin.id)')
+    expect(avatarHookSource).toMatch(/getOperatorSkinAvatar\(\s*operator\.id,\s*skin\.id(?:,|\))/)
     expect(avatarHookSource).toContain('getOperatorImage(operator.id)')
     expect(avatarHookSource).not.toContain('getOperatorPortrait')
     expect(avatarHookSource).not.toContain('getOperatorSkinPortrait')
