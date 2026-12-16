@@ -1,12 +1,13 @@
-/** Artwork revisions advance independently of the prepared metadata package. */
+import { artworkReference } from './artworkManifest.ts'
+/** Owned mirror selection for reproducible builds; runtime manifest checks advance independently. */
 export const ARTWORK_SOURCE = {
-  repository: 'yuanyan3060/ArknightsGameResource',
-  revision: '74bff017962d60be0f711dae8bd97b2e14fbd807',
+  repository: 'AK-RANDOM/zoot-artwork',
+  revision: '12101cc881912fa0626a8bd288a2bcecb3f126b3',
 } as const
 
 export function artworkBaseUrl(kind: 'avatar' | 'portrait'): string {
-  return `https://raw.githubusercontent.com/${ARTWORK_SOURCE.repository}/${ARTWORK_SOURCE.revision}/${kind}`
+  return `https://raw.githubusercontent.com/${ARTWORK_SOURCE.repository}/main/images/${kind}`
 }
 export function artworkSourceUrl(kind: 'avatar' | 'portrait', filename: string): string {
-  return `${artworkBaseUrl(kind)}/${encodeURIComponent(filename)}`
+  return artworkReference(`${kind}/${filename}`)
 }

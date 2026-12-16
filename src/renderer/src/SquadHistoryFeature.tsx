@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import MirroredImage from './MirroredImage'
 import type { Operator } from '../../shared/operator'
 import type { SquadHistoryEntry, SquadHistoryMode } from '../../shared/squadHistory'
 import { loadSquadHistory } from './rendererPersistence'
@@ -79,7 +80,7 @@ export function SquadHistoryBrowser({
                             className="release-representative squad-history-setup-icon"
                             title={entry.opening.squad}
                           >
-                            <img
+                            <MirroredImage
                               src={entry.opening.squadIconUrl}
                               alt={entry.opening.squad}
                               draggable={false}
@@ -89,7 +90,7 @@ export function SquadHistoryBrowser({
                             className="release-representative squad-history-setup-icon"
                             title={entry.opening.voucherSet}
                           >
-                            <img
+                            <MirroredImage
                               src={entry.opening.voucherSetIconUrl}
                               alt={entry.opening.voucherSet}
                               draggable={false}

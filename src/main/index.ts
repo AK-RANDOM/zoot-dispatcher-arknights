@@ -18,6 +18,7 @@ import {
   requireOperatorId,
   requirePromotionArt,
   requireSkinId,
+  requireArtworkVariant,
 } from '../shared/desktopIpc'
 import {
   checkOperatorUpdates,
@@ -204,16 +205,24 @@ function registerIpc(): void {
   )
   ipcMain.handle(
     DESKTOP_IPC_CHANNELS.operatorSkinPortrait,
-    (_event, operatorId: unknown, skinId: unknown) =>
+    (_event, operatorId: unknown, skinId: unknown, artVariant: unknown) =>
       guardedImageRequest(() =>
-        getOperatorSkinPortrait(requireOperatorId(operatorId), requireSkinId(skinId)),
+        getOperatorSkinPortrait(
+          requireOperatorId(operatorId),
+          requireSkinId(skinId),
+          requireArtworkVariant(artVariant),
+        ),
       ),
   )
   ipcMain.handle(
     DESKTOP_IPC_CHANNELS.operatorSkinAvatar,
-    (_event, operatorId: unknown, skinId: unknown) =>
+    (_event, operatorId: unknown, skinId: unknown, artVariant: unknown) =>
       guardedImageRequest(() =>
-        getOperatorSkinAvatar(requireOperatorId(operatorId), requireSkinId(skinId)),
+        getOperatorSkinAvatar(
+          requireOperatorId(operatorId),
+          requireSkinId(skinId),
+          requireArtworkVariant(artVariant),
+        ),
       ),
   )
   ipcMain.handle(DESKTOP_IPC_CHANNELS.classIcon, (_event, operatorClass: unknown) =>

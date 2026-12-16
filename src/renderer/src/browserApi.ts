@@ -2,6 +2,8 @@ import type { DesktopApi } from '../../shared/desktop'
 import { CLASS_ICON_FILES, factionIconFile, subclassIconFile } from '../../shared/operatorAssets'
 import { operatorAvatarSourceFilename } from '../../shared/operatorAvatar'
 import { artworkBaseUrl } from '../../shared/artworkSources'
+import { artworkReference } from '../../shared/artworkManifest'
+import { mirroredImage, refreshMirroredArtwork } from './mirroredArtwork'
 import {
   PORTRAIT_SOURCE,
   promotionAvatarId,
@@ -27,6 +29,8 @@ const imageRequests = new Map<string, Promise<string | null>>()
 function imageUrl(base: string, filename: string | null): Promise<string | null> {
   if (!filename) return Promise.resolve(null)
   const url = `${base}/${encodeURIComponent(filename)}`
+  if (url.startsWith('https://raw.githubusercontent.com/AK-RANDOM/zoot-artwork/'))
+    return mirroredImage(url)
   const cached = imageRequests.get(url)
   if (cached) return cached
   const request = new Promise<string | null>((resolve) => {
@@ -69,13 +73,20 @@ export const browserApi: DesktopApi = {
     }
     return null
   },
-  async getOperatorSkinPortrait(id, skinId) {
+  async getOperatorSkinPortrait(id, skinId, artVariant = 1) {
     const skin = (await findOperator(id))?.skins?.find(({ id }) => id === skinId)
-    return skin ? imageUrl(PORTRAIT_SOURCE.baseUrl, skinPortraitFilename(skin.portraitId)) : null
+    return skin
+      ? mirroredImage(
+          artworkReference(`portrait/${skinPortraitFilename(skin.portraitId)}`),
+          artVariant,
+        )
+      : null
   },
-  async getOperatorSkinAvatar(id, skinId) {
+  async getOperatorSkinAvatar(id, skinId, artVariant = 1) {
     const skin = (await findOperator(id))?.skins?.find(({ id }) => id === skinId)
-    return skin?.avatarId ? avatar(skin.avatarId) : null
+    return skin?.avatarId
+      ? mirroredImage(artworkReference(`avatar/${skinAvatarFilename(skin.avatarId)}`), artVariant)
+      : null
   },
   getClassIcon: async (operatorClass) =>
     bundledIconUrl('class-icons', CLASS_ICON_FILES[operatorClass]),
@@ -85,11 +96,7 @@ export const browserApi: DesktopApi = {
     return bundledIconUrl('faction-icons', factionIconFile(factionLabels[id]))
   },
   getImportedArknightsAccount: getBrowserAccount,
-  getArknightsProfileAvatar: (id) =>
-    imageUrl(
-      'https://raw.githubusercontent.com/fexli/ArknightsResource/main/avatar/DEFAULT',
-      `${id}.png`,
-    ),
+  getArknightsProfileAvatar: (id) => mirroredImage(artworkReference(`profile/${id}.png`)),
   setGarrisonCloseDirty: noOp,
   onGarrisonCloseDecisionRequested: () => noOp,
   completeGarrisonCloseDecision: noOp,
@@ -98,7 +105,11 @@ export const browserApi: DesktopApi = {
   onGarrisonCloseSaveRequested: () => noOp,
   onPortraitSyncProgress: () => noOp,
   checkOperatorUpdates: () => dataPackage.checkUpdates(),
-  updateOperatorData: () => dataPackage.installUpdate(),
+  updateOperatorData: async () => {
+    const result = await dataPackage.installUpdate()
+    await refreshMirroredArtwork()
+    return result
+  },
   getArtworkStorageInfo: unavailable,
   openArtworkStorageFolder: unavailable,
   clearDownloadedArtwork: unavailable,

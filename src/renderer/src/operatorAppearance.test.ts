@@ -16,7 +16,21 @@ import {
   resolveAccountAppearance,
   resolveAppearanceChoice,
   resolveRandomAppearance,
+  skinAppearance,
 } from './operatorAppearance'
+
+it('preserves the base skin and region availability for a second-art choice', () => {
+  expect(skinAppearance('skin:char_test@skin#1::art:2')).toEqual({
+    skinId: 'char_test@skin#1',
+    artVariant: 2,
+  })
+  const withSkin = {
+    ...operator,
+    skins: [{ id: 'char_test@skin#1', portraitId: 'portrait', names: { en: 'Test Skin' } }],
+  }
+  expect(appearanceAvailableInRegion(withSkin, 'skin:char_test@skin#1::art:2', 'cn')).toBe(true)
+  expect(appearanceLabel(withSkin, 'skin:char_test@skin#1::art:2', 'en', 0)).toBe('Test Skin #2')
+})
 
 const operator: Operator = {
   id: 'char_222_bpipe',

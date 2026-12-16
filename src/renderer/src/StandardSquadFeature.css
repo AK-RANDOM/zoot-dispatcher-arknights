@@ -779,7 +779,7 @@
   display: none;
 }
 
-.squad-panel > .current-constraint-summary .danger-button {
+.squad-filter-content > .current-constraint-summary .danger-button {
   flex: 0 0 auto;
   min-height: 38px;
   white-space: nowrap;
@@ -797,12 +797,12 @@
 }
 
 @media (max-width: 760px) {
-  .squad-panel > .current-constraint-summary {
+  .squad-filter-content > .current-constraint-summary {
     align-items: stretch;
     flex-direction: column;
   }
 
-  .squad-panel > .current-constraint-summary .danger-button {
+  .squad-filter-content > .current-constraint-summary .danger-button {
     width: 100%;
   }
 }

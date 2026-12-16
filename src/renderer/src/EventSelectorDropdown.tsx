@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import MirroredImage from './MirroredImage'
 import type { Operator } from '../../shared/operator'
 import GarrisonEventHelperAvatar from './GarrisonEventHelperAvatar'
 import './ReleaseDateDropdown.css'
@@ -58,10 +59,15 @@ export default function EventSelectorDropdown({
     <>
       {option.imageUrl && option.imageKind === 'avatar' ? (
         <span className="garrison-event-helper-avatar" data-rarity="6">
-          <img src={option.imageUrl} alt="" draggable={false} />
+          <MirroredImage src={option.imageUrl} alt="" draggable={false} />
         </span>
       ) : option.imageUrl ? (
-        <img className="event-selector-artwork" src={option.imageUrl} alt="" draggable={false} />
+        <MirroredImage
+          className="event-selector-artwork"
+          src={option.imageUrl}
+          alt=""
+          draggable={false}
+        />
       ) : (
         <GarrisonEventHelperAvatar operator={option.representative} />
       )}

@@ -1,6 +1,7 @@
 import catalog from './isOpeningCatalog.json'
 import { operatorClasses, type Operator, type OperatorClass, type ReleaseServer } from './operator'
 import { artworkSourceUrl } from './artworkSources'
+import { artworkReference } from './artworkManifest'
 import {
   isISTemporaryOperator,
   isISReserveOperator,
@@ -118,22 +119,16 @@ export function isOpeningDifficultyLevels(themeId: string): number[] {
   ]
 }
 
-const ASSET_ROOT =
-  'https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets/c0be4e4428f79c7e87c6889067a6906361ae979b/assets/torappu/dynamicassets'
-const NEW_ASSET_ROOT =
-  'https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets2/727b9742c9f09db96e5365edfda5188752a8ab5e/assets/dyn'
-
 export function isThemeAvatarUrl(theme: ISOpeningTheme): string {
   return artworkSourceUrl('avatar', `${theme.representativeId}.png`)
 }
 
 export function isSquadArtUrl(squad: ISOpeningSquad): string {
-  const root = /^rogue_[56]_/.test(squad.id) ? NEW_ASSET_ROOT : ASSET_ROOT
-  return `${root}/ui/rogueliketopic/${squad.artPath}`
+  return artworkReference(`is/squad/${squad.id}.png`)
 }
 
 export function isVoucherSetArtUrl(voucherSetId: string): string {
-  return `${NEW_ASSET_ROOT}/arts/ui/rogueliketopic/recruitgrppic/${voucherSetId}.png`
+  return artworkReference(`is/voucher-set/${voucherSetId}.png`)
 }
 
 const voucherProfessions: Record<OperatorClass, string> = {
@@ -148,8 +143,9 @@ const voucherProfessions: Record<OperatorClass, string> = {
 }
 
 export function isVoucherArtUrl(themeId: string, operatorClass?: OperatorClass): string {
-  const root = ['rogue_5', 'rogue_6'].includes(themeId) ? NEW_ASSET_ROOT : ASSET_ROOT
-  return `${root}/arts/ui/rogueliketopic/itempic/${themeId}_recruit_ticket_${operatorClass ? voucherProfessions[operatorClass] : 'all'}.png`
+  return artworkReference(
+    `is/voucher/${themeId}_${operatorClass ? voucherProfessions[operatorClass] : 'all'}.png`,
+  )
 }
 
 // Base recruitment costs: IS2-IS4 4★/5★/6★ = 2/3/6; IS5 onward = 0/2/6.

@@ -30,6 +30,7 @@ export class ArtworkCache {
       bundledRoot?: string
       fetchImpl?: typeof fetch
       retryDelayMs?: number
+      resolveAsset?: (asset: ArtworkAsset) => Promise<ArtworkAsset | null>
     },
   ) {}
   clearMemory(): void {
@@ -64,11 +65,14 @@ export class ArtworkCache {
     return url
   }
 
-  private async read(path: string): Promise<Uint8Array | null> {
+  private async read(path: string, expectedSha256?: string): Promise<Uint8Array | null> {
     try {
       if ((await stat(path)).size > MAX_ARTWORK_BYTES) return null
       const bytes = await readFile(path)
-      return validArtworkPng(bytes) ? bytes : null
+      return validArtworkPng(bytes) &&
+        (!expectedSha256 || createHash('sha256').update(bytes).digest('hex') === expectedSha256)
+        ? bytes
+        : null
     } catch {
       return null
     }
@@ -78,7 +82,7 @@ export class ArtworkCache {
     return join(this.options.root, 'shared-artwork', `${key}.png`)
   }
   private async local(asset: ArtworkAsset): Promise<Uint8Array | null> {
-    const cached = await this.read(this.cachePath(asset))
+    const cached = await this.read(this.cachePath(asset), asset.expectedSha256)
     if (cached) return cached
     if (this.options.bundledRoot) {
       const bundled = await this.read(
@@ -87,6 +91,7 @@ export class ArtworkCache {
           'shared-artwork',
           `${createHash('sha256').update(asset.key).digest('hex')}.png`,
         ),
+        asset.expectedSha256,
       )
       if (bundled) return bundled
     }
@@ -98,13 +103,20 @@ export class ArtworkCache {
       )
         throw new Error('Invalid artwork cache path')
       const existing =
-        (await this.read(join(this.options.root, legacy))) ??
-        (this.options.bundledRoot ? await this.read(join(this.options.bundledRoot, legacy)) : null)
+        (await this.read(join(this.options.root, legacy), asset.expectedSha256)) ??
+        (this.options.bundledRoot
+          ? await this.read(join(this.options.bundledRoot, legacy), asset.expectedSha256)
+          : null)
       if (existing) return existing
     }
     return null
   }
   async cachedImage(asset: ArtworkAsset): Promise<string | null> {
+    if (this.options.resolveAsset && !asset.expectedSha256) {
+      const resolved = await this.options.resolveAsset(asset)
+      if (!resolved) return null
+      asset = resolved
+    }
     const existing = this.memoryImage(asset.key)
     if (existing) return existing
     const pending = this.localImages.get(asset.key)
@@ -129,6 +141,12 @@ export class ArtworkCache {
       retryDelayMs: this.options.retryDelayMs,
     })
     if (received.status !== 'downloaded') return received
+    if (
+      asset.expectedSha256 &&
+      (createHash('sha256').update(received.bytes).digest('hex') !== asset.expectedSha256 ||
+        received.bytes.length !== asset.expectedBytes)
+    )
+      return { status: 'failed', message: 'Artwork checksum/size mismatch' }
     signal.throwIfAborted()
     await mkdir(directory, { recursive: true })
     const temporary = join(directory, `.${randomUUID()}.part`)
@@ -149,6 +167,12 @@ export class ArtworkCache {
   }
 
   async acquire(asset: ArtworkAsset, signal?: AbortSignal): Promise<Result> {
+    if (this.options.resolveAsset && !asset.expectedSha256) {
+      const resolved = await this.options.resolveAsset(asset)
+      if (!resolved)
+        return { status: 'unavailable', message: 'Artwork is not in the owned manifest' }
+      asset = resolved
+    }
     signal?.throwIfAborted()
     let job = this.jobs.get(asset.key)
     if (!job || job.controller.signal.aborted) {
@@ -204,6 +228,11 @@ export class ArtworkCache {
     })
   }
   async image(asset: ArtworkAsset): Promise<string | null> {
+    if (this.options.resolveAsset && !asset.expectedSha256) {
+      const resolved = await this.options.resolveAsset(asset)
+      if (!resolved) return null
+      asset = resolved
+    }
     const existing = this.memoryImage(asset.key)
     if (existing) return existing
     const pending = this.images.get(asset.key)
