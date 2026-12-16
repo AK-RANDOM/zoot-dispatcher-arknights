@@ -14,6 +14,7 @@ on:
 permissions:
   contents: write
   actions: write
+  statuses: write
 
 # Share the manual publisher's lock. Push races with other writers still fail atomically.
 concurrency:

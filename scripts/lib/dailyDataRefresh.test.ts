@@ -335,6 +335,7 @@ describe('protected-main CI gate', () => {
         const url = String(input)
         requests.push({ url, body: init?.body as string | undefined })
         if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
+        if (url.includes('/statuses/')) return Response.json({}, { status: 201 })
         if (url.endsWith('/jobs'))
           return Response.json({ jobs: [{ name: 'validate', conclusion: 'success' }] })
         polls++
@@ -360,15 +361,24 @@ describe('protected-main CI gate', () => {
     })
     expect(JSON.parse(requests[0].body!)).toEqual({ ref: options.branch })
     expect(polls).toBe(2)
-    expect(requests.at(-1)?.url).toContain('/actions/runs/100/jobs')
+    expect(requests.at(-2)?.url).toContain('/actions/runs/100/jobs')
+    expect(requests.at(-1)?.url).toContain(`/statuses/${options.commit}`)
+    expect(JSON.parse(requests.at(-1)!.body!)).toEqual({
+      state: 'success',
+      context: 'validate',
+      target_url: `https://github.com/${options.repository}/actions/runs/100`,
+      description: 'Existing CI validate job passed for this exact data candidate.',
+    })
   })
   it('rejects failed CI and successful runs that skipped the required job', async () => {
     for (const conclusion of ['failure', 'success']) {
+      const statusWrites: string[] = []
       await expect(
         validateCandidateOnGitHub({
           ...options,
           fetchImpl: async (input) => {
             const url = String(input)
+            if (url.includes('/statuses/')) statusWrites.push(url)
             if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
             if (url.endsWith('/jobs')) return Response.json({ jobs: [] })
             return Response.json({
@@ -385,6 +395,32 @@ describe('protected-main CI gate', () => {
           },
         }),
       ).rejects.toThrow(conclusion === 'failure' ? /CI failed/ : /required validate/)
+      expect(statusWrites).toEqual([])
     }
+  })
+  it('rejects a failed status attestation after real CI passes', async () => {
+    await expect(
+      validateCandidateOnGitHub({
+        ...options,
+        fetchImpl: async (input) => {
+          const url = String(input)
+          if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
+          if (url.endsWith('/jobs'))
+            return Response.json({ jobs: [{ name: 'validate', conclusion: 'success' }] })
+          if (url.includes('/statuses/')) return new Response('', { status: 403 })
+          return Response.json({
+            workflow_runs: [
+              {
+                id: 100,
+                head_sha: options.commit,
+                head_branch: options.branch,
+                status: 'completed',
+                conclusion: 'success',
+              },
+            ],
+          })
+        },
+      }),
+    ).rejects.toThrow(/GitHub CI request failed \(403\)/)
   })
 })

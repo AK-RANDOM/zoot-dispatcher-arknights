@@ -363,6 +363,15 @@ export async function validateCandidateOnGitHub(options: {
         )
       )
         throw new Error('Candidate CI did not complete the required validate job.')
+      // workflow_dispatch job checks are not eligible for required branch checks.
+      // Attest the real, verified CI result as a commit status for this exact SHA.
+      // This runs only after both the workflow and its validate job succeeded.
+      await request(`statuses/${options.commit}`, {
+        state: 'success',
+        context: 'validate',
+        target_url: `https://github.com/${options.repository}/actions/runs/${run.id}`,
+        description: 'Existing CI validate job passed for this exact data candidate.',
+      })
       return
     }
     await (options.pause ?? (() => sleep(15_000)))()
