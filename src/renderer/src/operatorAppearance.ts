@@ -3,6 +3,7 @@ import type { ImportedArknightsAccount } from '../../shared/arknightsAccount'
 import { importedAccountEquippedSkinId } from '../../shared/arknightsAccountReconciliation'
 import type { Operator, ReleaseServer } from '../../shared/operator'
 import { isTemporaryArtwork } from '../../shared/isOpeningTemporaryOperators'
+import { mirroredImage } from './mirroredArtwork'
 import type { OperatorAppearanceChoice, OperatorPreferences } from '../../shared/operatorPool'
 import { skinDisplayName, skinAvailableInRegion } from '../../shared/skinMetadata'
 import { loadOperatorArtwork } from './rendererPersistence'
@@ -255,7 +256,8 @@ export function useOperatorAppearanceImage(operator: Operator, override?: Appear
       let portrait: string | null = null
       const temporaryArt = isTemporaryArtwork(operator)
       if (temporaryArt) {
-        setArtwork({ operator, resolved, imageUrl: temporaryArt, usingPortrait: true })
+        const imageUrl = await mirroredImage(temporaryArt)
+        if (active) setArtwork({ operator, resolved, imageUrl, usingPortrait: true })
         return
       }
       if (resolved === 'e1' || resolved === 'e2') {
@@ -317,7 +319,8 @@ export function useOperatorAppearanceAvatar(
     const load = async (): Promise<void> => {
       const temporaryArt = isTemporaryArtwork(operator, true)
       if (temporaryArt) {
-        if (active) setImageUrl(temporaryArt)
+        const image = await mirroredImage(temporaryArt)
+        if (active) setImageUrl(image)
         return
       }
       if (resolved === 'e1' || resolved === 'e2') {

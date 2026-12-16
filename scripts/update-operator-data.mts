@@ -1,6 +1,11 @@
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { constants } from 'node:fs'
-import { dirname, join } from 'node:path'
+import { dirname, join, basename } from 'node:path'
+import {
+  mirroredArtworkUrl,
+  validateArtworkManifest,
+  validMirroredBytes,
+} from '../src/shared/artworkManifest.ts'
 import { fileURLToPath } from 'node:url'
 import { UPSTREAM, validateOperatorDataset } from '../src/shared/operatorData.ts'
 import {
@@ -66,26 +71,42 @@ async function fileExists(path: string): Promise<boolean> {
 async function downloadNamedAssets(
   label: string,
   directory: string,
-  baseUrl: string,
+  _baseUrl: string,
   filenames: readonly string[],
 ): Promise<void> {
   await mkdir(directory, { recursive: true })
   const uniqueFiles = [...new Set(filenames)]
   const missing: string[] = []
   const batchSize = 12
+  const manifest = await validateArtworkManifest(
+    JSON.parse(
+      await readFile(join(projectRoot, 'resources/bundled-data/artwork-manifest.json'), 'utf8'),
+    ),
+  )
 
   for (let index = 0; index < uniqueFiles.length; index += batchSize) {
     const batch = uniqueFiles.slice(index, index + batchSize)
     const results = await Promise.all(
       batch.map(async (filename) => {
         const destination = join(directory, filename)
-        if (await fileExists(destination)) return { filename, ok: true }
-        const response = await fetch(`${baseUrl}/${filename}`, {
-          headers: { 'User-Agent': 'arknights-randomizer-data-updater' },
-          signal: AbortSignal.timeout(60_000),
-        })
+        const entry = manifest.assets[`${basename(directory)}/${filename}`]
+        if (!entry) return { filename, ok: false }
+        if (
+          (await fileExists(destination)) &&
+          (await validMirroredBytes(await readFile(destination), entry))
+        )
+          return { filename, ok: true }
+        const response = await fetch(
+          mirroredArtworkUrl({ ...entry, mirrorRevision: manifest.mirrorRevision }),
+          {
+            headers: { 'User-Agent': 'arknights-randomizer-data-updater' },
+            signal: AbortSignal.timeout(60_000),
+          },
+        )
         if (!response.ok) return { filename, ok: false }
-        await writeFile(destination, Buffer.from(await response.arrayBuffer()))
+        const bytes = new Uint8Array(await response.arrayBuffer())
+        if (!(await validMirroredBytes(bytes, entry))) return { filename, ok: false }
+        await writeFile(destination, bytes)
         return { filename, ok: true }
       }),
     )

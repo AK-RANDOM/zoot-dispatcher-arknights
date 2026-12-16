@@ -1,0 +1,63 @@
+name: Daily metadata refresh
+
+on:
+  schedule:
+    # 12:00 Asia/Jakarta (UTC+7).
+    - cron: '0 5 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Validate without commits or publication
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  actions: write
+
+# Share the manual publisher's lock. Push races with other writers still fail atomically.
+concurrency:
+  group: reviewed-data-publication
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          path: main
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          ref: dev
+          path: dev
+          fetch-depth: 0
+      - uses: actions/checkout@v7
+        with:
+          ref: codex/data-packages
+          path: data-feed
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      # The producer and validators use Node built-ins; no dependency install or app build.
+      - name: Check, validate, and update data only
+        working-directory: main
+        env:
+          PUBLISH_DATA: ${{ github.event_name == 'schedule' || inputs.dry_run == false }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          args=(--dev ../dev --store ../data-feed)
+          if [[ "$PUBLISH_DATA" == true ]]; then args+=(--push); fi
+          node --experimental-transform-types scripts/daily-data-refresh.mts "${args[@]}"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: daily-metadata-report
+          path: main/.tmp/daily-data-refresh/report.json
+          retention-days: 7
+          if-no-files-found: ignore

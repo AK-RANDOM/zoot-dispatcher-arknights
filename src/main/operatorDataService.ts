@@ -3,7 +3,7 @@ import { join } from 'node:path'
 import type { OperatorDataInfo, OperatorUpdateCheck, OperatorUpdateResult } from '../shared/desktop'
 import type { OperatorDataset } from '../shared/operator'
 import { operatorAvatarAsset } from '../shared/artwork'
-import { operatorArtworkCache } from './operatorArtwork'
+import { operatorArtworkCache, artworkManifestClient } from './operatorArtwork'
 import { createDataPackageRepository } from './dataPackageRepository'
 let dataClient: ReturnType<typeof createDataPackageRepository> | undefined
 
@@ -35,6 +35,7 @@ export async function checkOperatorUpdates(): Promise<OperatorUpdateCheck> {
 }
 
 export async function updateOperatorData(): Promise<OperatorUpdateResult> {
+  await artworkManifestClient().refresh(true)
   const result = await getOperatorDataClient().installUpdate()
   if (result.updated) operatorArtworkCache().clearMemory()
   return result

@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+import MirroredImage from './MirroredImage'
 import SquadResultGrid from './SquadResultGrid'
 import {
   formatSquadShareText,
@@ -184,11 +185,11 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
               <div className="squad-share-opening-details">
                 <strong className="squad-share-opening-theme">{result.opening.theme}</strong>
                 <div>
-                  <img src={result.opening.squadIconUrl} alt="" />
+                  <MirroredImage src={result.opening.squadIconUrl} alt="" />
                   <span>{result.opening.squad}</span>
                 </div>
                 <div>
-                  <img src={result.opening.voucherSetIconUrl} alt="" />
+                  <MirroredImage src={result.opening.voucherSetIconUrl} alt="" />
                   <span>{result.opening.voucherSet}</span>
                 </div>
                 <div className="squad-share-opening-hope">

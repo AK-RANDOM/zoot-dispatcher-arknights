@@ -6,7 +6,7 @@ export type PortraitPhase = 1 | 2
 export const PORTRAIT_SOURCE = {
   repository: ARTWORK_SOURCE.repository,
   path: 'portrait',
-  baseUrl: `https://raw.githubusercontent.com/${ARTWORK_SOURCE.repository}/${ARTWORK_SOURCE.revision}/portrait`,
+  baseUrl: `https://raw.githubusercontent.com/${ARTWORK_SOURCE.repository}/main/images/portrait`,
 } as const
 
 const AMIYA_E2_AS_E1 = new Set(['char_1001_amiya2', 'char_1037_amiya3'])

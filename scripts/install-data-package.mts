@@ -2,6 +2,13 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { bundleSelectedData } from './lib/dataPackageBundling.ts'
+import { ARTWORK_SOURCE } from '../src/shared/artworkSources.ts'
+import {
+  ARTWORK_MIRROR_BASE,
+  validateArtworkManifest,
+  validateArtworkPointer,
+} from '../src/shared/artworkManifest.ts'
+import { mkdir, writeFile } from 'node:fs/promises'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
@@ -17,6 +24,25 @@ async function main() {
     producerSnapshotPath: option('--producer-snapshot'),
   })
   if (!args.includes('--skip-ui-assets')) {
+    const response = await fetch(`${ARTWORK_MIRROR_BASE}/${ARTWORK_SOURCE.revision}/current.json`, {
+      signal: AbortSignal.timeout(60_000),
+    })
+    if (!response.ok) throw new Error('Pinned artwork mirror manifest is unavailable.')
+    const pointer = validateArtworkPointer(await response.json())
+    const manifestResponse = await fetch(
+      `${ARTWORK_MIRROR_BASE}/${pointer.revision}/manifest.json`,
+      { signal: AbortSignal.timeout(60_000) },
+    )
+    if (!manifestResponse.ok) throw new Error('Pinned artwork snapshot unavailable.')
+    const manifest = await validateArtworkManifest(await manifestResponse.json())
+    if (manifest.manifestId !== pointer.manifestId)
+      throw new Error('Pinned artwork snapshot mismatch.')
+    manifest.mirrorRevision = pointer.revision
+    await mkdir(join(root, 'resources/bundled-data'), { recursive: true })
+    await writeFile(
+      join(root, 'resources/bundled-data/artwork-manifest.json'),
+      JSON.stringify(manifest),
+    )
     const result = spawnSync(
       process.execPath,
       [

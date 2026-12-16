@@ -37,7 +37,11 @@ describe('desktop prepared metadata boundary', () => {
       expect(createDataPackageRepository).toHaveBeenCalledWith(
         expect.objectContaining({ userDataRoot: '/portable-user' }),
       )
-      expect(fetchImpl).not.toHaveBeenCalled()
+      expect(fetchImpl).toHaveBeenCalledTimes(1)
+      expect(fetchImpl).toHaveBeenCalledWith(
+        'https://raw.githubusercontent.com/AK-RANDOM/zoot-artwork/main/current.json',
+        expect.any(Object),
+      )
     } finally {
       vi.unstubAllGlobals()
     }
