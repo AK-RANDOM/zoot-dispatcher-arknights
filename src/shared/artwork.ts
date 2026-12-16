@@ -12,6 +12,8 @@ export const LEGACY_ARTWORK_CATEGORIES = [
 ] as const
 export type ArtworkCategory = (typeof LEGACY_ARTWORK_CATEGORIES)[number]
 export interface ArtworkAsset {
+  expectedSha256?: string
+  expectedBytes?: number
   key: string
   kind: 'avatar' | 'portrait'
   filename: string

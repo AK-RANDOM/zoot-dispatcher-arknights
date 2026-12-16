@@ -17,6 +17,7 @@ export function bundledDataPlugin(output: string): Plugin {
           '/data-package.json': 'data-package.json',
           '/data-package-build.json': 'data-package-build.json',
           '/operators.json': 'operators/operators.json',
+          '/artwork-manifest.json': 'artwork-manifest.json',
         }
         const path = paths[requested]
         if (!path) return next()
@@ -44,7 +45,12 @@ export function bundledDataPlugin(output: string): Plugin {
         )
       const destination = resolve(output, 'operator-data')
       mkdirSync(destination, { recursive: true })
-      for (const file of ['data-package.json', 'data-package-build.json', 'artwork-inventory.json'])
+      for (const file of [
+        'data-package.json',
+        'data-package-build.json',
+        'artwork-inventory.json',
+        'artwork-manifest.json',
+      ])
         copyFileSync(resolve(bundled, file), resolve(destination, file))
       copyFileSync(
         resolve(bundled, 'operators/operators.json'),

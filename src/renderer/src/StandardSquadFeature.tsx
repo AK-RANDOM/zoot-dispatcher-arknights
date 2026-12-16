@@ -770,32 +770,6 @@ export default function StandardSquadFeature({
               />
             </div>
           }
-          submenu={
-            <>
-              <div className="current-constraint-summary" aria-label="Current squad constraints">
-                <div className="current-constraint-summary-content">
-                  <strong>Current constraints</strong>
-                  {currentConstraintSummary.length > 0 ? (
-                    <div className="constraint-summary-chips">
-                      {currentConstraintSummary.map((summary) => (
-                        <span key={summary}>{summary}</span>
-                      ))}
-                    </div>
-                  ) : (
-                    <p>No active squad-wide constraints.</p>
-                  )}
-                </div>
-                <button
-                  className="danger-button"
-                  type="button"
-                  disabled={!canResetConstraints}
-                  onClick={resetConstraints}
-                >
-                  Reset
-                </button>
-              </div>
-            </>
-          }
         >
           <div className="preset-toolbar" aria-busy={rolling || checkingInitial || checkingRerolls}>
             <span className="preset-toolbar-label">Preset</span>
@@ -915,6 +889,165 @@ export default function StandardSquadFeature({
               )}
             </div>
           </div>
+
+          <details className="squad-filter-disclosure">
+            <summary>Squad filters</summary>
+            <div className="squad-filter-content">
+              <div className="current-constraint-summary" aria-label="Current squad constraints">
+                <div className="current-constraint-summary-content">
+                  <strong>Current constraints</strong>
+                  {currentConstraintSummary.length > 0 ? (
+                    <div className="constraint-summary-chips">
+                      {currentConstraintSummary.map((summary) => (
+                        <span key={summary}>{summary}</span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>No active squad-wide constraints.</p>
+                  )}
+                </div>
+              </div>
+              <div className="squad-size-heading">
+                <span>Squad constraints</span>
+                <div
+                  className="squad-constraint-mode"
+                  role="group"
+                  aria-label="Squad constraint mode"
+                >
+                  <button
+                    type="button"
+                    className="secondary-button"
+                    aria-pressed={advancedConstraints}
+                    title={`Switch to ${advancedConstraints ? 'Simple' : 'Advanced'}`}
+                    disabled={squad.length > 0}
+                    onClick={() =>
+                      void changeConstraintMode(advancedConstraints ? 'simple' : 'advanced')
+                    }
+                  >
+                    {advancedConstraints ? 'Advanced' : 'Simple'}
+                  </button>
+                </div>
+                <button
+                  className="danger-button"
+                  type="button"
+                  disabled={!canResetConstraints}
+                  onClick={resetConstraints}
+                  title={
+                    selectedPreset
+                      ? `Reset to ${selectedPreset.name}`
+                      : 'Reset custom squad constraints'
+                  }
+                >
+                  Reset
+                </button>
+              </div>
+              <div className="squad-size-control">
+                <div className="squad-size-heading">
+                  <span>Squad size</span>
+                  <strong>{constraints.squadSize}</strong>
+                </div>
+                <div className="squad-size-slider-row">
+                  <span>1</span>
+                  <input
+                    type="range"
+                    min={1}
+                    max={12}
+                    step={1}
+                    value={constraints.squadSize}
+                    disabled={squad.length > 0}
+                    aria-label="Squad size"
+                    onChange={(event) => changeSquadSize(Number(event.target.value))}
+                  />
+                  <span>12</span>
+                </div>
+                {squad.length > 0 && (
+                  <small>Clear the generated squad to change its size or slot constraints.</small>
+                )}
+              </div>
+              {!advancedConstraints ? (
+                <SimpleSquadConstraints
+                  constraints={constraints}
+                  classLabels={dataset?.classLabels}
+                  disabled={squad.length > 0}
+                  onSave={saveBound}
+                />
+              ) : (
+                <div className="squad-bounds-layout">
+                  <fieldset className="constraint-group squad-bound-group">
+                    <legend>Rarity bounds</legend>
+                    <div className="bound-grid">
+                      {[...operatorRarities].reverse().map((rarity) => (
+                        <BoundPill
+                          key={rarity}
+                          label={
+                            <span
+                              className="bound-rarity-stars"
+                              style={{ color: `var(--rarity-${rarity})` }}
+                            >
+                              {'★'.repeat(rarity)}
+                            </span>
+                          }
+                          labelText={`${rarity}★`}
+                          value={constraints.rarity[rarity]}
+                          disabled={squad.length > 0}
+                          onSave={(next) => saveBound('rarity', rarity, `${rarity}★`, next)}
+                        />
+                      ))}
+                    </div>
+                  </fieldset>
+                  <fieldset className="constraint-group squad-bound-group">
+                    <legend>Aggregate rarity group</legend>
+                    <div className="bound-grid bound-grid--aggregate">
+                      {rarityGroupKeys.map((group) => (
+                        <BoundPill
+                          key={group}
+                          label={rarityGroupDefinitions[group].label}
+                          value={constraints.rarityGroups[group]}
+                          disabled={squad.length > 0}
+                          onSave={(next) =>
+                            saveBound(
+                              'rarityGroups',
+                              group,
+                              rarityGroupDefinitions[group].label,
+                              next,
+                            )
+                          }
+                        />
+                      ))}
+                    </div>
+                  </fieldset>
+                  <fieldset className="constraint-group squad-bound-group squad-bound-group--classes">
+                    <legend>Class bounds</legend>
+                    <div className="bound-grid bound-grid--classes">
+                      {operatorClasses.map((operatorClass) => {
+                        const classLabel = dataset?.classLabels?.[operatorClass] ?? operatorClass
+                        return (
+                          <BoundPill
+                            key={operatorClass}
+                            label={
+                              <span className="bound-class-label">
+                                <ClassIcon
+                                  operatorClass={operatorClass}
+                                  className="bound-class-icon"
+                                />
+                                <span>{classLabel}</span>
+                              </span>
+                            }
+                            labelText={classLabel}
+                            value={constraints.class[operatorClass]}
+                            disabled={squad.length > 0}
+                            onSave={(next) =>
+                              saveBound('class', operatorClass, operatorClass, next)
+                            }
+                          />
+                        )
+                      })}
+                    </div>
+                  </fieldset>
+                </div>
+              )}
+            </div>
+          </details>
         </DispatchSetupPanel>
 
         {dataset && !validation.valid && validation.errors.length > 0 && (
@@ -1151,149 +1284,6 @@ export default function StandardSquadFeature({
             </div>
           </details>
         )}
-
-        <details className="squad-filter-disclosure">
-          <summary>Squad filters</summary>
-          <div className="squad-filter-content">
-            <div className="squad-size-heading">
-              <span>Squad constraints</span>
-              <div
-                className="squad-constraint-mode"
-                role="group"
-                aria-label="Squad constraint mode"
-              >
-                <button
-                  type="button"
-                  className="secondary-button"
-                  aria-pressed={advancedConstraints}
-                  title={`Switch to ${advancedConstraints ? 'Simple' : 'Advanced'}`}
-                  disabled={squad.length > 0}
-                  onClick={() =>
-                    void changeConstraintMode(advancedConstraints ? 'simple' : 'advanced')
-                  }
-                >
-                  {advancedConstraints ? 'Advanced' : 'Simple'}
-                </button>
-              </div>
-              <button
-                className="danger-button"
-                type="button"
-                disabled={!canResetConstraints}
-                onClick={resetConstraints}
-                title={
-                  selectedPreset
-                    ? `Reset to ${selectedPreset.name}`
-                    : 'Reset custom squad constraints'
-                }
-              >
-                Reset
-              </button>
-            </div>
-            <div className="squad-size-control">
-              <div className="squad-size-heading">
-                <span>Squad size</span>
-                <strong>{constraints.squadSize}</strong>
-              </div>
-              <div className="squad-size-slider-row">
-                <span>1</span>
-                <input
-                  type="range"
-                  min={1}
-                  max={12}
-                  step={1}
-                  value={constraints.squadSize}
-                  disabled={squad.length > 0}
-                  aria-label="Squad size"
-                  onChange={(event) => changeSquadSize(Number(event.target.value))}
-                />
-                <span>12</span>
-              </div>
-              {squad.length > 0 && (
-                <small>Clear the generated squad to change its size or slot constraints.</small>
-              )}
-            </div>
-            {!advancedConstraints ? (
-              <SimpleSquadConstraints
-                constraints={constraints}
-                classLabels={dataset?.classLabels}
-                disabled={squad.length > 0}
-                onSave={saveBound}
-              />
-            ) : (
-              <div className="squad-bounds-layout">
-                <fieldset className="constraint-group squad-bound-group">
-                  <legend>Rarity bounds</legend>
-                  <div className="bound-grid">
-                    {[...operatorRarities].reverse().map((rarity) => (
-                      <BoundPill
-                        key={rarity}
-                        label={
-                          <span
-                            className="bound-rarity-stars"
-                            style={{ color: `var(--rarity-${rarity})` }}
-                          >
-                            {'★'.repeat(rarity)}
-                          </span>
-                        }
-                        labelText={`${rarity}★`}
-                        value={constraints.rarity[rarity]}
-                        disabled={squad.length > 0}
-                        onSave={(next) => saveBound('rarity', rarity, `${rarity}★`, next)}
-                      />
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset className="constraint-group squad-bound-group">
-                  <legend>Aggregate rarity group</legend>
-                  <div className="bound-grid bound-grid--aggregate">
-                    {rarityGroupKeys.map((group) => (
-                      <BoundPill
-                        key={group}
-                        label={rarityGroupDefinitions[group].label}
-                        value={constraints.rarityGroups[group]}
-                        disabled={squad.length > 0}
-                        onSave={(next) =>
-                          saveBound(
-                            'rarityGroups',
-                            group,
-                            rarityGroupDefinitions[group].label,
-                            next,
-                          )
-                        }
-                      />
-                    ))}
-                  </div>
-                </fieldset>
-                <fieldset className="constraint-group squad-bound-group squad-bound-group--classes">
-                  <legend>Class bounds</legend>
-                  <div className="bound-grid bound-grid--classes">
-                    {operatorClasses.map((operatorClass) => {
-                      const classLabel = dataset?.classLabels?.[operatorClass] ?? operatorClass
-                      return (
-                        <BoundPill
-                          key={operatorClass}
-                          label={
-                            <span className="bound-class-label">
-                              <ClassIcon
-                                operatorClass={operatorClass}
-                                className="bound-class-icon"
-                              />
-                              <span>{classLabel}</span>
-                            </span>
-                          }
-                          labelText={classLabel}
-                          value={constraints.class[operatorClass]}
-                          disabled={squad.length > 0}
-                          onSave={(next) => saveBound('class', operatorClass, operatorClass, next)}
-                        />
-                      )
-                    })}
-                  </div>
-                </fieldset>
-              </div>
-            )}
-          </div>
-        </details>
       </section>
       {editingSlot !== null &&
         dataset &&

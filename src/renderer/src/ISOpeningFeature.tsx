@@ -1,4 +1,5 @@
 import DispatchSetupPanel from './DispatchSetupPanel'
+import MirroredImage from './MirroredImage'
 import { useEffect, useId, useRef, useState } from 'react'
 import ClearSquadButton from './ClearSquadButton'
 import { ISOpeningSquadHistoryRecorder } from './isOpeningSquadHistory'
@@ -61,7 +62,7 @@ function GameArt({ src, alt }: { src: string; alt: string }): React.JSX.Element 
   return failed ? (
     <span className="is-opening__art-unavailable">Artwork unavailable</span>
   ) : (
-    <img src={src} alt={alt} draggable={false} onError={() => setFailed(true)} />
+    <MirroredImage src={src} alt={alt} draggable={false} onError={() => setFailed(true)} />
   )
 }
 

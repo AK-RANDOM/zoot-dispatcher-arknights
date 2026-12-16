@@ -2,7 +2,7 @@ import type { PromotionArt } from '../shared/portraits'
 import { portraitResolutionOrder } from '../shared/portraits'
 import { artworkAsset } from '../shared/artwork'
 import { getOperatorDataset } from './operatorDataService'
-import { operatorArtworkCache } from './operatorArtwork'
+import { operatorArtworkCache, artworkManifestClient } from './operatorArtwork'
 export async function getOperatorPortrait(
   operatorId: string,
   promotionArt: PromotionArt,
@@ -27,24 +27,38 @@ export async function getOperatorPortrait(
 export async function getOperatorSkinPortrait(
   operatorId: string,
   skinId: string,
+  artVariant: 1 | 2 = 1,
 ): Promise<string | null> {
   if (!/^char_[a-z0-9_]+$/i.test(operatorId)) return null
   const skin = (await getOperatorDataset()).operators
     .find((operator) => operator.id === operatorId)
     ?.skins?.find((skin) => skin.id === skinId)
-  return skin
-    ? operatorArtworkCache().image(artworkAsset('portrait', skin.portraitId + '.png'))
+  if (!skin) return null
+  const key =
+    artVariant === 1
+      ? `portrait/${skin.portraitId}.png`
+      : (await artworkManifestClient().variantKeys(`portrait/${skin.portraitId}.png`))[
+          artVariant - 2
+        ]
+  return key
+    ? operatorArtworkCache().image(artworkAsset('portrait', key.slice('portrait/'.length)))
     : null
 }
 export async function getOperatorSkinAvatar(
   operatorId: string,
   skinId: string,
+  artVariant: 1 | 2 = 1,
 ): Promise<string | null> {
   if (!/^char_[a-z0-9_]+$/i.test(operatorId)) return null
   const skin = (await getOperatorDataset()).operators
     .find((operator) => operator.id === operatorId)
     ?.skins?.find((skin) => skin.id === skinId)
-  return skin?.avatarId
-    ? operatorArtworkCache().image(artworkAsset('avatar', skin.avatarId + '.png'))
+  if (!skin?.avatarId) return null
+  const key =
+    artVariant === 1
+      ? `avatar/${skin.avatarId}.png`
+      : (await artworkManifestClient().variantKeys(`avatar/${skin.avatarId}.png`))[artVariant - 2]
+  return key
+    ? operatorArtworkCache().image(artworkAsset('avatar', key.slice('avatar/'.length)))
     : null
 }

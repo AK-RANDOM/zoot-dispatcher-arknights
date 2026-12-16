@@ -1,5 +1,6 @@
 import type { Operator, OperatorClass } from './operator'
 import { AMIYA_FORM_IDS } from './dataCorrections'
+import { artworkReference } from './artworkManifest'
 
 // IS-only predefined recruits from the EN character/roguelike tables. The unused
 // char_512_aprot variant is deliberately excluded; regular Shalem is not an Elite.
@@ -69,7 +70,5 @@ export function matchesISVoucher(operator: Operator, voucher: OperatorClass): bo
 
 export function isTemporaryArtwork(operator: Operator, avatar = false): string | null {
   if (!isISTemporaryOperator(operator)) return null
-  const root =
-    'https://raw.githubusercontent.com/ArknightsAssets/ArknightsAssets/c0be4e4428f79c7e87c6889067a6906361ae979b/assets/torappu/dynamicassets/arts'
-  return `${root}/${avatar ? 'charavatars' : 'charportraits'}/${operator.id}${avatar ? '' : '_1'}.png`
+  return artworkReference(`is/temporary/${avatar ? 'avatar' : 'portrait'}/${operator.id}.png`)
 }

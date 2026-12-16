@@ -4,6 +4,7 @@ import { importedAccountOwnsSkin } from '../../shared/arknightsAccountReconcilia
 import type { ReleaseServer } from '../../shared/operator'
 import { skinDisplayName, skinAvailableInRegion } from '../../shared/skinMetadata'
 import { appearanceChoiceForOperator, resolveAccountAppearance } from './operatorAppearance'
+import { mirroredVariantKeys } from './mirroredArtwork'
 import MiniOperatorCard from './MiniOperatorCard'
 
 const AMIYA_CASTER_ID = 'char_002_amiya'
@@ -62,18 +63,20 @@ function AppearanceAvatar({ avatarId, fallbackLabel }) {
     </span>
   )
 }
-function OutfitChoiceAvatar({ operatorId, skinId, fallbackLabel }) {
+function OutfitChoiceAvatar({ operatorId, skinId, fallbackLabel, artVariant = 1 }) {
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   useEffect(() => {
     let active = true
     setImageUrl(null)
-    void window.desktop.getOperatorSkinAvatar(operatorId, skinId).then((next) => {
-      if (active) setImageUrl(next)
-    })
+    void window.desktop
+      .getOperatorSkinAvatar(operatorId, skinId, ...(artVariant === 2 ? [2 as const] : []))
+      .then((next) => {
+        if (active) setImageUrl(next)
+      })
     return () => {
       active = false
     }
-  }, [operatorId, skinId])
+  }, [operatorId, skinId, artVariant])
   return imageUrl ? (
     <img className="pool-appearance-avatar" src={imageUrl} alt="" draggable={false} />
   ) : (
@@ -173,6 +176,23 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
       ? (resolveAccountAppearance(operator, importedAccount, preferences.metadataRegion).choice ??
         'e2')
       : savedChoice
+  const [secondArt, setSecondArt] = useState<Set<string>>(new Set())
+  useEffect(() => {
+    let active = true
+    setSecondArt(new Set())
+    void Promise.all(
+      (operator.skins ?? [])
+        .filter((skin) => !skin.isDefault)
+        .map(async (skin) =>
+          (await mirroredVariantKeys(`portrait/${skin.portraitId}.png`)).length ? skin.id : null,
+        ),
+    ).then((ids) => {
+      if (active) setSecondArt(new Set(ids.filter((id): id is string => id !== null)))
+    })
+    return () => {
+      active = false
+    }
+  }, [operator])
   const defaultArts = operator.defaultArts ?? []
   const outfits = (operator.skins ?? [])
     .filter((skin) => !skin.isDefault && skinAvailableInRegion(skin, preferences.metadataRegion))
@@ -244,42 +264,57 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
           <section className="pool-appearance-section" aria-labelledby="pool-outfits-heading">
             <h4 id="pool-outfits-heading">Outfits</h4>
             <div className="pool-appearance-grid pool-appearance-grid--skins">
-              {outfits.map((skin) => {
-                const choice = `skin:${skin.id}`
-                return (
-                  <button
-                    key={skin.id}
-                    type="button"
-                    className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
-                    aria-pressed={selected === choice}
-                    onClick={() => onChoose(choice)}
-                  >
-                    <AppearanceArt operator={operator} selected={selected === choice}>
-                      <OutfitChoiceAvatar
-                        operatorId={operator.id}
-                        skinId={skin.id}
-                        fallbackLabel="?"
-                      />
-                    </AppearanceArt>
-                    <span className="pool-appearance-tile__copy">
-                      <ScrollingOutfitName text={skinDisplayName(skin, preferences.gameLocale)} />
-                      {importedAccount && (
-                        <small
-                          className={
-                            importedAccountOwnsSkin(importedAccount, skin.id)
-                              ? 'pool-appearance-account-state'
-                              : 'pool-appearance-account-state is-unowned'
-                          }
-                        >
-                          {importedAccountOwnsSkin(importedAccount, skin.id)
-                            ? 'Owned'
-                            : 'Not Owned'}
-                        </small>
-                      )}
-                    </span>
-                  </button>
+              {outfits
+                .flatMap((skin) =>
+                  secondArt.has(skin.id)
+                    ? [
+                        { skin, artVariant: 1 },
+                        { skin, artVariant: 2 },
+                      ]
+                    : [{ skin, artVariant: 1 }],
                 )
-              })}
+                .map(({ skin, artVariant }) => {
+                  const choice = `skin:${skin.id}${artVariant === 2 ? '::art:2' : ''}`
+                  return (
+                    <button
+                      key={choice}
+                      type="button"
+                      className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
+                      aria-pressed={selected === choice}
+                      onClick={() => onChoose(choice)}
+                    >
+                      <AppearanceArt operator={operator} selected={selected === choice}>
+                        <OutfitChoiceAvatar
+                          operatorId={operator.id}
+                          skinId={skin.id}
+                          artVariant={artVariant}
+                          fallbackLabel="?"
+                        />
+                      </AppearanceArt>
+                      <span className="pool-appearance-tile__copy">
+                        <ScrollingOutfitName
+                          text={
+                            skinDisplayName(skin, preferences.gameLocale) +
+                            (artVariant === 2 ? ' #2' : '')
+                          }
+                        />
+                        {importedAccount && (
+                          <small
+                            className={
+                              importedAccountOwnsSkin(importedAccount, skin.id)
+                                ? 'pool-appearance-account-state'
+                                : 'pool-appearance-account-state is-unowned'
+                            }
+                          >
+                            {importedAccountOwnsSkin(importedAccount, skin.id)
+                              ? 'Owned'
+                              : 'Not Owned'}
+                          </small>
+                        )}
+                      </span>
+                    </button>
+                  )
+                })}
             </div>
           </section>
         )}

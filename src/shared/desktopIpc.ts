@@ -83,6 +83,11 @@ export function requireSkinId(value: unknown): string {
   }
   return value
 }
+export function requireArtworkVariant(value: unknown): 1 | 2 {
+  if (value === undefined || value === 1) return 1
+  if (value === 2) return 2
+  throw new TypeError('Invalid artwork variant.')
+}
 
 export function requireAvatarAssetId(value: unknown): string {
   if (
