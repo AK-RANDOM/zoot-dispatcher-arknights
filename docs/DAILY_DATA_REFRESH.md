@@ -10,7 +10,7 @@ The daily workflow is scheduled for 12:00 Asia/Jakarta (05:00 UTC) using release
 - Garrison main-story and supported side-story/Intermezzi catalogs: event names, release times, grouped stage codes (Standard/H/EX/S), limited-banner operator IDs, and helper representatives. These are the existing quick-add catalogs, not a complete database of every game mode or stage's enemies/map/mechanics.
 - Existing game-data localization for EN/JP/KR/TW/CN, including operator, class, subclass, faction, race, skin, and supported event display strings.
 - Package manifest, source snapshots, checksums, and branch package selections.
-- The owned artwork mirror revision, covering operator/skin avatars and portraits, account avatars, UI icons, and IS squad/voucher/temporary-recruit art. The application job requires a forward revision from both branch selections and verifies the readable collections and snapshot pointer. The mirror importer validates PNG chunk CRCs, hashes, and sizes; existing images are retained when upstream stops providing them. Upstream can still lag newly published metadata.
+- The owned artwork mirror revision, covering operator/skin avatars and portraits, account avatars, UI icons, and IS squad/voucher/temporary-recruit art. The application job requires a forward revision from both branch selections and verifies the readable collections and snapshot pointer. The mirror importer validates PNG chunk CRCs, hashes, and sizes. Missing required images stop the new publication while the previous published snapshot remains available.
 
 Image binaries stay in the separate artwork repository; application features, UI translations, hand-maintained correction rules, and user/account data are outside routine commits. The one-time client integration adds a runtime manifest reader. After that upgrade, clients check the owned manifest on image use (at most hourly), verify manifest identity and per-image hashes, and cache by image content. New mirrored images do not need another executable. Manual metadata installation also refreshes the artwork manifest. Persisted and bundled validated manifests provide offline recovery; invalid manifests or images cannot replace valid cached data. The pinned mirror revision still makes bundled build data reproducible. Older clients need that one-time application upgrade.
 
@@ -37,5 +37,15 @@ node --experimental-transform-types scripts/daily-data-refresh.mts --dev <isolat
 ```
 
 The script must reside in an isolated clean `main` checkout. Add `--push` only for approved publication. Never run it from a working checkout containing unrelated changes.
+
+Before the one-time source upgrade lands, the existing CI workflow also provides an opt-in GitHub-hosted rehearsal:
+
+```text
+gh workflow run ci.yml --repo AK-RANDOM/zoot-randomizer-arknights --ref codex/owned-artwork-mirror -f daily_preflight=true
+```
+
+Its `daily-preflight` job checks out the exact candidate commit twice, names those isolated local branches main/dev, and reads the live data-feed branch. It runs the real daily script without `--push`, using a read-only repository token with checkout credentials removed. It verifies that both application HEADs and all three tracked working trees remain unchanged, then uploads `daily-check-preflight` for seven days. This rehearses the upgraded code and live dependencies; the separate branch-isolation tests verify preservation of different main/dev source. It does not prove permission to publish through branch protection; the first real scheduled publication must still pass its exact-commit CI gate.
+
+The opt-in input defaults to false, so ordinary CI and the daily job's candidate CI do not run this additional rehearsal. The daily script reports `up-to-date`, `updates-available`, or `failed`, including unchanged and failed checks; unchanged days do not create timestamp-only commits.
 
 Real data commits on `main` supply regular source activity under the expected monthly upstream cadence. GitHub's 60-day inactivity rule still applies if successful publication stops; upstream changes alone do not reset it. Schedules can also be delayed or dropped. Inspect failed Actions notifications and the last successful data commit if updates stop. No dummy keepalive commits are generated.

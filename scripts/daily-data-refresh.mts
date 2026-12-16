@@ -118,7 +118,20 @@ async function main() {
     artworkRevision !== ARTWORK_SOURCE.revision || artworkRevision !== devArtwork.revision
   const metadataChanged = sourceChanged || devSelection.packageId !== DATA_PACKAGE_PIN.packageId
   if (!metadataChanged && !artworkChanged) {
+    const report = {
+      checkedAt: new Date().toISOString(),
+      outcome: 'up-to-date',
+      sourceChanged,
+      metadataChanged,
+      artworkChanged,
+      artwork: { repository: ARTWORK_SOURCE.repository, revision: artworkRevision },
+      selection: readDataSelection(await fs.readFile(join(mainRoot, DATA_PIN_PATH), 'utf8')),
+      parents: Object.fromEntries(targets.map(({ branch }, i) => [branch, parents[i]])),
+      mode: args.includes('--push') ? 'publish' : 'dry-run',
+    }
+    await fs.writeFile(join(output, 'report.json'), JSON.stringify(report, null, 2))
     console.log('No changed metadata or artwork selection; no build, commits, or publication.')
+    console.log(JSON.stringify(report, null, 2))
     return
   }
   await validateArtworkAdvance(
@@ -196,6 +209,8 @@ async function main() {
     snapshotSha256: dataSha256(canonicalPackageJson(snapshot)),
   }
   const report = {
+    checkedAt: new Date().toISOString(),
+    outcome: 'updates-available',
     sourceChanged,
     metadataChanged,
     artworkChanged,
@@ -312,7 +327,33 @@ async function main() {
   console.log('Published data and independent main/dev pin commits atomically.')
 }
 
-main().catch((error: unknown) => {
+main().catch(async (error: unknown) => {
   console.error(error)
+  const output = join(mainRoot, '.tmp/daily-data-refresh')
+  try {
+    await fs.mkdir(output, { recursive: true })
+    let previousReport: Record<string, unknown> = {}
+    try {
+      previousReport = JSON.parse(await fs.readFile(join(output, 'report.json'), 'utf8'))
+    } catch {
+      /* failure before the normal report was prepared */
+    }
+    await fs.writeFile(
+      join(output, 'report.json'),
+      JSON.stringify(
+        {
+          ...previousReport,
+          checkedAt: new Date().toISOString(),
+          outcome: 'failed',
+          mode: args.includes('--push') ? 'publish' : 'dry-run',
+          error: error instanceof Error ? error.message : String(error),
+        },
+        null,
+        2,
+      ),
+    )
+  } catch {
+    /* keep the original failure in the Actions log */
+  }
   process.exitCode = 1
 })

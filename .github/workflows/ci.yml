@@ -4,6 +4,11 @@ on:
   pull_request:
     branches: [dev, main]
   workflow_dispatch:
+    inputs:
+      daily_preflight:
+        description: Rehearse the daily data check with read-only credentials
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -13,6 +18,62 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  daily-preflight:
+    if: github.event_name == 'workflow_dispatch' && inputs.daily_preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      # Model the one-time upgraded application in separate local main/dev checkouts.
+      # These local branch names never update remote application refs.
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: dev
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          ref: codex/data-packages
+          path: data-feed
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Prepare isolated rehearsal branches
+        run: |
+          git -C main switch -C main
+          git -C dev switch -C dev
+          echo "PREFLIGHT_FEED_HEAD=$(git -C data-feed rev-parse HEAD)" >> "$GITHUB_ENV"
+      - name: Rehearse live daily check without publication
+        working-directory: main
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node --experimental-transform-types scripts/daily-data-refresh.mts --dev ../dev --store ../data-feed
+      - name: Verify rehearsal changed no Git refs or tracked files
+        if: always()
+        shell: bash
+        run: |
+          test "$(git -C main rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C dev rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C data-feed rev-parse HEAD)" = "$PREFLIGHT_FEED_HEAD"
+          test -z "$(git -C main status --porcelain --untracked-files=all)"
+          test -z "$(git -C dev status --porcelain --untracked-files=all)"
+          test -z "$(git -C data-feed status --porcelain --untracked-files=all)"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: daily-check-preflight
+          path: main/.tmp/daily-data-refresh/report.json
+          retention-days: 7
+          if-no-files-found: error
   validate:
     runs-on: windows-latest
     timeout-minutes: 60
