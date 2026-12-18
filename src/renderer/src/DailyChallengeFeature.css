@@ -72,3 +72,157 @@
   color: #b7dbff;
   background: #131e2c;
 }
+
+.daily-challenge-calendar {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.daily-challenge-week {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  flex: 1;
+  gap: 8px;
+  min-width: 0;
+}
+.daily-challenge-calendar button {
+  border: 1px solid var(--theme-line, #2c2c31);
+  border-radius: 4px;
+  color: inherit;
+  background: var(--theme-inset, #111113);
+  cursor: pointer;
+}
+.daily-challenge-week button {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 4px;
+  min-width: 0;
+}
+.daily-challenge-week button span {
+  font-size: 0.75rem;
+}
+.daily-challenge-week button strong {
+  font-size: 1rem;
+  font-weight: 800;
+}
+.daily-challenge-week button.is-selected {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-contrast, #071016);
+}
+.daily-challenge-calendar button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.daily-challenge-calendar button:focus-visible {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 2px;
+}
+.daily-challenge-arrow {
+  width: 32px;
+  flex-shrink: 0;
+  font-size: 1.5rem;
+}
+.daily-challenge-date-picker {
+  position: relative;
+  display: flex;
+}
+.daily-challenge-calendar-button {
+  padding: 8px 12px;
+}
+.daily-challenge-date-picker input {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+.daily-challenge-stage-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.daily-challenge-stage-title h3 {
+  margin: 0;
+}
+.daily-challenge-mode-pill {
+  padding: 3px 8px;
+  border: 1px solid #573033;
+  border-radius: 999px;
+  color: #ffb2b7;
+  background: #241315;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+.daily-challenge-stage-subtitle {
+  margin: 0;
+}
+@media (max-width: 600px) {
+  .daily-challenge-calendar,
+  .daily-challenge-week {
+    gap: 3px;
+  }
+  .daily-challenge-week button span {
+    width: 3ch;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .daily-challenge-week button strong {
+    font-size: 0.75rem;
+  }
+  .daily-challenge-arrow {
+    width: 22px;
+  }
+  .daily-challenge-calendar-button {
+    padding: 4px;
+  }
+}
+
+.daily-challenge-month {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 8px);
+  right: 0;
+  width: 280px;
+  max-width: calc(100vw - 48px);
+  padding: 12px;
+  border: 1px solid var(--theme-line, #2c2c31);
+  border-radius: 4px;
+  background: var(--theme-inset, #111113);
+  box-shadow: 0 8px 24px #0006;
+}
+.daily-challenge-month header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+.daily-challenge-month header button {
+  padding: 2px 8px;
+}
+.daily-challenge-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.daily-challenge-month-grid > span {
+  font-size: 0.7rem;
+}
+.daily-challenge-month-grid button {
+  min-height: 30px;
+}
+.daily-challenge-month-grid button.is-selected {
+  background: var(--app-accent);
+  border-color: var(--app-accent);
+  color: var(--app-accent-contrast, #071016);
+}

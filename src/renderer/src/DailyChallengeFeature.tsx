@@ -1,3 +1,4 @@
+import DailyChallengeCalendar from './DailyChallengeCalendar'
 import { useState } from 'react'
 import type { Operator } from '../../shared/operator'
 import OperatorCard from './OperatorCard'
@@ -22,17 +23,8 @@ export default function DailyChallengeFeature({
     <section className="panel squad-panel daily-challenge-panel" aria-label="Daily Challenge">
       <header className="daily-challenge-heading">
         <h2>Daily Challenge</h2>
-        <label>
-          December 2026
-          <select value={day} onChange={(event) => setDay(Number(event.target.value))}>
-            {challenges.calendar.map((entry) => (
-              <option key={entry.day} value={entry.day}>
-                December {entry.day}
-              </option>
-            ))}
-          </select>
-        </label>
       </header>
+      <DailyChallengeCalendar day={day} onChange={setDay} />
       <p className="validation-box daily-challenge-warning" role="note">
         <span className="daily-challenge-warning-icon" aria-hidden="true">
           !
@@ -77,12 +69,15 @@ export default function DailyChallengeFeature({
           alt={challenge.stage + ' map layout'}
         />
         <div className="daily-challenge-stage-info">
-          <h3>
-            {challenge.stage} — {challenge.name}
-          </h3>
-          <p>
-            {challenge.eventTitle} · {challenge.mode}
-          </p>
+          <div className="daily-challenge-stage-title">
+            <h3>
+              {challenge.stage} - {challenge.name}
+            </h3>
+            {(challenge.mode === 'Challenge' || challenge.mode === 'Adverse') && (
+              <span className="daily-challenge-mode-pill">{challenge.mode}</span>
+            )}
+          </div>
+          <p className="daily-challenge-stage-subtitle">{challenge.eventTitle}</p>
           <div
             className={`validation-box daily-challenge-condition${challenge.condition ? '' : ' daily-challenge-condition--regular'}`}
           >
