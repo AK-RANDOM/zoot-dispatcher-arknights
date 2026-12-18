@@ -410,6 +410,7 @@ export function buildReleaseDateMap(
   eventSource: string,
   cnGacha?: RawGachaTable,
   publishedCnDates: Readonly<Record<string, string>> = {},
+  globalActivityTable: Record<string, unknown> = {},
 ): Record<string, OperatorReleaseDates> {
   const info = releaseInfoMap(infoSource)
   const candidates = generatedLiteral(
@@ -451,6 +452,17 @@ export function buildReleaseDateMap(
   }
 
   const result: Record<string, OperatorReleaseDates> = {}
+  const officialGlobalDates = new Map<string, string>()
+  for (const [id, activity] of Object.entries(
+    (globalActivityTable.basicInfo ?? {}) as Record<
+      string,
+      { startTime?: unknown; isReplicate?: unknown }
+    >,
+  )) {
+    if (!activity || activity.isReplicate === true) continue
+    const date = dateFromTimestamp(activity.startTime)
+    if (date) officialGlobalDates.set(id, date)
+  }
   const limitedBannerDates = new Map<string, string>()
   for (const pool of Object.values(cnGacha?.gachaPoolClient ?? {})) {
     // CN banners use the server's UTC+8 calendar, including early-morning launches.
@@ -476,7 +488,12 @@ export function buildReleaseDateMap(
     result[operatorId] = {
       cn:
         override?.cn ?? eventDate?.cn ?? activity?.cn ?? limitedBannerDates.get(operatorId) ?? null,
-      global: override?.global ?? eventDate?.global ?? activity?.global ?? null,
+      global:
+        override?.global ??
+        eventDate?.global ??
+        activity?.global ??
+        (eventId ? officialGlobalDates.get(eventId) : null) ??
+        null,
     }
   }
 
@@ -492,7 +509,13 @@ export function buildReleaseDateMap(
       const current = result[id] ?? { cn: null, global: null }
       result[id] = {
         cn: override?.cn ?? eventDate?.cn ?? activity?.cn ?? current.cn,
-        global: override?.global ?? eventDate?.global ?? activity?.global ?? current.global,
+        global:
+          override?.global ??
+          eventDate?.global ??
+          activity?.global ??
+          current.global ??
+          officialGlobalDates.get(event.id) ??
+          null,
       }
     }
   }

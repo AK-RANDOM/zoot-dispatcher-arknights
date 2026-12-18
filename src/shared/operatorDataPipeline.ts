@@ -309,49 +309,6 @@ export async function fetchAndBuildOperatorDataset(
     GAME_DATA_LOCALES.map((locale) => [locale, localeData[locale].skins]),
   )
 
-  const releaseDates = buildReleaseDateMap(
-    releaseInfoSource,
-    releaseCandidateSource,
-    releaseEventSource,
-    cnGacha,
-    publishedCnReleaseDates(publishedCnRows ?? [], {
-      ...localeData.cn.characters,
-      ...localeData.cn.patch.patchChars,
-    }),
-  )
-  const releaseCategories = createReleaseCategoryMap(releaseInfoSource)
-  const dataset = applySkinMetadata(
-    applyRaceMetadata(
-      normalizeCharacterTables(
-        localeData.cn.characters,
-        localeData.en.characters,
-        sources,
-        generatedAt,
-        {
-          cnPatch: localeData.cn.patch,
-          enPatch: localeData.en.patch,
-          cnCharMeta,
-          enCharMeta,
-          cnGacha,
-          factionLabels: factionLabelsFromHandbooks(localeData.cn.handbook, localeData.en.handbook),
-          localizedCharacterTables,
-          localizedPatchTables,
-          localizedFactionLabels,
-          localizedClassLabels,
-          localizedSubclassLabels: { cn: subclassLabelsFromUniEquip(cnUniEquip) },
-          releaseDates,
-          releaseCategories,
-        },
-      ),
-      localizedHandbooks,
-    ),
-    localizedSkinTables,
-  )
-  dataset.operators = dataset.operators.map((operator) => ({
-    ...operator,
-    gender: genderFromHandbooks(operator.id, localizedHandbooks),
-  }))
-  dataset.dataPipelineVersion = OPERATOR_DATA_PIPELINE_VERSION
   const activityNames: Partial<Record<'cn' | 'global', Record<string, string>>> = {}
   const activityTables: Partial<Record<'cn' | 'global', Record<string, unknown>>> = {}
   await Promise.all(
@@ -398,6 +355,51 @@ export async function fetchAndBuildOperatorDataset(
       }
     }),
   )
+
+  const releaseDates = buildReleaseDateMap(
+    releaseInfoSource,
+    releaseCandidateSource,
+    releaseEventSource,
+    cnGacha,
+    publishedCnReleaseDates(publishedCnRows ?? [], {
+      ...localeData.cn.characters,
+      ...localeData.cn.patch.patchChars,
+    }),
+    activityTables.global,
+  )
+  const releaseCategories = createReleaseCategoryMap(releaseInfoSource)
+  const dataset = applySkinMetadata(
+    applyRaceMetadata(
+      normalizeCharacterTables(
+        localeData.cn.characters,
+        localeData.en.characters,
+        sources,
+        generatedAt,
+        {
+          cnPatch: localeData.cn.patch,
+          enPatch: localeData.en.patch,
+          cnCharMeta,
+          enCharMeta,
+          cnGacha,
+          factionLabels: factionLabelsFromHandbooks(localeData.cn.handbook, localeData.en.handbook),
+          localizedCharacterTables,
+          localizedPatchTables,
+          localizedFactionLabels,
+          localizedClassLabels,
+          localizedSubclassLabels: { cn: subclassLabelsFromUniEquip(cnUniEquip) },
+          releaseDates,
+          releaseCategories,
+        },
+      ),
+      localizedHandbooks,
+    ),
+    localizedSkinTables,
+  )
+  dataset.operators = dataset.operators.map((operator) => ({
+    ...operator,
+    gender: genderFromHandbooks(operator.id, localizedHandbooks),
+  }))
+  dataset.dataPipelineVersion = OPERATOR_DATA_PIPELINE_VERSION
   dataset.releaseEvents = buildReleaseEventNames(
     releaseEventSource,
     dataset.operators,

@@ -1,3 +1,5 @@
+import { githubApiFetch } from './lib/githubApiFetch.ts'
+import { OPERATOR_DATA_PIPELINE_VERSION } from '../src/shared/operator.ts'
 import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import * as fs from 'node:fs/promises'
@@ -98,12 +100,19 @@ async function main() {
   ])
   const previous = JSON.parse(await fs.readFile(previousPath, 'utf8')) as DataPackageInputSnapshot
   const [sources, artworkRevision] = await Promise.all([
-    fetchLatestDataPackageSources(),
+    fetchLatestDataPackageSources(githubApiFetch(process.env['GH_TOKEN'])),
     fetchArtworkRevision(ARTWORK_SOURCE.repository),
   ])
   // Always check PRTS too: its dates can change without either GitHub head changing.
   const datesChanged = await publishedDatesChanged(previous)
+  const previousArtifact = JSON.parse(
+    await fs.readFile(join(mainRoot, 'resources/bundled-data/data-package.json'), 'utf8'),
+  ) as DataPackageArtifact
+  const normalizationChanged =
+    previousArtifact.manifest.normalization.operatorPipelineVersion !==
+    OPERATOR_DATA_PIPELINE_VERSION
   const sourceChanged =
+    normalizationChanged ||
     datesChanged ||
     sources.gamedataCommit !== previous.sources.gamedataCommit ||
     sources.releaseMetadataCommit !== previous.sources.releaseMetadataCommit
@@ -122,6 +131,7 @@ async function main() {
       checkedAt: new Date().toISOString(),
       outcome: 'up-to-date',
       sourceChanged,
+      normalizationChanged,
       metadataChanged,
       artworkChanged,
       artwork: { repository: ARTWORK_SOURCE.repository, revision: artworkRevision },
@@ -212,6 +222,7 @@ async function main() {
     checkedAt: new Date().toISOString(),
     outcome: 'updates-available',
     sourceChanged,
+    normalizationChanged,
     metadataChanged,
     artworkChanged,
     artwork: { repository: ARTWORK_SOURCE.repository, revision: artworkRevision },

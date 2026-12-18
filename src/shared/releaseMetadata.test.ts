@@ -8,6 +8,40 @@ import {
 import type { Operator } from './operator'
 
 describe('release metadata fallbacks', () => {
+  it('uses the exact official EN event for a newly released operator when the secondary feed lags', () => {
+    const info =
+      'export const operatorReleaseInfoByCharId = { char_4229_aphris: {eventId:"act21mini"}, char_4234_pedro: {eventId:"act21mini"}, unrelated: {eventId:"missing"} }'
+    const dates = buildReleaseDateMap(
+      info,
+      'export const cnOperatorReleaseCandidateList = []',
+      'export const generatedOperatorReleaseEventList = []',
+      undefined,
+      { char_4229_aphris: '2026-07-10' },
+      { basicInfo: { act21mini: { startTime: 1797508800, isReplicate: false } } },
+    )
+    expect(dates.char_4229_aphris).toEqual({ cn: '2026-07-10', global: '2026-12-17' })
+    expect(dates.char_4234_pedro.global).toBe('2026-12-17')
+    expect(dates.unrelated.global).toBeNull()
+  })
+  it('preserves confirmed dates and never substitutes a rerun start date', () => {
+    const info =
+      'export const operatorReleaseInfoByCharId = { known: {eventId:"original"}, rerun: {eventId:"rerun"} }'
+    const dates = buildReleaseDateMap(
+      info,
+      'export const cnOperatorReleaseCandidateList = []',
+      'export const generatedOperatorReleaseEventList = [{id:"original",server:"global",startDate:"2020-01-20"}]',
+      undefined,
+      {},
+      {
+        basicInfo: {
+          original: { startTime: 1797508800 },
+          rerun: { startTime: 1797508800, isReplicate: true },
+        },
+      },
+    )
+    expect(dates.known.global).toBe('2020-01-20')
+    expect(dates.rerun.global).toBeNull()
+  })
   it('follows Skadi and Ch’en per server and fixes the Global shop update date', () => {
     const published = {
       char_282_catap: '2019-05-23',
