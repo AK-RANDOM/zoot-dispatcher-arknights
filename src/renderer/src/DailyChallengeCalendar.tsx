@@ -1,4 +1,39 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+
+import challenges from './decemberDailyChallenges.json'
+
+const availableDates = new Set(challenges.calendar.map((entry) => entry.date))
+const firstMonth = new Date(2026, 11, 1).getTime()
+const lastDate = challenges.calendar.at(-1)!.date
+const lastMonth = new Date(
+  Number(lastDate.slice(0, 4)),
+  Number(lastDate.slice(5, 7)) - 1,
+  1,
+).getTime()
+
+function dateKey(date: Date): string {
+  return [
+    date.getFullYear(),
+    String(date.getMonth() + 1).padStart(2, '0'),
+    String(date.getDate()).padStart(2, '0'),
+  ].join('-')
+}
+
+export function calendarMonth(month: number) {
+  const date = new Date(month)
+  const year = date.getFullYear(),
+    index = date.getMonth()
+  return {
+    label: date.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
+    offset: (new Date(year, index, 1).getDay() + 6) % 7,
+    dates: Array.from(
+      { length: new Date(year, index + 1, 0).getDate() },
+      (_, i) => new Date(year, index, i + 1, 12),
+    ),
+    previous: new Date(year, index - 1, 1).getTime(),
+    next: new Date(year, index + 1, 1).getTime(),
+  }
+}
 
 export function challengeWeek(day: number) {
   return Array.from({ length: 7 }, (_, index) => {
@@ -21,6 +56,19 @@ export default function DailyChallengeCalendar({
   onChange: (day: number) => void
 }): React.JSX.Element {
   const [pickerOpen, setPickerOpen] = useState(false)
+  const [month, setMonth] = useState(firstMonth)
+  const [today, setToday] = useState(() => dateKey(new Date()))
+  useEffect(() => {
+    const refresh = () => setToday(dateKey(new Date()))
+    const timer = window.setInterval(refresh, 60_000)
+    window.addEventListener('focus', refresh)
+    return () => {
+      window.clearInterval(timer)
+      window.removeEventListener('focus', refresh)
+    }
+  }, [])
+  const viewedDate = '2026-12-' + String(day).padStart(2, '0')
+  const currentMonth = calendarMonth(month)
   return (
     <div className="daily-challenge-calendar">
       <button
@@ -36,10 +84,14 @@ export default function DailyChallengeCalendar({
         {challengeWeek(day).map((entry, index) => (
           <button
             type="button"
-            className={index === 3 ? 'is-selected' : ''}
+            className={[
+              index === 3 ? 'is-selected' : '',
+              dateKey(entry.date) === today ? 'is-today' : '',
+            ].join(' ')}
             key={entry.date.getTime()}
             disabled={!entry.available}
-            aria-current={index === 3 ? 'date' : undefined}
+            aria-current={dateKey(entry.date) === today ? 'date' : undefined}
+            aria-pressed={index === 3}
             aria-label={entry.date.toLocaleDateString('en-GB', {
               weekday: 'long',
               day: 'numeric',
@@ -50,6 +102,9 @@ export default function DailyChallengeCalendar({
           >
             <span>{entry.weekday}</span>
             <strong>{entry.label}</strong>
+            {dateKey(entry.date) === today && (
+              <small className="daily-challenge-today">Today</small>
+            )}
           </button>
         ))}
       </nav>
@@ -68,7 +123,10 @@ export default function DailyChallengeCalendar({
           className="daily-challenge-calendar-button"
           aria-label="Choose challenge date"
           aria-expanded={pickerOpen}
-          onClick={() => setPickerOpen((open) => !open)}
+          onClick={() => {
+            setMonth(new Date(2026, 11, 1).getTime())
+            setPickerOpen((open) => !open)
+          }}
         >
           <svg
             width="22"
@@ -87,13 +145,29 @@ export default function DailyChallengeCalendar({
           <div
             className="daily-challenge-month"
             role="dialog"
-            aria-label="Choose December 2026 challenge"
+            aria-label={'Choose ' + currentMonth.label + ' challenge'}
             onKeyDown={(event) => {
               if (event.key === 'Escape') setPickerOpen(false)
             }}
           >
             <header>
-              <strong>December 2026</strong>
+              <button
+                type="button"
+                aria-label="Previous month"
+                disabled={currentMonth.previous < firstMonth}
+                onClick={() => setMonth(currentMonth.previous)}
+              >
+                ‹
+              </button>
+              <strong>{currentMonth.label}</strong>
+              <button
+                type="button"
+                aria-label="Next month"
+                disabled={currentMonth.next > lastMonth}
+                onClick={() => setMonth(currentMonth.next)}
+              >
+                ›
+              </button>
               <button
                 type="button"
                 aria-label="Close calendar"
@@ -106,23 +180,53 @@ export default function DailyChallengeCalendar({
               {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) => (
                 <span key={label}>{label}</span>
               ))}
-              <span />
-              {Array.from({ length: 31 }, (_, index) => (
-                <button
-                  type="button"
-                  key={index}
-                  aria-label={'December ' + (index + 1)}
-                  aria-current={day === index + 1 ? 'date' : undefined}
-                  className={day === index + 1 ? 'is-selected' : ''}
-                  onClick={() => {
-                    onChange(index + 1)
-                    setPickerOpen(false)
-                  }}
-                >
-                  {index + 1}
-                </button>
+              {Array.from({ length: currentMonth.offset }, (_, i) => (
+                <span key={'blank-' + i} />
               ))}
+              {currentMonth.dates.map((date) => {
+                const key = dateKey(date)
+                return (
+                  <button
+                    type="button"
+                    key={key}
+                    aria-label={
+                      date.toLocaleDateString('en-GB', {
+                        day: 'numeric',
+                        month: 'long',
+                        year: 'numeric',
+                      }) + (key === today ? ', Today' : '')
+                    }
+                    aria-current={key === today ? 'date' : undefined}
+                    aria-pressed={key === viewedDate}
+                    disabled={!availableDates.has(key)}
+                    className={[
+                      key === viewedDate ? 'is-selected' : '',
+                      key === today ? 'is-today' : '',
+                    ].join(' ')}
+                    onClick={() => {
+                      onChange(date.getDate())
+                      setPickerOpen(false)
+                    }}
+                  >
+                    {date.getDate()}
+                    {key === today && (
+                      <span className="daily-challenge-today-dot" aria-hidden="true" />
+                    )}
+                  </button>
+                )
+              })}
             </div>
+            <button
+              type="button"
+              className="daily-challenge-jump-today"
+              disabled={!availableDates.has(today)}
+              onClick={() => {
+                onChange(Number(today.slice(-2)))
+                setPickerOpen(false)
+              }}
+            >
+              Jump to today
+            </button>
           </div>
         )}
       </div>
