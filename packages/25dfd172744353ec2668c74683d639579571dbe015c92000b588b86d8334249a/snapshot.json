@@ -1,0 +1,305 @@
+{
+  "formatVersion": 1,
+  "generatedAt": "2026-12-16T12:17:13.285Z",
+  "inputs": [
+    {
+      "bytes": 49152,
+      "sha256": "b58ce75278e76d4a814b6a6576234c1165263f816ca742ff202af7501e3f264e",
+      "url": "https://prts.wiki/api.php?action=cargoquery&format=json&tables=char_obtain&fields=_pageName%3Dname%2CcnOnlineTime%3DreleaseDate&limit=500&offset=0&order_by=_pageName"
+    },
+    {
+      "bytes": 25566760,
+      "sha256": "9e18a7d6e4369143b57484b6b05ee61023f5288bea750ca5f73a484b059f3f88",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/activity_table.json"
+    },
+    {
+      "bytes": 90500,
+      "sha256": "cee0045c01189514de4a1220e667685e5264681ae0fc6420ae852841e19703ec",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/char_meta_table.json"
+    },
+    {
+      "bytes": 73042,
+      "sha256": "850461611b142d067473fc312029289f9d6af86b51854f0815c4162b326cd995",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/char_patch_table.json"
+    },
+    {
+      "bytes": 22396617,
+      "sha256": "ad7c439cb6938c5e4961427b877f4b7dd05b4da2f9100b4433982bc0dfe1ea08",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/character_table.json"
+    },
+    {
+      "bytes": 7301,
+      "sha256": "bb59dfdf8b6db781e64309b299ea1044f6c925905dac15be1699943bf98d5085",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/crisis_table.json"
+    },
+    {
+      "bytes": 906713,
+      "sha256": "ec7dafc4e6e1d0ddf704a1551db93a692e42ef7533826f3caa525f0d7ea2ee72",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/crisis_v2_table.json"
+    },
+    {
+      "bytes": 574959,
+      "sha256": "e537e59a3266d14b23068a809974c0a6be260243c11cd0e1861177471c3ca535",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/gacha_table.json"
+    },
+    {
+      "bytes": 6938800,
+      "sha256": "e4d6ce5afeaed54aeea5aa9da066b6df10035cf79a0504d44b72196ac3b37703",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/handbook_info_table.json"
+    },
+    {
+      "bytes": 11718,
+      "sha256": "2207717e54be5ce85373c87e6f092b82878f27f4d2139f1d270d7fdbc87e2699",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/handbook_team_table.json"
+    },
+    {
+      "bytes": 666232,
+      "sha256": "d1794e181795f71e41023579309e8e9cc47a04ee12e6e6832e671eb6c87931aa",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/main_text.json"
+    },
+    {
+      "bytes": 23930509,
+      "sha256": "73b4653cabf83cb5edc3e308b10a8fe5d2a649bc03518673bdf7f12ac7800e8e",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/roguelike_topic_table.json"
+    },
+    {
+      "bytes": 7718324,
+      "sha256": "f20a973fda0a8c5139145f9014eb22c40ae95dddcde02a1c6e9ed3903c81eb3e",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/sandbox_perm_table.json"
+    },
+    {
+      "bytes": 4916367,
+      "sha256": "7d79def93c797708cb28de1bb18c1e743fdb33bd7c06dedd81297160c59d8133",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/skin_table.json"
+    },
+    {
+      "bytes": 26493604,
+      "sha256": "4d9db50e64173c06eff77cd67f77141cdb46c4155b479b423ab58e5cd5b87462",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/stage_table.json"
+    },
+    {
+      "bytes": 11111,
+      "sha256": "6c01b7ef21d9c1bbfb2ac37579189b5341c2fc83fab417a602eaceb32ff24da5",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/uniequip_data.json"
+    },
+    {
+      "bytes": 495062,
+      "sha256": "453f3aba608a5d908c078aec0ed1c2d347564b3175cf1d445ba21d1b1effdcf1",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/cn/gamedata/excel/zone_table.json"
+    },
+    {
+      "bytes": 18554452,
+      "sha256": "30c3f25e44ad6d8680e109f59ba5c297f39593aa9c64e79cf0d7846ed5c3e2a2",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/activity_table.json"
+    },
+    {
+      "bytes": 75573,
+      "sha256": "0e9bcbd9c2bfdcbaabb3ad6db302cc11e4879ac7cf9d613157a971ac34530c03",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/char_meta_table.json"
+    },
+    {
+      "bytes": 72728,
+      "sha256": "13ff6b20df8407067b51ea10f6c9cb905484af33bb752ea66e289dcf4d536505",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/char_patch_table.json"
+    },
+    {
+      "bytes": 20916338,
+      "sha256": "0c384268500517a03eb09581bc5dad0c31852c35d13e22580dbd32f72dfba292",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/character_table.json"
+    },
+    {
+      "bytes": 7471,
+      "sha256": "516671c65a9b72ac2ea82518479c2b30f4979f7769811fbd751419be29c3fbde",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/crisis_table.json"
+    },
+    {
+      "bytes": 8572,
+      "sha256": "63af3742200f5ded169f4b920e005ff4984e2ad93c9019a3822dd0cf31912e2d",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/crisis_v2_table.json"
+    },
+    {
+      "bytes": 512232,
+      "sha256": "e02a42d6e4cfae0d2a0519c7f9dd7a24eb27ccd305f5bf058c7b696fb73614da",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/gacha_table.json"
+    },
+    {
+      "bytes": 6883498,
+      "sha256": "ac4ab3c45545d3ce7bd5e6b747156384f1c46f5c1425ce23f75efe82fe36ad2c",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/handbook_info_table.json"
+    },
+    {
+      "bytes": 11476,
+      "sha256": "528871d2badd9e8fed6732b81bdeb4c5e34cfbcbed2d972d937c755eb3726dee",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/handbook_team_table.json"
+    },
+    {
+      "bytes": 562734,
+      "sha256": "d46bddb8bd115b47790daf199578983c0af6d2714b1d27e1a1eb7c503aec8c19",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/main_text.json"
+    },
+    {
+      "bytes": 20973707,
+      "sha256": "18e3cb292abb76b325149147de8fa6d3d59f94494d3042c49895cfd140d70aa9",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/roguelike_topic_table.json"
+    },
+    {
+      "bytes": 3687955,
+      "sha256": "a557ea70bf3b7d64d3684135aada6b0bc3099de84fceec9794b237428a092911",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/sandbox_perm_table.json"
+    },
+    {
+      "bytes": 4561980,
+      "sha256": "d2ace81c1853f3a2ca0912c5b1593cd32e10d133b4788895b45f35bd6ccebc13",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/skin_table.json"
+    },
+    {
+      "bytes": 24756408,
+      "sha256": "0de4d474ca386e3373ee004eeedc781f89ebb827f92d82bd75e45cd3606f8a83",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/stage_table.json"
+    },
+    {
+      "bytes": 443466,
+      "sha256": "5c5c675eaee51270c583cc7dc5bb836dc63a783a1501d6d1b6a322d2142336d3",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/en/gamedata/excel/zone_table.json"
+    },
+    {
+      "bytes": 18932922,
+      "sha256": "1cfdc303b7a1a0141da54dabb230027793934c87253551a060c3a782ea1d4aa1",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/activity_table.json"
+    },
+    {
+      "bytes": 72825,
+      "sha256": "e2313315b65f9d0768d9b47a063e021ce84ca4754def14f72e05e4218f6f6695",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/char_patch_table.json"
+    },
+    {
+      "bytes": 20995676,
+      "sha256": "cc4b0dc5d4f620d1e2fd6a3d116c2c3919a5831427953d0210a4f51d2e0fd298",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/character_table.json"
+    },
+    {
+      "bytes": 8055531,
+      "sha256": "183d13739934e8a5b44f0fab5ecc312427f9e4fa5ea4026be168115c6a1d5f51",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/handbook_info_table.json"
+    },
+    {
+      "bytes": 11641,
+      "sha256": "00bc36f709a5aa511ca292e2d86575dbe1ab5c64cd6c9a0e2d8458575b7e9f2c",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/handbook_team_table.json"
+    },
+    {
+      "bytes": 582196,
+      "sha256": "87fc73fc369b390db2ca0485a618f76274fee72227aa91f00522c6129dd13548",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/main_text.json"
+    },
+    {
+      "bytes": 4652685,
+      "sha256": "b43f8d61b1c685d036a97e02fa057c52057adbf4b0babff0c0d9c5d03a298362",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/skin_table.json"
+    },
+    {
+      "bytes": 444356,
+      "sha256": "bed127561fde543e032c22244600bb2de855175369d55d9d7ee30f73caf224c3",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/jp/gamedata/excel/zone_table.json"
+    },
+    {
+      "bytes": 18713497,
+      "sha256": "0669c38dd77004f44a42fc0f9620c3aaf99667f7c709d782f023163ce94babc5",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/activity_table.json"
+    },
+    {
+      "bytes": 73061,
+      "sha256": "d018cd74840f8ca36ff14240e163ba51192eea758dd2d03244fda0ca5c596dd8",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/char_patch_table.json"
+    },
+    {
+      "bytes": 20969267,
+      "sha256": "b90cfdeabb7fedf13d6cca57a880e0f5d92d19d065634016aaf355b030b6571c",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/character_table.json"
+    },
+    {
+      "bytes": 7899104,
+      "sha256": "6bfd05d263fd02b2faa5ee2469ccb089e4e5034fcd1baf9ab086972e92bc6048",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/handbook_info_table.json"
+    },
+    {
+      "bytes": 11619,
+      "sha256": "03848d290cfd06402db5d6b940e3c8f8bd65a58197f258b710cc6c69bd0ddf81",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/handbook_team_table.json"
+    },
+    {
+      "bytes": 580145,
+      "sha256": "29c0eb74d530f7417bb54a66a075a4c5db42fcd6ff8c0412ff950679f5b3272d",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/main_text.json"
+    },
+    {
+      "bytes": 4658988,
+      "sha256": "b9bc780b4062d44c3523aeb97d4fa1aecfcfa4aa5efc1b402446f07f1e8709c3",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/skin_table.json"
+    },
+    {
+      "bytes": 444642,
+      "sha256": "90f85da2ed953ca89520000bddc1fa5043a38541ce548fec43c1960167071c06",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/kr/gamedata/excel/zone_table.json"
+    },
+    {
+      "bytes": 18335220,
+      "sha256": "8188bfaeb11e30da7e2c40bf7f0228239a9435167d2874cd15f45b98f15f7685",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/activity_table.json"
+    },
+    {
+      "bytes": 72726,
+      "sha256": "43f8a9c5b56b885ec8c366355a5c1fd651924577c509b9598f994dbb10bc1d13",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/char_patch_table.json"
+    },
+    {
+      "bytes": 20881503,
+      "sha256": "5a327a98bb9b8c14ac0992e434c18d8788a9fe2edfa95fdb2b9b1e5c87d5f8c9",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/character_table.json"
+    },
+    {
+      "bytes": 6482513,
+      "sha256": "0c99144767dcd08ea68296b71d0636055538d7b8cdabdf2bbf0bdee54d37b907",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/handbook_info_table.json"
+    },
+    {
+      "bytes": 11478,
+      "sha256": "93f8bc6daab18a0750ee52902edc0e480e27d86e67c94e653a9f96ee443391a8",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/handbook_team_table.json"
+    },
+    {
+      "bytes": 554714,
+      "sha256": "ad948f3148d976108f2de4c8e28eaa9e872ee726cefe195e753d6d5b84bc5d4d",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/main_text.json"
+    },
+    {
+      "bytes": 4486806,
+      "sha256": "3487660c1af6c9630ae44801690c35d082f63874d884bf804997f06ff1915ca0",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/skin_table.json"
+    },
+    {
+      "bytes": 455716,
+      "sha256": "558c6fac0ee16f1e1dac0f5a5e191ffd97847b23bfcb745d064008cac48a65c2",
+      "url": "https://raw.githubusercontent.com/ArknightsAssets/ArknightsGamedata/481347074193d3848154b74db66f5da2f114a770/tw/gamedata/excel/zone_table.json"
+    },
+    {
+      "bytes": 477108,
+      "sha256": "81cc27ac1e239b7fa609f53c6adaeae293daca941fb24220c73a197d9dc40ec8",
+      "url": "https://raw.githubusercontent.com/nadering/arknights-toolbox/35e608c4b728dd2b22952cfdaa37170b718d06f0/src/data/operator/generated/operator-cn-release-candidates.generated.ts"
+    },
+    {
+      "bytes": 40166,
+      "sha256": "5f3882ec7b18e66e06a207c3befcb99a0c819b866bd45dee5c3f620c8f1434a4",
+      "url": "https://raw.githubusercontent.com/nadering/arknights-toolbox/35e608c4b728dd2b22952cfdaa37170b718d06f0/src/data/operator/generated/operator-release-events.generated.ts"
+    },
+    {
+      "bytes": 73806,
+      "sha256": "61d290d474d7546633672c9bcd925adcd4dde36caec4988c672a512907183355",
+      "url": "https://raw.githubusercontent.com/nadering/arknights-toolbox/35e608c4b728dd2b22952cfdaa37170b718d06f0/src/data/operator/generated/operator-release-info-map.generated.ts"
+    }
+  ],
+  "sources": {
+    "gamedataCommit": "481347074193d3848154b74db66f5da2f114a770",
+    "releaseMetadataCommit": "35e608c4b728dd2b22952cfdaa37170b718d06f0"
+  }
+}

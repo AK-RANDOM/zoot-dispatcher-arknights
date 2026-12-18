@@ -1,0 +1,29 @@
+{
+  "artifactBytes": 2057294,
+  "artifactEncoding": "gzip",
+  "artifactPath": "packages/b43c1838c06f9897c673cb4be863a1dd72476119185e4f40af2e06bd5535e597/package.json.gz",
+  "artifactSha256": "69503a74d7c166553d6fbdb9d9b2cee7fe6f891c73e7d2ef91b9e0c479ba15f2",
+  "channel": "preview",
+  "compressedBytes": 297109,
+  "compressedSha256": "70e20bf1e42e9d0c9380cf4f5189fd0a386be3a8ac8f9eeb9aad461403351146",
+  "formatVersion": 1,
+  "generatedAt": "2026-12-18T06:40:12.388Z",
+  "minimumReaderVersion": 1,
+  "packageId": "sha256:b43c1838c06f9897c673cb4be863a1dd72476119185e4f40af2e06bd5535e597",
+  "publishedAt": "2026-12-18T06:40:23.528Z",
+  "snapshotSha256": "b7fea59050c805d01e75fc36cd2dec0e55416378e6132ba533ad7fabf723ca16",
+  "sources": {
+    "gamedata": {
+      "commit": "fe3f9e89b5d2372f200cad8cb3b5b84568eb8273",
+      "repository": "ArknightsAssets/ArknightsGamedata"
+    },
+    "publishedCnDates": {
+      "endpoint": "https://prts.wiki/api.php",
+      "inputSha256": "630590615ff1498eb5a20b227982e2192419ebb707939f62e962992494cd0b85"
+    },
+    "releaseMetadata": {
+      "commit": "35e608c4b728dd2b22952cfdaa37170b718d06f0",
+      "repository": "nadering/arknights-toolbox"
+    }
+  }
+}
