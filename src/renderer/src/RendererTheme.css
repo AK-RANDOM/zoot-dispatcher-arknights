@@ -1,0 +1,74 @@
+:root {
+  --app-accent: #4099c2;
+  --app-accent-hover: #65b5d8;
+  --app-accent-light: #78c4e5;
+  --app-accent-text: var(--app-accent);
+  --app-accent-hold-border: #33464f;
+  --app-accent-selected-border: #327897;
+  --app-accent-card-hover: #337d9e;
+  --app-accent-pale: #d9f2ff;
+  --rarity-6: #f28c28;
+  --rarity-5: #f0d547;
+  --rarity-4: #a66ddd;
+  --rarity-3: #7fd7ff;
+  --rarity-2: #6dc66a;
+  --rarity-1: #979797;
+}
+
+:root[data-theme='zoot'] {
+  --app-accent: #a30e00;
+  --app-accent-hover: #bf2113;
+  --app-accent-light: #ffaba2;
+  --app-accent-text: #ff8075;
+  --app-accent-hold-border: #62322e;
+  --app-accent-selected-border: #bf5348;
+  --app-accent-card-hover: #b94e44;
+  --app-accent-pale: #ffdbd7;
+  --app-on-accent: #fff;
+}
+
+[data-rarity='6'] {
+  --rarity-border-color: var(--rarity-6);
+  --rarity-color: var(--rarity-6);
+}
+[data-rarity='5'] {
+  --rarity-border-color: var(--rarity-5);
+  --rarity-color: var(--rarity-5);
+}
+[data-rarity='4'] {
+  --rarity-border-color: var(--rarity-4);
+  --rarity-color: var(--rarity-4);
+}
+[data-rarity='3'] {
+  --rarity-border-color: var(--rarity-3);
+  --rarity-color: var(--rarity-3);
+}
+[data-rarity='2'] {
+  --rarity-border-color: var(--rarity-2);
+  --rarity-color: var(--rarity-2);
+}
+[data-rarity='1'] {
+  --rarity-border-color: var(--rarity-1);
+  --rarity-color: var(--rarity-1);
+}
+
+.pool-entry[data-rarity],
+.release-representative[data-rarity] {
+  border-color: var(--rarity-border-color, rgba(255, 255, 255, 0.16));
+}
+
+/* Global app accent. Keep rarity, economy, validation, and destructive colors independent. */
+
+:where(:root[data-theme='zoot'])
+  :is(
+    .randomize-button,
+    .main-tabs button.is-active,
+    .criteria-chip.is-selected,
+    .draft-operator-action--pick,
+    .draft-candidate__action,
+    .operator-card__interaction-indicator,
+    .slot-class-constraint-subcount,
+    .slot-constraint-class-subcount
+  ) {
+  color: var(--app-on-accent);
+}

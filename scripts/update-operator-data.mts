@@ -1,0 +1,206 @@
+import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { constants } from 'node:fs'
+import { dirname, join, basename } from 'node:path'
+import {
+  mirroredArtworkUrl,
+  validateArtworkManifest,
+  validMirroredBytes,
+} from '../src/shared/artworkManifest.ts'
+import { fileURLToPath } from 'node:url'
+import { UPSTREAM, validateOperatorDataset } from '../src/shared/operatorData.ts'
+import {
+  fetchAndBuildOperatorDataset,
+  fetchLatestOperatorDatasetSources,
+  operatorDatasetSourcesEqual,
+  operatorDatasetNeedsPipelineRefresh,
+} from '../src/shared/operatorDataPipeline.ts'
+import {
+  CLASS_ICON_FILES,
+  factionIconFile,
+  subclassIconFile,
+} from '../src/shared/operatorAssets.ts'
+import {
+  OPERATOR_DATASET_SCHEMA_VERSION,
+  type OperatorDataset,
+  type OperatorDatasetSources,
+} from '../src/shared/operator.ts'
+
+const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
+const outputDir = join(projectRoot, 'resources', 'bundled-data', 'operators')
+const outputFile = join(outputDir, 'operators.json')
+const classIconDir = join(outputDir, 'class-icons')
+const subclassIconDir = join(outputDir, 'subclass-icons')
+const factionIconDir = join(outputDir, 'faction-icons')
+const uiAssetsOnly = process.argv.includes('--ui-assets-only')
+const force = process.argv.includes('--force')
+const PIPELINE_FETCH_OPTIONS = { userAgent: 'arknights-randomizer-data-updater' } as const
+
+async function currentDatasetState(): Promise<{
+  schemaVersion: unknown
+  dataPipelineVersion: number | undefined
+  operators?: OperatorDataset['operators']
+  sources: OperatorDatasetSources | null
+} | null> {
+  try {
+    const current = JSON.parse(await readFile(outputFile, 'utf8')) as {
+      schemaVersion?: unknown
+      dataPipelineVersion?: number
+      operators?: OperatorDataset['operators']
+      sources?: OperatorDatasetSources
+    }
+    return {
+      schemaVersion: current.schemaVersion,
+      dataPipelineVersion: current.dataPipelineVersion,
+      operators: current.operators,
+      sources: current.sources ?? null,
+    }
+  } catch {
+    return null
+  }
+}
+
+async function fileExists(path: string): Promise<boolean> {
+  try {
+    await access(path, constants.F_OK)
+    return true
+  } catch {
+    return false
+  }
+}
+
+async function downloadNamedAssets(
+  label: string,
+  directory: string,
+  _baseUrl: string,
+  filenames: readonly string[],
+): Promise<void> {
+  await mkdir(directory, { recursive: true })
+  const uniqueFiles = [...new Set(filenames)]
+  const missing: string[] = []
+  const batchSize = 12
+  const manifest = await validateArtworkManifest(
+    JSON.parse(
+      await readFile(join(projectRoot, 'resources/bundled-data/artwork-manifest.json'), 'utf8'),
+    ),
+  )
+
+  for (let index = 0; index < uniqueFiles.length; index += batchSize) {
+    const batch = uniqueFiles.slice(index, index + batchSize)
+    const results = await Promise.all(
+      batch.map(async (filename) => {
+        const destination = join(directory, filename)
+        const entry = manifest.assets[`${basename(directory)}/${filename}`]
+        if (!entry) return { filename, ok: false }
+        if (
+          (await fileExists(destination)) &&
+          (await validMirroredBytes(await readFile(destination), entry))
+        )
+          return { filename, ok: true }
+        const response = await fetch(
+          mirroredArtworkUrl({ ...entry, mirrorRevision: manifest.mirrorRevision }),
+          {
+            headers: { 'User-Agent': 'arknights-randomizer-data-updater' },
+            signal: AbortSignal.timeout(60_000),
+          },
+        )
+        if (!response.ok) return { filename, ok: false }
+        const bytes = new Uint8Array(await response.arrayBuffer())
+        if (!(await validMirroredBytes(bytes, entry))) return { filename, ok: false }
+        await writeFile(destination, bytes)
+        return { filename, ok: true }
+      }),
+    )
+    missing.push(...results.filter((result) => !result.ok).map((result) => result.filename))
+  }
+
+  if (missing.length > 0)
+    console.warn(`Missing ${label} (${missing.length}): ${missing.join(', ')}`)
+  else console.log(`Downloaded/checked ${label}: ${uniqueFiles.length}/${uniqueFiles.length}`)
+}
+
+async function downloadUiAssets(dataset: OperatorDataset): Promise<void> {
+  const subclassFiles = dataset.operators
+    .map((operator) => subclassIconFile(operator.subclass.id))
+    .filter((filename): filename is string => filename !== null)
+  const factionFiles = Object.values(dataset.factionLabels)
+    .map((label) => factionIconFile(label))
+    .filter((filename): filename is string => filename !== null)
+
+  await Promise.all([
+    downloadNamedAssets(
+      'class icons',
+      classIconDir,
+      UPSTREAM.classIconBaseUrl,
+      Object.values(CLASS_ICON_FILES),
+    ),
+    downloadNamedAssets(
+      'subclass icons',
+      subclassIconDir,
+      UPSTREAM.subclassIconBaseUrl,
+      subclassFiles,
+    ),
+    downloadNamedAssets('faction icons', factionIconDir, UPSTREAM.factionIconBaseUrl, factionFiles),
+  ])
+}
+
+async function readValidatedDataset(): Promise<OperatorDataset> {
+  const dataset = JSON.parse(await readFile(outputFile, 'utf8')) as OperatorDataset
+  const validation = validateOperatorDataset(dataset, {
+    requireSourceCommits: true,
+    requireArtworkSourceCommit: false,
+  })
+  if (!validation.valid) {
+    throw new Error(`Bundled dataset failed validation:\n${validation.errors.join('\n')}`)
+  }
+  return dataset
+}
+
+async function main(): Promise<void> {
+  await mkdir(outputDir, { recursive: true })
+
+  if (uiAssetsOnly) {
+    await downloadUiAssets(await readValidatedDataset())
+    return
+  }
+
+  console.log('Checking upstream source versions...')
+  const versions = await fetchLatestOperatorDatasetSources(PIPELINE_FETCH_OPTIONS)
+  const previous = await currentDatasetState()
+  const previousSources = previous?.sources ?? null
+  const unchanged =
+    previous?.schemaVersion === OPERATOR_DATASET_SCHEMA_VERSION &&
+    !operatorDatasetNeedsPipelineRefresh(previous) &&
+    previousSources !== null &&
+    operatorDatasetSourcesEqual(previousSources, versions)
+
+  if (unchanged && !force) {
+    console.log('Operator dataset is already current.')
+    await downloadUiAssets(await readValidatedDataset())
+    return
+  }
+
+  let dataset: OperatorDataset
+
+  {
+    console.log('Downloading operator tables, handbook metadata and release metadata...')
+    const built = await fetchAndBuildOperatorDataset(
+      versions,
+      new Date().toISOString(),
+      PIPELINE_FETCH_OPTIONS,
+    )
+    dataset = built.dataset
+    if (!built.validation.valid) {
+      throw new Error(`Generated dataset failed validation:\n${built.validation.errors.join('\n')}`)
+    }
+    for (const warning of built.validation.warnings) console.warn(`Warning: ${warning}`)
+    await writeFile(outputFile, `${JSON.stringify(dataset, null, 2)}\n`, 'utf8')
+    console.log(`Wrote ${dataset.operators.length} operators to ${outputFile}`)
+  }
+
+  await downloadUiAssets(dataset)
+}
+
+main().catch((error) => {
+  console.error(error)
+  process.exitCode = 1
+})

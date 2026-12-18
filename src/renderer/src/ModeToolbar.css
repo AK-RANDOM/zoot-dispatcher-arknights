@@ -1,0 +1,311 @@
+.preset-toolbar {
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid var(--theme-line, #2c2c31);
+  border-radius: 5px;
+  background: var(--theme-inset, #111113);
+}
+
+.preset-select {
+  display: grid;
+  gap: 5px;
+  color: #8c8c92;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.squad-panel .preset-toolbar .danger-button,
+.squad-panel .preset-toolbar .randomize-button {
+  min-height: 38px;
+  white-space: nowrap;
+}
+/* Shared dimensions for the four mode toolbars, including wrapped layouts. */
+
+:root {
+  --mode-control-background: #0f0f11;
+  --mode-control-border: #3a3a40;
+  --mode-control-text: #f2f2f2;
+  --mode-label-text: #a7a7ad;
+}
+
+:root[data-theme='stronghold'] {
+  --mode-control-background: var(--stronghold-control);
+  --mode-control-border: var(--line);
+  --mode-control-text: #edf4fa;
+  --mode-label-text: var(--stronghold-muted);
+}
+
+.squad-panel .preset-toolbar > .preset-toolbar-label {
+  width: 64px;
+  margin: 0;
+  color: var(--mode-label-text);
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.squad-panel .preset-toolbar .preset-select :is(select, summary),
+.squad-panel .preset-toolbar .is-opening__difficulty select {
+  box-sizing: border-box;
+  width: 100%;
+  height: 38px;
+  min-height: 38px;
+  border: 1px solid var(--mode-control-border);
+  border-radius: 4px;
+  padding: 0 10px;
+  color: var(--mode-control-text);
+  background: var(--mode-control-background);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.squad-panel .preset-toolbar .preset-select summary > span:not([class]) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.squad-panel .preset-toolbar .preset-select .release-date-options {
+  border-color: var(--mode-control-border);
+  color: var(--mode-control-text);
+  background: var(--mode-control-background);
+}
+
+.squad-panel .preset-toolbar .preset-select .release-date-options button {
+  color: var(--mode-control-text);
+  background: var(--mode-control-background);
+}
+
+.squad-panel
+  .preset-toolbar
+  .preset-select
+  .release-date-options
+  button:is(:hover, :focus-visible, [aria-pressed='true']) {
+  background: color-mix(in srgb, var(--app-accent) 15%, var(--mode-control-background));
+}
+
+.squad-panel .mode-primary-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.squad-panel .mode-primary-actions > .randomize-button {
+  box-sizing: border-box;
+  flex: 0 0 160px;
+  width: 160px;
+  min-width: 160px;
+  max-width: 160px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0 10px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+.squad-share-trigger {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: 0 0 38px;
+  justify-content: center;
+  align-items: center;
+  width: 38px;
+  min-width: 38px;
+  max-width: 38px;
+  height: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+
+.squad-share-formats[hidden] {
+  display: none;
+}
+
+.preset-toolbar .mode-checkbox {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  min-height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--mode-control-text);
+  background: transparent;
+  font-size: 0.76rem;
+  font-weight: 750;
+  text-transform: none;
+  letter-spacing: normal;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.preset-toolbar .mode-checkbox input {
+  box-sizing: border-box;
+  flex: 0 0 16px;
+  width: 16px;
+  min-width: 16px;
+  height: 16px;
+  min-height: 16px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--app-accent);
+}
+
+:is(.preset-toolbar, .dispatch-setup__actions) .mode-icon-button {
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+
+/* One layout owner for Standard, Draft, Garrison, and IS Opening. */
+.squad-panel {
+  container: dispatch-squad / inline-size;
+}
+
+.squad-panel .preset-toolbar {
+  display: grid;
+  padding-inline: 12px;
+  grid-template-columns: 64px minmax(180px, 250px) minmax(0, 1fr);
+  align-items: center;
+  justify-content: normal;
+  gap: 8px;
+}
+
+.squad-panel .preset-toolbar.is-opening__toolbar {
+  gap: 8px;
+  grid-template-columns: 64px minmax(180px, 250px) minmax(0, 1fr) auto;
+}
+
+.squad-panel .preset-toolbar > .preset-select {
+  text-transform: none;
+  letter-spacing: normal;
+  width: 100%;
+  min-width: 0;
+  max-width: none;
+  margin: 0;
+}
+
+.squad-panel .preset-toolbar > .preset-actions {
+  flex: 1 1 auto;
+  justify-content: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  margin: 0;
+}
+
+.squad-panel .preset-toolbar > .preset-actions > button {
+  width: auto;
+}
+
+.squad-panel .preset-toolbar .preset-actions-spacer {
+  display: none;
+}
+
+.squad-panel .preset-toolbar .draft-status-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+
+.squad-panel .preset-toolbar .draft-status-item {
+  min-width: 0;
+}
+
+.squad-panel .preset-toolbar > .is-opening__difficulty {
+  min-width: 0;
+  margin: 0;
+}
+
+.mode-toolbar-secondary-label {
+  display: none;
+}
+
+.squad-panel .mode-primary-actions > .mode-clear-button {
+  flex: 0 0 32px;
+  width: 32px;
+  min-width: 32px;
+  max-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+}
+
+@media (max-width: 960px) {
+  .squad-panel .preset-toolbar,
+  .squad-panel .preset-toolbar.is-opening__toolbar {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .squad-panel .preset-toolbar > .preset-toolbar-label {
+    align-self: center;
+  }
+
+  .squad-panel .preset-toolbar > :is(.preset-actions, .draft-status-main, .mode-primary-actions) {
+    grid-column: 1 / -1;
+  }
+
+  .squad-panel .preset-toolbar > .is-opening__difficulty {
+    display: contents;
+  }
+
+  .is-opening__difficulty .mode-toolbar-secondary-label {
+    display: block;
+    color: var(--mode-label-text);
+    font-size: 0.68rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .squad-panel .preset-toolbar > .mode-primary-actions {
+    justify-self: end;
+  }
+}
+
+@media (max-width: 520px) {
+  .squad-panel .mode-primary-actions {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+    justify-self: stretch;
+    margin-left: 0;
+  }
+
+  .squad-panel .mode-primary-actions > .randomize-button {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .squad-panel .preset-toolbar .draft-status-main {
+    gap: 4px;
+  }
+
+  .squad-panel .preset-toolbar .draft-status-item {
+    padding: 4px;
+    border: 0;
+  }
+}

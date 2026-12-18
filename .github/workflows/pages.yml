@@ -1,0 +1,34 @@
+name: Validate website build
+
+on:
+  push:
+    branches: [dev, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run data:update
+      - run: npm run data:validate
+      - run: npm run build:web
+        env:
+          VITE_WEB_ACCOUNT_API_ORIGIN: ${{ vars.VITE_WEB_ACCOUNT_API_ORIGIN }}
+      - run: cp LICENSE THIRD_PARTY_NOTICES.md dist/web/
+      - run: git rev-parse HEAD > dist/web/source-revision.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: website-preview
+          path: dist/web
+          retention-days: 7
+          if-no-files-found: error
