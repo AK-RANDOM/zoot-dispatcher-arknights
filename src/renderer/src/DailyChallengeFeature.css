@@ -48,9 +48,6 @@
     gap: 16px;
   }
 }
-.daily-challenge-description {
-  white-space: pre-line;
-}
 .daily-challenge-map {
   display: block;
   width: 100%;
@@ -68,4 +65,10 @@
 }
 .daily-challenge-missing {
   padding: 12px;
+}
+
+.daily-challenge-stage .daily-challenge-condition--regular {
+  border-color: #304f73;
+  color: #b7dbff;
+  background: #131e2c;
 }

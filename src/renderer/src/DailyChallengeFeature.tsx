@@ -83,26 +83,18 @@ export default function DailyChallengeFeature({
           <p>
             {challenge.eventTitle} · {challenge.mode}
           </p>
-          <p className="daily-challenge-description">{challenge.baseDescription}</p>
-          {challenge.condition && (
-            <div className="validation-box daily-challenge-condition">
-              <h4>{challenge.mode === 'Adverse' ? 'Adverse Mode' : 'Challenge Mode'} condition</h4>
-              <p>{challenge.condition}</p>
-            </div>
-          )}
-          {challenge.requirements.length > 0 && (
-            <section aria-label="Required skills and modules">
-              <h4>Required skills and modules</h4>
-              <ul>
-                {challenge.requirements.map((requirement) => (
-                  <li key={requirement.name}>
-                    {requirement.name}: Skill {requirement.skill}
-                    {requirement.module ? ', ' + requirement.module : ''}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <div
+            className={`validation-box daily-challenge-condition${challenge.condition ? '' : ' daily-challenge-condition--regular'}`}
+          >
+            <h4>
+              {challenge.condition
+                ? challenge.mode === 'Adverse'
+                  ? 'Adverse Mode condition'
+                  : 'Challenge Mode condition'
+                : 'Regular Stage'}
+            </h4>
+            <p>{challenge.condition || 'No additional condition added'}</p>
+          </div>
         </div>
       </section>
     </section>

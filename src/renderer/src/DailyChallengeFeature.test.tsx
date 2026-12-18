@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import DailyChallengeFeature, { initialChallengeDay } from './DailyChallengeFeature'
 import calendar from './decemberDailyChallenges.json'
@@ -39,4 +39,20 @@ describe('December Daily Challenge', () => {
     expect(html).toContain('daily-challenge-condition')
     expect(html).toContain('daily-challenge-map')
   })
+})
+
+it('shows regular stages in a blue notice without flavor text or skill requirements', () => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date(2026, 11, 31))
+  try {
+    const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
+    expect(html).toContain('Regular Stage')
+    expect(html).toContain('No additional condition added')
+    expect(html).toContain('daily-challenge-condition--regular')
+    expect(html).not.toContain('Required skills and modules')
+    expect(html).not.toContain('daily-challenge-description')
+    expect(html).not.toContain('Challenge Mode condition')
+  } finally {
+    vi.useRealTimers()
+  }
 })
