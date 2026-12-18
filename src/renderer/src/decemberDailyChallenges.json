@@ -9,7 +9,7 @@
       "stage": "10-12",
       "name": "At Vendetta's Close",
       "mode": "Adverse",
-      "eventTitle": "Shatterpoint",
+      "eventTitle": "Chapter 10 - Shatterpoint",
       "condition": "Touches of the Sanguinarch and Gifts of the Sanguinarch have increased ATK, and the DP cost of Defender Operators is increased.",
       "baseDescription": "After so long, still she dreams of another possibility, a way she could have taken her vengeance. \n<Londinium Secondary Defense Artillery> Once fully charged, deals area True damage to both allies and enemies, centered on the friendly unit with the highest Block.",
       "squad": [
@@ -51,7 +51,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_10-11.webp"
+      "map": "main_10-11.webp",
+      "bosses": []
     },
     {
       "day": 2,
@@ -109,7 +110,8 @@
         }
       ],
       "requirements": [],
-      "map": "act12d0_ex07.webp"
+      "map": "act12d0_ex07.webp",
+      "bosses": []
     },
     {
       "day": 3,
@@ -117,7 +119,7 @@
       "stage": "9-6",
       "name": "Dublinn",
       "mode": "Adverse",
-      "eventTitle": "Stormwatch",
+      "eventTitle": "Chapter 9 - Stormwatch",
       "condition": "All allied units have -1 Block.",
       "baseDescription": "In the wake of a surprise attack, the ghosts climb out of the ashes.",
       "squad": [
@@ -143,7 +145,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_09-05.webp"
+      "map": "main_09-05.webp",
+      "bosses": []
     },
     {
       "day": 4,
@@ -171,7 +174,14 @@
           "module": null
         }
       ],
-      "map": "a003_08.webp"
+      "map": "a003_08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1050_lslime",
+          "name": "Pompeii",
+          "artwork": "enemy_1050_lslime.png"
+        }
+      ]
     },
     {
       "day": 5,
@@ -233,7 +243,8 @@
         }
       ],
       "requirements": [],
-      "map": "act9d0_ex05.webp"
+      "map": "act9d0_ex05.webp",
+      "bosses": []
     },
     {
       "day": 6,
@@ -279,7 +290,8 @@
         }
       ],
       "requirements": [],
-      "map": "act13d5_ex02.webp"
+      "map": "act13d5_ex02.webp",
+      "bosses": []
     },
     {
       "day": 7,
@@ -313,7 +325,19 @@
         }
       ],
       "requirements": [],
-      "map": "act13d5_08.webp"
+      "map": "act13d5_08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1513_dekght",
+          "name": "Corrupted Knight",
+          "artwork": "enemy_1513_dekght.png"
+        },
+        {
+          "id": "enemy_1513_dekght_2",
+          "name": "Withered Knight",
+          "artwork": "enemy_1513_dekght_2.png"
+        }
+      ]
     },
     {
       "day": 8,
@@ -367,7 +391,8 @@
         }
       ],
       "requirements": [],
-      "map": "a003_ex04.webp"
+      "map": "a003_ex04.webp",
+      "bosses": []
     },
     {
       "day": 9,
@@ -375,7 +400,7 @@
       "stage": "11-18",
       "name": "This is Not What I Wished",
       "mode": "Adverse",
-      "eventTitle": "Return To Mist",
+      "eventTitle": "Chapter 11 - Return To Mist",
       "condition": "Medic and Specialist Operators cannot be deployed.",
       "baseDescription": "At the end of the line, everyone makes their own choice.\n<Allerdale's Guard> Forms an AOE barrier for allies.\n<Medical Rune> Operators deployed on this tile will restore HP over time.",
       "squad": [
@@ -417,7 +442,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_11-16.webp"
+      "map": "main_11-16.webp",
+      "bosses": []
     },
     {
       "day": 10,
@@ -479,7 +505,14 @@
         }
       ],
       "requirements": [],
-      "map": "act11d0_08.webp"
+      "map": "act11d0_08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1511_mdrock",
+          "name": "Mudrock",
+          "artwork": "enemy_1511_mdrock.png"
+        }
+      ]
     },
     {
       "day": 11,
@@ -487,7 +520,7 @@
       "stage": "9-13",
       "name": "Battlefield Rescue",
       "mode": "Adverse",
-      "eventTitle": "Stormwatch",
+      "eventTitle": "Chapter 9 - Stormwatch",
       "condition": "DP will not regenerate naturally.",
       "baseDescription": "Even if it must cross a raging inferno, Rhodes Island will not abandon a single Infected who needs help.",
       "squad": [
@@ -521,7 +554,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_09-11.webp"
+      "map": "main_09-11.webp",
+      "bosses": []
     },
     {
       "day": 12,
@@ -558,7 +592,14 @@
           "module": "SUM-X"
         }
       ],
-      "map": "act5d0_10.webp"
+      "map": "act5d0_10.webp",
+      "bosses": [
+        {
+          "id": "enemy_1509_mousek",
+          "name": "Rat King",
+          "artwork": "enemy_1509_mousek.png"
+        }
+      ]
     },
     {
       "day": 13,
@@ -566,7 +607,7 @@
       "stage": "10-2",
       "name": "Raid Target",
       "mode": "Adverse",
-      "eventTitle": "Shatterpoint",
+      "eventTitle": "Chapter 10 - Shatterpoint",
       "condition": "Sarkaz Royal Court Soldiers have increased HP, and the DP Cost of Guard and Sniper Operators is tripled.",
       "baseDescription": "The walls tower before us. The thoroughways are a labyrinth. We need a guide.",
       "squad": [
@@ -604,7 +645,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_10-01.webp"
+      "map": "main_10-01.webp",
+      "bosses": []
     },
     {
       "day": 14,
@@ -666,7 +708,8 @@
         }
       ],
       "requirements": [],
-      "map": "act18d3_ex05.webp"
+      "map": "act18d3_ex05.webp",
+      "bosses": []
     },
     {
       "day": 15,
@@ -674,7 +717,7 @@
       "stage": "12-14",
       "name": "Ears Muffed",
       "mode": "Adverse",
-      "eventTitle": "All Quiet Under the Thunder",
+      "eventTitle": "Chapter 12 - All Quiet Under the Thunder",
       "condition": "'Shadowing Trilby Ashers' have increased HP; all Ranged tiles are no longer available for deployment.",
       "baseDescription": "When bombarded by noise, we have two choices. We can cover our ears, or block the source of it.\nAllies have greatly reduced cost limit.",
       "squad": [
@@ -704,7 +747,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_12-12.webp"
+      "map": "main_12-12.webp",
+      "bosses": []
     },
     {
       "day": 16,
@@ -746,7 +790,14 @@
         }
       ],
       "requirements": [],
-      "map": "act12d0_08.webp"
+      "map": "act12d0_08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1512_mcmstr",
+          "name": "The Big Ugly Thing / High Priest",
+          "artwork": "enemy_1512_mcmstr.png"
+        }
+      ]
     },
     {
       "day": 17,
@@ -792,7 +843,8 @@
         }
       ],
       "requirements": [],
-      "map": "act16d5_ex03.webp"
+      "map": "act16d5_ex03.webp",
+      "bosses": []
     },
     {
       "day": 18,
@@ -800,7 +852,7 @@
       "stage": "7-16",
       "name": "Unrivaled",
       "mode": "Challenge",
-      "eventTitle": "The Birth of Tragedy",
+      "eventTitle": "Chapter 7 - The Birth of Tragedy",
       "condition": "Maximum squad size is reduced to 7 Operators.",
       "baseDescription": "Who has witnessed a battle like this before? Who can survive such a battlefield? Even a simple skirmish has struck fear into our hearts. We do not have the ability to defeat them. We must escape to where they cannot see us.",
       "squad": [
@@ -834,7 +886,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_07-14.webp"
+      "map": "main_07-14.webp",
+      "bosses": []
     },
     {
       "day": 19,
@@ -896,7 +949,8 @@
         }
       ],
       "requirements": [],
-      "map": "act5d0_ex05.webp"
+      "map": "act5d0_ex05.webp",
+      "bosses": []
     },
     {
       "day": 20,
@@ -933,7 +987,8 @@
           "module": null
         }
       ],
-      "map": "act9d0_08.webp"
+      "map": "act9d0_08.webp",
+      "bosses": []
     },
     {
       "day": 21,
@@ -971,7 +1026,14 @@
         }
       ],
       "requirements": [],
-      "map": "act15d0_08.webp"
+      "map": "act15d0_08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1516_jakill",
+          "name": "Jesselton Williams",
+          "artwork": "enemy_1516_jakill.png"
+        }
+      ]
     },
     {
       "day": 22,
@@ -979,7 +1041,7 @@
       "stage": "9-5",
       "name": "Critical Value",
       "mode": "Adverse",
-      "eventTitle": "Stormwatch",
+      "eventTitle": "Chapter 9 - Stormwatch",
       "condition": "Sniper and Guard Operators have greatly reduced ATK.",
       "baseDescription": "The downpour is here, the enemy is everywhere, and the frustration is slowly reaching the breaking point.",
       "squad": [
@@ -1021,7 +1083,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_09-04.webp"
+      "map": "main_09-04.webp",
+      "bosses": []
     },
     {
       "day": 23,
@@ -1029,7 +1092,7 @@
       "stage": "12-3",
       "name": "Benevolent Betrayal",
       "mode": "Adverse",
-      "eventTitle": "All Quiet Under the Thunder",
+      "eventTitle": "Chapter 12 - All Quiet Under the Thunder",
       "condition": "Allied units have -1 Block; enemy units' DEF is significantly increased.",
       "baseDescription": "Villains seem to always have the upper hand over the virtuous. Not because they are stronger, but because they see morality as a weapon, instead of a standard.\nAllies have greatly reduced cost limit.",
       "squad": [
@@ -1079,7 +1142,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_12-02.webp"
+      "map": "main_12-02.webp",
+      "bosses": []
     },
     {
       "day": 24,
@@ -1141,7 +1205,8 @@
         }
       ],
       "requirements": [],
-      "map": "act9d0_ex02.webp"
+      "map": "act9d0_ex02.webp",
+      "bosses": []
     },
     {
       "day": 25,
@@ -1187,7 +1252,14 @@
         }
       ],
       "requirements": [],
-      "map": "act13side_10.webp"
+      "map": "act13side_10.webp",
+      "bosses": [
+        {
+          "id": "enemy_1524_bldkgt",
+          "name": "The Blood Knight Dikaiopolis",
+          "artwork": "enemy_1524_bldkgt.png"
+        }
+      ]
     },
     {
       "day": 26,
@@ -1195,7 +1267,7 @@
       "stage": "H5-1",
       "name": "Operation Inferno-1",
       "mode": "H stage",
-      "eventTitle": "Necessary Solutions",
+      "eventTitle": "Chapter 5 - Necessary Solutions",
       "condition": null,
       "baseDescription": "The enemy is attacking with the full force of their drone armada! Proper use of Snipers and Casters is the key to victory. \n<Jammer> can stop nearby enemy drones from firing, greatly reduce their speed, and prevent them from activating special abilities after being deployed.",
       "squad": [
@@ -1241,7 +1313,8 @@
         }
       ],
       "requirements": [],
-      "map": "hard_05-01.webp"
+      "map": "hard_05-01.webp",
+      "bosses": []
     },
     {
       "day": 27,
@@ -1291,7 +1364,8 @@
         }
       ],
       "requirements": [],
-      "map": "act14side_ex06.webp"
+      "map": "act14side_ex06.webp",
+      "bosses": []
     },
     {
       "day": 28,
@@ -1323,7 +1397,14 @@
           "module": null
         }
       ],
-      "map": "a001_ex06.webp"
+      "map": "a001_ex06.webp",
+      "bosses": [
+        {
+          "id": "enemy_1001_bigbo_2",
+          "name": "Big Adam",
+          "artwork": "enemy_1001_bigbo_2.png"
+        }
+      ]
     },
     {
       "day": 29,
@@ -1385,7 +1466,8 @@
         }
       ],
       "requirements": [],
-      "map": "act13d5_ex05.webp"
+      "map": "act13d5_ex05.webp",
+      "bosses": []
     },
     {
       "day": 30,
@@ -1393,7 +1475,7 @@
       "stage": "12-17",
       "name": "The Abandoned",
       "mode": "Adverse",
-      "eventTitle": "All Quiet Under the Thunder",
+      "eventTitle": "Chapter 12 - All Quiet Under the Thunder",
       "condition": "Natural DP regeneration rate is reduced; more enemies will appear.",
       "baseDescription": "'If sacrifices are unavoidable, why not save them for the reaper?'\nAllies have greatly reduced cost limit.\n<Roadside Emergency Reserves> When destroyed, grants a certain amount of DP and cost limit.",
       "squad": [
@@ -1427,7 +1509,8 @@
         }
       ],
       "requirements": [],
-      "map": "main_12-15.webp"
+      "map": "main_12-15.webp",
+      "bosses": []
     },
     {
       "day": 31,
@@ -1435,7 +1518,7 @@
       "stage": "7-18",
       "name": "Death of a Patriot",
       "mode": "Normal",
-      "eventTitle": "The Birth of Tragedy",
+      "eventTitle": "Chapter 7 - The Birth of Tragedy",
       "condition": null,
       "baseDescription": "They are commanded by the 'Aegis' of the Infected. The most ancient bloodline among the warriors of Sarkaz. Ursus's indomitable incarnation of war. The backbone of the Reunion Movement. Yelena's father.\n<Originium Altar> Periodically emits Pulse Waves to the surrounding tiles, damaging both allied and enemy units.\n<Interference Mine>Upon explosion, deals heavy damage to enemies in the surrounding tiles and amplifies the damage they take for 15 seconds.",
       "squad": [
@@ -1500,7 +1583,14 @@
           "module": null
         }
       ],
-      "map": "main_07-16.webp"
+      "map": "main_07-16.webp",
+      "bosses": [
+        {
+          "id": "enemy_1506_patrt",
+          "name": "Patriot",
+          "artwork": "enemy_1506_patrt.png"
+        }
+      ]
     }
   ]
 }

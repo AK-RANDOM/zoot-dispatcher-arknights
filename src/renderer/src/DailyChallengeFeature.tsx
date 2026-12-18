@@ -4,6 +4,7 @@ import type { Operator } from '../../shared/operator'
 import OperatorCard from './OperatorCard'
 import { DraftEmptySlotFrame } from './DraftSquadGrid'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
+import { dailyChallengeBossUrl } from './dailyChallengeBosses'
 import challenges from './decemberDailyChallenges.json'
 import './DailyChallengeFeature.css'
 
@@ -90,6 +91,19 @@ export default function DailyChallengeFeature({
             </h4>
             <p>{challenge.condition || 'No additional condition added'}</p>
           </div>
+          {challenge.bosses.length > 0 && (
+            <section className="daily-challenge-bosses" aria-label="Stage bosses">
+              <h4>{challenge.bosses.length > 1 ? 'Bosses' : 'Boss'}</h4>
+              <div className="daily-challenge-boss-list">
+                {challenge.bosses.map((boss) => (
+                  <div className="daily-challenge-boss" key={boss.id}>
+                    <img src={dailyChallengeBossUrl(boss.artwork)} alt={boss.name} />
+                    <strong>{boss.name}</strong>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </section>
     </section>
