@@ -1,0 +1,1539 @@
+{
+  "month": "2027-01",
+  "calendar": [
+    {
+      "day": 1,
+      "date": "2027-01-01",
+      "stage": "DM-EX-4",
+      "name": "Judgment",
+      "mode": "Challenge",
+      "eventTitle": "Darknights Memoir",
+      "condition": "Allied units have greatly reduced Max HP.",
+      "squad": [
+        {
+          "id": "char_469_indigo",
+          "name": "Indigo"
+        },
+        {
+          "id": "char_250_phatom",
+          "name": "Phantom"
+        },
+        {
+          "id": "char_423_blemsh",
+          "name": "Blemishine"
+        },
+        {
+          "id": "char_4017_puzzle",
+          "name": "Puzzle"
+        },
+        {
+          "id": "char_279_excu",
+          "name": "Executor"
+        },
+        {
+          "id": "char_322_lmlee",
+          "name": "Lee"
+        },
+        {
+          "id": "char_253_greyy",
+          "name": "Greyy"
+        },
+        {
+          "id": "char_4031_liesel",
+          "name": "Ripresa"
+        },
+        {
+          "id": "char_391_rosmon",
+          "name": "Rosmontis"
+        }
+      ],
+      "map": "act9d0_ex04.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 2,
+      "date": "2027-01-02",
+      "stage": "11-6",
+      "name": "Culture Unfolding",
+      "mode": "Adverse",
+      "eventTitle": "Chapter 11 - Return To Mist",
+      "condition": "Enemy units have increased HP and Movement Speed.",
+      "squad": [
+        {
+          "id": "char_4046_ebnhlz",
+          "name": "Ebenholz"
+        },
+        {
+          "id": "char_437_mizuki",
+          "name": "Mizuki"
+        },
+        {
+          "id": "char_4011_lessng",
+          "name": "Lessing"
+        },
+        {
+          "id": "char_133_mm",
+          "name": "May"
+        },
+        {
+          "id": "char_275_breeze",
+          "name": "Breeze"
+        },
+        {
+          "id": "char_491_humus",
+          "name": "Humus"
+        },
+        {
+          "id": "char_4119_wanqin",
+          "name": "Wanqing"
+        },
+        {
+          "id": "char_381_bubble",
+          "name": "Bubble"
+        }
+      ],
+      "map": "main_11-05.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 3,
+      "date": "2027-01-03",
+      "stage": "MN-EX-7",
+      "name": "Left-handed Battle",
+      "mode": "Challenge",
+      "eventTitle": "Maria Nearl",
+      "condition": "<Raptor> has significantly increased attack range.",
+      "squad": [
+        {
+          "id": "char_272_strong",
+          "name": "Jaye"
+        },
+        {
+          "id": "char_101_sora",
+          "name": "Sora"
+        },
+        {
+          "id": "char_4163_rosesa",
+          "name": "Rose Salt"
+        },
+        {
+          "id": "char_166_skfire",
+          "name": "Skyfire"
+        },
+        {
+          "id": "char_401_elysm",
+          "name": "Elysium"
+        },
+        {
+          "id": "char_212_ansel",
+          "name": "Ansel"
+        },
+        {
+          "id": "char_122_beagle",
+          "name": "Beagle"
+        },
+        {
+          "id": "char_124_kroos",
+          "name": "Kroos"
+        },
+        {
+          "id": "char_282_catap",
+          "name": "Catapult"
+        },
+        {
+          "id": "char_421_crow",
+          "name": "La Pluma"
+        },
+        {
+          "id": "char_209_ardign",
+          "name": "Cardigan"
+        },
+        {
+          "id": "char_379_sesa",
+          "name": "Sesa"
+        }
+      ],
+      "map": "act13d5_ex07.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 4,
+      "date": "2027-01-04",
+      "stage": "BI-8",
+      "name": "Check",
+      "mode": "Normal",
+      "eventTitle": "Break the Ice",
+      "condition": null,
+      "squad": [
+        {
+          "id": "char_4016_kazema",
+          "name": "Kazemaru"
+        },
+        {
+          "id": "char_185_frncat",
+          "name": "Mousse"
+        },
+        {
+          "id": "char_4040_rockr",
+          "name": "Rockrock"
+        },
+        {
+          "id": "char_155_tiger",
+          "name": "Indra"
+        },
+        {
+          "id": "char_492_quercu",
+          "name": "Quercus"
+        },
+        {
+          "id": "char_345_folnic",
+          "name": "Folinic"
+        }
+      ],
+      "map": "act14side_08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1525_blkswb",
+          "name": "Degenbrecher",
+          "artwork": "enemy_1525_blkswb.png"
+        }
+      ],
+      "modifiers": []
+    },
+    {
+      "day": 5,
+      "date": "2027-01-05",
+      "stage": "SV-EX-7",
+      "name": "Fire and Water Unmixing",
+      "mode": "Challenge",
+      "eventTitle": "Under Tides",
+      "condition": "The First To Talk has increased Max HP and Attack Range.",
+      "squad": [
+        {
+          "id": "char_300_phenxi",
+          "name": "Fiammetta"
+        },
+        {
+          "id": "char_308_swire",
+          "name": "Swire"
+        },
+        {
+          "id": "char_4143_sensi",
+          "name": "Senshi"
+        },
+        {
+          "id": "char_271_spikes",
+          "name": "Arene"
+        },
+        {
+          "id": "char_4051_akkord",
+          "name": "Akkord"
+        },
+        {
+          "id": "char_198_blackd",
+          "name": "Courier"
+        },
+        {
+          "id": "char_4213_skybx",
+          "name": "Skybox"
+        },
+        {
+          "id": "char_464_cement",
+          "name": "Cement"
+        }
+      ],
+      "map": "act18d3_ex07.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 6,
+      "date": "2027-01-06",
+      "stage": "9-17",
+      "name": "Victorian Soldier",
+      "mode": "Adverse",
+      "eventTitle": "Chapter 9 - Stormwatch",
+      "condition": "Enemies have significantly higher DEF.",
+      "squad": [
+        {
+          "id": "char_4064_mlynar",
+          "name": "Młynar"
+        },
+        {
+          "id": "char_1043_leizi2",
+          "name": "Leizi the Thunderbringer"
+        },
+        {
+          "id": "char_4027_heyak",
+          "name": "Ho'olheyak"
+        },
+        {
+          "id": "char_347_jaksel",
+          "name": "Jackie"
+        },
+        {
+          "id": "char_4187_graceb",
+          "name": "Gracebearer"
+        }
+      ],
+      "map": "main_09-15.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 7,
+      "date": "2027-01-07",
+      "stage": "RI-EX-5",
+      "name": "Trap Within the Leaves",
+      "mode": "Challenge",
+      "eventTitle": "The Great Chief Returns",
+      "condition": "Deployment Limit is reduced by 2",
+      "squad": [
+        {
+          "id": "char_449_glider",
+          "name": "Honeyberry"
+        },
+        {
+          "id": "char_193_frostl",
+          "name": "Frostleaf"
+        },
+        {
+          "id": "char_150_snakek",
+          "name": "Cuora"
+        },
+        {
+          "id": "char_195_glassb",
+          "name": "Istina"
+        },
+        {
+          "id": "char_278_orchid",
+          "name": "Orchid"
+        },
+        {
+          "id": "char_210_stward",
+          "name": "Steward"
+        },
+        {
+          "id": "char_4023_rfalcn",
+          "name": "Kestrel"
+        },
+        {
+          "id": "char_1036_fang2",
+          "name": "Fang the Fire-Sharpened"
+        },
+        {
+          "id": "char_1033_swire2",
+          "name": "Swire the Elegant Wit"
+        },
+        {
+          "id": "char_378_asbest",
+          "name": "Asbestos"
+        },
+        {
+          "id": "char_1022_flwr2",
+          "name": "Perfumer the Distilled"
+        },
+        {
+          "id": "char_254_vodfox",
+          "name": "Shamare"
+        }
+      ],
+      "map": "act12d0_ex05.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 8,
+      "date": "2027-01-08",
+      "stage": "TW-EX-4",
+      "name": "Melodic Front",
+      "mode": "Challenge",
+      "eventTitle": "Twilight of Wolumonde",
+      "condition": "All allied units have significantly decreased ATK",
+      "squad": [
+        {
+          "id": "char_2027_wang",
+          "name": "Wang"
+        },
+        {
+          "id": "char_336_folivo",
+          "name": "Scene"
+        },
+        {
+          "id": "char_302_glaze",
+          "name": "Ambriel"
+        }
+      ],
+      "map": "act11d0_ex04.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 9,
+      "date": "2027-01-09",
+      "stage": "BI-EX-3",
+      "name": "En Passant",
+      "mode": "Challenge",
+      "eventTitle": "Break the Ice",
+      "condition": "All enemies have increased ASPD.",
+      "squad": [
+        {
+          "id": "char_385_finlpp",
+          "name": "Purestream"
+        },
+        {
+          "id": "char_328_cammou",
+          "name": "Click"
+        },
+        {
+          "id": "char_263_skadi",
+          "name": "Skadi"
+        },
+        {
+          "id": "char_225_haak",
+          "name": "Aak"
+        },
+        {
+          "id": "char_136_hsguma",
+          "name": "Hoshiguma"
+        },
+        {
+          "id": "char_4026_vulpis",
+          "name": "Vulpisfoglia"
+        },
+        {
+          "id": "char_147_shining",
+          "name": "Shining"
+        },
+        {
+          "id": "char_430_fartth",
+          "name": "Fartooth"
+        }
+      ],
+      "map": "act14side_ex03.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 10,
+      "date": "2027-01-10",
+      "stage": "12-10",
+      "name": "Broadcast Hotline is Busy",
+      "mode": "Adverse",
+      "eventTitle": "Chapter 12 - All Quiet Under the Thunder",
+      "condition": "Fewer <Roadside Emergency Reserves>; 5 tiles on the map are no longer available for deployment.",
+      "squad": [
+        {
+          "id": "char_4165_ctrail",
+          "name": "Contrail"
+        },
+        {
+          "id": "char_131_flameb",
+          "name": "Flamebringer"
+        },
+        {
+          "id": "char_4041_chnut",
+          "name": "Chestnut"
+        },
+        {
+          "id": "char_258_podego",
+          "name": "Podenco"
+        },
+        {
+          "id": "char_4107_vrdant",
+          "name": "Verdant"
+        },
+        {
+          "id": "char_274_astesi",
+          "name": "Astesia"
+        },
+        {
+          "id": "char_284_spot",
+          "name": "Spot"
+        },
+        {
+          "id": "char_452_bstalk",
+          "name": "Beanstalk"
+        },
+        {
+          "id": "char_355_ethan",
+          "name": "Ethan"
+        },
+        {
+          "id": "char_363_toddi",
+          "name": "Toddifons"
+        }
+      ],
+      "map": "main_12-09.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 11,
+      "date": "2027-01-11",
+      "stage": "WR-EX-6",
+      "name": "Holding the Pass",
+      "mode": "Challenge",
+      "eventTitle": "Who Is Real",
+      "condition": "Allied Melee Operators have decreased ASPD but increased DEF, and 3 extra Roadblocks are placed beforehand.",
+      "squad": [
+        {
+          "id": "char_102_texas",
+          "name": "Texas"
+        },
+        {
+          "id": "char_126_shotst",
+          "name": "Meteor"
+        },
+        {
+          "id": "char_4006_melnte",
+          "name": "Melanite"
+        },
+        {
+          "id": "char_4171_wulfen",
+          "name": "Wulfenite"
+        },
+        {
+          "id": "char_4072_ironmn",
+          "name": "Stainless"
+        },
+        {
+          "id": "char_1020_reed2",
+          "name": "Reed the Flame Shadow"
+        },
+        {
+          "id": "char_4126_fuze",
+          "name": "Fuze"
+        }
+      ],
+      "map": "act16d5_ex06.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 12,
+      "date": "2027-01-12",
+      "stage": "NL-EX-5",
+      "name": "Fanatic Fans",
+      "mode": "Challenge",
+      "eventTitle": "Near Light",
+      "condition": "Fewer Knight Crests are available, and DP regeneration rate is reduced.",
+      "squad": [
+        {
+          "id": "char_466_qanik",
+          "name": "Qanipalaat"
+        },
+        {
+          "id": "char_4148_philae",
+          "name": "Philae"
+        },
+        {
+          "id": "char_211_adnach",
+          "name": "Adnachiel"
+        },
+        {
+          "id": "char_493_firwhl",
+          "name": "Firewhistle"
+        },
+        {
+          "id": "char_4151_tinman",
+          "name": "Tin Man"
+        },
+        {
+          "id": "char_115_headbr",
+          "name": "Zima"
+        },
+        {
+          "id": "char_208_melan",
+          "name": "Melantha"
+        },
+        {
+          "id": "char_494_vendla",
+          "name": "Vendela"
+        },
+        {
+          "id": "char_261_sddrag",
+          "name": "Reed"
+        },
+        {
+          "id": "char_4032_provs",
+          "name": "Proviso"
+        },
+        {
+          "id": "char_4093_frston",
+          "name": "Friston-3"
+        },
+        {
+          "id": "char_128_plosis",
+          "name": "Ptilopsis"
+        }
+      ],
+      "map": "act13side_ex05.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 13,
+      "date": "2027-01-13",
+      "stage": "15-10",
+      "name": "Dissociated Space",
+      "mode": "Adverse",
+      "eventTitle": "Chapter 15 - Dissociative Recombination",
+      "condition": "Enemies have greatly increased DEF.",
+      "squad": [
+        {
+          "id": "char_4229_aphris",
+          "name": "Aphrissa"
+        },
+        {
+          "id": "char_4234_pedro",
+          "name": "Pedro"
+        },
+        {
+          "id": "char_476_blkngt",
+          "name": "Blacknight"
+        },
+        {
+          "id": "char_4136_phonor",
+          "name": "PhonoR-0"
+        },
+        {
+          "id": "char_112_siege",
+          "name": "Siege"
+        },
+        {
+          "id": "char_135_halo",
+          "name": "Astgenne"
+        },
+        {
+          "id": "char_4109_baslin",
+          "name": "Bassline"
+        },
+        {
+          "id": "char_1037_amiya3",
+          "name": "Amiya (Medic)"
+        },
+        {
+          "id": "char_174_slbell",
+          "name": "Pramanix"
+        }
+      ],
+      "map": "main_15-09.webp",
+      "bosses": [],
+      "modifiers": [
+        {
+          "id": "1a",
+          "label": "Level 1 A",
+          "text": "Guard Operators cannot be deployed"
+        },
+        {
+          "id": "2b",
+          "label": "Level 2 B",
+          "text": "Stable Sarkaz Caster Crystal DP seal recovery time increased"
+        }
+      ]
+    },
+    {
+      "day": 14,
+      "date": "2027-01-14",
+      "stage": "MB-EX-7",
+      "name": "Under Construction",
+      "mode": "Challenge",
+      "eventTitle": "Mansfield Break",
+      "condition": "Allied units have greatly reduced DEF.",
+      "squad": [
+        {
+          "id": "char_349_chiave",
+          "name": "Chiave"
+        },
+        {
+          "id": "char_4221_ju",
+          "name": "Ju"
+        },
+        {
+          "id": "char_1011_lava2",
+          "name": "Lava the Purgatory"
+        },
+        {
+          "id": "char_503_rang",
+          "name": "Rangers"
+        },
+        {
+          "id": "char_1034_jesca2",
+          "name": "Jessica the Liberated"
+        },
+        {
+          "id": "char_485_pallas",
+          "name": "Pallas"
+        },
+        {
+          "id": "char_4131_odda",
+          "name": "Odda"
+        },
+        {
+          "id": "char_4066_highmo",
+          "name": "Highmore"
+        },
+        {
+          "id": "char_4173_nowell",
+          "name": "Nowell"
+        }
+      ],
+      "map": "act15d0_ex07.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 15,
+      "date": "2027-01-15",
+      "stage": "11-16",
+      "name": "Glory's Hunting Grounds",
+      "mode": "Adverse",
+      "eventTitle": "Chapter 11 - Return To Mist",
+      "condition": "Enemies have increased Movement Speed, and some enemies will differ.",
+      "squad": [
+        {
+          "id": "char_1027_greyy2",
+          "name": "Greyy the Lightningbearer"
+        },
+        {
+          "id": "char_1021_kroos2",
+          "name": "Kroos the Keen Glint"
+        },
+        {
+          "id": "char_129_bluep",
+          "name": "Blue Poison"
+        },
+        {
+          "id": "char_204_platnm",
+          "name": "Platinum"
+        },
+        {
+          "id": "char_365_aprl",
+          "name": "April"
+        },
+        {
+          "id": "char_158_milu",
+          "name": "Firewatch"
+        }
+      ],
+      "map": "main_11-14.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 16,
+      "date": "2027-01-16",
+      "stage": "GT-HX-1",
+      "name": "The Treasure of the Kazimierz Mortica",
+      "mode": "Challenge",
+      "eventTitle": "Grani and the Knights' Treasure",
+      "condition": "The deployment cost of ranged Operators is tripled.",
+      "squad": [
+        {
+          "id": "char_4123_ela",
+          "name": "Ela"
+        },
+        {
+          "id": "char_1030_noirc2",
+          "name": "Rathalos S Noir Corne"
+        },
+        {
+          "id": "char_183_skgoat",
+          "name": "Earthspirit"
+        },
+        {
+          "id": "char_188_helage",
+          "name": "Hellagur"
+        }
+      ],
+      "map": "a001_ex04.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 17,
+      "date": "2027-01-17",
+      "stage": "TW-EX-8",
+      "name": "Distant Outlook",
+      "mode": "Challenge",
+      "eventTitle": "Twilight of Wolumonde",
+      "condition": "Maximum squad size is reduced to 10 Operators",
+      "squad": [
+        {
+          "id": "char_325_bison",
+          "name": "Bison"
+        },
+        {
+          "id": "char_4225_tanya",
+          "name": "Crackborne"
+        },
+        {
+          "id": "char_4224_turdus",
+          "name": "Ukusik"
+        },
+        {
+          "id": "char_451_robin",
+          "name": "Robin"
+        },
+        {
+          "id": "char_4036_forcer",
+          "name": "Enforcer"
+        },
+        {
+          "id": "char_348_ceylon",
+          "name": "Ceylon"
+        },
+        {
+          "id": "char_497_ctable",
+          "name": "Cantabile"
+        },
+        {
+          "id": "char_4043_erato",
+          "name": "Erato"
+        },
+        {
+          "id": "char_4014_lunacu",
+          "name": "Lunacub"
+        },
+        {
+          "id": "char_341_sntlla",
+          "name": "Santalla"
+        }
+      ],
+      "map": "act11d0_ex08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1511_mdrock",
+          "name": "Mudrock",
+          "artwork": "enemy_1511_mdrock.png"
+        }
+      ],
+      "modifiers": []
+    },
+    {
+      "day": 18,
+      "date": "2027-01-18",
+      "stage": "RI-EX-4",
+      "name": "No Gain Without Loss",
+      "mode": "Challenge",
+      "eventTitle": "The Great Chief Returns",
+      "condition": "Enemies have increased RES",
+      "squad": [
+        {
+          "id": "char_496_wildmn",
+          "name": "Wild Mane"
+        },
+        {
+          "id": "char_149_scave",
+          "name": "Scavenger"
+        },
+        {
+          "id": "char_4226_veen",
+          "name": "Viy"
+        },
+        {
+          "id": "char_472_pasngr",
+          "name": "Passenger"
+        },
+        {
+          "id": "char_106_franka",
+          "name": "Franka"
+        },
+        {
+          "id": "char_1039_thorn2",
+          "name": "Thorns the Lodestar"
+        },
+        {
+          "id": "char_226_hmau",
+          "name": "Hung"
+        },
+        {
+          "id": "char_289_gyuki",
+          "name": "Matoimaru"
+        }
+      ],
+      "map": "act12d0_ex04.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 19,
+      "date": "2027-01-19",
+      "stage": "6-16",
+      "name": "Black Rabbit, White Rabbit",
+      "mode": "Challenge",
+      "eventTitle": "Chapter 6 - Partial Necrosis",
+      "condition": "Medic Operators cannot be deployed.",
+      "squad": [
+        {
+          "id": "char_196_sunbr",
+          "name": "Gummy"
+        },
+        {
+          "id": "char_1012_skadi2",
+          "name": "Skadi the Corrupting Heart"
+        },
+        {
+          "id": "char_213_mostma",
+          "name": "Mostima"
+        },
+        {
+          "id": "char_369_bena",
+          "name": "Bena"
+        },
+        {
+          "id": "char_248_mgllan",
+          "name": "Magallan"
+        },
+        {
+          "id": "char_426_billro",
+          "name": "Carnelian"
+        },
+        {
+          "id": "char_4106_bryota",
+          "name": "Bryophyta"
+        },
+        {
+          "id": "char_4199_makiri",
+          "name": "Matsukiri"
+        }
+      ],
+      "map": "main_06-14.webp",
+      "bosses": [
+        {
+          "id": "enemy_1510_frstar2",
+          "name": "FrostNova, 'Winter's Scar'",
+          "artwork": "enemy_1510_frstar2.png"
+        }
+      ],
+      "modifiers": []
+    },
+    {
+      "day": 20,
+      "date": "2027-01-20",
+      "stage": "MN-EX-3",
+      "name": "Members-only Passage",
+      "mode": "Challenge",
+      "eventTitle": "Maria Nearl",
+      "condition": "All enemies have increased Movement Speed.",
+      "squad": [
+        {
+          "id": "char_137_brownb",
+          "name": "Beehunter"
+        },
+        {
+          "id": "char_501_durin",
+          "name": "Durin"
+        },
+        {
+          "id": "char_356_broca",
+          "name": "Broca"
+        },
+        {
+          "id": "char_4052_surfer",
+          "name": "Surfer"
+        },
+        {
+          "id": "char_4114_harold",
+          "name": "Harold"
+        },
+        {
+          "id": "char_502_nblade",
+          "name": "Yato"
+        },
+        {
+          "id": "char_487_bobb",
+          "name": "Bobbing"
+        },
+        {
+          "id": "char_218_cuttle",
+          "name": "Andreana"
+        },
+        {
+          "id": "char_383_snsant",
+          "name": "Snowsant"
+        },
+        {
+          "id": "char_4227_gallus",
+          "name": "GALLUS²"
+        }
+      ],
+      "map": "act13d5_ex03.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 21,
+      "date": "2027-01-21",
+      "stage": "NL-EX-7",
+      "name": "Backup Club",
+      "mode": "Challenge",
+      "eventTitle": "Near Light",
+      "condition": "Ergates and Ergate Leaders have greatly increased HP.",
+      "squad": [
+        {
+          "id": "char_010_chen",
+          "name": "Ch'en"
+        },
+        {
+          "id": "char_4116_blkkgt",
+          "name": "Degenbrecher"
+        },
+        {
+          "id": "char_1032_excu2",
+          "name": "Executor the Ex Foedere"
+        },
+        {
+          "id": "char_264_f12yin",
+          "name": "Mountain"
+        },
+        {
+          "id": "char_293_thorns",
+          "name": "Thorns"
+        }
+      ],
+      "map": "act13side_ex07.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 22,
+      "date": "2027-01-22",
+      "stage": "17-12",
+      "name": "The First Handshake",
+      "mode": "Adverse",
+      "eventTitle": "Chapter 17 - Critical Phase Transition",
+      "condition": "'Likho' have greatly increased HP",
+      "squad": [
+        {
+          "id": "char_436_whispr",
+          "name": "Whisperain"
+        },
+        {
+          "id": "char_134_ifrit",
+          "name": "Ifrit"
+        },
+        {
+          "id": "char_4130_luton",
+          "name": "Lutonada"
+        },
+        {
+          "id": "char_498_inside",
+          "name": "Insider"
+        },
+        {
+          "id": "char_4183_mortis",
+          "name": "Mutsumi Wakaba"
+        },
+        {
+          "id": "char_109_fmout",
+          "name": "Gitano"
+        },
+        {
+          "id": "char_220_grani",
+          "name": "Grani"
+        },
+        {
+          "id": "char_301_cutter",
+          "name": "Cutter"
+        },
+        {
+          "id": "char_151_myrtle",
+          "name": "Myrtle"
+        },
+        {
+          "id": "char_4047_pianst",
+          "name": "Czerny"
+        },
+        {
+          "id": "char_1031_slent2",
+          "name": "Silence the Paradigmatic"
+        },
+        {
+          "id": "char_108_silent",
+          "name": "Silence"
+        }
+      ],
+      "map": "main_17-11.webp",
+      "bosses": [],
+      "modifiers": [
+        {
+          "id": "1b",
+          "label": "Level 1 B",
+          "text": "Experimental Subjects A-000 gain increased ATK"
+        },
+        {
+          "id": "2a",
+          "label": "Level 2 A",
+          "text": "'Rusalka' gain increased Movement Speed"
+        }
+      ]
+    },
+    {
+      "day": 23,
+      "date": "2027-01-23",
+      "stage": "DM-EX-3",
+      "name": "Rush",
+      "mode": "Challenge",
+      "eventTitle": "Darknights Memoir",
+      "condition": "Sarkaz Lancers deal greatly increased Charge damage.",
+      "squad": [
+        {
+          "id": "char_1026_gvial2",
+          "name": "Gavial the Invincible"
+        },
+        {
+          "id": "char_144_red",
+          "name": "Projekt Red"
+        },
+        {
+          "id": "char_488_buildr",
+          "name": "Poncirus"
+        },
+        {
+          "id": "char_4110_delphn",
+          "name": "Delphine"
+        },
+        {
+          "id": "char_473_mberry",
+          "name": "Mulberry"
+        },
+        {
+          "id": "char_260_durnar",
+          "name": "Dur-nar"
+        },
+        {
+          "id": "char_4019_ncdeer",
+          "name": "Nine-Colored Deer"
+        },
+        {
+          "id": "char_4105_almond",
+          "name": "Almond"
+        }
+      ],
+      "map": "act9d0_ex03.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 24,
+      "date": "2027-01-24",
+      "stage": "OF-EX3",
+      "name": "Interview Time",
+      "mode": "Challenge",
+      "eventTitle": "Heart of Surging Flame",
+      "condition": "Enemies have significantly higher ASPD.",
+      "squad": [
+        {
+          "id": "char_297_hamoni",
+          "name": "Harmonie"
+        },
+        {
+          "id": "char_145_prove",
+          "name": "Provence"
+        },
+        {
+          "id": "char_405_absin",
+          "name": "Absinthe"
+        },
+        {
+          "id": "char_017_huang",
+          "name": "Blaze"
+        },
+        {
+          "id": "char_427_vigil",
+          "name": "Vigil"
+        },
+        {
+          "id": "char_130_doberm",
+          "name": "Dobermann"
+        },
+        {
+          "id": "char_4013_kjera",
+          "name": "Kjera"
+        },
+        {
+          "id": "char_484_robrta",
+          "name": "Roberta"
+        },
+        {
+          "id": "char_113_cqbw",
+          "name": "W"
+        },
+        {
+          "id": "char_4080_lin",
+          "name": "Lin"
+        },
+        {
+          "id": "char_187_ccheal",
+          "name": "Gavial"
+        },
+        {
+          "id": "char_4166_varkis",
+          "name": "Varkáris"
+        }
+      ],
+      "map": "a003_ex03.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 25,
+      "date": "2027-01-25",
+      "stage": "MB-EX-6",
+      "name": "Factory",
+      "mode": "Challenge",
+      "eventTitle": "Mansfield Break",
+      "condition": "Allied units have greatly reduced Max HP.",
+      "squad": [
+        {
+          "id": "char_1029_yato2",
+          "name": "Kirin R Yato"
+        },
+        {
+          "id": "char_237_gravel",
+          "name": "Gravel"
+        },
+        {
+          "id": "char_252_bibeak",
+          "name": "Bibeak"
+        },
+        {
+          "id": "char_141_nights",
+          "name": "Haze"
+        }
+      ],
+      "map": "act15d0_ex06.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 26,
+      "date": "2027-01-26",
+      "stage": "SV-EX-4",
+      "name": "The Brink of Collapse",
+      "mode": "Challenge",
+      "eventTitle": "Under Tides",
+      "condition": "8 tiles on the battlefield are no longer available for deployment.",
+      "squad": [
+        {
+          "id": "char_4065_judge",
+          "name": "Penance"
+        },
+        {
+          "id": "char_2013_cerber",
+          "name": "Ceobe"
+        },
+        {
+          "id": "char_1047_halo2",
+          "name": "Astgenne the Lightchaser"
+        },
+        {
+          "id": "char_337_utage",
+          "name": "Utage"
+        },
+        {
+          "id": "char_240_wyvern",
+          "name": "Vanilla"
+        },
+        {
+          "id": "char_291_aglina",
+          "name": "Angelina"
+        },
+        {
+          "id": "char_117_myrrh",
+          "name": "Myrrh"
+        }
+      ],
+      "map": "act18d3_ex04.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 27,
+      "date": "2027-01-27",
+      "stage": "WR-EX-4",
+      "name": "Aesthetics",
+      "mode": "Challenge",
+      "eventTitle": "Who Is Real",
+      "condition": "Dazzled 'Smarties' have significantly increased HP.",
+      "squad": [
+        {
+          "id": "char_265_sophia",
+          "name": "Whislash"
+        },
+        {
+          "id": "char_4196_reckpr",
+          "name": "Record Keeper"
+        },
+        {
+          "id": "char_388_mint",
+          "name": "Mint"
+        },
+        {
+          "id": "char_420_flamtl",
+          "name": "Flametail"
+        },
+        {
+          "id": "char_110_deepcl",
+          "name": "Deepcolor"
+        },
+        {
+          "id": "char_4083_chimes",
+          "name": "Wind Chimes"
+        },
+        {
+          "id": "char_4125_rdoc",
+          "name": "Doc"
+        },
+        {
+          "id": "char_236_rope",
+          "name": "Rope"
+        },
+        {
+          "id": "char_333_sidero",
+          "name": "Sideroca"
+        }
+      ],
+      "map": "act16d5_ex04.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 28,
+      "date": "2027-01-28",
+      "stage": "NL-EX-8",
+      "name": "Exclusive Interview",
+      "mode": "Normal",
+      "eventTitle": "Near Light",
+      "condition": null,
+      "squad": [
+        {
+          "id": "char_202_demkni",
+          "name": "Saria"
+        },
+        {
+          "id": "char_298_susuro",
+          "name": "Sussurro"
+        },
+        {
+          "id": "char_350_surtr",
+          "name": "Surtr"
+        },
+        {
+          "id": "char_4144_chilc",
+          "name": "Chilchuck"
+        },
+        {
+          "id": "char_456_ash",
+          "name": "Ash"
+        },
+        {
+          "id": "char_1001_amiya2",
+          "name": "Amiya (Guard)"
+        },
+        {
+          "id": "char_4056_titi",
+          "name": "Titi"
+        }
+      ],
+      "map": "act13side_ex08.webp",
+      "bosses": [
+        {
+          "id": "enemy_1524_bldkgt",
+          "name": "The Blood Knight Dikaiopolis",
+          "artwork": "enemy_1524_bldkgt.png"
+        }
+      ],
+      "modifiers": []
+    },
+    {
+      "day": 29,
+      "date": "2027-01-29",
+      "stage": "BI-EX-5",
+      "name": "Discovered Check",
+      "mode": "Challenge",
+      "eventTitle": "Break the Ice",
+      "condition": "More Icefield Arts Guards will appear, and Icefield Arts Guards have increased HP.",
+      "squad": [
+        {
+          "id": "char_4042_lumen",
+          "name": "Lumen"
+        },
+        {
+          "id": "char_4208_wintim",
+          "name": "Snegurochka"
+        },
+        {
+          "id": "char_190_clour",
+          "name": "Vermeil"
+        },
+        {
+          "id": "char_121_lava",
+          "name": "Lava"
+        },
+        {
+          "id": "char_148_nearl",
+          "name": "Nearl"
+        },
+        {
+          "id": "char_440_pinecn",
+          "name": "Pinecone"
+        },
+        {
+          "id": "char_235_jesica",
+          "name": "Jessica"
+        },
+        {
+          "id": "char_281_popka",
+          "name": "Popukar"
+        },
+        {
+          "id": "char_4062_totter",
+          "name": "Totter"
+        },
+        {
+          "id": "char_159_peacok",
+          "name": "Conviction"
+        },
+        {
+          "id": "char_445_wscoot",
+          "name": "Windscoot"
+        },
+        {
+          "id": "char_366_acdrop",
+          "name": "Aciddrop"
+        }
+      ],
+      "map": "act14side_ex05.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 30,
+      "date": "2027-01-30",
+      "stage": "11-15",
+      "name": "The Earth Shakes",
+      "mode": "Adverse",
+      "eventTitle": "Chapter 11 - Return To Mist",
+      "condition": "Terrain and enemies will differ in places.",
+      "squad": [
+        {
+          "id": "char_416_zumama",
+          "name": "Eunectes"
+        },
+        {
+          "id": "char_306_leizi",
+          "name": "Leizi"
+        },
+        {
+          "id": "char_123_fang",
+          "name": "Fang"
+        },
+        {
+          "id": "char_127_estell",
+          "name": "Estelle"
+        },
+        {
+          "id": "char_197_poca",
+          "name": "Rosa"
+        },
+        {
+          "id": "char_344_beewax",
+          "name": "Beeswax"
+        },
+        {
+          "id": "char_373_lionhd",
+          "name": "Leonhardt"
+        },
+        {
+          "id": "char_367_swllow",
+          "name": "GreyThroat"
+        },
+        {
+          "id": "char_4178_alanna",
+          "name": "Alanna"
+        },
+        {
+          "id": "char_118_yuki",
+          "name": "Shirayuki"
+        },
+        {
+          "id": "char_199_yak",
+          "name": "Matterhorn"
+        },
+        {
+          "id": "char_4139_papyrs",
+          "name": "Papyrus"
+        }
+      ],
+      "map": "main_11-13.webp",
+      "bosses": [],
+      "modifiers": []
+    },
+    {
+      "day": 31,
+      "date": "2027-01-31",
+      "stage": "H10-2",
+      "name": "Operation Helios-2",
+      "mode": "H stage",
+      "eventTitle": "Chapter 10 - Shatterpoint",
+      "condition": null,
+      "squad": [
+        {
+          "id": "char_4088_hodrer",
+          "name": "Hoederer"
+        },
+        {
+          "id": "char_311_mudrok",
+          "name": "Mudrock"
+        },
+        {
+          "id": "char_179_cgbird",
+          "name": "Nightingale"
+        },
+        {
+          "id": "char_4147_mitm",
+          "name": "Mitm"
+        },
+        {
+          "id": "char_171_bldsk",
+          "name": "Warfarin"
+        },
+        {
+          "id": "char_1024_hbisc2",
+          "name": "Hibiscus the Purifier"
+        },
+        {
+          "id": "char_4102_threye",
+          "name": "Valarqvin"
+        },
+        {
+          "id": "char_290_vigna",
+          "name": "Vigna"
+        },
+        {
+          "id": "char_283_midn",
+          "name": "Midnight"
+        },
+        {
+          "id": "char_120_hibisc",
+          "name": "Hibiscus"
+        }
+      ],
+      "map": "hard_10-02.webp",
+      "bosses": [
+        {
+          "id": "enemy_1528_manfri",
+          "name": "Manfred",
+          "artwork": "enemy_1528_manfri.png"
+        }
+      ],
+      "modifiers": []
+    }
+  ]
+}
