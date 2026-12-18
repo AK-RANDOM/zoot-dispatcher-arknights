@@ -2,7 +2,7 @@ import { artworkReference } from './artworkManifest.ts'
 /** Owned mirror selection for reproducible builds; runtime manifest checks advance independently. */
 export const ARTWORK_SOURCE = {
   repository: 'AK-RANDOM/zoot-artwork',
-  revision: '12101cc881912fa0626a8bd288a2bcecb3f126b3',
+  revision: 'bec9db98a780e4abf4f82584d5820f39c279d969',
 } as const
 
 export function artworkBaseUrl(kind: 'avatar' | 'portrait'): string {
