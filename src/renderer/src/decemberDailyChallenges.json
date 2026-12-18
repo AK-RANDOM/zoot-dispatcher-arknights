@@ -50,7 +50,8 @@
           "name": "Melantha"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_10-11.webp"
     },
     {
       "day": 2,
@@ -107,7 +108,8 @@
           "name": "Flamebringer"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act12d0_ex07.webp"
     },
     {
       "day": 3,
@@ -140,7 +142,8 @@
           "name": "Mizuki"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_09-05.webp"
     },
     {
       "day": 4,
@@ -167,7 +170,8 @@
           "skill": "2",
           "module": null
         }
-      ]
+      ],
+      "map": "a003_08.webp"
     },
     {
       "day": 5,
@@ -228,7 +232,8 @@
           "name": "Cuora"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act9d0_ex05.webp"
     },
     {
       "day": 6,
@@ -273,7 +278,8 @@
           "name": "Arene"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act13d5_ex02.webp"
     },
     {
       "day": 7,
@@ -306,7 +312,8 @@
           "name": "Honeyberry"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act13d5_08.webp"
     },
     {
       "day": 8,
@@ -359,7 +366,8 @@
           "name": "Vendela"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "a003_ex04.webp"
     },
     {
       "day": 9,
@@ -408,7 +416,8 @@
           "name": "Saileach"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_11-16.webp"
     },
     {
       "day": 10,
@@ -469,7 +478,8 @@
           "name": "Friston-3"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act11d0_08.webp"
     },
     {
       "day": 11,
@@ -510,7 +520,8 @@
           "name": "Rosa"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_09-11.webp"
     },
     {
       "day": 12,
@@ -546,7 +557,8 @@
           "skill": "3",
           "module": "SUM-X"
         }
-      ]
+      ],
+      "map": "act5d0_10.webp"
     },
     {
       "day": 13,
@@ -591,7 +603,8 @@
           "name": "Siege"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_10-01.webp"
     },
     {
       "day": 14,
@@ -652,7 +665,8 @@
           "name": "Absinthe"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act18d3_ex05.webp"
     },
     {
       "day": 15,
@@ -689,7 +703,8 @@
           "name": "Franka"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_12-12.webp"
     },
     {
       "day": 16,
@@ -730,7 +745,8 @@
           "name": "Viviana"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act12d0_08.webp"
     },
     {
       "day": 17,
@@ -775,7 +791,8 @@
           "name": "Tecno"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act16d5_ex03.webp"
     },
     {
       "day": 18,
@@ -816,7 +833,8 @@
           "name": "Yato"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_07-14.webp"
     },
     {
       "day": 19,
@@ -877,7 +895,8 @@
           "name": "Record Keeper"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act5d0_ex05.webp"
     },
     {
       "day": 20,
@@ -913,7 +932,8 @@
           "skill": "3",
           "module": null
         }
-      ]
+      ],
+      "map": "act9d0_08.webp"
     },
     {
       "day": 21,
@@ -950,7 +970,8 @@
           "name": "Bibeak"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act15d0_08.webp"
     },
     {
       "day": 22,
@@ -999,7 +1020,8 @@
           "name": "Silence the Paradigmatic"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_09-04.webp"
     },
     {
       "day": 23,
@@ -1056,7 +1078,8 @@
           "name": "Lancet-2"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_12-02.webp"
     },
     {
       "day": 24,
@@ -1117,7 +1140,8 @@
           "name": "Kichisei"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act9d0_ex02.webp"
     },
     {
       "day": 25,
@@ -1162,7 +1186,8 @@
           "name": "Gavial"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act13side_10.webp"
     },
     {
       "day": 26,
@@ -1215,7 +1240,8 @@
           "name": "Schwarz"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "hard_05-01.webp"
     },
     {
       "day": 27,
@@ -1264,7 +1290,8 @@
           "name": "Utage"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act14side_ex06.webp"
     },
     {
       "day": 28,
@@ -1295,7 +1322,8 @@
           "skill": "2",
           "module": null
         }
-      ]
+      ],
+      "map": "a001_ex06.webp"
     },
     {
       "day": 29,
@@ -1356,7 +1384,8 @@
           "name": "Midnight"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "act13d5_ex05.webp"
     },
     {
       "day": 30,
@@ -1397,7 +1426,8 @@
           "name": "Horn"
         }
       ],
-      "requirements": []
+      "requirements": [],
+      "map": "main_12-15.webp"
     },
     {
       "day": 31,
@@ -1469,7 +1499,8 @@
           "skill": "2",
           "module": null
         }
-      ]
+      ],
+      "map": "main_07-16.webp"
     }
   ]
 }

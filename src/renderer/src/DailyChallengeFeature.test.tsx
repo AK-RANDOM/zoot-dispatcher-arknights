@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import DailyChallengeFeature, { initialChallengeDay } from './DailyChallengeFeature'
 import calendar from './decemberDailyChallenges.json'
+import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 
 describe('December Daily Challenge', () => {
   it('selects today during December and the first challenge outside the month', () => {
@@ -16,6 +17,7 @@ describe('December Daily Challenge', () => {
       expect(entry.day).toBe(index + 1)
       expect(entry.date).toBe(`2026-12-${String(index + 1).padStart(2, '0')}`)
       expect(entry.squad.length).toBeGreaterThan(0)
+      expect(dailyChallengeMapUrl(entry.map)).toBeTruthy()
       expect(new Set(entry.squad.map((member) => member.id)).size).toBe(entry.squad.length)
       if (entry.mode === 'Challenge' || entry.mode === 'Adverse') {
         expect(entry.condition).toBeTruthy()
@@ -31,5 +33,10 @@ describe('December Daily Challenge', () => {
     )
     expect(html).toContain('Operator data unavailable')
     expect(html).not.toContain('undefined')
+    expect(html.match(/class="squad-slot"/g)).toHaveLength(12)
+    expect(html).not.toContain(calendar.objective)
+    expect(html).not.toContain(calendar.investment)
+    expect(html).toContain('daily-challenge-condition')
+    expect(html).toContain('daily-challenge-map')
   })
 })

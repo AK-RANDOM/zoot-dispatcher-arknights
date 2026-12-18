@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import type { Operator } from '../../shared/operator'
 import OperatorCard from './OperatorCard'
+import { DraftEmptySlotFrame } from './DraftSquadGrid'
+import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import challenges from './decemberDailyChallenges.json'
 import './DailyChallengeFeature.css'
 
@@ -31,15 +33,18 @@ export default function DailyChallengeFeature({
           </select>
         </label>
       </header>
-      <p className="daily-challenge-warning" role="note">
-        The stage is not extensively tested, it might be impossible to clear
+      <p className="validation-box daily-challenge-warning" role="note">
+        <span className="daily-challenge-warning-icon" aria-hidden="true">
+          !
+        </span>
+        <span>The stage is not extensively tested, it might be impossible to clear</span>
       </p>
-      <p>{challenges.objective}</p>
       <div className="squad-grid squad-grid--responsive" aria-label="Challenge squad">
-        {challenge.squad.map((member) => {
-          const operator = byId.get(member.id)
+        {Array.from({ length: 12 }, (_, index) => {
+          const member = challenge.squad[index]
+          const operator = member ? byId.get(member.id) : undefined
           return (
-            <div className="squad-slot" key={member.id}>
+            <div className="squad-slot" key={index}>
               {operator ? (
                 <OperatorCard
                   responsiveCompact
@@ -47,11 +52,18 @@ export default function DailyChallengeFeature({
                   replayOnRandomize={false}
                   animationKey={day}
                 />
-              ) : (
+              ) : member ? (
                 <div className="daily-challenge-missing">
                   {member.name}
                   <br />
                   Operator data unavailable
+                </div>
+              ) : (
+                <div
+                  className="disabled-slot disabled-slot--shared-frame"
+                  aria-label={`Squad slot ${index + 1} empty`}
+                >
+                  <DraftEmptySlotFrame slotNumber={index + 1} variant="valid" label="Empty" />
                 </div>
               )}
             </div>
@@ -65,9 +77,14 @@ export default function DailyChallengeFeature({
         <p>
           {challenge.eventTitle} · {challenge.mode}
         </p>
+        <img
+          className="daily-challenge-map"
+          src={dailyChallengeMapUrl(challenge.map)}
+          alt={`${challenge.stage} map layout`}
+        />
         <p className="daily-challenge-description">{challenge.baseDescription}</p>
         {challenge.condition && (
-          <div>
+          <div className="validation-box daily-challenge-condition">
             <h4>{challenge.mode === 'Adverse' ? 'Adverse Mode' : 'Challenge Mode'} condition</h4>
             <p>{challenge.condition}</p>
           </div>
@@ -86,7 +103,6 @@ export default function DailyChallengeFeature({
           </ul>
         </section>
       )}
-      <p>{challenges.investment}</p>
     </section>
   )
 }
