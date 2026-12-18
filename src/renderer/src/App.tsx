@@ -374,8 +374,8 @@ export default function App(): React.JSX.Element {
       <nav className="main-tabs" aria-label="Randomizer configuration">
         {(
           [
-            ['daily', 'Daily Challenge'],
             ['squads', 'Dispatch'],
+            ['daily', 'Daily Challenge'],
             ['history', 'History'],
             ['setup', 'Setup'],
             ['options', 'Options'],
