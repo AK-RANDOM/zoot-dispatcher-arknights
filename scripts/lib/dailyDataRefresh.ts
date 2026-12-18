@@ -1,3 +1,4 @@
+import { githubApiFetch } from './githubApiFetch.ts'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import * as fs from 'node:fs/promises'
@@ -211,10 +212,13 @@ async function artworkApi(
 ): Promise<unknown> {
   if (!/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repository))
     throw new Error('Invalid artwork repository.')
-  const response = await fetchImpl(`https://api.github.com/repos/${repository}/${path}`, {
-    headers: { 'User-Agent': 'arknights-randomizer-daily-data' },
-    signal: AbortSignal.timeout(120_000),
-  })
+  const response = await githubApiFetch(process.env['GH_TOKEN'], fetchImpl)(
+    `https://api.github.com/repos/${repository}/${path}`,
+    {
+      headers: { 'User-Agent': 'arknights-randomizer-daily-data' },
+      signal: AbortSignal.timeout(120_000),
+    },
+  )
   if (!response.ok) throw new Error(`Artwork source check failed (${response.status}).`)
   return response.json()
 }

@@ -4,6 +4,8 @@ on:
   schedule:
     # 12:00 Asia/Jakarta (UTC+7).
     - cron: '0 5 * * *'
+    # Off-peak catch-up if GitHub delays or drops the top-of-hour trigger.
+    - cron: '17 5 * * *'
   workflow_dispatch:
     inputs:
       dry_run:

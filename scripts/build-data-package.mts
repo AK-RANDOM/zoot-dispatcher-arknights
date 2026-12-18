@@ -1,3 +1,4 @@
+import { githubApiFetch } from './lib/githubApiFetch.ts'
 import { access, mkdir, mkdtemp, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -156,7 +157,7 @@ async function main(): Promise<void> {
   let networkRequests = 0
   const fetchImpl: typeof fetch = async (resource, init) => {
     networkRequests++
-    return fetch(resource, init)
+    return githubApiFetch(process.env['GH_TOKEN'])(resource, init)
   }
   const result = snapshot
     ? await rebuildDataPackage(snapshot, readInput!, { producerSourceSha256, previousDataset })

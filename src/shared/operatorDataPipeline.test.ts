@@ -55,6 +55,87 @@ describe('fetchLatestOperatorDatasetSources', () => {
 })
 
 describe('operator updates with newly released branches', () => {
+  it('imports Aphrissa on Global using the official EN event when release metadata is delayed', async () => {
+    const characters = Object.fromEntries(
+      Array.from({ length: 300 }, (_, i) => [
+        i === 0 ? 'char_4229_aphris' : `char_fixture_${i}`,
+        {
+          name: i === 0 ? 'Aphrissa' : `Fixture ${i}`,
+          appellation: i === 0 ? 'Aphrissa' : `Fixture ${i}`,
+          rarity: 'TIER_6',
+          profession: 'CASTER',
+          subProfessionId: 'blastcaster',
+          isNotObtainable: false,
+        },
+      ]),
+    )
+    const fetchImpl: typeof fetch = async (input) => {
+      const url = String(input)
+      if (url.endsWith(UPSTREAM.releaseInfoPath))
+        return new Response(
+          'export const operatorReleaseInfoByCharId = {char_4229_aphris:{eventId:"act21mini",category:"mini_event"}}',
+        )
+      if (url.endsWith(UPSTREAM.releaseCandidatePath))
+        return new Response('export const cnOperatorReleaseCandidateList = []')
+      if (url.endsWith(UPSTREAM.releaseEventPath))
+        return new Response(
+          'export const generatedOperatorReleaseEventList = [{id:"act21mini",category:"mini_event",operatorIds:["char_4229_aphris"]}]',
+        )
+      if (url.startsWith(CN_RELEASE_DATES_API))
+        return Response.json({
+          cargoquery: Object.values(characters).map((c) => ({
+            title: { name: c.name, releaseDate: '2026-07-10 12:00:00' },
+          })),
+        })
+      if (url.endsWith('/character_table.json'))
+        return Response.json(
+          url.includes('/cn/')
+            ? characters
+            : url.includes('/en/')
+              ? { char_4229_aphris: characters.char_4229_aphris }
+              : {},
+        )
+      if (url.includes('/en/') && url.endsWith('/activity_table.json'))
+        return Response.json({
+          basicInfo: {
+            act21mini: {
+              id: 'act21mini',
+              name: 'Bolívar Diagnosed',
+              startTime: 1797508800,
+              isReplicate: false,
+            },
+          },
+        })
+      return Response.json({})
+    }
+    const { dataset, validation } = await fetchAndBuildOperatorDataset(
+      {
+        gamedataCnCommit: 'game',
+        gamedataEnCommit: 'game',
+        gamedataJpCommit: 'game',
+        gamedataKrCommit: 'game',
+        gamedataTwCommit: 'game',
+        resourcesCommit: 'art',
+        releaseMetadataCommit: 'release',
+      },
+      '2026-12-18T05:00:00Z',
+      { fetchImpl },
+    )
+    expect(validation.valid, validation.errors.join('; ')).toBe(true)
+    expect(dataset.operators.find((o) => o.id === 'char_4229_aphris')).toMatchObject({
+      availableOn: { cn: true, global: true },
+      release: { global: { date: '2026-12-17', yearGroup: 7 } },
+    })
+    expect(dataset.releaseEvents).toContainEqual(
+      expect.objectContaining({
+        id: 'act21mini',
+        server: 'global',
+        date: '2026-12-17',
+        name: 'Bolívar Diagnosed',
+        operatorIds: ['char_4229_aphris'],
+      }),
+    )
+  })
   it('imports a new CN operator through validation, localization and Global Filter', async () => {
     const characters = Object.fromEntries(
       Array.from({ length: 300 }, (_, index) => [
