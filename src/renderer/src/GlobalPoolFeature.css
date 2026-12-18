@@ -1,27 +1,82 @@
 .release-group {
   margin-top: 14px;
+  container: release-range / inline-size;
+}
+
+.release-alter-exclusivity {
+  padding: 4px 12px;
+}
+
+/* Both previews change composition together, even when one event has fewer
+   portraits and could otherwise stay on a single row. */
+@media (min-width: 961px) {
+  @container release-range (max-width: 1000px) {
+    .release-bounds-grid .release-preview {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .release-bounds-grid .release-preview__portraits {
+      justify-content: flex-start;
+    }
+  }
 }
 
 .release-group > .option-toggle {
-  margin-top: 10px;
+  margin-top: 4px;
+  min-height: 0;
+  padding: 4px 12px;
+  border: 0;
+  background: transparent;
 }
 
 .release-bounds-grid,
 .source-filter-layout {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
+}
+
+.release-bounds-grid::before,
+.source-filter-layout::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--theme-line, #2f2f34);
+  content: '';
+  pointer-events: none;
+}
+
+.source-filter-layout {
+  padding: 12px 0;
+  border: 1px solid var(--theme-line, #2f2f34);
+  border-radius: 5px;
+}
+
+.source-filter-layout > .source-filter-group {
+  margin: 0;
+  border: 0;
+  background: transparent;
+}
+
+.source-filter-layout::before {
+  top: 12px;
+  bottom: 12px;
 }
 
 .release-bound-card {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px 12px;
+  align-content: start;
   min-width: 0;
   padding: 12px;
-  border: 1px solid var(--theme-line, #2f2f34);
-  border-radius: 5px;
-  background: var(--theme-inset, #111113);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .release-bound-card h3 {
@@ -135,9 +190,9 @@
 
 .source-tree-group,
 .source-standalone {
-  border: 1px solid #2b2b30;
-  border-radius: 4px;
-  background: #111113;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .source-standalone {
@@ -257,6 +312,11 @@
 }
 
 @media (max-width: 960px) {
+  .release-bounds-grid::before,
+  .source-filter-layout::before {
+    display: none;
+  }
+
   .release-bounds-grid,
   .source-filter-layout {
     grid-template-columns: 1fr;

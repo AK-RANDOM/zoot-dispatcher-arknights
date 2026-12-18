@@ -86,8 +86,7 @@ export default function LockedSlotCard({
   onReset: () => void
 }): React.JSX.Element {
   const [animationKey, setAnimationKey] = useState(0)
-  const showClassIndicator =
-    presentation.classes.length > 1 || (constraint.subclasses?.length ?? 0) > 0
+  const showClassIndicator = presentation.classes.length > 1
 
   useEffect(() => {
     const replayOnRandomize = (event: MouseEvent): void => {
