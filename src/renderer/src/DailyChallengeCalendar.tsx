@@ -100,11 +100,27 @@ export default function DailyChallengeCalendar({
             })}
             onClick={() => onChange(entry.day)}
           >
-            <span>{entry.weekday}</span>
+            <div className="daily-challenge-weekday">
+              <span>{entry.weekday}</span>
+              {dateKey(entry.date) === today && (
+                <svg
+                  className="daily-challenge-today-icon"
+                  width="13"
+                  height="13"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  role="img"
+                  aria-label="Today"
+                >
+                  <title>Today</title>
+                  <rect x="3" y="5" width="18" height="16" rx="2" />
+                  <path d="M7 3v4M17 3v4M3 11h18m-13 5 3 3 5-5" />
+                </svg>
+              )}
+            </div>
             <strong>{entry.label}</strong>
-            {dateKey(entry.date) === today && (
-              <small className="daily-challenge-today">Today</small>
-            )}
           </button>
         ))}
       </nav>
