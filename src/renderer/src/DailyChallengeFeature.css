@@ -164,7 +164,9 @@
   font-weight: 700;
 }
 .daily-challenge-stage-subtitle {
-  margin: 0;
+  margin: 5px 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
 }
 @media (max-width: 600px) {
   .daily-challenge-calendar,
@@ -271,7 +273,15 @@
   background: var(--theme-panel, #202023);
 }
 .daily-challenge-bosses h4 {
-  margin: 0 0 10px;
+  margin: 0 0 5px;
+}
+.daily-challenge-boss-info {
+  min-width: 0;
+}
+.daily-challenge-boss-info p {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 400;
 }
 .daily-challenge-boss-list {
   display: flex;

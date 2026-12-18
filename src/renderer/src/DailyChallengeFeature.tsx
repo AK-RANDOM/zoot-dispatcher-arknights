@@ -93,12 +93,14 @@ export default function DailyChallengeFeature({
           </div>
           {challenge.bosses.length > 0 && (
             <section className="daily-challenge-bosses" aria-label="Stage bosses">
-              <h4>{challenge.bosses.length > 1 ? 'Bosses' : 'Boss'}</h4>
               <div className="daily-challenge-boss-list">
                 {challenge.bosses.map((boss) => (
                   <div className="daily-challenge-boss" key={boss.id}>
                     <img src={dailyChallengeBossUrl(boss.artwork)} alt={boss.name} />
-                    <strong>{boss.name}</strong>
+                    <div className="daily-challenge-boss-info">
+                      <h4>Boss</h4>
+                      <p>{boss.name}</p>
+                    </div>
                   </div>
                 ))}
               </div>
