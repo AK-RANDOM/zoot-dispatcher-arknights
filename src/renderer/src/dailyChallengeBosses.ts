@@ -1,5 +1,5 @@
 // Boss artwork snapshot in AK-RANDOM/zoot-artwork.
-export const DAILY_BOSS_ARTWORK_REVISION = '2a8cb3eda360718758093c7f723f4ec73d8ecd0c'
+export const DAILY_BOSS_ARTWORK_REVISION = '6384567aeaf6a40716a8f377940b5aeebb174f5b'
 
 const artwork = import.meta.glob('./assets/bosses/*.png', {
   eager: true,

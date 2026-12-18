@@ -1,23 +1,22 @@
 import { useEffect, useState } from 'react'
 
-import challenges from './decemberDailyChallenges.json'
+import {
+  challengeByDate,
+  dailyChallenges,
+  dateKey,
+  parseChallengeDate,
+  shiftChallengeDate,
+} from './dailyChallenges'
 
-const availableDates = new Set(challenges.calendar.map((entry) => entry.date))
-const firstMonth = new Date(2026, 11, 1).getTime()
-const lastDate = challenges.calendar.at(-1)!.date
-const lastMonth = new Date(
-  Number(lastDate.slice(0, 4)),
-  Number(lastDate.slice(5, 7)) - 1,
-  1,
-).getTime()
-
-function dateKey(date: Date): string {
-  return [
-    date.getFullYear(),
-    String(date.getMonth() + 1).padStart(2, '0'),
-    String(date.getDate()).padStart(2, '0'),
-  ].join('-')
+const availableDates = new Set(dailyChallenges.map((entry) => entry.date))
+const firstDate = dailyChallenges[0].date
+const lastDate = dailyChallenges[dailyChallenges.length - 1].date
+function monthStart(value: string): number {
+  const date = parseChallengeDate(value)
+  return new Date(date.getFullYear(), date.getMonth(), 1).getTime()
 }
+const firstMonth = monthStart(firstDate)
+const lastMonth = monthStart(lastDate)
 
 export function calendarMonth(month: number) {
   const date = new Date(month)
@@ -35,13 +34,13 @@ export function calendarMonth(month: number) {
   }
 }
 
-export function challengeWeek(day: number) {
+export function challengeWeek(viewedDate: string) {
   return Array.from({ length: 7 }, (_, index) => {
-    const date = new Date(2026, 11, day + index - 3, 12)
+    const date = parseChallengeDate(shiftChallengeDate(viewedDate, index - 3))
     return {
       date,
       day: date.getDate(),
-      available: date.getFullYear() === 2026 && date.getMonth() === 11,
+      available: challengeByDate.has(dateKey(date)),
       weekday: date.toLocaleDateString('en-GB', { weekday: 'long' }),
       label: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
     }
@@ -49,14 +48,14 @@ export function challengeWeek(day: number) {
 }
 
 export default function DailyChallengeCalendar({
-  day,
+  date: viewedDate,
   onChange,
 }: {
-  day: number
-  onChange: (day: number) => void
+  date: string
+  onChange: (date: string) => void
 }): React.JSX.Element {
   const [pickerOpen, setPickerOpen] = useState(false)
-  const [month, setMonth] = useState(firstMonth)
+  const [month, setMonth] = useState(() => monthStart(viewedDate))
   const [today, setToday] = useState(() => dateKey(new Date()))
   useEffect(() => {
     const refresh = () => setToday(dateKey(new Date()))
@@ -67,7 +66,6 @@ export default function DailyChallengeCalendar({
       window.removeEventListener('focus', refresh)
     }
   }, [])
-  const viewedDate = '2026-12-' + String(day).padStart(2, '0')
   const currentMonth = calendarMonth(month)
   return (
     <div className="daily-challenge-calendar">
@@ -75,13 +73,13 @@ export default function DailyChallengeCalendar({
         type="button"
         className="daily-challenge-arrow"
         aria-label="Previous day"
-        disabled={day === 1}
-        onClick={() => onChange(day - 1)}
+        disabled={!availableDates.has(shiftChallengeDate(viewedDate, -1))}
+        onClick={() => onChange(shiftChallengeDate(viewedDate, -1))}
       >
         ‹
       </button>
       <nav className="daily-challenge-week" aria-label="Challenge week">
-        {challengeWeek(day).map((entry, index) => (
+        {challengeWeek(viewedDate).map((entry, index) => (
           <button
             type="button"
             className={[
@@ -98,7 +96,7 @@ export default function DailyChallengeCalendar({
               month: 'long',
               year: 'numeric',
             })}
-            onClick={() => onChange(entry.day)}
+            onClick={() => onChange(dateKey(entry.date))}
           >
             <div className="daily-challenge-weekday">
               <span>{entry.weekday}</span>
@@ -128,8 +126,8 @@ export default function DailyChallengeCalendar({
         type="button"
         className="daily-challenge-arrow"
         aria-label="Next day"
-        disabled={day === 31}
-        onClick={() => onChange(day + 1)}
+        disabled={!availableDates.has(shiftChallengeDate(viewedDate, 1))}
+        onClick={() => onChange(shiftChallengeDate(viewedDate, 1))}
       >
         ›
       </button>
@@ -140,7 +138,7 @@ export default function DailyChallengeCalendar({
           aria-label="Choose challenge date"
           aria-expanded={pickerOpen}
           onClick={() => {
-            setMonth(new Date(2026, 11, 1).getTime())
+            setMonth(monthStart(viewedDate))
             setPickerOpen((open) => !open)
           }}
         >
@@ -220,7 +218,7 @@ export default function DailyChallengeCalendar({
                       key === today ? 'is-today' : '',
                     ].join(' ')}
                     onClick={() => {
-                      onChange(date.getDate())
+                      onChange(key)
                       setPickerOpen(false)
                     }}
                   >
@@ -237,7 +235,7 @@ export default function DailyChallengeCalendar({
               className="daily-challenge-jump-today"
               disabled={!availableDates.has(today)}
               onClick={() => {
-                onChange(Number(today.slice(-2)))
+                onChange(today)
                 setPickerOpen(false)
               }}
             >

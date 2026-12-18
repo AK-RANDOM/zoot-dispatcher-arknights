@@ -5,27 +5,20 @@ import OperatorCard from './OperatorCard'
 import { DraftEmptySlotFrame } from './DraftSquadGrid'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import { dailyChallengeBossUrl } from './dailyChallengeBosses'
-import challenges from './decemberDailyChallenges.json'
+import { challengeByDate, initialChallengeDate } from './dailyChallenges'
 import './DailyChallengeFeature.css'
-
-export function initialChallengeDay(now = new Date()): number {
-  return now.getFullYear() === 2026 && now.getMonth() === 11 ? now.getDate() : 1
-}
 
 export default function DailyChallengeFeature({
   operators,
 }: {
   operators: readonly Operator[]
 }): React.JSX.Element {
-  const [day, setDay] = useState(initialChallengeDay)
-  const challenge = challenges.calendar[day - 1]
+  const [date, setDate] = useState(initialChallengeDate)
+  const challenge = challengeByDate.get(date)!
   const byId = new Map(operators.map((operator) => [operator.id, operator]))
   return (
     <section className="panel squad-panel daily-challenge-panel" aria-label="Daily Challenge">
-      <header className="daily-challenge-heading">
-        <h2>Daily Challenge</h2>
-      </header>
-      <DailyChallengeCalendar day={day} onChange={setDay} />
+      <DailyChallengeCalendar date={date} onChange={setDate} />
       <p className="validation-box daily-challenge-warning" role="note">
         <span className="daily-challenge-warning-icon" aria-hidden="true">
           !
@@ -43,7 +36,7 @@ export default function DailyChallengeFeature({
                   responsiveCompact
                   operator={operator}
                   replayOnRandomize={false}
-                  animationKey={day}
+                  animationKey={date}
                 />
               ) : member ? (
                 <div className="daily-challenge-missing">
@@ -90,6 +83,15 @@ export default function DailyChallengeFeature({
                 : 'Regular Stage'}
             </h4>
             <p>{challenge.condition || 'No additional condition added'}</p>
+            {challenge.modifiers.length > 0 && (
+              <ul className="daily-challenge-modifiers" aria-label="Selected stage modifiers">
+                {challenge.modifiers.map((modifier) => (
+                  <li key={modifier.id}>
+                    <strong>{modifier.label}:</strong> {modifier.text}
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
           {challenge.bosses.length > 0 && (
             <section className="daily-challenge-bosses" aria-label="Stage bosses">

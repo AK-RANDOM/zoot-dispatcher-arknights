@@ -1,15 +1,17 @@
 import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
-import DailyChallengeFeature, { initialChallengeDay } from './DailyChallengeFeature'
+import DailyChallengeFeature from './DailyChallengeFeature'
+import { initialChallengeDate, dailyChallenges, shiftChallengeDate } from './dailyChallenges'
+import january from './januaryDailyChallenges.json'
 import calendar from './decemberDailyChallenges.json'
 import { dailyChallengeBossUrl } from './dailyChallengeBosses'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 
 describe('December Daily Challenge', () => {
   it('selects today during December and the first challenge outside the month', () => {
-    expect(initialChallengeDay(new Date(2026, 11, 18))).toBe(18)
-    expect(initialChallengeDay(new Date(2027, 11, 18))).toBe(1)
-    expect(initialChallengeDay(new Date(2026, 10, 30))).toBe(1)
+    expect(initialChallengeDate(new Date(2026, 11, 18))).toBe('2026-12-18')
+    expect(initialChallengeDate(new Date(2027, 11, 18))).toBe('2026-12-01')
+    expect(initialChallengeDate(new Date(2026, 10, 30))).toBe('2026-12-01')
   })
 
   it('has a complete calendar and mode conditions for every Challenge/Adverse stage', () => {
@@ -75,6 +77,38 @@ it('uses Garrison chapter names and shows boss artwork only for boss encounters'
     expect(renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)).not.toContain(
       'Stage bosses',
     )
+  } finally {
+    vi.useRealTimers()
+  }
+})
+
+it('includes all January dates with maps, bosses, conditions and selected modifiers', () => {
+  expect(dailyChallenges).toHaveLength(62)
+  expect(new Set(dailyChallenges.map((entry) => entry.date)).size).toBe(62)
+  expect(january.calendar).toHaveLength(31)
+  for (const entry of january.calendar) {
+    expect(entry.squad.length).toBeGreaterThan(0)
+    expect(entry.squad.length).toBeLessThanOrEqual(12)
+    expect(dailyChallengeMapUrl(entry.map)).toBeTruthy()
+    entry.bosses.forEach((boss) => expect(dailyChallengeBossUrl(boss.artwork)).toBeTruthy())
+    if (entry.mode === 'Challenge' || entry.mode === 'Adverse') expect(entry.condition).toBeTruthy()
+  }
+  expect(january.calendar[12].modifiers).toHaveLength(2)
+  expect(january.calendar[21].modifiers).toHaveLength(2)
+  expect(initialChallengeDate(new Date(2027, 0, 4))).toBe('2027-01-04')
+  expect(shiftChallengeDate('2026-12-31', 1)).toBe('2027-01-01')
+  expect(shiftChallengeDate('2027-01-01', -1)).toBe('2026-12-31')
+})
+
+it('renders January modifier conditions and omits the removed heading', () => {
+  vi.useFakeTimers()
+  vi.setSystemTime(new Date(2027, 0, 13))
+  try {
+    const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
+    expect(html).toContain('15-10')
+    expect(html).toContain('Guard Operators cannot be deployed')
+    expect(html).toContain('Level 2 B')
+    expect(html).not.toContain('daily-challenge-heading')
   } finally {
     vi.useRealTimers()
   }
