@@ -893,61 +893,58 @@ export default function StandardSquadFeature({
           <details className="squad-filter-disclosure">
             <summary>Squad filters</summary>
             <div className="squad-filter-content">
-              <div className="current-constraint-summary" aria-label="Current squad constraints">
-                <div className="current-constraint-summary-content">
-                  <strong>Current constraints</strong>
-                  {currentConstraintSummary.length > 0 ? (
-                    <div className="constraint-summary-chips">
-                      {currentConstraintSummary.map((summary) => (
-                        <span key={summary}>{summary}</span>
-                      ))}
-                    </div>
-                  ) : (
-                    <p>No active squad-wide constraints.</p>
-                  )}
+              <div className="squad-filter-summary-row">
+                <div className="current-constraint-summary" aria-label="Current squad constraints">
+                  <div className="current-constraint-summary-content">
+                    <strong>Current constraints</strong>
+                    {currentConstraintSummary.length > 0 ? (
+                      <div className="constraint-summary-chips">
+                        {currentConstraintSummary.map((summary) => (
+                          <span key={summary}>{summary}</span>
+                        ))}
+                      </div>
+                    ) : (
+                      <p>No active squad-wide constraints.</p>
+                    )}
+                  </div>
                 </div>
-              </div>
-              <div className="squad-size-heading">
-                <span>Squad constraints</span>
-                <div
-                  className="squad-constraint-mode"
-                  role="group"
-                  aria-label="Squad constraint mode"
-                >
+                <div className="squad-filter-summary-actions">
+                  <div
+                    className="squad-constraint-mode"
+                    role="group"
+                    aria-label="Squad constraint mode"
+                  >
+                    <button
+                      type="button"
+                      className="secondary-button"
+                      aria-pressed={advancedConstraints}
+                      title={`Switch to ${advancedConstraints ? 'Simple' : 'Advanced'}`}
+                      disabled={squad.length > 0}
+                      onClick={() =>
+                        void changeConstraintMode(advancedConstraints ? 'simple' : 'advanced')
+                      }
+                    >
+                      {advancedConstraints ? 'Advanced' : 'Simple'}
+                    </button>
+                  </div>
                   <button
+                    className="danger-button"
                     type="button"
-                    className="secondary-button"
-                    aria-pressed={advancedConstraints}
-                    title={`Switch to ${advancedConstraints ? 'Simple' : 'Advanced'}`}
-                    disabled={squad.length > 0}
-                    onClick={() =>
-                      void changeConstraintMode(advancedConstraints ? 'simple' : 'advanced')
+                    disabled={!canResetConstraints}
+                    onClick={resetConstraints}
+                    title={
+                      selectedPreset
+                        ? `Reset to ${selectedPreset.name}`
+                        : 'Reset custom squad constraints'
                     }
                   >
-                    {advancedConstraints ? 'Advanced' : 'Simple'}
+                    Reset
                   </button>
                 </div>
-                <button
-                  className="danger-button"
-                  type="button"
-                  disabled={!canResetConstraints}
-                  onClick={resetConstraints}
-                  title={
-                    selectedPreset
-                      ? `Reset to ${selectedPreset.name}`
-                      : 'Reset custom squad constraints'
-                  }
-                >
-                  Reset
-                </button>
               </div>
               <div className="squad-size-control">
-                <div className="squad-size-heading">
-                  <span>Squad size</span>
-                  <strong>{constraints.squadSize}</strong>
-                </div>
                 <div className="squad-size-slider-row">
-                  <span>1</span>
+                  <span>Squad size</span>
                   <input
                     type="range"
                     min={1}
@@ -958,7 +955,7 @@ export default function StandardSquadFeature({
                     aria-label="Squad size"
                     onChange={(event) => changeSquadSize(Number(event.target.value))}
                   />
-                  <span>12</span>
+                  <strong>{constraints.squadSize}</strong>
                 </div>
                 {squad.length > 0 && (
                   <small>Clear the generated squad to change its size or slot constraints.</small>

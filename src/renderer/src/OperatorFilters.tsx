@@ -225,23 +225,6 @@ export default function OperatorFilters({
     <div className="operator-filter-layout">
       {sourceFilters}
 
-      <fieldset className="constraint-group detail-group special-rules-group">
-        <legend>Alter Exclusivity</legend>
-        <label className="toggle-field">
-          <input
-            type="checkbox"
-            checked={constraints.alterExclusivity}
-            onChange={(event) =>
-              onChange((current) => ({ ...current, alterExclusivity: event.target.checked }))
-            }
-          />
-          <span>
-            <strong>Allow only one Operator version in squad</strong>
-            <small>Amiya forms remain mutually exclusive regardless of this toggle.</small>
-          </span>
-        </label>
-      </fieldset>
-
       <fieldset
         ref={subclassFilterRef}
         className="constraint-group detail-group operator-filter-subclass-filter"
@@ -451,7 +434,24 @@ export default function OperatorFilters({
       <fieldset className="constraint-group detail-group operator-filter-faction-filter">
         <legend>Factions</legend>
         <div className="operator-filter-global-actions">
-          <span>All factions</span>
+          <label className="field operator-filter-faction-mode">
+            <span>Match using</span>
+            <select
+              value={constraints.faction.matchMode}
+              onChange={(event) =>
+                onChange((current) => ({
+                  ...current,
+                  faction: {
+                    ...current.faction,
+                    matchMode: event.target.value as RandomizerConstraints['faction']['matchMode'],
+                  },
+                }))
+              }
+            >
+              <option value="main">Main faction</option>
+              <option value="any">Any affiliation</option>
+            </select>
+          </label>
           <div className="operator-filter-subclass-actions">
             <button
               type="button"
@@ -469,24 +469,7 @@ export default function OperatorFilters({
             </button>
           </div>
         </div>
-        <label className="field operator-filter-faction-mode">
-          <span>Match using</span>
-          <select
-            value={constraints.faction.matchMode}
-            onChange={(event) =>
-              onChange((current) => ({
-                ...current,
-                faction: {
-                  ...current.faction,
-                  matchMode: event.target.value as RandomizerConstraints['faction']['matchMode'],
-                },
-              }))
-            }
-          >
-            <option value="main">Main faction</option>
-            <option value="any">Any affiliation</option>
-          </select>
-        </label>
+
         <div className="operator-filter-faction-matrix">
           {factionGroups.map((node) => (
             <FactionGroup

@@ -830,6 +830,24 @@ export default function GlobalPoolFeature({
               />
               <span>Ignore minimum release bound for 4★ and below</span>
             </label>
+            <div className="release-alter-exclusivity">
+              <label className="toggle-field">
+                <input
+                  type="checkbox"
+                  checked={constraints.alterExclusivity}
+                  onChange={(event) =>
+                    mutateFilters((current) => ({
+                      ...current,
+                      alterExclusivity: event.target.checked,
+                    }))
+                  }
+                />
+                <span>
+                  <strong>Allow only one Operator version in squad</strong>
+                  <small>Amiya forms remain mutually exclusive regardless of this toggle.</small>
+                </span>
+              </label>
+            </div>
           </fieldset>
 
           {dataset && (

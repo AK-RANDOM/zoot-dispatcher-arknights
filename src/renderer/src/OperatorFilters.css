@@ -96,8 +96,21 @@
 }
 
 .operator-filter-faction-mode {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  flex: 0 1 320px;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
   max-width: 320px;
-  margin-bottom: 0.8rem;
+  margin-bottom: 0;
+}
+
+.operator-filter-faction-mode select {
+  flex: 1 1 160px;
+  min-width: 0;
+  width: auto;
 }
 
 .operator-filter-faction-matrix {

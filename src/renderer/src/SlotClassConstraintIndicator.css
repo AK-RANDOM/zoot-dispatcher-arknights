@@ -74,13 +74,28 @@
 }
 
 :where(:root[data-compact-cards='false']) {
-  .app-shell .slot-locked-card.has-class-indicator .slot-class-constraint-indicator {
-    top: 1px;
-    left: 1px;
+  /* Place constraint markers inside the shared card border, using the same
+     badge dimensions as the operator class icon. */
+  .app-shell .squad-grid .squad-slot > .slot-class-constraint-indicator {
+    top: var(--operator-card-border, 1px);
     gap: 3px;
   }
 
-  .app-shell .squad-grid .slot-locked-card .slot-class-constraint-item {
+  .app-shell .squad-grid .squad-slot > .slot-class-constraint-indicator.is-left {
+    left: var(--operator-card-border, 1px);
+  }
+
+  .app-shell .squad-grid .squad-slot > .slot-class-constraint-indicator.is-right {
+    right: var(--operator-card-border, 1px);
+  }
+
+  .app-shell .slot-locked-card.has-class-indicator .slot-class-constraint-indicator {
+    top: var(--operator-card-border, 1px);
+    left: var(--operator-card-border, 1px);
+    gap: 3px;
+  }
+
+  .app-shell .squad-grid .slot-class-constraint-item {
     width: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
     height: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
     flex-basis: calc(
