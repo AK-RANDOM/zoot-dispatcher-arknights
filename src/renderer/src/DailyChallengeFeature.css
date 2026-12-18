@@ -1,0 +1,26 @@
+.daily-challenge-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.daily-challenge-heading label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.daily-challenge-warning {
+  padding: 12px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+}
+.daily-challenge-stage {
+  margin-top: 24px;
+}
+.daily-challenge-description {
+  white-space: pre-line;
+}
+.daily-challenge-missing {
+  padding: 12px;
+}

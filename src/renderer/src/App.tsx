@@ -1,3 +1,4 @@
+import DailyChallengeFeature from './DailyChallengeFeature'
 import SquadHistoryFeature from './SquadHistoryFeature'
 import { createHistoryContext } from '../../shared/squadHistory'
 import { useAppDialogs } from './AppDialogs'
@@ -50,7 +51,7 @@ const INVALID_RELEASE_RANGE_MESSAGE =
 const DEFAULT_DRAFT_TARGET_SIZE = 12
 const WINDOWS_DOWNLOAD_NOTICE = 'web-windows-download-banner'
 
-type AppTab = 'history' | 'squads' | 'setup' | 'options'
+type AppTab = 'daily' | 'history' | 'squads' | 'setup' | 'options'
 type SquadMode = 'standard' | 'garrison' | 'draft' | 'is-opening'
 type PendingNavigation = { tab: AppTab } | { mode: SquadMode }
 interface GarrisonDispatchSession {
@@ -81,7 +82,7 @@ export default function App(): React.JSX.Element {
   })
   const [message, setMessage] = useState('Loading operator data…')
   const [error, setError] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<AppTab>('squads')
+  const [activeTab, setActiveTab] = useState<AppTab>('daily')
   const [squadMode, setSquadMode] = useState<SquadMode>('standard')
   const [poolRevision, setPoolRevision] = useState(0)
   const [draftActive, setDraftActive] = useState(false)
@@ -373,6 +374,7 @@ export default function App(): React.JSX.Element {
       <nav className="main-tabs" aria-label="Randomizer configuration">
         {(
           [
+            ['daily', 'Daily Challenge'],
             ['squads', 'Dispatch'],
             ['history', 'History'],
             ['setup', 'Setup'],
@@ -390,6 +392,10 @@ export default function App(): React.JSX.Element {
           </button>
         ))}
       </nav>
+
+      <RetainedDispatchPage active={activeTab === 'daily'}>
+        <DailyChallengeFeature operators={data.dataset?.operators ?? []} />
+      </RetainedDispatchPage>
 
       {activeTab === 'squads' && (
         <nav className="squad-mode-tabs" aria-label="Squad construction mode">

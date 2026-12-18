@@ -1,0 +1,1475 @@
+{
+  "month": "2026-12",
+  "objective": "3-star clear / no leaks using only the listed operators; native map devices permitted; summons belong to their operator; no external talent support.",
+  "investment": "Provisional E2 level 60, skills 7; E1 maximum for lower rarities. Evidence-core listed skills must be selected. Masteries, module levels, potentials and execution requirements were not supplied consistently by cached records and are not certified.",
+  "calendar": [
+    {
+      "day": 1,
+      "date": "2026-12-01",
+      "stage": "10-12",
+      "name": "At Vendetta's Close",
+      "mode": "Adverse",
+      "eventTitle": "Shatterpoint",
+      "condition": "Touches of the Sanguinarch and Gifts of the Sanguinarch have increased ATK, and the DP cost of Defender Operators is increased.",
+      "baseDescription": "After so long, still she dreams of another possibility, a way she could have taken her vengeance. \n<Londinium Secondary Defense Artillery> Once fully charged, deals area True damage to both allies and enemies, centered on the friendly unit with the highest Block.",
+      "squad": [
+        {
+          "id": "char_4106_bryota",
+          "name": "Bryophyta"
+        },
+        {
+          "id": "char_391_rosmon",
+          "name": "Rosmontis"
+        },
+        {
+          "id": "char_4143_sensi",
+          "name": "Senshi"
+        },
+        {
+          "id": "char_4221_ju",
+          "name": "Ju"
+        },
+        {
+          "id": "char_123_fang",
+          "name": "Fang"
+        },
+        {
+          "id": "char_457_blitz",
+          "name": "Blitz"
+        },
+        {
+          "id": "char_1037_amiya3",
+          "name": "Amiya (Medic)"
+        },
+        {
+          "id": "char_2014_nian",
+          "name": "Nian"
+        },
+        {
+          "id": "char_208_melan",
+          "name": "Melantha"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 2,
+      "date": "2026-12-02",
+      "stage": "RI-EX-7",
+      "name": "Soft Terrain",
+      "mode": "Challenge",
+      "eventTitle": "The Great Chief Returns",
+      "condition": "Defender Operators cannot be deployed.",
+      "baseDescription": "Beware, for the soil is soft here and threatens to swallow the unwitting.\n<Giant Mushroom>Increases the DEF of neighboring allied units\n<Rhodes Island Temporary Employee>Tidies up a Giant Mushroom to create a Ranged tile",
+      "squad": [
+        {
+          "id": "char_1036_fang2",
+          "name": "Fang the Fire-Sharpened"
+        },
+        {
+          "id": "char_293_thorns",
+          "name": "Thorns"
+        },
+        {
+          "id": "char_275_breeze",
+          "name": "Breeze"
+        },
+        {
+          "id": "char_285_medic2",
+          "name": "Lancet-2"
+        },
+        {
+          "id": "char_1024_hbisc2",
+          "name": "Hibiscus the Purifier"
+        },
+        {
+          "id": "char_4215_buddy",
+          "name": "Rhodes Island Recon"
+        },
+        {
+          "id": "char_282_catap",
+          "name": "Catapult"
+        },
+        {
+          "id": "char_4184_dolris",
+          "name": "Uika Misumi"
+        },
+        {
+          "id": "char_4110_delphn",
+          "name": "Delphine"
+        },
+        {
+          "id": "char_491_humus",
+          "name": "Humus"
+        },
+        {
+          "id": "char_131_flameb",
+          "name": "Flamebringer"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 3,
+      "date": "2026-12-03",
+      "stage": "9-6",
+      "name": "Dublinn",
+      "mode": "Adverse",
+      "eventTitle": "Stormwatch",
+      "condition": "All allied units have -1 Block.",
+      "baseDescription": "In the wake of a surprise attack, the ghosts climb out of the ashes.",
+      "squad": [
+        {
+          "id": "char_4046_ebnhlz",
+          "name": "Ebenholz"
+        },
+        {
+          "id": "char_381_bubble",
+          "name": "Bubble"
+        },
+        {
+          "id": "char_4065_judge",
+          "name": "Penance"
+        },
+        {
+          "id": "char_4091_ulika",
+          "name": "U-Official"
+        },
+        {
+          "id": "char_437_mizuki",
+          "name": "Mizuki"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 4,
+      "date": "2026-12-04",
+      "stage": "OF-8",
+      "name": "Siesta Rhapsody",
+      "mode": "Normal",
+      "eventTitle": "Heart of Surging Flame",
+      "condition": null,
+      "baseDescription": "A giant creature assumes the role of the last boss, by no fault of its own. Sometimes, that's a more satisfying conclusion than some desperate villain. \n<Lava Fountains> spray out lava periodically, dealing massive damage to friendly units on the surrounding 8 tiles and melting down Roadblocks.",
+      "squad": [
+        {
+          "id": "char_336_folivo",
+          "name": "Scene"
+        },
+        {
+          "id": "char_272_strong",
+          "name": "Jaye"
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Scene",
+          "skill": "2",
+          "module": null
+        }
+      ]
+    },
+    {
+      "day": 5,
+      "date": "2026-12-05",
+      "stage": "DM-EX-5",
+      "name": "War Preparations",
+      "mode": "Challenge",
+      "eventTitle": "Darknights Memoir",
+      "condition": "Sniper and Specialist Operators may not be deployed",
+      "baseDescription": "The 'Mercenary Zone' is not exactly a great place to be. In most cases, people who enter the 'Zone' must first have their chests penetrated by bolts or fireballs before they use alcohol or other substances to 'enter the Zone.'",
+      "squad": [
+        {
+          "id": "char_4126_fuze",
+          "name": "Fuze"
+        },
+        {
+          "id": "char_009_12fce",
+          "name": "12F"
+        },
+        {
+          "id": "char_198_blackd",
+          "name": "Courier"
+        },
+        {
+          "id": "char_195_glassb",
+          "name": "Istina"
+        },
+        {
+          "id": "char_286_cast3",
+          "name": "Castle-3"
+        },
+        {
+          "id": "char_492_quercu",
+          "name": "Quercus"
+        },
+        {
+          "id": "char_1030_noirc2",
+          "name": "Rathalos S Noir Corne"
+        },
+        {
+          "id": "char_4023_rfalcn",
+          "name": "Kestrel"
+        },
+        {
+          "id": "char_4051_akkord",
+          "name": "Akkord"
+        },
+        {
+          "id": "char_128_plosis",
+          "name": "Ptilopsis"
+        },
+        {
+          "id": "char_500_noirc",
+          "name": "Noir Corne"
+        },
+        {
+          "id": "char_150_snakek",
+          "name": "Cuora"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 6,
+      "date": "2026-12-06",
+      "stage": "MN-EX-2",
+      "name": "Symmetrical Glaciers",
+      "mode": "Challenge",
+      "eventTitle": "Maria Nearl",
+      "condition": "Originium Ice Crystals release frigid waves more frequently.",
+      "baseDescription": "Devices used in some arenas to lower the temperature and avoid heatstroke. It can provide refreshment to the audience while simultaneously complicating the competition. Frost Skull Knight, from Sami, once held a great advantage here. \n<Bush>Operators deployed on this tile will not be targeted by enemy ranged attacks.\n<Originium Ice Crystal>Periodically releases a frigid wave that will inflict Cold to affected allied units.",
+      "squad": [
+        {
+          "id": "char_4000_jnight",
+          "name": "'Justice Knight'"
+        },
+        {
+          "id": "char_136_hsguma",
+          "name": "Hoshiguma"
+        },
+        {
+          "id": "char_297_hamoni",
+          "name": "Harmonie"
+        },
+        {
+          "id": "char_502_nblade",
+          "name": "Yato"
+        },
+        {
+          "id": "char_1020_reed2",
+          "name": "Reed the Flame Shadow"
+        },
+        {
+          "id": "char_385_finlpp",
+          "name": "Purestream"
+        },
+        {
+          "id": "char_215_mantic",
+          "name": "Manticore"
+        },
+        {
+          "id": "char_271_spikes",
+          "name": "Arene"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 7,
+      "date": "2026-12-07",
+      "stage": "MN-8",
+      "name": "General Chamber of Commerce",
+      "mode": "Normal",
+      "eventTitle": "Maria Nearl",
+      "condition": null,
+      "baseDescription": "Unshakeable and omnipresent. The future belongs to the Kazimierz General Chamber of Commerce. \n<Medical Rune>Operators deployed on this tile will restore HP over time.",
+      "squad": [
+        {
+          "id": "char_4182_oblvns",
+          "name": "Sakiko Togawa"
+        },
+        {
+          "id": "char_347_jaksel",
+          "name": "Jackie"
+        },
+        {
+          "id": "char_4027_heyak",
+          "name": "Ho'olheyak"
+        },
+        {
+          "id": "char_4134_cetsyr",
+          "name": "Civilight Eterna"
+        },
+        {
+          "id": "char_449_glider",
+          "name": "Honeyberry"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 8,
+      "date": "2026-12-08",
+      "stage": "OF-EX4",
+      "name": "Getting Better",
+      "mode": "Challenge",
+      "eventTitle": "Heart of Surging Flame",
+      "condition": "Medic Operators cost three times as much to deploy.",
+      "baseDescription": "It is known that some passionate fans would do whatever it takes to get closer to their idol.",
+      "squad": [
+        {
+          "id": "char_147_shining",
+          "name": "Shining"
+        },
+        {
+          "id": "char_4014_lunacu",
+          "name": "Lunacub"
+        },
+        {
+          "id": "char_193_frostl",
+          "name": "Frostleaf"
+        },
+        {
+          "id": "char_4131_odda",
+          "name": "Odda"
+        },
+        {
+          "id": "char_1033_swire2",
+          "name": "Swire the Elegant Wit"
+        },
+        {
+          "id": "char_263_skadi",
+          "name": "Skadi"
+        },
+        {
+          "id": "char_349_chiave",
+          "name": "Chiave"
+        },
+        {
+          "id": "char_4226_veen",
+          "name": "Viy"
+        },
+        {
+          "id": "char_430_fartth",
+          "name": "Fartooth"
+        },
+        {
+          "id": "char_494_vendla",
+          "name": "Vendela"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 9,
+      "date": "2026-12-09",
+      "stage": "11-18",
+      "name": "This is Not What I Wished",
+      "mode": "Adverse",
+      "eventTitle": "Return To Mist",
+      "condition": "Medic and Specialist Operators cannot be deployed.",
+      "baseDescription": "At the end of the line, everyone makes their own choice.\n<Allerdale's Guard> Forms an AOE barrier for allies.\n<Medical Rune> Operators deployed on this tile will restore HP over time.",
+      "squad": [
+        {
+          "id": "char_4032_provs",
+          "name": "Proviso"
+        },
+        {
+          "id": "char_452_bstalk",
+          "name": "Beanstalk"
+        },
+        {
+          "id": "char_373_lionhd",
+          "name": "Leonhardt"
+        },
+        {
+          "id": "char_302_glaze",
+          "name": "Ambriel"
+        },
+        {
+          "id": "char_493_firwhl",
+          "name": "Firewhistle"
+        },
+        {
+          "id": "char_4136_phonor",
+          "name": "PhonoR-0"
+        },
+        {
+          "id": "char_258_podego",
+          "name": "Podenco"
+        },
+        {
+          "id": "char_4054_malist",
+          "name": "Minimalist"
+        },
+        {
+          "id": "char_479_sleach",
+          "name": "Saileach"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 10,
+      "date": "2026-12-10",
+      "stage": "TW-8",
+      "name": "Sinking Moonlight",
+      "mode": "Normal",
+      "eventTitle": "Twilight of Wolumonde",
+      "condition": null,
+      "baseDescription": "Even knowing the truth, none of them will stop. Only the determination of death can push back this primal rage.\n<'Gramophone'>Both allied and enemy units will fight for control over this device; When activated, deals Arts damage to enemies and heals allies",
+      "squad": [
+        {
+          "id": "char_365_aprl",
+          "name": "April"
+        },
+        {
+          "id": "char_344_beewax",
+          "name": "Beeswax"
+        },
+        {
+          "id": "char_144_red",
+          "name": "Projekt Red"
+        },
+        {
+          "id": "char_451_robin",
+          "name": "Robin"
+        },
+        {
+          "id": "char_328_cammou",
+          "name": "Click"
+        },
+        {
+          "id": "char_355_ethan",
+          "name": "Ethan"
+        },
+        {
+          "id": "char_4041_chnut",
+          "name": "Chestnut"
+        },
+        {
+          "id": "char_4165_ctrail",
+          "name": "Contrail"
+        },
+        {
+          "id": "char_4107_vrdant",
+          "name": "Verdant"
+        },
+        {
+          "id": "char_284_spot",
+          "name": "Spot"
+        },
+        {
+          "id": "char_126_shotst",
+          "name": "Meteor"
+        },
+        {
+          "id": "char_4093_frston",
+          "name": "Friston-3"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 11,
+      "date": "2026-12-11",
+      "stage": "9-13",
+      "name": "Battlefield Rescue",
+      "mode": "Adverse",
+      "eventTitle": "Stormwatch",
+      "condition": "DP will not regenerate naturally.",
+      "baseDescription": "Even if it must cross a raging inferno, Rhodes Island will not abandon a single Infected who needs help.",
+      "squad": [
+        {
+          "id": "char_4052_surfer",
+          "name": "Surfer"
+        },
+        {
+          "id": "char_496_wildmn",
+          "name": "Wild Mane"
+        },
+        {
+          "id": "char_298_susuro",
+          "name": "Sussurro"
+        },
+        {
+          "id": "char_4188_confes",
+          "name": "CONFESS-47"
+        },
+        {
+          "id": "char_306_leizi",
+          "name": "Leizi"
+        },
+        {
+          "id": "char_446_aroma",
+          "name": "Aroma"
+        },
+        {
+          "id": "char_197_poca",
+          "name": "Rosa"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 12,
+      "date": "2026-12-12",
+      "stage": "CB-10",
+      "name": "1:11A.M.",
+      "mode": "Normal",
+      "eventTitle": "Code of Brawl",
+      "condition": null,
+      "baseDescription": "When a farce is mixed with alcohol and brought to a boil, perhaps the only ones who will remember what happened are those who watched from the outside.",
+      "squad": [
+        {
+          "id": "char_188_helage",
+          "name": "Hellagur"
+        },
+        {
+          "id": "char_248_mgllan",
+          "name": "Magallan"
+        },
+        {
+          "id": "char_473_mberry",
+          "name": "Mulberry"
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Hellagur",
+          "skill": "2",
+          "module": null
+        },
+        {
+          "name": "Magallan",
+          "skill": "3",
+          "module": "SUM-X"
+        }
+      ]
+    },
+    {
+      "day": 13,
+      "date": "2026-12-13",
+      "stage": "10-2",
+      "name": "Raid Target",
+      "mode": "Adverse",
+      "eventTitle": "Shatterpoint",
+      "condition": "Sarkaz Royal Court Soldiers have increased HP, and the DP Cost of Guard and Sniper Operators is tripled.",
+      "baseDescription": "The walls tower before us. The thoroughways are a labyrinth. We need a guide.",
+      "squad": [
+        {
+          "id": "char_503_rang",
+          "name": "Rangers"
+        },
+        {
+          "id": "char_356_broca",
+          "name": "Broca"
+        },
+        {
+          "id": "char_476_blkngt",
+          "name": "Blacknight"
+        },
+        {
+          "id": "char_4088_hodrer",
+          "name": "Hoederer"
+        },
+        {
+          "id": "char_485_pallas",
+          "name": "Pallas"
+        },
+        {
+          "id": "char_179_cgbird",
+          "name": "Nightingale"
+        },
+        {
+          "id": "char_264_f12yin",
+          "name": "Mountain"
+        },
+        {
+          "id": "char_112_siege",
+          "name": "Siege"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 14,
+      "date": "2026-12-14",
+      "stage": "SV-EX-5",
+      "name": "Genesis and Exodus",
+      "mode": "Challenge",
+      "eventTitle": "Under Tides",
+      "condition": "Nourished Reapers have increased ATK and increased Nervous Impairment range.",
+      "baseDescription": "Sea monsters mold themselves into an eldritch wave.\n<Emergency Aid Building> Once activated, continually treats surrounding units affected by Nervous Impairment.",
+      "squad": [
+        {
+          "id": "char_4036_forcer",
+          "name": "Enforcer"
+        },
+        {
+          "id": "char_174_slbell",
+          "name": "Pramanix"
+        },
+        {
+          "id": "char_4077_palico",
+          "name": "Terra Research Commission"
+        },
+        {
+          "id": "char_4109_baslin",
+          "name": "Bassline"
+        },
+        {
+          "id": "char_4043_erato",
+          "name": "Erato"
+        },
+        {
+          "id": "char_455_nothin",
+          "name": "Mr. Nothing"
+        },
+        {
+          "id": "char_4079_haini",
+          "name": "Lucilla"
+        },
+        {
+          "id": "char_341_sntlla",
+          "name": "Santalla"
+        },
+        {
+          "id": "char_431_ashlok",
+          "name": "Ashlock"
+        },
+        {
+          "id": "char_4114_harold",
+          "name": "Harold"
+        },
+        {
+          "id": "char_158_milu",
+          "name": "Firewatch"
+        },
+        {
+          "id": "char_405_absin",
+          "name": "Absinthe"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 15,
+      "date": "2026-12-15",
+      "stage": "12-14",
+      "name": "Ears Muffed",
+      "mode": "Adverse",
+      "eventTitle": "All Quiet Under the Thunder",
+      "condition": "'Shadowing Trilby Ashers' have increased HP; all Ranged tiles are no longer available for deployment.",
+      "baseDescription": "When bombarded by noise, we have two choices. We can cover our ears, or block the source of it.\nAllies have greatly reduced cost limit.",
+      "squad": [
+        {
+          "id": "char_4142_laios",
+          "name": "Laios"
+        },
+        {
+          "id": "char_497_ctable",
+          "name": "Cantabile"
+        },
+        {
+          "id": "char_1049_catap2",
+          "name": "Zinogre S Catapult"
+        },
+        {
+          "id": "char_226_hmau",
+          "name": "Hung"
+        },
+        {
+          "id": "char_4037_demetr",
+          "name": "Bellone"
+        },
+        {
+          "id": "char_106_franka",
+          "name": "Franka"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 16,
+      "date": "2026-12-16",
+      "stage": "RI-8",
+      "name": "Gavial's Fist",
+      "mode": "Normal",
+      "eventTitle": "The Great Chief Returns",
+      "condition": null,
+      "baseDescription": "The mightiest clash.\n<Giant Mushroom>Increases the DEF of neighboring allied units\n<Rhodes Island Temporary Employee>Tidies up a Giant Mushroom to create a Ranged tile",
+      "squad": [
+        {
+          "id": "char_4224_turdus",
+          "name": "Ukusik"
+        },
+        {
+          "id": "char_4183_mortis",
+          "name": "Mutsumi Wakaba"
+        },
+        {
+          "id": "char_4138_narant",
+          "name": "Narantuya"
+        },
+        {
+          "id": "char_129_bluep",
+          "name": "Blue Poison"
+        },
+        {
+          "id": "char_4199_makiri",
+          "name": "Matsukiri"
+        },
+        {
+          "id": "char_333_sidero",
+          "name": "Sideroca"
+        },
+        {
+          "id": "char_4098_vvana",
+          "name": "Viviana"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 17,
+      "date": "2026-12-17",
+      "stage": "WR-EX-3",
+      "name": "The Art of Formation",
+      "mode": "Challenge",
+      "eventTitle": "Who Is Real",
+      "condition": "Dazzled 'Smarties' have significantly increased Movement Speed.",
+      "baseDescription": "Ancient Yan doctrines of war have stressed the phrase 'line up armies, arrange troops,' but the Ink Spirits are just having fun with this. Of course, that reflects on the idle instigation by the artist of war herself.\n<Mark of Hui and Ming> Operators deployed on it will earn a Hui-Ming attribute.\n<Two-Step Firecracker mk2> Deals Arts damage to enemies in the surrounding four tiles, changing Hui-Ming attributes within its range.",
+      "squad": [
+        {
+          "id": "char_338_iris",
+          "name": "Iris"
+        },
+        {
+          "id": "char_501_durin",
+          "name": "Durin"
+        },
+        {
+          "id": "char_4045_heidi",
+          "name": "Heidi"
+        },
+        {
+          "id": "char_183_skgoat",
+          "name": "Earthspirit"
+        },
+        {
+          "id": "char_4105_almond",
+          "name": "Almond"
+        },
+        {
+          "id": "char_009_12fce",
+          "name": "12F"
+        },
+        {
+          "id": "char_243_waaifu",
+          "name": "Waai Fu"
+        },
+        {
+          "id": "char_4164_tecno",
+          "name": "Tecno"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 18,
+      "date": "2026-12-18",
+      "stage": "7-16",
+      "name": "Unrivaled",
+      "mode": "Challenge",
+      "eventTitle": "The Birth of Tragedy",
+      "condition": "Maximum squad size is reduced to 7 Operators.",
+      "baseDescription": "Who has witnessed a battle like this before? Who can survive such a battlefield? Even a simple skirmish has struck fear into our hearts. We do not have the ability to defeat them. We must escape to where they cannot see us.",
+      "squad": [
+        {
+          "id": "char_426_billro",
+          "name": "Carnelian"
+        },
+        {
+          "id": "char_4139_papyrs",
+          "name": "Papyrus"
+        },
+        {
+          "id": "char_4185_amoris",
+          "name": "Nyamu Yūtenji"
+        },
+        {
+          "id": "char_472_pasngr",
+          "name": "Passenger"
+        },
+        {
+          "id": "char_500_noirc",
+          "name": "Noir Corne"
+        },
+        {
+          "id": "char_1038_whitw2",
+          "name": "Lappland the Decadenza"
+        },
+        {
+          "id": "char_502_nblade",
+          "name": "Yato"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 19,
+      "date": "2026-12-19",
+      "stage": "CB-EX5",
+      "name": "Crossroads",
+      "mode": "Challenge",
+      "eventTitle": "Code of Brawl",
+      "condition": "The DP Cost of Caster Operators is tripled.",
+      "baseDescription": "Crossing the road isn't hard, unless you insist on doing it diagonally.  \n<Command Terminal> Life Points will be deducted by 1 when destroyed.\n<Roadblock> Deploy to block the enemy's route.",
+      "squad": [
+        {
+          "id": "char_241_panda",
+          "name": "FEater"
+        },
+        {
+          "id": "char_4227_gallus",
+          "name": "GALLUS²"
+        },
+        {
+          "id": "char_149_scave",
+          "name": "Scavenger"
+        },
+        {
+          "id": "char_213_mostma",
+          "name": "Mostima"
+        },
+        {
+          "id": "char_289_gyuki",
+          "name": "Matoimaru"
+        },
+        {
+          "id": "char_4194_rmixer",
+          "name": "Sankta Miksaparato"
+        },
+        {
+          "id": "char_230_savage",
+          "name": "Savage"
+        },
+        {
+          "id": "char_4198_christ",
+          "name": "Miss.Christine"
+        },
+        {
+          "id": "char_265_sophia",
+          "name": "Whislash"
+        },
+        {
+          "id": "char_151_myrtle",
+          "name": "Myrtle"
+        },
+        {
+          "id": "char_376_therex",
+          "name": "THRM-EX"
+        },
+        {
+          "id": "char_4196_reckpr",
+          "name": "Record Keeper"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 20,
+      "date": "2026-12-20",
+      "stage": "DM-8",
+      "name": "Separated",
+      "mode": "Normal",
+      "eventTitle": "Darknights Memoir",
+      "condition": null,
+      "baseDescription": "The only way to overturn fate is to gamble. Only reckless actions with indeterministic results can avoid the inevitable causality of striving for the same goal through different means.\n<Originium Jetstream>Continuously generates currents of airflow. Operators deployed downstream/upstream will deal increased/decreased damage; Enemies moving downstream/upstream will have increased/decreased Movement Speed.",
+      "squad": [
+        {
+          "id": "char_017_huang",
+          "name": "Blaze"
+        },
+        {
+          "id": "char_172_svrash",
+          "name": "SilverAsh"
+        },
+        {
+          "id": "char_436_whispr",
+          "name": "Whisperain"
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Blaze",
+          "skill": "2",
+          "module": null
+        },
+        {
+          "name": "SilverAsh",
+          "skill": "3",
+          "module": null
+        }
+      ]
+    },
+    {
+      "day": 21,
+      "date": "2026-12-21",
+      "stage": "MB-8",
+      "name": "Denouement",
+      "mode": "Normal",
+      "eventTitle": "Mansfield Break",
+      "condition": null,
+      "baseDescription": "Some people can't seem to figure out why they keep failing, just like they can't seem to figure out why others succeed. \n<Imprisonment Device> Imprisons freed enemies within its effect area",
+      "squad": [
+        {
+          "id": "char_137_brownb",
+          "name": "Beehunter"
+        },
+        {
+          "id": "char_294_ayer",
+          "name": "Ayerscarpe"
+        },
+        {
+          "id": "char_148_nearl",
+          "name": "Nearl"
+        },
+        {
+          "id": "char_134_ifrit",
+          "name": "Ifrit"
+        },
+        {
+          "id": "char_4055_bgsnow",
+          "name": "Pozëmka"
+        },
+        {
+          "id": "char_252_bibeak",
+          "name": "Bibeak"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 22,
+      "date": "2026-12-22",
+      "stage": "9-5",
+      "name": "Critical Value",
+      "mode": "Adverse",
+      "eventTitle": "Stormwatch",
+      "condition": "Sniper and Guard Operators have greatly reduced ATK.",
+      "baseDescription": "The downpour is here, the enemy is everywhere, and the frustration is slowly reaching the breaking point.",
+      "squad": [
+        {
+          "id": "char_450_necras",
+          "name": "Necrass"
+        },
+        {
+          "id": "char_488_buildr",
+          "name": "Poncirus"
+        },
+        {
+          "id": "char_154_morgan",
+          "name": "Morgan"
+        },
+        {
+          "id": "char_343_tknogi",
+          "name": "Tsukinogi"
+        },
+        {
+          "id": "char_103_angel",
+          "name": "Exusiai"
+        },
+        {
+          "id": "char_301_cutter",
+          "name": "Cutter"
+        },
+        {
+          "id": "char_010_chen",
+          "name": "Ch'en"
+        },
+        {
+          "id": "char_109_fmout",
+          "name": "Gitano"
+        },
+        {
+          "id": "char_1031_slent2",
+          "name": "Silence the Paradigmatic"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 23,
+      "date": "2026-12-23",
+      "stage": "12-3",
+      "name": "Benevolent Betrayal",
+      "mode": "Adverse",
+      "eventTitle": "All Quiet Under the Thunder",
+      "condition": "Allied units have -1 Block; enemy units' DEF is significantly increased.",
+      "baseDescription": "Villains seem to always have the upper hand over the virtuous. Not because they are stronger, but because they see morality as a weapon, instead of a standard.\nAllies have greatly reduced cost limit.",
+      "squad": [
+        {
+          "id": "char_362_saga",
+          "name": "Saga"
+        },
+        {
+          "id": "char_4047_pianst",
+          "name": "Czerny"
+        },
+        {
+          "id": "char_113_cqbw",
+          "name": "W"
+        },
+        {
+          "id": "char_366_acdrop",
+          "name": "Aciddrop"
+        },
+        {
+          "id": "char_388_mint",
+          "name": "Mint"
+        },
+        {
+          "id": "char_4166_varkis",
+          "name": "Varkáris"
+        },
+        {
+          "id": "char_219_meteo",
+          "name": "Meteorite"
+        },
+        {
+          "id": "char_1014_nearl2",
+          "name": "Nearl the Radiant Knight"
+        },
+        {
+          "id": "char_4063_quartz",
+          "name": "Quartz"
+        },
+        {
+          "id": "char_4130_luton",
+          "name": "Lutonada"
+        },
+        {
+          "id": "char_285_medic2",
+          "name": "Lancet-2"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 24,
+      "date": "2026-12-24",
+      "stage": "DM-EX-2",
+      "name": "Explosion",
+      "mode": "Challenge",
+      "eventTitle": "Darknights Memoir",
+      "condition": "Sarkaz Centurions and Demolitionists are invisible.",
+      "baseDescription": "After several incidents of friendly-fire related accidental injuries caused by heavily-armed forces, the Scar Market congenially rolled out their 'Injury Insurance' policy while simultaneously strengthening the explosive power of their equipment to ensure that the injured wouldn't be able to make it back.\n<Originium Jetstream>Continuously generates currents of airflow. Operators deployed downstream/upstream will deal increased/decreased damage; Enemies moving downstream/upstream will have increased/decreased Movement Speed.",
+      "squad": [
+        {
+          "id": "char_4013_kjera",
+          "name": "Kjera"
+        },
+        {
+          "id": "char_484_robrta",
+          "name": "Roberta"
+        },
+        {
+          "id": "char_4025_aprot2",
+          "name": "Shalem"
+        },
+        {
+          "id": "char_130_doberm",
+          "name": "Dobermann"
+        },
+        {
+          "id": "char_260_durnar",
+          "name": "Dur-nar"
+        },
+        {
+          "id": "char_433_windft",
+          "name": "Windflit"
+        },
+        {
+          "id": "char_499_kaitou",
+          "name": "Diamante"
+        },
+        {
+          "id": "char_402_tuye",
+          "name": "Tuye"
+        },
+        {
+          "id": "char_237_gravel",
+          "name": "Gravel"
+        },
+        {
+          "id": "char_173_slchan",
+          "name": "Cliffheart"
+        },
+        {
+          "id": "char_4080_lin",
+          "name": "Lin"
+        },
+        {
+          "id": "char_4203_kichi",
+          "name": "Kichisei"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 25,
+      "date": "2026-12-25",
+      "stage": "NL-10",
+      "name": "The Radiant Knight",
+      "mode": "Normal",
+      "eventTitle": "Near Light",
+      "condition": null,
+      "baseDescription": "A knight who harbors faith in her heart came forward, but we mocked her. But should there be no such knights remaining, we would simply blame that on the changing times. \n<City Neon> Provides an initial amount of visibility, and can further increase visibility when used",
+      "squad": [
+        {
+          "id": "char_416_zumama",
+          "name": "Eunectes"
+        },
+        {
+          "id": "char_4207_branch",
+          "name": "Vetochki"
+        },
+        {
+          "id": "char_346_aosta",
+          "name": "Aosta"
+        },
+        {
+          "id": "char_202_demkni",
+          "name": "Saria"
+        },
+        {
+          "id": "char_427_vigil",
+          "name": "Vigil"
+        },
+        {
+          "id": "char_4140_lasher",
+          "name": "Sand Reckoner"
+        },
+        {
+          "id": "char_141_nights",
+          "name": "Haze"
+        },
+        {
+          "id": "char_187_ccheal",
+          "name": "Gavial"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 26,
+      "date": "2026-12-26",
+      "stage": "H5-1",
+      "name": "Operation Inferno-1",
+      "mode": "H stage",
+      "eventTitle": "Necessary Solutions",
+      "condition": null,
+      "baseDescription": "The enemy is attacking with the full force of their drone armada! Proper use of Snipers and Casters is the key to victory. \n<Jammer> can stop nearby enemy drones from firing, greatly reduce their speed, and prevent them from activating special abilities after being deployed.",
+      "squad": [
+        {
+          "id": "char_2013_cerber",
+          "name": "Ceobe"
+        },
+        {
+          "id": "char_194_leto",
+          "name": "Leto"
+        },
+        {
+          "id": "char_1047_halo2",
+          "name": "Astgenne the Lightchaser"
+        },
+        {
+          "id": "char_4191_tippi",
+          "name": "Tippi"
+        },
+        {
+          "id": "char_4215_buddy",
+          "name": "Rhodes Island Recon"
+        },
+        {
+          "id": "char_1040_blaze2",
+          "name": "Blaze the Igniting Spark"
+        },
+        {
+          "id": "char_110_deepcl",
+          "name": "Deepcolor"
+        },
+        {
+          "id": "char_4091_ulika",
+          "name": "U-Official"
+        },
+        {
+          "id": "char_291_aglina",
+          "name": "Angelina"
+        },
+        {
+          "id": "char_340_shwaz",
+          "name": "Schwarz"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 27,
+      "date": "2026-12-27",
+      "stage": "BI-EX-6",
+      "name": "Backward Pawn",
+      "mode": "Challenge",
+      "eventTitle": "Break the Ice",
+      "condition": "DP regeneration rate is decreased.",
+      "baseDescription": "In a battle with multiple fronts, neglect your defenses, and your opponent's backward pawns may well become a fighting force that catches you off guard.\n<Icy Surface>Applies 'Cold' to units on top of it, and increases the distance Frozen enemies on it are shifted.\n<Icy Corner>Applies 'Cold' to units on top of it, and changes the direction of enemies when they are shifted.",
+      "squad": [
+        {
+          "id": "char_1023_ghost2",
+          "name": "Specter the Unchained"
+        },
+        {
+          "id": "char_4082_qiubai",
+          "name": "Qiubai"
+        },
+        {
+          "id": "char_117_myrrh",
+          "name": "Myrrh"
+        },
+        {
+          "id": "char_236_rope",
+          "name": "Rope"
+        },
+        {
+          "id": "char_4144_chilc",
+          "name": "Chilchuck"
+        },
+        {
+          "id": "char_121_lava",
+          "name": "Lava"
+        },
+        {
+          "id": "char_1045_svash2",
+          "name": "SilverAsh the Reignfrost"
+        },
+        {
+          "id": "char_240_wyvern",
+          "name": "Vanilla"
+        },
+        {
+          "id": "char_337_utage",
+          "name": "Utage"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 28,
+      "date": "2026-12-28",
+      "stage": "GT-HX-3",
+      "name": "Once Upon a Time in the West",
+      "mode": "Challenge",
+      "eventTitle": "Grani and the Knights' Treasure",
+      "condition": "The cost of Roadblocks is tripled.",
+      "baseDescription": "Heavily armed enemies are constantly pouring in from all directions. It's not their fault — you blocked the only way out, after all.\n<Eroded Path> Operators deployed on these tiles have their DEF reduced by half.\n<Roadblock> Deploy to block the enemy's route",
+      "squad": [
+        {
+          "id": "char_311_mudrok",
+          "name": "Mudrock"
+        },
+        {
+          "id": "char_456_ash",
+          "name": "Ash"
+        },
+        {
+          "id": "char_420_flamtl",
+          "name": "Flametail"
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Mudrock",
+          "skill": "2",
+          "module": null
+        }
+      ]
+    },
+    {
+      "day": 29,
+      "date": "2026-12-29",
+      "stage": "MN-EX-5",
+      "name": "Silent Chorus",
+      "mode": "Challenge",
+      "eventTitle": "Maria Nearl",
+      "condition": "Two Gramophones begin under the enemy's control.",
+      "baseDescription": "Some arenas have 'Gramophone' devices installed, but end up never using them. During the match with the Left-handed Knight, the Candle Knight extinguished all Arts in the arena simply by raising her hand. Beneath the darkened sky, only her candlelight continued to shine brightly. \n<'Gramophone'>Both allied and enemy units will fight for control over this device; When activated, deals Arts damage to enemies and heals allies.",
+      "squad": [
+        {
+          "id": "char_304_zebra",
+          "name": "Heavyrain"
+        },
+        {
+          "id": "char_4004_pudd",
+          "name": "Pudding"
+        },
+        {
+          "id": "char_4137_udflow",
+          "name": "Underflow"
+        },
+        {
+          "id": "char_159_peacok",
+          "name": "Conviction"
+        },
+        {
+          "id": "char_445_wscoot",
+          "name": "Windscoot"
+        },
+        {
+          "id": "char_4100_caper",
+          "name": "Caper"
+        },
+        {
+          "id": "char_440_pinecn",
+          "name": "Pinecone"
+        },
+        {
+          "id": "char_235_jesica",
+          "name": "Jessica"
+        },
+        {
+          "id": "char_190_clour",
+          "name": "Vermeil"
+        },
+        {
+          "id": "char_4222_taraxa",
+          "name": "Taraxacum"
+        },
+        {
+          "id": "char_281_popka",
+          "name": "Popukar"
+        },
+        {
+          "id": "char_283_midn",
+          "name": "Midnight"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 30,
+      "date": "2026-12-30",
+      "stage": "12-17",
+      "name": "The Abandoned",
+      "mode": "Adverse",
+      "eventTitle": "All Quiet Under the Thunder",
+      "condition": "Natural DP regeneration rate is reduced; more enemies will appear.",
+      "baseDescription": "'If sacrifices are unavoidable, why not save them for the reaper?'\nAllies have greatly reduced cost limit.\n<Roadside Emergency Reserves> When destroyed, grants a certain amount of DP and cost limit.",
+      "squad": [
+        {
+          "id": "char_4208_wintim",
+          "name": "Snegurochka"
+        },
+        {
+          "id": "char_4009_irene",
+          "name": "Irene"
+        },
+        {
+          "id": "char_249_mlyss",
+          "name": "Muelsyse"
+        },
+        {
+          "id": "char_4042_lumen",
+          "name": "Lumen"
+        },
+        {
+          "id": "char_4062_totter",
+          "name": "Totter"
+        },
+        {
+          "id": "char_201_moeshd",
+          "name": "Croissant"
+        },
+        {
+          "id": "char_4039_horn",
+          "name": "Horn"
+        }
+      ],
+      "requirements": []
+    },
+    {
+      "day": 31,
+      "date": "2026-12-31",
+      "stage": "7-18",
+      "name": "Death of a Patriot",
+      "mode": "Normal",
+      "eventTitle": "The Birth of Tragedy",
+      "condition": null,
+      "baseDescription": "They are commanded by the 'Aegis' of the Infected. The most ancient bloodline among the warriors of Sarkaz. Ursus's indomitable incarnation of war. The backbone of the Reunion Movement. Yelena's father.\n<Originium Altar> Periodically emits Pulse Waves to the surrounding tiles, damaging both allied and enemy units.\n<Interference Mine>Upon explosion, deals heavy damage to enemies in the surrounding tiles and amplifies the damage they take for 15 seconds.",
+      "squad": [
+        {
+          "id": "char_002_amiya",
+          "name": "Amiya (Caster)"
+        },
+        {
+          "id": "char_143_ghost",
+          "name": "Specter"
+        },
+        {
+          "id": "char_242_otter",
+          "name": "Mayer"
+        },
+        {
+          "id": "char_290_vigna",
+          "name": "Vigna"
+        },
+        {
+          "id": "char_192_falco",
+          "name": "Plume"
+        },
+        {
+          "id": "char_181_flower",
+          "name": "Perfumer"
+        },
+        {
+          "id": "char_118_yuki",
+          "name": "Shirayuki"
+        },
+        {
+          "id": "char_277_sqrrel",
+          "name": "Shaw"
+        },
+        {
+          "id": "char_123_fang",
+          "name": "Fang"
+        },
+        {
+          "id": "char_199_yak",
+          "name": "Matterhorn"
+        },
+        {
+          "id": "char_4067_lolxh",
+          "name": "Luo Xiaohei"
+        },
+        {
+          "id": "char_127_estell",
+          "name": "Estelle"
+        }
+      ],
+      "requirements": [
+        {
+          "name": "Amiya (Caster)",
+          "skill": "3",
+          "module": null
+        },
+        {
+          "name": "Specter",
+          "skill": "2",
+          "module": null
+        }
+      ]
+    }
+  ]
+}
