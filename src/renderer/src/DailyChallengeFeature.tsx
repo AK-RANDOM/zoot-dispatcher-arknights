@@ -71,38 +71,40 @@ export default function DailyChallengeFeature({
         })}
       </div>
       <section className="daily-challenge-stage" aria-label="Selected stage">
-        <h3>
-          {challenge.stage} — {challenge.name}
-        </h3>
-        <p>
-          {challenge.eventTitle} · {challenge.mode}
-        </p>
         <img
           className="daily-challenge-map"
           src={dailyChallengeMapUrl(challenge.map)}
-          alt={`${challenge.stage} map layout`}
+          alt={challenge.stage + ' map layout'}
         />
-        <p className="daily-challenge-description">{challenge.baseDescription}</p>
-        {challenge.condition && (
-          <div className="validation-box daily-challenge-condition">
-            <h4>{challenge.mode === 'Adverse' ? 'Adverse Mode' : 'Challenge Mode'} condition</h4>
-            <p>{challenge.condition}</p>
-          </div>
-        )}
+        <div className="daily-challenge-stage-info">
+          <h3>
+            {challenge.stage} — {challenge.name}
+          </h3>
+          <p>
+            {challenge.eventTitle} · {challenge.mode}
+          </p>
+          <p className="daily-challenge-description">{challenge.baseDescription}</p>
+          {challenge.condition && (
+            <div className="validation-box daily-challenge-condition">
+              <h4>{challenge.mode === 'Adverse' ? 'Adverse Mode' : 'Challenge Mode'} condition</h4>
+              <p>{challenge.condition}</p>
+            </div>
+          )}
+          {challenge.requirements.length > 0 && (
+            <section aria-label="Required skills and modules">
+              <h4>Required skills and modules</h4>
+              <ul>
+                {challenge.requirements.map((requirement) => (
+                  <li key={requirement.name}>
+                    {requirement.name}: Skill {requirement.skill}
+                    {requirement.module ? ', ' + requirement.module : ''}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
       </section>
-      {challenge.requirements.length > 0 && (
-        <section aria-label="Required skills and modules">
-          <h3>Required skills and modules</h3>
-          <ul>
-            {challenge.requirements.map((requirement) => (
-              <li key={requirement.name}>
-                {requirement.name}: Skill {requirement.skill}
-                {requirement.module ? `, ${requirement.module}` : ''}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
     </section>
   )
 }

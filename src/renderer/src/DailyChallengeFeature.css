@@ -26,15 +26,37 @@
   font-weight: 800;
 }
 .daily-challenge-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
   margin-top: 24px;
+  padding: 16px;
+  border: 1px solid var(--theme-line, #2c2c31);
+  border-radius: 4px;
+  background: var(--theme-inset, #111113);
+}
+.daily-challenge-stage-info {
+  min-width: 0;
+}
+.daily-challenge-stage-info > h3 {
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .daily-challenge-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
 }
 .daily-challenge-description {
   white-space: pre-line;
 }
 .daily-challenge-map {
   display: block;
-  width: min(100%, 720px);
+  width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: fill;
   border: 1px solid var(--theme-line, #2c2c31);
   border-radius: 4px;
 }
