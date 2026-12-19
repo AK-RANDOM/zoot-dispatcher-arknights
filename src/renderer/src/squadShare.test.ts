@@ -142,3 +142,32 @@ describe('squad sharing', () => {
     ])
   })
 })
+
+it('shares the selected Daily Challenge date, encounter, modifiers, completion and members', () => {
+  const text = formatSquadShareText({
+    mode: 'Daily Challenge',
+    generatedAt,
+    members: [silverAsh, amiya],
+    daily: {
+      date: '2027-01-13',
+      stage: '15-10',
+      name: 'Dissociated Space',
+      mode: 'Adverse',
+      event: 'Chapter 15',
+      condition: 'Enemies have greatly increased DEF.',
+      modifiers: [{ id: '1a', label: 'Level 1 A', text: 'Guard Operators cannot be deployed' }],
+      mapUrl: 'map.png',
+      bosses: ['Boss name'],
+      completed: true,
+    },
+  })
+  expect(text).toContain('Daily Challenge: 2027-01-13')
+  expect(text).toContain('15-10 - Dissociated Space')
+  expect(text).toContain('Mode: Adverse')
+  expect(text).toContain('Level 1 A: Guard Operators cannot be deployed')
+  expect(text).toContain('Boss: Boss name')
+  expect(text).toContain('Completed: Yes')
+  expect(text).toContain('1. 6* SilverAsh')
+  expect(text).toContain('2. 5* Amiya')
+  expect(text).not.toContain('Generated:')
+})

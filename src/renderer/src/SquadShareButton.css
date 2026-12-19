@@ -203,3 +203,15 @@
   grid-auto-flow: row;
   gap: 10px;
 }
+
+.squad-share-daily-details {
+  padding: 0 0 12px;
+}
+.squad-share-daily-details .daily-challenge-stage {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  margin-top: 0;
+  font-size: 16px;
+}
+.squad-share-daily-details .daily-challenge-stage-title h3 {
+  font-size: 22px;
+}

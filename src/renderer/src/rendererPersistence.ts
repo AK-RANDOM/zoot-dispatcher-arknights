@@ -1,3 +1,4 @@
+import { normalizeDailyChallengeLog, type DailyChallengeLogEntry } from './dailyChallengeLog'
 import {
   normalizeDraftConfirmationMode,
   type DraftConfirmationMode,
@@ -55,6 +56,7 @@ export interface RendererPersistenceState {
   theme: AppTheme
   operatorPreferences: OperatorPreferences
   squadPresets: StoredSquadPreset[]
+  dailyChallengeLog: DailyChallengeLogEntry[]
   squadHistory: SquadHistory
   garrisons: Garrison[]
   dismissedWarnings: string[]
@@ -268,6 +270,7 @@ export function createDefaultRendererPersistenceState(): RendererPersistenceStat
     theme: 'rhodes',
     operatorPreferences: createDefaultOperatorPreferences(),
     squadPresets: [],
+    dailyChallengeLog: [],
     squadHistory: normalizeSquadHistory(null),
     garrisons: [],
     dismissedWarnings: [],
@@ -293,6 +296,7 @@ export function normalizeRendererPersistence(value: unknown): RendererPersistenc
       candidate.theme === 'zoot' || candidate.theme === 'stronghold' ? candidate.theme : 'rhodes',
     operatorPreferences: normalizeOperatorPreferences(candidate.operatorPreferences),
     squadPresets: normalizeSquadPresets(candidate.squadPresets),
+    dailyChallengeLog: normalizeDailyChallengeLog(candidate.dailyChallengeLog),
     squadHistory: normalizeSquadHistory(candidate.squadHistory),
     garrisons: normalizeGarrisons(candidate.garrisons),
     dismissedWarnings: stringList(candidate.dismissedWarnings),
@@ -662,4 +666,80 @@ export function saveDraftConfirmationMode(draftConfirmationMode: DraftConfirmati
     ),
     confirmDraftActions: draftConfirmationMode !== 'never',
   }))
+}
+
+export function loadDailyChallengeLog(storage?: StorageLike): DailyChallengeLogEntry[] {
+  return cloneJson(readRendererPersistence(storage).dailyChallengeLog)
+}
+export function appendDailyChallengeLog(
+  entry: DailyChallengeLogEntry,
+  storage: StorageLike = window.localStorage,
+): boolean {
+  updateNormalizedSections(
+    (state) => ({
+      dailyChallengeLog: normalizeDailyChallengeLog([...state.dailyChallengeLog, entry]),
+    }),
+    storage,
+  )
+  try {
+    const saved = normalizeRendererPersistence(
+      JSON.parse(storage.getItem(RENDERER_PERSISTENCE_KEY) ?? 'null'),
+    ).dailyChallengeLog
+    return saved.some((e) => e.id === entry.id)
+  } catch {
+    return false
+  }
+}
+export function removeDailyChallengeLog(
+  id: string,
+  storage: StorageLike = window.localStorage,
+): boolean {
+  updateNormalizedSections(
+    (state) => ({ dailyChallengeLog: state.dailyChallengeLog.filter((e) => e.id !== id) }),
+    storage,
+  )
+  try {
+    const saved = normalizeRendererPersistence(
+      JSON.parse(storage.getItem(RENDERER_PERSISTENCE_KEY) ?? 'null'),
+    ).dailyChallengeLog
+    return !saved.some((e) => e.id === id)
+  } catch {
+    return false
+  }
+}
+
+export function setDailyChallengeCompleted(
+  date: string,
+  completed: boolean,
+  storage: StorageLike = window.localStorage,
+): boolean {
+  try {
+    updateNormalizedSections(
+      (state) => ({
+        dailyChallengeLog: [
+          ...state.dailyChallengeLog.filter(
+            (entry) => entry.date !== date || entry.outcome !== 'Cleared',
+          ),
+          ...(completed
+            ? [
+                {
+                  id: crypto.randomUUID(),
+                  date,
+                  loggedAt: new Date().toISOString(),
+                  outcome: 'Cleared' as const,
+                  notes: '',
+                },
+              ]
+            : []),
+        ],
+      }),
+      storage,
+    )
+    const saved = normalizeRendererPersistence(
+      JSON.parse(storage.getItem(RENDERER_PERSISTENCE_KEY) ?? 'null'),
+    ).dailyChallengeLog
+    return saved.some((entry) => entry.date === date && entry.outcome === 'Cleared') === completed
+  } catch {
+    return false
+  }
 }

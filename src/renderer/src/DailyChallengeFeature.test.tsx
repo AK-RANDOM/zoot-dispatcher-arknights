@@ -29,11 +29,11 @@ describe('December Daily Challenge', () => {
     })
   })
 
-  it('renders the exact warning and stage below the shared card grid', () => {
+  it('renders the warning and stage above the shared card grid', () => {
     const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
-    expect(html).toContain('The stage is not extensively tested, it might be impossible to clear')
-    expect(html.indexOf('aria-label="Challenge squad"')).toBeLessThan(
-      html.indexOf('aria-label="Selected stage"'),
+    expect(html).toContain('Stage clear not verified')
+    expect(html.indexOf('aria-label="Selected stage"')).toBeLessThan(
+      html.indexOf('aria-label="Challenge squad"'),
     )
     expect(html).toContain('Operator data unavailable')
     expect(html).not.toContain('undefined')

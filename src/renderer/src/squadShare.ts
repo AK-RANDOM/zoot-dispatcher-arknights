@@ -1,11 +1,24 @@
 import type { Operator } from '../../shared/operator'
 
-export type SquadShareMode = 'Standard Mode' | 'Draft Mode' | 'IS Opening' | 'Garrison'
+export type SquadShareMode =
+  'Standard Mode' | 'Draft Mode' | 'IS Opening' | 'Garrison' | 'Daily Challenge'
 
 export interface SquadShareResult {
   mode: SquadShareMode
   generatedAt: Date
   members: readonly (Operator | null)[]
+  daily?: {
+    date: string
+    stage: string
+    name: string
+    mode: string
+    event: string
+    condition: string
+    modifiers: readonly { id: string; label: string; text: string }[]
+    mapUrl: string
+    bosses: readonly string[]
+    completed: boolean
+  }
   overflowStart?: number
   garrison?: {
     name: string
@@ -65,6 +78,17 @@ export function formatSquadShareText(result: SquadShareResult): string {
     .filter((operator): operator is Operator => operator !== null)
     .map((operator, index) => `${index + 1}. ${operator.rarity}* ${operator.name}`)
 
+  if (result.daily)
+    return [
+      squadShareTitle,
+      'Daily Challenge: ' + result.daily.date,
+      ...dailyChallengeShareDetails(result.daily),
+      '',
+      'Members',
+      ...memberLines,
+      '',
+      'https://zoot-dispatcher.github.io/',
+    ].join('\n')
   return [
     ...(opening ? [] : [squadShareTitle, mode, squadShareGeneratedLabel(generatedAt)]),
     ...squadShareDetails(result),
@@ -91,4 +115,18 @@ export function squadShareImageSlots({
       isOverflow,
     }
   })
+}
+
+export function dailyChallengeShareDetails(
+  daily: NonNullable<SquadShareResult['daily']>,
+): string[] {
+  return [
+    daily.stage + ' - ' + daily.name,
+    daily.event,
+    'Mode: ' + daily.mode,
+    ...(daily.condition ? ['Condition: ' + daily.condition] : []),
+    ...daily.modifiers.map((modifier) => modifier.label + ': ' + modifier.text),
+    ...(daily.bosses.length ? ['Boss: ' + daily.bosses.join(', ')] : []),
+    'Completed: ' + (daily.completed ? 'Yes' : 'No'),
+  ]
 }

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { dailyLogStatus, type DailyChallengeLogEntry } from './dailyChallengeLog'
 
 import {
   challengeByDate,
@@ -50,8 +51,10 @@ export function challengeWeek(viewedDate: string) {
 export default function DailyChallengeCalendar({
   date: viewedDate,
   onChange,
+  entries = [],
 }: {
   date: string
+  entries?: readonly DailyChallengeLogEntry[]
   onChange: (date: string) => void
 }): React.JSX.Element {
   const [pickerOpen, setPickerOpen] = useState(false)
@@ -84,22 +87,30 @@ export default function DailyChallengeCalendar({
             type="button"
             className={[
               index === 3 ? 'is-selected' : '',
+              dailyLogStatus(entries, dateKey(entry.date)) === 'Cleared' ? 'is-completed' : '',
               dateKey(entry.date) === today ? 'is-today' : '',
             ].join(' ')}
             key={entry.date.getTime()}
             disabled={!entry.available}
             aria-current={dateKey(entry.date) === today ? 'date' : undefined}
             aria-pressed={index === 3}
-            aria-label={entry.date.toLocaleDateString('en-GB', {
-              weekday: 'long',
-              day: 'numeric',
-              month: 'long',
-              year: 'numeric',
-            })}
+            aria-label={
+              entry.date.toLocaleDateString('en-GB', {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long',
+                year: 'numeric',
+              }) + (dailyLogStatus(entries, dateKey(entry.date)) === 'Cleared' ? ', Completed' : '')
+            }
             onClick={() => onChange(dateKey(entry.date))}
           >
             <div className="daily-challenge-weekday">
-              <span>{entry.weekday}</span>
+              <span className="daily-weekday-short">{entry.weekday.slice(0, 3)}</span>
+              {dailyLogStatus(entries, dateKey(entry.date)) === 'Cleared' && (
+                <span className="daily-challenge-day-check" aria-hidden="true">
+                  ✓
+                </span>
+              )}
               {dateKey(entry.date) === today && (
                 <svg
                   className="daily-challenge-today-icon"
@@ -119,6 +130,9 @@ export default function DailyChallengeCalendar({
               )}
             </div>
             <strong>{entry.label}</strong>
+            {dailyLogStatus(entries, dateKey(entry.date)) === 'Cleared' && (
+              <span className="sr-only">Completed</span>
+            )}
           </button>
         ))}
       </nav>
@@ -208,13 +222,16 @@ export default function DailyChallengeCalendar({
                         day: 'numeric',
                         month: 'long',
                         year: 'numeric',
-                      }) + (key === today ? ', Today' : '')
+                      }) +
+                      (key === today ? ', Today' : '') +
+                      (dailyLogStatus(entries, key) === 'Cleared' ? ', Completed' : '')
                     }
                     aria-current={key === today ? 'date' : undefined}
                     aria-pressed={key === viewedDate}
                     disabled={!availableDates.has(key)}
                     className={[
                       key === viewedDate ? 'is-selected' : '',
+                      dailyLogStatus(entries, key) === 'Cleared' ? 'is-completed' : '',
                       key === today ? 'is-today' : '',
                     ].join(' ')}
                     onClick={() => {
@@ -223,6 +240,11 @@ export default function DailyChallengeCalendar({
                     }}
                   >
                     {date.getDate()}
+                    {dailyLogStatus(entries, key) === 'Cleared' && (
+                      <span className="daily-challenge-day-check" aria-hidden="true">
+                        ✓
+                      </span>
+                    )}
                     {key === today && (
                       <span className="daily-challenge-today-dot" aria-hidden="true" />
                     )}

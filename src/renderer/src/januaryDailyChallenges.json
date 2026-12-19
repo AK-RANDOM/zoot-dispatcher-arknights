@@ -47,7 +47,7 @@
           "name": "Texas"
         }
       ],
-      "map": "act18d0_ex03.png",
+      "map": "act18d0_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -93,7 +93,7 @@
           "name": "Stainless"
         }
       ],
-      "map": "main_13-04.png",
+      "map": "main_13-04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -155,7 +155,7 @@
           "name": "Rose Salt"
         }
       ],
-      "map": "act19side_ex03.png",
+      "map": "act19side_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -193,7 +193,7 @@
           "name": "Courier"
         }
       ],
-      "map": "act16side_ex05.png",
+      "map": "act16side_ex05.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -239,7 +239,7 @@
           "name": "Kestrel"
         }
       ],
-      "map": "act28side_ex03.png",
+      "map": "act28side_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -335,7 +335,7 @@
           "name": "Sesa"
         }
       ],
-      "map": "act25side_ex03.png",
+      "map": "act25side_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -361,7 +361,7 @@
           "name": "Kazemaru"
         }
       ],
-      "map": "act18d0_ex04.png",
+      "map": "act18d0_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -407,7 +407,7 @@
           "name": "Istina"
         }
       ],
-      "map": "act27side_ex03.png",
+      "map": "act27side_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -461,7 +461,7 @@
           "name": "Dagda"
         }
       ],
-      "map": "main_14-05.png",
+      "map": "main_14-05.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -503,7 +503,7 @@
           "name": "Bison"
         }
       ],
-      "map": "act33side_ex03.png",
+      "map": "act33side_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -565,7 +565,7 @@
           "name": "Botani"
         }
       ],
-      "map": "act34side_ex03.png",
+      "map": "act34side_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -644,7 +644,7 @@
           "name": "Mechanist"
         }
       ],
-      "map": "act16side_ex03.png",
+      "map": "act16side_ex03.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -712,7 +712,7 @@
           "name": "Earthspirit"
         }
       ],
-      "map": "act28side_ex04.png",
+      "map": "act28side_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -766,7 +766,7 @@
           "name": "Quercus"
         }
       ],
-      "map": "act16side_08.png",
+      "map": "act16side_08.webp",
       "bosses": [
         {
           "id": "enemy_1527_martyr",
@@ -818,7 +818,7 @@
           "name": "Durin"
         }
       ],
-      "map": "act25side_ex04.png",
+      "map": "act25side_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -924,7 +924,7 @@
           "name": "Lappland"
         }
       ],
-      "map": "act19side_ex04.png",
+      "map": "act19side_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -958,7 +958,7 @@
           "name": "Santalla"
         }
       ],
-      "map": "act33side_ex04.png",
+      "map": "act33side_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -1077,7 +1077,7 @@
           "name": "Kal'tsit"
         }
       ],
-      "map": "act27side_ex04.png",
+      "map": "act27side_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -1139,7 +1139,7 @@
           "name": "Dobermann"
         }
       ],
-      "map": "act29side_ex04.png",
+      "map": "act29side_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -1169,7 +1169,7 @@
           "name": "Leonhardt"
         }
       ],
-      "map": "act34side_ex04.png",
+      "map": "act34side_ex04.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -1211,7 +1211,7 @@
           "name": "Savage"
         }
       ],
-      "map": "act18d0_ex05.png",
+      "map": "act18d0_ex05.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -1261,7 +1261,7 @@
           "name": "Projekt Red"
         }
       ],
-      "map": "act28side_08.png",
+      "map": "act28side_08.webp",
       "bosses": [
         {
           "id": "enemy_1546_cliff",
@@ -1313,7 +1313,7 @@
           "name": "Honeyberry"
         }
       ],
-      "map": "act25side_10.png",
+      "map": "act25side_10.webp",
       "bosses": [
         {
           "id": "enemy_1543_cstlrs",
@@ -1373,7 +1373,7 @@
           "name": "Meteor"
         }
       ],
-      "map": "act25side_ex05.png",
+      "map": "act25side_ex05.webp",
       "bosses": [],
       "modifiers": []
     },
@@ -1435,7 +1435,7 @@
           "name": "Grain Buds"
         }
       ],
-      "map": "main_16-07.png",
+      "map": "main_16-07.webp",
       "bosses": [],
       "modifiers": []
     },
