@@ -1,6 +1,6 @@
 // Immutable map reference snapshot in the owned artwork repository.
-export const DAILY_MAP_REVISION = '6384567aeaf6a40716a8f377940b5aeebb174f5b'
-const mapAssets = import.meta.glob('./assets/maps/*.webp', {
+export const DAILY_MAP_REVISION = '8a9bc2b4e6085e77b461bf7cf719092f6d4226f5'
+const mapAssets = import.meta.glob('./assets/maps/*.{webp,png}', {
   eager: true,
   query: '?url',
   import: 'default',
