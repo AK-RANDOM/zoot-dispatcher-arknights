@@ -107,6 +107,74 @@
       "code": "MS",
       "name": "For Tomorrow",
       "icon": "MS - For Tomorrow.webp"
+    },
+    "A Walk in the Dust": {
+      "code": "RL",
+      "name": "The Ark",
+      "icon": "RL - The Ark.webp"
+    },
+    "Chapter 13 - The Whirlpool that is Passion": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Dorothy's Vision": {
+      "code": "RH",
+      "name": "Those Who Take The Future",
+      "icon": "RH - Those Who Take The Future.webp"
+    },
+    "Guide Ahead": {
+      "code": "LA",
+      "name": "The Blessed",
+      "icon": "LA - The Blessed.webp"
+    },
+    "Come Catastrophes or Wakes of Vultures": {
+      "code": "TS",
+      "name": "Tales of Terra",
+      "icon": "TS - Tales of Terra.webp"
+    },
+    "Lone Trail": {
+      "code": "RH",
+      "name": "Those Who Take The Future",
+      "icon": "RH - Those Who Take The Future.webp"
+    },
+    "So Long, Adele: Home Away From Home": {
+      "code": "ST",
+      "name": "Summertime Beats",
+      "icon": "ST - Summertime Beats.webp"
+    },
+    "Chapter 14 - Absolved Will Be the Seekers": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Babel": {
+      "code": "RL",
+      "name": "The Ark",
+      "icon": "RL - The Ark.webp"
+    },
+    "Path of Life": {
+      "code": "AE",
+      "name": "Glimpse of the Depths",
+      "icon": "AE - Glimpse of the Depths.webp"
+    },
+    "Zwillingstürme im Herbst": {
+      "code": "LE",
+      "name": "Spire Mirages",
+      "icon": "LE - Spire Mirages.webp"
+    },
+    "Chapter 16 - Abnormal Spectrum": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
     }
-  }
+  },
+  "additionalIcons": [
+    {
+      "code": "LA",
+      "name": "The Blessed",
+      "source": "https://arknights.timo.beer/storymap/lg/storyline_la.webp",
+      "sha256": "d08d973df2bd7975f6ef50c3c1dc387d05c9b3d2b3cdb7bf1b8a3ecb33fafa05"
+    }
+  ]
 }
