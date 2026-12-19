@@ -6,6 +6,7 @@ import { DraftEmptySlotFrame } from './DraftSquadGrid'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import { dailyChallengeBossUrl } from './dailyChallengeBosses'
 import { challengeByDate, initialChallengeDate } from './dailyChallenges'
+import { dailyStoryLine } from './dailyStoryLines'
 import './DailyChallengeFeature.css'
 
 export default function DailyChallengeFeature({
@@ -15,6 +16,7 @@ export default function DailyChallengeFeature({
 }): React.JSX.Element {
   const [date, setDate] = useState(initialChallengeDate)
   const challenge = challengeByDate.get(date)!
+  const storyLine = dailyStoryLine(challenge.eventTitle)
   const byId = new Map(operators.map((operator) => [operator.id, operator]))
   return (
     <section className="panel squad-panel daily-challenge-panel" aria-label="Daily Challenge">
@@ -71,7 +73,20 @@ export default function DailyChallengeFeature({
               <span className="daily-challenge-mode-pill">{challenge.mode}</span>
             )}
           </div>
-          <p className="daily-challenge-stage-subtitle">{challenge.eventTitle}</p>
+          <p className="daily-challenge-stage-subtitle">
+            {storyLine && (
+              <img
+                className="daily-challenge-story-icon"
+                src={storyLine.icon}
+                alt=""
+                aria-hidden="true"
+              />
+            )}
+            <span>
+              {storyLine ? 'Story Line ' + storyLine.code + ': ' : ''}
+              {challenge.eventTitle}
+            </span>
+          </p>
           <div
             className={`validation-box daily-challenge-condition${challenge.condition ? '' : ' daily-challenge-condition--regular'}`}
           >

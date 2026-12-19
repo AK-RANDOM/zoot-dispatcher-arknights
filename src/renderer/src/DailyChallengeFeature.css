@@ -297,3 +297,16 @@
 .daily-challenge-modifiers li + li {
   margin-top: 6px;
 }
+
+.daily-challenge-stage-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.4;
+}
+.daily-challenge-story-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
