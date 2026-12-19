@@ -19,7 +19,7 @@ Generated data and artwork under `resources/bundled-data/` are intentionally exc
 
 - Source: `yuanyan3060/ArknightsGameResource`
 - Repository: https://github.com/yuanyan3060/ArknightsGameResource
-- Used for operator avatars, promotion portraits and outfit artwork. The artwork source revision is selected separately in `src/shared/artworkSources.ts`; the build's `artwork-inventory.json` records the exact requested revision and references. Metadata package identity does not include this revision.
+- Used for operator avatars, promotion portraits, outfit artwork, and the stage/enemy reference images bundled with Daily Challenge. The artwork source revision is selected separately in `src/shared/artworkSources.ts`; the build's `artwork-inventory.json` records the exact requested revision and references. Metadata package identity does not include this revision.
 - GitHub reports the upstream repository license as **GNU Affero General Public License v3.0 (AGPL-3.0)**. The Arknights game artwork contained or represented there may also be subject to separate rights held by the game's rights holders. This project's MIT license does not replace or override those terms.
 
 ### Class / branch icons
@@ -52,3 +52,5 @@ Generated data and artwork under `resources/bundled-data/` are intentionally exc
 Arknights and its associated game data, artwork, names, logos, and other game assets are property of their respective rights holders. Arknights Randomizer is an unofficial fan utility and is not affiliated with or endorsed by the game's publisher or developer.
 
 If an upstream source changes its licensing or attribution requirements, this notice and the project's use of that source should be reviewed accordingly.
+
+Daily Challenge map and enemy reference images are mirrored in `AK-RANDOM/zoot-artwork`. Their immutable mirror revisions are recorded in `src/renderer/src/dailyChallengeMaps.ts` and `dailyChallengeBosses.ts`; these reference images are bundled in both Windows and website builds.
