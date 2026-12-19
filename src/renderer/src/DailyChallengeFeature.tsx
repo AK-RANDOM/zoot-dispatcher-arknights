@@ -83,7 +83,11 @@ export default function DailyChallengeFeature({
               />
             )}
             <span>
-              {storyLine ? 'Story Line ' + storyLine.code + ': ' : ''}
+              {storyLine
+                ? storyLine.code === 'MS'
+                  ? 'Main Story: '
+                  : 'Story Line ' + storyLine.code + ': '
+                : ''}
               {challenge.eventTitle}
             </span>
           </p>
