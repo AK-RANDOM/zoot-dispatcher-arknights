@@ -1,3 +1,5 @@
+import DailyChallengeStage from './DailyChallengeStage'
+import { challengeByDate } from './dailyChallenges'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import MirroredImage from './MirroredImage'
@@ -67,13 +69,16 @@ async function captureSquadImage(node: HTMLElement): Promise<Blob> {
 }
 
 function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element {
+  const dailyStage = result.daily ? challengeByDate.get(result.daily.date) : undefined
   const image = useRef<HTMLElement>(null)
   const [preview, setPreview] = useState<{ png: Blob; url: string } | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [message, setMessage] = useState('')
   const canCopy = typeof ClipboardItem !== 'undefined' && Boolean(navigator.clipboard?.write)
-  const generatedLabel = squadShareGeneratedLabel(result.generatedAt)
+  const generatedLabel = result.daily
+    ? result.daily.date
+    : squadShareGeneratedLabel(result.generatedAt)
 
   useEffect(() => {
     const node = image.current
@@ -138,11 +143,13 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
               className="secondary-button squad-share-download"
               href={preview.url}
               download={
-                result.mode === 'IS Opening'
-                  ? 'zoot-is-opening.png'
-                  : result.mode === 'Draft Mode'
-                    ? 'zoot-draft-squad.png'
-                    : 'zoot-standard-squad.png'
+                result.daily
+                  ? `zoot-daily-challenge-${result.daily.date}.png`
+                  : result.mode === 'IS Opening'
+                    ? 'zoot-is-opening.png'
+                    : result.mode === 'Draft Mode'
+                      ? 'zoot-draft-squad.png'
+                      : 'zoot-standard-squad.png'
               }
             >
               Download PNG
@@ -196,6 +203,11 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
                   <img src={hopeIcon} alt="" />
                   <span>{result.opening.startingHope} starting Hope</span>
                 </div>
+              </div>
+            )}
+            {result.daily && dailyStage && (
+              <div className="squad-share-daily-details">
+                <DailyChallengeStage challenge={dailyStage} />
               </div>
             )}
             <SquadResultGrid result={result} forImage />
@@ -254,60 +266,65 @@ export default function SquadShareButton({
           <path d="m8.6 10.5 6.8-4M8.6 13.5l6.8 4" />
         </svg>
       </button>
-      {createPortal(
-        <dialog
-          ref={dialog}
-          className={`squad-share-dialog squad-share-dialog--${format}`}
-          aria-labelledby={titleId}
-          onClose={() => setSnapshot(null)}
-        >
-          {snapshot && (
-            <>
-              <div className="squad-share-heading">
-                <h2 id={titleId}>
-                  {snapshot.mode === 'Garrison' ? 'Share Garrison' : 'Share Squad'}
-                </h2>
-                <button
-                  className="secondary-button"
-                  type="button"
-                  onClick={() => dialog.current?.close()}
+      {snapshot &&
+        createPortal(
+          <dialog
+            ref={dialog}
+            className={`squad-share-dialog squad-share-dialog--${format}`}
+            aria-labelledby={titleId}
+            onClose={() => setSnapshot(null)}
+          >
+            {snapshot && (
+              <>
+                <div className="squad-share-heading">
+                  <h2 id={titleId}>
+                    {snapshot.daily
+                      ? 'Share Daily Challenge'
+                      : snapshot.mode === 'Garrison'
+                        ? 'Share Garrison'
+                        : 'Share Squad'}
+                  </h2>
+                  <button
+                    className="secondary-button"
+                    type="button"
+                    onClick={() => dialog.current?.close()}
+                  >
+                    Close
+                  </button>
+                </div>
+                <div
+                  className="squad-share-formats"
+                  role="group"
+                  aria-label="Share format"
+                  hidden={snapshot.mode === 'Garrison'}
                 >
-                  Close
-                </button>
-              </div>
-              <div
-                className="squad-share-formats"
-                role="group"
-                aria-label="Share format"
-                hidden={snapshot.mode === 'Garrison'}
-              >
-                <button
-                  className="secondary-button"
-                  type="button"
-                  aria-pressed={format === 'text'}
-                  onClick={() => setFormat('text')}
-                >
-                  Text
-                </button>
-                <button
-                  className="secondary-button"
-                  type="button"
-                  aria-pressed={format === 'image'}
-                  onClick={() => setFormat('image')}
-                >
-                  Image
-                </button>
-              </div>
-              {format === 'text' ? (
-                <ShareText result={snapshot} />
-              ) : (
-                <ShareImage result={snapshot} />
-              )}
-            </>
-          )}
-        </dialog>,
-        document.body,
-      )}
+                  <button
+                    className="secondary-button"
+                    type="button"
+                    aria-pressed={format === 'text'}
+                    onClick={() => setFormat('text')}
+                  >
+                    Text
+                  </button>
+                  <button
+                    className="secondary-button"
+                    type="button"
+                    aria-pressed={format === 'image'}
+                    onClick={() => setFormat('image')}
+                  >
+                    Image
+                  </button>
+                </div>
+                {format === 'text' ? (
+                  <ShareText result={snapshot} />
+                ) : (
+                  <ShareImage result={snapshot} />
+                )}
+              </>
+            )}
+          </dialog>,
+          document.body,
+        )}
     </>
   )
 }

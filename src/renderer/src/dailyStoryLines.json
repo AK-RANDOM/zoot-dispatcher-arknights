@@ -1,0 +1,180 @@
+{
+  "reference": "https://arknights.timo.beer/story-map/la",
+  "gameDataRepository": "ArknightsAssets/ArknightsGamedata",
+  "gameDataRevision": "fe3f9e89b5d2372f200cad8cb3b5b84568eb8273",
+  "events": {
+    "Chapter 10 - Shatterpoint": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "The Great Chief Returns": {
+      "code": "ST",
+      "name": "Summertime Beats",
+      "icon": "ST - Summertime Beats.webp"
+    },
+    "Chapter 9 - Stormwatch": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Heart of Surging Flame": {
+      "code": "ST",
+      "name": "Summertime Beats",
+      "icon": "ST - Summertime Beats.webp"
+    },
+    "Darknights Memoir": {
+      "code": "RL",
+      "name": "The Ark",
+      "icon": "RL - The Ark.webp"
+    },
+    "Maria Nearl": {
+      "code": "KA",
+      "name": "Under the Neon",
+      "icon": "KA - Under the Neon.webp"
+    },
+    "Chapter 11 - Return To Mist": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Twilight of Wolumonde": {
+      "code": "LE",
+      "name": "Spire Mirages",
+      "icon": "LE - Spire Mirages.webp"
+    },
+    "Code of Brawl": {
+      "code": "TS",
+      "name": "Tales of Terra",
+      "icon": "TS - Tales of Terra.webp"
+    },
+    "Under Tides": {
+      "code": "AE",
+      "name": "Glimpse of the Depths",
+      "icon": "AE - Glimpse of the Depths.webp"
+    },
+    "Chapter 12 - All Quiet Under the Thunder": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Who Is Real": {
+      "code": "SU",
+      "name": "Through the Ages",
+      "icon": "SU - Through the Ages.webp"
+    },
+    "Chapter 7 - The Birth of Tragedy": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Mansfield Break": {
+      "code": "RH",
+      "name": "Those Who Take The Future",
+      "icon": "RH - Those Who Take The Future.webp"
+    },
+    "Near Light": {
+      "code": "KA",
+      "name": "Under the Neon",
+      "icon": "KA - Under the Neon.webp"
+    },
+    "Chapter 5 - Necessary Solutions": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Break the Ice": {
+      "code": "KJ",
+      "name": "Snow and Silver Steel",
+      "icon": "KJ - Snow and Silver Steel.webp"
+    },
+    "Grani and the Knights' Treasure": {
+      "code": "AE",
+      "name": "Glimpse of the Depths",
+      "icon": "AE - Glimpse of the Depths.webp"
+    },
+    "Chapter 15 - Dissociative Recombination": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Chapter 6 - Partial Necrosis": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Chapter 17 - Critical Phase Transition": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "A Walk in the Dust": {
+      "code": "RL",
+      "name": "The Ark",
+      "icon": "RL - The Ark.webp"
+    },
+    "Chapter 13 - The Whirlpool that is Passion": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Dorothy's Vision": {
+      "code": "RH",
+      "name": "Those Who Take The Future",
+      "icon": "RH - Those Who Take The Future.webp"
+    },
+    "Guide Ahead": {
+      "code": "LA",
+      "name": "The Blessed",
+      "icon": "LA - The Blessed.webp"
+    },
+    "Come Catastrophes or Wakes of Vultures": {
+      "code": "TS",
+      "name": "Tales of Terra",
+      "icon": "TS - Tales of Terra.webp"
+    },
+    "Lone Trail": {
+      "code": "RH",
+      "name": "Those Who Take The Future",
+      "icon": "RH - Those Who Take The Future.webp"
+    },
+    "So Long, Adele: Home Away From Home": {
+      "code": "ST",
+      "name": "Summertime Beats",
+      "icon": "ST - Summertime Beats.webp"
+    },
+    "Chapter 14 - Absolved Will Be the Seekers": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    },
+    "Babel": {
+      "code": "RL",
+      "name": "The Ark",
+      "icon": "RL - The Ark.webp"
+    },
+    "Path of Life": {
+      "code": "AE",
+      "name": "Glimpse of the Depths",
+      "icon": "AE - Glimpse of the Depths.webp"
+    },
+    "Zwillingstürme im Herbst": {
+      "code": "LE",
+      "name": "Spire Mirages",
+      "icon": "LE - Spire Mirages.webp"
+    },
+    "Chapter 16 - Abnormal Spectrum": {
+      "code": "MS",
+      "name": "For Tomorrow",
+      "icon": "MS - For Tomorrow.webp"
+    }
+  },
+  "additionalIcons": [
+    {
+      "code": "LA",
+      "name": "The Blessed",
+      "source": "https://arknights.timo.beer/storymap/lg/storyline_la.webp",
+      "sha256": "d08d973df2bd7975f6ef50c3c1dc387d05c9b3d2b3cdb7bf1b8a3ecb33fafa05"
+    }
+  ]
+}

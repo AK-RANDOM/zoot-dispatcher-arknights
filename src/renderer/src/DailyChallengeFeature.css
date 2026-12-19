@@ -108,7 +108,7 @@
 }
 .daily-challenge-calendar button:focus-visible {
   outline: 2px solid var(--app-accent);
-  outline-offset: 2px;
+  outline-offset: -3px;
 }
 .daily-challenge-arrow {
   width: 32px;
@@ -161,11 +161,6 @@
   .daily-challenge-week {
     gap: 3px;
   }
-  .daily-challenge-week button span {
-    width: 3ch;
-    overflow: hidden;
-    white-space: nowrap;
-  }
   .daily-challenge-week button strong {
     font-size: 0.75rem;
   }
@@ -217,13 +212,6 @@
   color: var(--app-accent-contrast, #071016);
 }
 
-.daily-challenge-week button.is-today,
-.daily-challenge-month-grid button.is-today {
-  box-shadow: inset 0 0 0 2px var(--app-accent);
-}
-.daily-challenge-week button.is-selected.is-today {
-  box-shadow: inset 0 0 0 2px var(--app-accent-contrast, #071016);
-}
 .daily-challenge-weekday {
   display: flex;
   align-items: center;
@@ -296,4 +284,119 @@
 }
 .daily-challenge-modifiers li + li {
   margin-top: 6px;
+}
+
+.daily-challenge-stage-subtitle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  line-height: 1.4;
+}
+.daily-challenge-story-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  object-fit: contain;
+}
+
+.daily-challenge-day-check {
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.daily-challenge-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.daily-challenge-actions .daily-challenge-warning {
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+.daily-challenge-complete {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+.daily-challenge-complete input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+.daily-challenge-complete span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--theme-line, #39393e);
+  border-radius: 4px;
+  color: var(--theme-muted, #999);
+  font-size: 24px;
+}
+.daily-challenge-complete input:checked + span {
+  color: #082416;
+  background: #71d59b;
+  border-color: #71d59b;
+}
+.daily-challenge-complete input:focus-visible + span {
+  outline: 2px solid var(--app-accent);
+  outline-offset: 3px;
+}
+.daily-challenge-week button.is-completed,
+.daily-challenge-month-grid button.is-completed {
+  color: #71d59b;
+}
+.daily-challenge-week button.is-completed.is-selected,
+.daily-challenge-month-grid button.is-completed.is-selected {
+  background: #71d59b;
+  color: #082416;
+  border-color: #71d59b;
+}
+
+.daily-challenge-week button {
+  height: 64px;
+  box-sizing: border-box;
+}
+.daily-challenge-weekday {
+  height: 16px;
+  line-height: 16px;
+}
+.daily-challenge-week button strong {
+  line-height: 20px;
+}
+.daily-challenge-month-grid button {
+  display: grid;
+  place-items: center;
+  height: 34px;
+  min-height: 34px;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 0.85rem;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.daily-challenge-month-grid .daily-challenge-day-check {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  font-size: 8px;
+  line-height: 1;
+}
+
+.daily-challenge-panel > .daily-challenge-stage {
+  margin-top: 0;
+  margin-bottom: 24px;
+}
+
+.daily-challenge-actions .daily-challenge-cleared {
+  color: #a6edbf;
+  border-color: #32694a;
+  background: #11291c;
 }

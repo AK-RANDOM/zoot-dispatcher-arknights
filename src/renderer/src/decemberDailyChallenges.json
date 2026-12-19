@@ -1046,8 +1046,8 @@
       "baseDescription": "The downpour is here, the enemy is everywhere, and the frustration is slowly reaching the breaking point.",
       "squad": [
         {
-          "id": "char_450_necras",
-          "name": "Necrass"
+          "id": "char_1034_jesca2",
+          "name": "Jessica the Liberated"
         },
         {
           "id": "char_488_buildr",
@@ -1058,8 +1058,8 @@
           "name": "Morgan"
         },
         {
-          "id": "char_343_tknogi",
-          "name": "Tsukinogi"
+          "id": "char_206_gnosis",
+          "name": "Gnosis"
         },
         {
           "id": "char_103_angel",
