@@ -29,6 +29,7 @@ export interface OperatorCardInteractionDetails {
 }
 
 interface OperatorCardProps {
+  forceCompact?: boolean
   responsiveCompact?: boolean
   operator: Operator
   interactionDetails?: OperatorCardInteractionDetails
@@ -43,7 +44,7 @@ interface OperatorCardProps {
 
 export default function OperatorCard(props: OperatorCardProps): React.JSX.Element {
   const smallViewport = useCompactDispatchViewport()
-  return props.responsiveCompact && smallViewport ? (
+  return props.forceCompact || (props.responsiveCompact && smallViewport) ? (
     <CompactOperatorCard {...props} />
   ) : (
     <PortraitOperatorCard {...props} />

@@ -215,3 +215,67 @@
 .squad-share-daily-details .daily-challenge-stage-title h3 {
   font-size: 22px;
 }
+
+/* Daily images reuse the viewer components at a fixed, equal-height media row. */
+.squad-share-image--daily {
+  width: 1074px;
+  padding: 20px;
+}
+.squad-share-image--daily .daily-challenge-detail-body {
+  grid-template-columns: 370px 640px;
+  gap: 24px;
+}
+.squad-share-image--daily .daily-challenge-detail-body .daily-challenge-map-frame {
+  width: 370px;
+  height: 208px;
+  aspect-ratio: auto;
+}
+.squad-share-image--daily .daily-challenge-detail-body > .squad-grid {
+  grid-template-columns: repeat(6, 100px);
+  grid-template-rows: repeat(2, 100px);
+  gap: 8px;
+  padding: 0;
+  height: 208px;
+  overflow: visible;
+}
+.squad-share-image--daily .mini-operator-card-host[data-rarity] {
+  position: relative;
+  display: block;
+  box-sizing: border-box;
+  width: 100px;
+  height: 100px;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--theme-line, #333339);
+  border-radius: 4px;
+  background: #171719;
+}
+.squad-share-image--daily .mini-operator-card-host[data-rarity]::after {
+  position: absolute;
+  z-index: 3;
+  inset: auto 0 0;
+  height: 3px;
+  content: '';
+  background: var(--rarity-border-color);
+}
+.squad-share-image--daily .squad-share-image-header {
+  display: none;
+}
+.squad-share-image--daily .squad-share-daily-details {
+  padding: 0;
+}
+
+.squad-share-image--daily .daily-challenge-media-row {
+  grid-template-columns: 370px 640px;
+  justify-content: center;
+  align-items: start;
+  gap: 24px;
+}
+.squad-share-image--daily .daily-challenge-media-row > .squad-grid {
+  grid-template-columns: repeat(6, 100px);
+  grid-template-rows: repeat(2, 100px);
+  gap: 8px;
+  padding: 0;
+  height: 208px;
+  overflow: visible;
+}

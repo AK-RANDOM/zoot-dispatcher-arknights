@@ -19,15 +19,13 @@ it('uses the game story-map assignments for events and main chapters', () => {
   expect(dailyStoryLine('Chapter 7 - The Birth of Tragedy')?.code).toBe('MS')
 })
 
-it('places the story-line icon before the requested subtitle text', () => {
+it('shows the curator event and mode label above the stage', () => {
   vi.useFakeTimers()
   vi.setSystemTime(new Date(2026, 11, 7))
   try {
     const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
-    expect(html).toContain('Story Line KA: Maria Nearl')
-    expect(html.indexOf('daily-challenge-story-icon')).toBeLessThan(
-      html.indexOf('Story Line KA: Maria Nearl'),
-    )
+    expect(html).toContain('Side Story KA: ')
+    expect(html.indexOf('Maria Nearl')).toBeLessThan(html.indexOf('<h3>'))
   } finally {
     vi.useRealTimers()
   }

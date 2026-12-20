@@ -1,3 +1,4 @@
+import DailyChallengeSquad from './DailyChallengeSquad'
 import DailyChallengeStage from './DailyChallengeStage'
 import { challengeByDate } from './dailyChallenges'
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react'
@@ -179,7 +180,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
         <div className="squad-share-capture" aria-hidden="true">
           <article
             ref={image}
-            className={`squad-share-image${result.mode === 'IS Opening' ? ' squad-share-image--is-opening' : ''}`}
+            className={`squad-share-image${result.mode === 'IS Opening' ? ' squad-share-image--is-opening' : ''}${result.daily ? ' squad-share-image--daily daily-challenge-panel' : ''}`}
           >
             <header className="squad-share-image-header">
               <h2>{squadShareTitle}</h2>
@@ -207,10 +208,18 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
             )}
             {result.daily && dailyStage && (
               <div className="squad-share-daily-details">
-                <DailyChallengeStage challenge={dailyStage} />
+                <DailyChallengeStage challenge={dailyStage} forImage>
+                  <DailyChallengeSquad
+                    challenge={dailyStage}
+                    operators={result.members.filter(
+                      (member): member is NonNullable<typeof member> => member !== null,
+                    )}
+                    forImage
+                  />
+                </DailyChallengeStage>
               </div>
             )}
-            <SquadResultGrid result={result} forImage />
+            {!result.daily && <SquadResultGrid result={result} forImage />}
           </article>
         </div>
       )}
