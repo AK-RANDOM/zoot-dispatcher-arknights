@@ -1,17 +1,17 @@
 {
   "artifactBytes": 2057294,
   "artifactEncoding": "gzip",
-  "artifactPath": "packages/b43c1838c06f9897c673cb4be863a1dd72476119185e4f40af2e06bd5535e597/package.json.gz",
-  "artifactSha256": "69503a74d7c166553d6fbdb9d9b2cee7fe6f891c73e7d2ef91b9e0c479ba15f2",
+  "artifactPath": "packages/098c471b2a001a464e8b79bbfd95381b440d65d9ad15fb02159fbf7610b69249/package.json.gz",
+  "artifactSha256": "fb309ef24948c3dc650a5f32c64394d2a3bc2ff9a8d13786763f94047f3932e3",
   "channel": "production",
-  "compressedBytes": 297109,
-  "compressedSha256": "70e20bf1e42e9d0c9380cf4f5189fd0a386be3a8ac8f9eeb9aad461403351146",
+  "compressedBytes": 297108,
+  "compressedSha256": "e9ce567a2ac9a0f9264d61ecbfe5cd3f193b8062d4a3a9af056c70d1dd61e5f7",
   "formatVersion": 1,
-  "generatedAt": "2026-12-18T06:40:12.388Z",
+  "generatedAt": "2026-12-23T13:21:06.593Z",
   "minimumReaderVersion": 1,
-  "packageId": "sha256:b43c1838c06f9897c673cb4be863a1dd72476119185e4f40af2e06bd5535e597",
-  "publishedAt": "2026-12-18T06:40:23.646Z",
-  "snapshotSha256": "b7fea59050c805d01e75fc36cd2dec0e55416378e6132ba533ad7fabf723ca16",
+  "packageId": "sha256:098c471b2a001a464e8b79bbfd95381b440d65d9ad15fb02159fbf7610b69249",
+  "publishedAt": "2026-12-23T13:21:19.500Z",
+  "snapshotSha256": "e7ad1c3563a46c4eca5f5aadbc40e0af15a959d7f326534661124502251fde23",
   "sources": {
     "gamedata": {
       "commit": "fe3f9e89b5d2372f200cad8cb3b5b84568eb8273",
@@ -22,7 +22,7 @@
       "inputSha256": "630590615ff1498eb5a20b227982e2192419ebb707939f62e962992494cd0b85"
     },
     "releaseMetadata": {
-      "commit": "35e608c4b728dd2b22952cfdaa37170b718d06f0",
+      "commit": "7ddebdc67cf76c9304c72b8ecd28d2dbb4937334",
       "repository": "nadering/arknights-toolbox"
     }
   }
