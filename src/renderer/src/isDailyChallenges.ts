@@ -1,0 +1,45 @@
+import calendar from './isDailyChallenges.json'
+import {
+  isOpeningThemesForRegion,
+  IS_OPENING_DIFFICULTIES,
+  IS_VOUCHER_CLASSES,
+  isOpeningSelectionCosts,
+  isSquadArtUrl,
+  isVoucherSetArtUrl,
+} from '../../shared/isOpening'
+import { isOpeningPool } from '../../shared/isOpeningTemporaryOperators'
+import type { Operator } from '../../shared/operator'
+import type { SquadShareResult } from './squadShare'
+
+export const isDailyDates = calendar.map((d) => d.date)
+const themes = isOpeningThemesForRegion('global')
+export function dailyOpening(date: string, operators: readonly Operator[], completed: boolean) {
+  const day = calendar.find((d) => d.date === date)
+  const theme = themes.find((t) => t.id === day?.themeId)
+  const squad = theme?.squads.find((s) => s.id === day?.squadId)
+  const voucher = theme?.voucherSets.find((v) => v.id === day?.voucherSetId)
+  if (!day || !theme || !squad || !voucher) return null
+  const pool = new Map(isOpeningPool(operators).map((o) => [o.id, o]))
+  const members = day.operators.map((id) => pool.get(id) ?? null)
+  const classes = IS_VOUCHER_CLASSES[voucher.id]
+  const level = theme.number === 2 ? 0 : IS_OPENING_DIFFICULTIES[theme.id].maximum
+  const costs = isOpeningSelectionCosts(members, theme, squad, voucher.id, level)
+  const share: SquadShareResult | null = members.every(Boolean)
+    ? {
+        mode: 'IS Opening',
+        generatedAt: new Date(),
+        members,
+        opening: {
+          display: { theme, squad, voucher, costs },
+          challengeDate: date,
+          completed,
+          theme: 'IS' + theme.number + ': ' + theme.name,
+          squad: squad.name,
+          squadIconUrl: isSquadArtUrl(squad),
+          voucherSet: voucher.name,
+          voucherSetIconUrl: isVoucherSetArtUrl(voucher.id),
+        },
+      }
+    : null
+  return { theme, squad, voucher, members, classes, costs, share }
+}

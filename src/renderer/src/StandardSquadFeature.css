@@ -19,6 +19,19 @@
   letter-spacing: 0.03em;
 }
 
+@media (max-width: 460px) {
+  .main-tabs {
+    gap: 2px;
+  }
+
+  .main-tabs button {
+    flex: 1 1 auto;
+    padding-inline: 2px;
+    font-size: clamp(0.72rem, 3.5vw, 0.9rem);
+    letter-spacing: normal;
+  }
+}
+
 .main-tabs button:hover {
   color: var(--theme-text, #efefef);
   background: var(--theme-control, #1a1a1d);

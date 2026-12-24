@@ -1,6 +1,7 @@
 export const dailyLogOutcomes = ['Attempted', 'Cleared', 'Skipped'] as const
 export type DailyLogOutcome = (typeof dailyLogOutcomes)[number]
 export interface DailyChallengeLogEntry {
+  mode?: 'is-opening'
   id: string
   date: string
   loggedAt: string
@@ -30,6 +31,7 @@ export function normalizeDailyChallengeLog(value: unknown): DailyChallengeLogEnt
       return true
     })
     .map((e) => ({
+      ...(e.mode === 'is-opening' ? { mode: 'is-opening' as const } : {}),
       id: e.id,
       date: e.date,
       loggedAt: e.loggedAt,

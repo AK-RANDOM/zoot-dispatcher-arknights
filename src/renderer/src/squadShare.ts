@@ -1,7 +1,15 @@
+import type { ISOpeningSquad, ISOpeningTheme } from '../../shared/isOpening'
 import type { Operator } from '../../shared/operator'
 
 export type SquadShareMode =
   'Standard Mode' | 'Draft Mode' | 'IS Opening' | 'Garrison' | 'Daily Challenge'
+
+export interface OpeningDisplay {
+  theme: ISOpeningTheme
+  squad: ISOpeningSquad
+  voucher: ISOpeningTheme['voucherSets'][number]
+  costs: readonly number[]
+}
 
 export interface SquadShareResult {
   mode: SquadShareMode
@@ -26,12 +34,15 @@ export interface SquadShareResult {
     stages: { name: string; members: { id: string; name: string; rarity?: number }[] }[]
   }
   opening?: {
+    display?: OpeningDisplay
     theme: string
     squad: string
     squadIconUrl: string
     voucherSet: string
     voucherSetIconUrl: string
-    startingHope: number
+    startingHope?: number
+    challengeDate?: string
+    completed?: boolean
   }
 }
 
@@ -50,7 +61,18 @@ export function squadShareGeneratedLabel(generatedAt: Date): string {
 
 export function squadShareDetails({ opening }: SquadShareResult): string[] {
   return opening
-    ? [opening.theme, opening.squad, opening.voucherSet, `${opening.startingHope} starting Hope`]
+    ? [
+        ...(opening.challengeDate
+          ? [
+              'IS Daily Challenge: ' + opening.challengeDate,
+              ...(opening.completed ? ['Completed'] : []),
+            ]
+          : []),
+        opening.theme,
+        opening.squad,
+        opening.voucherSet,
+        ...(opening.startingHope == null ? [] : [String(opening.startingHope) + ' starting Hope']),
+      ]
     : []
 }
 
