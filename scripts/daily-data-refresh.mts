@@ -31,6 +31,7 @@ import {
   readArtworkSelection,
   validateArtworkAdvance,
   writeArtworkRevision,
+  artworkSyncSince,
   waitForArtworkMirror,
 } from './lib/dailyDataRefresh.ts'
 
@@ -81,11 +82,11 @@ async function main() {
       throw new Error('Checkouts must share one origin.')
   }
   const parents = targets.map(({ root }) => git(root, ['rev-parse', 'HEAD']))
-  if (process.env['GITHUB_EVENT_NAME'] === 'schedule') {
-    const since = new Date()
-    since.setUTCHours(5, 0, 0, 0)
-    console.log("Waiting for today's owned artwork sync before selecting its manifest.")
-    await waitForArtworkMirror({ since: since.toISOString() })
+  if (args.includes('--push') || process.env['REQUIRE_ARTWORK_SYNC'] === 'true') {
+    const since = artworkSyncSince(process.env['ARTWORK_SCHEDULE'])
+    console.log(`Waiting for a successful zoot-artwork main sync started since ${since}.`)
+    console.log('For manual updates, run AK-RANDOM/zoot-artwork sync.yml on main first.')
+    await waitForArtworkMirror({ since })
   }
   const output = join(mainRoot, '.tmp/daily-data-refresh')
   await fs.mkdir(output, { recursive: true })
