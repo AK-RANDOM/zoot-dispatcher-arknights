@@ -13,6 +13,8 @@ import {
 export interface ISOpeningSquad {
   id: string
   effectId?: string
+  cnOnly?: boolean
+  globalEffect?: { effectId: string; description: string }
   name: string
   description: string
   artPath: string
@@ -40,13 +42,21 @@ export interface ISOpeningTheme {
 
 // Normal-mode starting choices from Kengxxiao/ArknightsGameData_YoStar,
 // en_US/gamedata/excel/roguelike_topic_table.json, blob 8e7c4860b499deaa9f677375623320ba193e35a5.
-// IS6/IS7 opening choices additionally use the EN/CN normal-mode tables.
+// IS7 Global uses ArknightsAssets/ArknightsGamedata en/gamedata/excel/roguelike_topic_table.json,
+// blob ec929b2d460d938c1a39ce50e03a7f4023642ff8. CN retains later squads and upgrades.
 // Squad upgrade variants share one entry with the highest upgrade's effects.
 // Challenge/monthly starts are excluded.
 export const IS_OPENING_THEMES = catalog as ISOpeningTheme[]
 
+const globalThemes = IS_OPENING_THEMES.filter((theme) => !theme.cnOnly).map((theme) => ({
+  ...theme,
+  squads: theme.squads
+    .filter((squad) => !squad.cnOnly)
+    .map((squad) => (squad.globalEffect ? { ...squad, ...squad.globalEffect } : squad)),
+}))
+
 export function isOpeningThemesForRegion(region: ReleaseServer): ISOpeningTheme[] {
-  return IS_OPENING_THEMES.filter((theme) => region === 'cn' || !theme.cnOnly)
+  return region === 'cn' ? IS_OPENING_THEMES : globalThemes
 }
 
 export const IS_RANDOM_VOUCHER_SET_ID = 'recruit_group_random'
@@ -98,7 +108,7 @@ export const IS_OPENING_DIFFICULTIES: Record<string, ISOpeningDifficulty> = {
     ],
   },
   // IS7 levels 13/15 explicitly surcharge NON-initial recruits only.
-  rogue_6: { name: 'Confidentiality Level', maximum: 16, modifiers: [] },
+  rogue_6: { name: 'Security Clearance', maximum: 16, modifiers: [] },
 }
 
 export function isOpeningDifficultyLabel(themeId: string, level: number): string {
@@ -490,6 +500,7 @@ export function generateISOpening({
   upscaleZeroHope = false,
   strategy,
   alterExclusivity,
+  region = 'cn',
   themeId = squad.id.split('_band_')[0],
   startingHope = 6,
   difficultyLevel = 0,
@@ -505,6 +516,7 @@ export function generateISOpening({
   strategy?: ISOpeningStrategy
   upscaleZeroHope?: boolean
   alterExclusivity: boolean
+  region?: ReleaseServer
   themeId?: string
   startingHope?: number
   difficultyLevel?: number
@@ -513,7 +525,7 @@ export function generateISOpening({
   excludedOperatorIdsBySlot?: readonly (string | null)[]
   random?: () => number
 }): ISOpeningResult {
-  const theme = IS_OPENING_THEMES.find((value) => value.id === themeId)
+  const theme = isOpeningThemesForRegion(region).find((value) => value.id === themeId)
   if (!theme || !theme.squads.some((value) => value.id === squad.id))
     throw new Error('Unknown IS theme or squad.')
   if (!Number.isSafeInteger(startingHope) || startingHope < 0 || startingHope > 12)
@@ -657,12 +669,14 @@ export function generateISOpening({
 
 /** Randomize all automatic choices, trying another combination if filters make one impossible. */
 export function randomizeISOpening({
+  region = 'cn',
   themeId,
   keptSquadId,
   keptVoucherSetId,
   random = Math.random,
   ...options
 }: {
+  region?: ReleaseServer
   themeId: string
   operators: readonly Operator[]
   startingHope: number
@@ -677,7 +691,7 @@ export function randomizeISOpening({
   fixedOperatorIds?: readonly (string | null)[]
   random?: () => number
 }): { squadId: string; voucherSetId: string; result: ISOpeningResult } {
-  const theme = IS_OPENING_THEMES.find((value) => value.id === themeId)
+  const theme = isOpeningThemesForRegion(region).find((value) => value.id === themeId)
   if (!theme) throw new Error('Unknown IS theme.')
   const choices = shuffled(
     theme.squads
@@ -697,7 +711,14 @@ export function randomizeISOpening({
       return {
         squadId: squad.id,
         voucherSetId: set.id,
-        result: generateISOpening({ ...options, themeId, squad, voucherSetId: set.id, random }),
+        result: generateISOpening({
+          ...options,
+          region,
+          themeId,
+          squad,
+          voucherSetId: set.id,
+          random,
+        }),
       }
     } catch (error) {
       lastError = error

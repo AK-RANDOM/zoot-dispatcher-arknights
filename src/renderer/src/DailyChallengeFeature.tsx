@@ -1,10 +1,16 @@
 import DailyChallengeCalendar from './DailyChallengeCalendar'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { Operator } from '../../shared/operator'
 import OperatorCard from './OperatorCard'
 import { DraftEmptySlotFrame } from './DraftSquadGrid'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
-import { challengeByDate, initialChallengeDate } from './dailyChallenges'
+import {
+  challengeByDate,
+  initialChallengeDate,
+  challengeToday,
+  challengeAvailable,
+  untilChallengeReset,
+} from './dailyChallenges'
 import DailyChallengeStage from './DailyChallengeStage'
 import SquadShareButton from './SquadShareButton'
 import type { SquadShareResult } from './squadShare'
@@ -18,9 +24,29 @@ export default function DailyChallengeFeature({
 }: {
   operators: readonly Operator[]
 }): React.JSX.Element {
-  const [date, setDate] = useState(initialChallengeDate)
+  const [selected, setDate] = useState(initialChallengeDate)
+  const [today, setToday] = useState(challengeToday)
+  useEffect(() => {
+    let timer: number
+    const refresh = () => {
+      const now = new Date()
+      setToday(challengeToday(now))
+      window.clearTimeout(timer)
+      timer = window.setTimeout(refresh, untilChallengeReset(now))
+    }
+    refresh()
+    window.addEventListener('focus', refresh)
+    document.addEventListener('visibilitychange', refresh)
+    return () => {
+      window.clearTimeout(timer)
+      window.removeEventListener('focus', refresh)
+      document.removeEventListener('visibilitychange', refresh)
+    }
+  }, [])
   const { entries, setCompleted } = useDailyChallengeLog()
   const [saveError, setSaveError] = useState('')
+  const date = selected && challengeAvailable(selected, today) ? selected : initialChallengeDate()
+  if (!date) return <p>Daily Challenges unlock at 18:00 Jakarta time.</p>
   const challenge = challengeByDate.get(date)!
   const byId = new Map(operators.map((operator) => [operator.id, operator]))
   const completed = dailyLogStatus(entries, date) === 'Cleared'
@@ -46,7 +72,7 @@ export default function DailyChallengeFeature({
     : null
   return (
     <section className="panel squad-panel daily-challenge-panel" aria-label="Daily Challenge">
-      <DailyChallengeCalendar date={date} onChange={setDate} entries={entries} />
+      <DailyChallengeCalendar today={today} date={date} onChange={setDate} entries={entries} />
       <div className="daily-challenge-actions">
         <DailyChallengeEvidence completed={completed} />
         <label className="daily-challenge-complete" title="Mark day completed">

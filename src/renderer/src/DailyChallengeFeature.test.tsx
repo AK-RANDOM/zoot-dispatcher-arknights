@@ -9,9 +9,9 @@ import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 
 describe('December Daily Challenge', () => {
   it('selects today during December and the first challenge outside the month', () => {
-    expect(initialChallengeDate(new Date(2026, 11, 18))).toBe('2026-12-18')
-    expect(initialChallengeDate(new Date(2027, 11, 18))).toBe('2026-12-01')
-    expect(initialChallengeDate(new Date(2026, 10, 30))).toBe('2026-12-01')
+    expect(initialChallengeDate(new Date(Date.UTC(2026, 11, 18, 11)))).toBe('2026-12-18')
+    expect(initialChallengeDate(new Date(Date.UTC(2027, 11, 18, 11)))).toBe('2026-12-01')
+    expect(initialChallengeDate(new Date(Date.UTC(2026, 10, 30, 11)))).toBeNull()
   })
 
   it('has a complete calendar and mode conditions for every Challenge/Adverse stage', () => {
@@ -27,6 +27,20 @@ describe('December Daily Challenge', () => {
         expect(entry.condition).toBeTruthy()
       }
     })
+  })
+
+  it('does not expose the first squad, sharing or completion before the first EN reset', () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date('2026-12-01T17:59:59.999+07:00'))
+      const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
+      expect(html).toContain('18:00 Jakarta time')
+      expect(html).not.toContain('Challenge squad')
+      expect(html).not.toContain('Mark day completed')
+      expect(html).not.toContain('Share Daily Challenge')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('renders the warning and stage above the shared card grid', () => {
@@ -47,7 +61,7 @@ describe('December Daily Challenge', () => {
 
 it('shows regular stages in a blue notice without flavor text or skill requirements', () => {
   vi.useFakeTimers()
-  vi.setSystemTime(new Date(2026, 11, 31))
+  vi.setSystemTime(new Date(Date.UTC(2026, 11, 31, 11)))
   try {
     const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
     expect(html).toContain('Regular Stage')
@@ -64,16 +78,16 @@ it('shows regular stages in a blue notice without flavor text or skill requireme
 it('uses Garrison chapter names and shows boss artwork only for boss encounters', () => {
   vi.useFakeTimers()
   try {
-    vi.setSystemTime(new Date(2026, 11, 31))
+    vi.setSystemTime(new Date(Date.UTC(2026, 11, 31, 11)))
     const patriot = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
     expect(patriot).toContain('Chapter 7 - The Birth of Tragedy')
     expect(patriot).toContain('aria-label="Stage bosses"')
     expect(patriot).toContain('alt="Patriot"')
-    vi.setSystemTime(new Date(2026, 11, 7))
+    vi.setSystemTime(new Date(Date.UTC(2026, 11, 7, 11)))
     const knights = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
     expect(knights).toContain('Corrupted Knight')
     expect(knights).toContain('Withered Knight')
-    vi.setSystemTime(new Date(2026, 11, 18))
+    vi.setSystemTime(new Date(Date.UTC(2026, 11, 18, 11)))
     expect(renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)).not.toContain(
       'Stage bosses',
     )
@@ -95,14 +109,14 @@ it('includes all January dates with maps, bosses, conditions and selected modifi
   }
   expect(january.calendar[12].modifiers).toHaveLength(2)
   expect(january.calendar[21].modifiers).toHaveLength(2)
-  expect(initialChallengeDate(new Date(2027, 0, 4))).toBe('2027-01-04')
+  expect(initialChallengeDate(new Date(Date.UTC(2027, 0, 4, 11)))).toBe('2027-01-04')
   expect(shiftChallengeDate('2026-12-31', 1)).toBe('2027-01-01')
   expect(shiftChallengeDate('2027-01-01', -1)).toBe('2026-12-31')
 })
 
 it('renders January modifier conditions and omits the removed heading', () => {
   vi.useFakeTimers()
-  vi.setSystemTime(new Date(2027, 0, 13))
+  vi.setSystemTime(new Date(Date.UTC(2027, 0, 13, 11)))
   try {
     const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
     expect(html).toContain('15-10')
