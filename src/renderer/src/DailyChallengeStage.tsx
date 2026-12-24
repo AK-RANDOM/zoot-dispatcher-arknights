@@ -1,49 +1,81 @@
+import { useRef, type ReactNode } from 'react'
+import { dailyStoryLine } from './dailyStoryLines'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import { dailyChallengeBossUrl } from './dailyChallengeBosses'
-import { dailyStoryLine } from './dailyStoryLines'
 import type { dailyChallenges } from './dailyChallenges'
 import './DailyChallengeFeature.css'
 
 export default function DailyChallengeStage({
   challenge,
+  children,
+  forImage = false,
 }: {
+  forImage?: boolean
+  children?: ReactNode
   challenge: (typeof dailyChallenges)[number]
 }): React.JSX.Element {
+  const zoomDialog = useRef<HTMLDialogElement>(null)
+  const date = new Date(challenge.date + 'T12:00:00Z')
   const storyLine = dailyStoryLine(challenge.eventTitle)
   return (
     <section className="daily-challenge-stage" aria-label="Selected stage">
-      <img
-        className="daily-challenge-map"
-        src={dailyChallengeMapUrl(challenge.map)}
-        alt={challenge.stage + ' map layout'}
-      />
-      <div className="daily-challenge-stage-info">
-        <div className="daily-challenge-stage-title">
-          <h3>
-            {challenge.stage} - {challenge.name}
-          </h3>
-          {(challenge.mode === 'Challenge' || challenge.mode === 'Adverse') && (
-            <span className="daily-challenge-mode-pill">{challenge.mode}</span>
-          )}
-        </div>
-        <p className="daily-challenge-stage-subtitle">
-          {storyLine && (
-            <img
-              className="daily-challenge-story-icon"
-              src={storyLine.icon}
-              alt=""
-              aria-hidden="true"
-            />
-          )}
-          <span>
-            {storyLine
-              ? storyLine.code === 'MS'
-                ? 'Main Story: '
-                : 'Story Line ' + storyLine.code + ': '
-              : ''}
+      <header className="daily-challenge-detail-heading">
+        <time dateTime={challenge.date} className="daily-challenge-detail-date">
+          <span>{date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })}</span>
+          <b>
+            {date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}
+          </b>
+        </time>
+        <div className="daily-challenge-detail-label">
+          <p className="eyebrow">
+            {storyLine && (
+              <img
+                className="daily-challenge-story-icon"
+                src={storyLine.icon}
+                alt=""
+                aria-hidden="true"
+              />
+            )}
+            {storyLine?.code === 'MS'
+              ? 'Main Story: '
+              : storyLine
+                ? 'Side Story ' + storyLine.code + ': '
+                : ''}
             {challenge.eventTitle}
-          </span>
-        </p>
+          </p>
+          <div className="daily-challenge-stage-title">
+            <h3>
+              {challenge.stage} <small>{challenge.name}</small>
+            </h3>
+            {(challenge.mode === 'Challenge' || challenge.mode === 'Adverse') && (
+              <span className="daily-challenge-mode-pill">{challenge.mode}</span>
+            )}
+          </div>
+        </div>
+      </header>
+      <div className="daily-challenge-detail-body">
+        <div className="daily-challenge-media-row">
+          <div className="daily-challenge-map-frame">
+            <img
+              className="daily-challenge-map"
+              src={dailyChallengeMapUrl(challenge.map)}
+              alt={challenge.stage + ' map layout'}
+            />
+            {!forImage && (
+              <div className="daily-challenge-map-actions draft-operator-actions">
+                <button
+                  type="button"
+                  className="daily-challenge-map-zoom draft-operator-action draft-operator-action--pick"
+                  aria-label={'Zoom ' + challenge.stage + ' map'}
+                  onClick={() => zoomDialog.current?.showModal()}
+                >
+                  Zoom
+                </button>
+              </div>
+            )}
+          </div>
+          {children}
+        </div>
         <div
           className={`validation-box daily-challenge-condition${challenge.condition ? '' : ' daily-challenge-condition--regular'}`}
         >
@@ -81,6 +113,26 @@ export default function DailyChallengeStage({
           </section>
         )}
       </div>
+      {!forImage && (
+        <dialog
+          ref={zoomDialog}
+          className="daily-challenge-map-dialog"
+          aria-label={challenge.stage + ' enlarged map'}
+        >
+          <form method="dialog">
+            <strong>
+              {challenge.stage} — {challenge.name}
+            </strong>
+            <button type="submit" className="secondary-button">
+              Close
+            </button>
+          </form>
+          <img
+            src={dailyChallengeMapUrl(challenge.map)}
+            alt={challenge.stage + ' enlarged map layout'}
+          />
+        </dialog>
+      )}
     </section>
   )
 }
