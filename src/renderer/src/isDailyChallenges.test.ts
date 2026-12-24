@@ -1,0 +1,39 @@
+import { it, expect } from 'vitest'
+import { dailyOpening, isDailyDates } from './isDailyChallenges'
+import calendar from './isDailyChallenges.json'
+import { formatSquadShareText } from './squadShare'
+import type { Operator } from '../../shared/operator'
+import { shiftChallengeDate } from './dailyChallenges'
+
+it('uses the IS7 launch dates and the locked January lineup, with fixed vouchers', () => {
+  expect(isDailyDates).toEqual([
+    ...Array.from({ length: 9 }, (_, i) => shiftChallengeDate('2026-12-23', i)),
+    ...Array.from({ length: 31 }, (_, i) => shiftChallengeDate('2027-01-01', i)),
+  ])
+  expect(calendar[0].operators).toContain('char_4229_aphris')
+  expect(dailyOpening('2026-12-31', [], false)?.squad.name).toBe('Geological Investigation Squad')
+  for (const d of calendar) {
+    const opening = dailyOpening(d.date, [], false)!
+    expect(opening.classes).toHaveLength(3)
+    expect(d.operators).toHaveLength(3)
+    if (d.date.startsWith('2026')) expect(opening.theme.number).toBe(7)
+    expect(opening.share).toBeNull()
+  }
+})
+it('resolves the reserve in the reshuffled opening and shares the date without setup controls', () => {
+  const date = '2027-01-19'
+  const team = calendar.find((d) => d.date === date)!.operators
+  expect(team[0]).toBe('char_504_rguard')
+  const operators = team
+    .slice(1)
+    .map(
+      (id) => ({ id, name: id, rarity: 4, class: 'Medic', subclass: { id: 'test' } }) as Operator,
+    )
+  const opening = dailyOpening(date, operators, true)!
+  expect(opening.members[0]?.name).toBe('Reserve Operator - Melee')
+  expect(opening.costs[0]).toBe(0)
+  const text = formatSquadShareText(opening.share!)
+  expect(text).toContain(date)
+  expect(text).toContain('Completed')
+  expect(text).not.toContain('starting Hope')
+})

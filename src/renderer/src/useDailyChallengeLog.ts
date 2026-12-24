@@ -5,7 +5,7 @@ import {
   RENDERER_PERSISTENCE_KEY,
 } from './rendererPersistence'
 const changeEvent = 'daily-challenge-log-change'
-export function useDailyChallengeLog() {
+export function useDailyChallengeLog(mode?: 'is-opening') {
   const [entries, setEntries] = useState(() =>
     typeof window === 'undefined' ? [] : loadDailyChallengeLog(),
   )
@@ -22,9 +22,9 @@ export function useDailyChallengeLog() {
     }
   }, [])
   return {
-    entries,
+    entries: entries.filter((entry) => entry.mode === mode),
     setCompleted(date: string, completed: boolean) {
-      const saved = setDailyChallengeCompleted(date, completed)
+      const saved = setDailyChallengeCompleted(date, completed, undefined, mode)
       setEntries(loadDailyChallengeLog())
       window.dispatchEvent(new Event(changeEvent))
       return saved

@@ -712,17 +712,19 @@ export function setDailyChallengeCompleted(
   date: string,
   completed: boolean,
   storage: StorageLike = window.localStorage,
+  mode?: DailyChallengeLogEntry['mode'],
 ): boolean {
   try {
     updateNormalizedSections(
       (state) => ({
         dailyChallengeLog: [
           ...state.dailyChallengeLog.filter(
-            (entry) => entry.date !== date || entry.outcome !== 'Cleared',
+            (entry) => entry.mode !== mode || entry.date !== date || entry.outcome !== 'Cleared',
           ),
           ...(completed
             ? [
                 {
+                  ...(mode ? { mode } : {}),
                   id: crypto.randomUUID(),
                   date,
                   loggedAt: new Date().toISOString(),
@@ -738,7 +740,11 @@ export function setDailyChallengeCompleted(
     const saved = normalizeRendererPersistence(
       JSON.parse(storage.getItem(RENDERER_PERSISTENCE_KEY) ?? 'null'),
     ).dailyChallengeLog
-    return saved.some((entry) => entry.date === date && entry.outcome === 'Cleared') === completed
+    return (
+      saved.some(
+        (entry) => entry.mode === mode && entry.date === date && entry.outcome === 'Cleared',
+      ) === completed
+    )
   } catch {
     return false
   }

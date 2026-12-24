@@ -5,6 +5,8 @@ import DailyChallengeSquad from './DailyChallengeSquad'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import {
   challengeByDate,
+  firstChallengeDate,
+  lastChallengeDate,
   initialChallengeDate,
   challengeToday,
   challengeAvailable,
@@ -16,6 +18,8 @@ import type { SquadShareResult } from './squadShare'
 import { dailyLogStatus } from './dailyChallengeLog'
 import DailyChallengeEvidence from './DailyChallengeEvidence'
 import { useDailyChallengeLog } from './useDailyChallengeLog'
+import { dailyOpening, isDailyDates } from './isDailyChallenges'
+import ISOpeningSummary from './ISOpeningSummary'
 import './DailyChallengeFeature.css'
 
 export default function DailyChallengeFeature({
@@ -23,6 +27,7 @@ export default function DailyChallengeFeature({
 }: {
   operators: readonly Operator[]
 }): React.JSX.Element {
+  const [isMode, setISMode] = useState(false)
   const [selected, setDate] = useState(initialChallengeDate)
   const [today, setToday] = useState(challengeToday)
   useEffect(() => {
@@ -42,13 +47,28 @@ export default function DailyChallengeFeature({
       document.removeEventListener('visibilitychange', refresh)
     }
   }, [])
-  const { entries, setCompleted } = useDailyChallengeLog()
+  const { entries, setCompleted } = useDailyChallengeLog(isMode ? 'is-opening' : undefined)
   const [saveError, setSaveError] = useState('')
-  const date = selected && challengeAvailable(selected, today) ? selected : initialChallengeDate()
-  if (!date) return <p>Daily Challenges unlock at 18:00 Jakarta time.</p>
-  const challenge = challengeByDate.get(date)!
+  const localPreview =
+    import.meta.env.DEV &&
+    typeof window !== 'undefined' &&
+    ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
+  const availableThrough = localPreview ? lastChallengeDate : today
+  const standardDate =
+    selected && challengeAvailable(selected, availableThrough)
+      ? selected
+      : (initialChallengeDate() ?? (localPreview ? firstChallengeDate : null))
+  const date = isMode
+    ? selected && selected <= availableThrough && isDailyDates.includes(selected)
+      ? selected
+      : (isDailyDates.filter((d) => d <= today).at(-1) ??
+        (localPreview ? isDailyDates[0] : undefined))
+    : standardDate
+  if (!standardDate) return <p>Daily Challenges unlock at 18:00 Jakarta time.</p>
+  const challenge = challengeByDate.get(standardDate)!
   const byId = new Map(operators.map((operator) => [operator.id, operator]))
-  const completed = dailyLogStatus(entries, date) === 'Cleared'
+  const completed = !!date && dailyLogStatus(entries, date) === 'Cleared'
+  const opening = isMode && date ? dailyOpening(date, operators, completed) : null
   const members = challenge.squad.map((member) => byId.get(member.id) ?? null)
   const shareResult: SquadShareResult | null = members.every((member) => member !== null)
     ? {
@@ -56,7 +76,7 @@ export default function DailyChallengeFeature({
         generatedAt: new Date(),
         members,
         daily: {
-          date,
+          date: standardDate,
           stage: challenge.stage,
           name: challenge.name,
           mode: challenge.mode,
@@ -70,31 +90,74 @@ export default function DailyChallengeFeature({
       }
     : null
   return (
-    <section className="panel squad-panel daily-challenge-panel" aria-label="Daily Challenge">
-      <DailyChallengeCalendar today={today} date={date} onChange={setDate} entries={entries} />
-      <div className="daily-challenge-actions">
-        <DailyChallengeEvidence completed={completed} />
-        <label className="daily-challenge-complete" title="Mark day completed">
-          <input
-            type="checkbox"
-            aria-label="Mark day completed"
-            checked={completed}
-            onChange={(event) => {
-              setSaveError(
-                setCompleted(date, event.target.checked)
-                  ? ''
-                  : 'Could not save completion. Please try again.',
-              )
+    <>
+      <nav className="squad-mode-tabs" aria-label="Daily Challenge mode">
+        {['Standard', 'IS Opening'].map((label, i) => (
+          <button
+            type="button"
+            key={label}
+            className={isMode === Boolean(i) ? 'is-active' : ''}
+            aria-pressed={isMode === Boolean(i)}
+            onClick={() => {
+              setISMode(Boolean(i))
+              setSaveError('')
             }}
-          />
-          <span aria-hidden="true">✓</span>
-        </label>
-        <SquadShareButton result={shareResult} label="Share Daily Challenge" />
-      </div>
-      {saveError && <p role="alert">{saveError}</p>}
-      <DailyChallengeStage challenge={challenge}>
-        <DailyChallengeSquad challenge={challenge} operators={operators} />
-      </DailyChallengeStage>
-    </section>
+          >
+            {label}
+          </button>
+        ))}
+      </nav>
+      <section className="panel squad-panel daily-challenge-panel" aria-label="Daily Challenge">
+        {!date ? (
+          <p>IS Daily Challenges begin on 23 December 2026 at 18:00 Jakarta time.</p>
+        ) : (
+          <>
+            <DailyChallengeCalendar
+              key={String(isMode)}
+              dates={isMode ? isDailyDates : undefined}
+              today={today}
+              availableThrough={availableThrough}
+              date={date}
+              onChange={setDate}
+              entries={entries}
+            />
+            <div className="daily-challenge-actions">
+              <DailyChallengeEvidence completed={completed} opening={isMode} />
+              <label className="daily-challenge-complete" title="Mark day completed">
+                <input
+                  type="checkbox"
+                  aria-label="Mark day completed"
+                  checked={completed}
+                  onChange={(event) => {
+                    setSaveError(
+                      setCompleted(date, event.target.checked)
+                        ? ''
+                        : 'Could not save completion. Please try again.',
+                    )
+                  }}
+                />
+                <span aria-hidden="true">✓</span>
+              </label>
+              <SquadShareButton
+                result={isMode ? (opening?.share ?? null) : shareResult}
+                label="Share Daily Challenge"
+              />
+            </div>
+            {saveError && <p role="alert">{saveError}</p>}
+            {isMode ? (
+              opening ? (
+                <ISOpeningSummary date={date} opening={opening} />
+              ) : (
+                <p>Opening unavailable.</p>
+              )
+            ) : (
+              <DailyChallengeStage challenge={challenge}>
+                <DailyChallengeSquad challenge={challenge} operators={operators} />
+              </DailyChallengeStage>
+            )}
+          </>
+        )}
+      </section>
+    </>
   )
 }

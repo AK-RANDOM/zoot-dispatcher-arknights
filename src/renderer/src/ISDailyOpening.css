@@ -1,0 +1,64 @@
+.daily-opening .is-opening__columns {
+  margin: 20px auto 0;
+  row-gap: 12px;
+}
+.daily-opening .is-opening__squad,
+.daily-opening .is-opening__recruitment {
+  grid-row: span 2;
+}
+.daily-opening-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+.daily-opening-heading img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.daily-opening .daily-opening-title h3,
+.daily-opening .daily-opening-title .eyebrow {
+  margin: 0;
+}
+.daily-opening-title {
+  display: grid;
+  align-content: center;
+  gap: 6px;
+  min-width: 0;
+}
+.daily-opening .is-opening__squad-details {
+  max-height: none;
+}
+.daily-opening .is-opening__squad-description {
+  flex: 0 1 auto;
+  max-height: 110px;
+}
+@container (max-width:840px) {
+  .daily-opening .is-opening__squad,
+  .daily-opening .is-opening__recruitment {
+    grid-row: auto;
+  }
+  .daily-opening .is-opening__squad-description {
+    max-height: none;
+  }
+  .daily-opening .is-opening__squad-art {
+    height: 115px;
+    flex-basis: 115px;
+  }
+}
+@media (max-width: 540px) {
+  .daily-opening-heading img {
+    width: 34px;
+    height: 34px;
+  }
+  .daily-opening-heading h3 {
+    font-size: 0.95rem;
+  }
+  .daily-opening .daily-challenge-detail-date {
+    min-width: 62px;
+  }
+  .daily-opening .daily-challenge-detail-label {
+    padding: 8px;
+  }
+}

@@ -439,7 +439,7 @@
 }
 
 /* The daily viewer always uses Curate's square avatar cards. */
-.daily-challenge-panel .squad-grid {
+.daily-challenge-stage .squad-grid {
   grid-template-columns: repeat(6, 100px);
   grid-template-rows: repeat(2, 100px);
   gap: 8px;
@@ -448,8 +448,8 @@
   overflow-x: auto;
   padding-bottom: 8px;
 }
-.daily-challenge-panel .squad-slot,
-.daily-challenge-panel .disabled-slot {
+.daily-challenge-stage .squad-slot,
+.daily-challenge-stage .disabled-slot {
   width: 100px;
   height: 100px;
   min-height: 0;

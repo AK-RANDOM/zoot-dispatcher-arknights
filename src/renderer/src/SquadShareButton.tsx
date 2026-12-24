@@ -1,3 +1,4 @@
+import ISOpeningSummary from './ISOpeningSummary'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import DailyChallengeStage from './DailyChallengeStage'
 import { challengeByDate } from './dailyChallenges'
@@ -71,15 +72,18 @@ async function captureSquadImage(node: HTMLElement): Promise<Blob> {
 
 function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element {
   const dailyStage = result.daily ? challengeByDate.get(result.daily.date) : undefined
+  const openingDate = result.opening?.challengeDate
+  const operators = result.members.filter((member) => member !== null)
+  const opening = result.opening?.display
+  const imageLabel = openingDate ? 'Daily IS Opening' : result.mode
   const image = useRef<HTMLElement>(null)
   const [preview, setPreview] = useState<{ png: Blob; url: string } | null>(null)
   const [failed, setFailed] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [message, setMessage] = useState('')
   const canCopy = typeof ClipboardItem !== 'undefined' && Boolean(navigator.clipboard?.write)
-  const generatedLabel = result.daily
-    ? result.daily.date
-    : squadShareGeneratedLabel(result.generatedAt)
+  const generatedLabel =
+    openingDate ?? result.daily?.date ?? squadShareGeneratedLabel(result.generatedAt)
 
   useEffect(() => {
     const node = image.current
@@ -131,7 +135,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
       {preview ? (
         <>
           <div className="squad-share-preview">
-            <img src={preview.url} alt={`${squadShareTitle}. ${result.mode}. ${generatedLabel}.`} />
+            <img src={preview.url} alt={`${squadShareTitle}. ${imageLabel}. ${generatedLabel}.`} />
           </div>
           <div className="squad-share-actions">
             <span role="status">{message}</span>
@@ -147,7 +151,9 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
                 result.daily
                   ? `zoot-daily-challenge-${result.daily.date}.png`
                   : result.mode === 'IS Opening'
-                    ? 'zoot-is-opening.png'
+                    ? result.opening?.challengeDate
+                      ? 'zoot-is-daily-' + result.opening.challengeDate + '.png'
+                      : 'zoot-is-opening.png'
                     : result.mode === 'Draft Mode'
                       ? 'zoot-draft-squad.png'
                       : 'zoot-standard-squad.png'
@@ -180,16 +186,23 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
         <div className="squad-share-capture" aria-hidden="true">
           <article
             ref={image}
-            className={`squad-share-image${result.mode === 'IS Opening' ? ' squad-share-image--is-opening' : ''}${result.daily ? ' squad-share-image--daily daily-challenge-panel' : ''}`}
+            className={`squad-share-image${opening ? ' squad-share-image--opening-summary' : result.mode === 'IS Opening' ? ' squad-share-image--is-opening' : ''}${result.daily ? ' squad-share-image--daily daily-challenge-panel' : ''}`}
           >
             <header className="squad-share-image-header">
               <h2>{squadShareTitle}</h2>
               <div>
-                <strong>{result.mode}</strong>
+                <strong>{imageLabel}</strong>
                 <span>{generatedLabel}</span>
               </div>
             </header>
-            {result.opening && (
+            {opening && (
+              <ISOpeningSummary
+                date={openingDate}
+                opening={{ ...opening, members: result.members }}
+                forImage
+              />
+            )}
+            {result.opening && !opening && (
               <div className="squad-share-opening-details">
                 <strong className="squad-share-opening-theme">{result.opening.theme}</strong>
                 <div>
@@ -200,26 +213,22 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
                   <MirroredImage src={result.opening.voucherSetIconUrl} alt="" />
                   <span>{result.opening.voucherSet}</span>
                 </div>
-                <div className="squad-share-opening-hope">
-                  <img src={hopeIcon} alt="" />
-                  <span>{result.opening.startingHope} starting Hope</span>
-                </div>
+                {result.opening.startingHope != null && (
+                  <div className="squad-share-opening-hope">
+                    <img src={hopeIcon} alt="" />
+                    <span>{result.opening.startingHope} starting Hope</span>
+                  </div>
+                )}
               </div>
             )}
             {result.daily && dailyStage && (
               <div className="squad-share-daily-details">
                 <DailyChallengeStage challenge={dailyStage} forImage>
-                  <DailyChallengeSquad
-                    challenge={dailyStage}
-                    operators={result.members.filter(
-                      (member): member is NonNullable<typeof member> => member !== null,
-                    )}
-                    forImage
-                  />
+                  <DailyChallengeSquad challenge={dailyStage} operators={operators} forImage />
                 </DailyChallengeStage>
               </div>
             )}
-            {!result.daily && <SquadResultGrid result={result} forImage />}
+            {!result.daily && !opening && <SquadResultGrid result={result} forImage />}
           </article>
         </div>
       )}

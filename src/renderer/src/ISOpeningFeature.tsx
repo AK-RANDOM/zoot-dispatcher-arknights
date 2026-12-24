@@ -1,5 +1,5 @@
 import DispatchSetupPanel from './DispatchSetupPanel'
-import MirroredImage from './MirroredImage'
+import { GameArt, OpeningOperator, OpeningSquadDetails } from './ISOpeningDisplay'
 import { useEffect, useId, useRef, useState } from 'react'
 import ClearSquadButton from './ClearSquadButton'
 import { ISOpeningSquadHistoryRecorder } from './isOpeningSquadHistory'
@@ -37,11 +37,9 @@ import {
   isISTemporaryOperator,
   matchesISRecruitmentClass,
 } from '../../shared/isOpeningTemporaryOperators'
-import OperatorCard from './OperatorCard'
 import OperatorSelector, { type OperatorSelectorOption } from './OperatorSelector'
 import ClassIcon from './ClassIcon'
 import ClassPickerOption from './ClassPickerOption'
-import useOverflowScroll from './useOverflowScroll'
 import EventSelectorDropdown from './EventSelectorDropdown'
 import SquadShareButton from './SquadShareButton'
 import './ISOpeningFeature.css'
@@ -55,15 +53,6 @@ const strategyDescriptions: Record<ISOpeningStrategy, string> = {
     'Picks the highest affordable rarity associated with the squad, then fills the other slots randomly.',
   'prioritize-six': 'Picks a random affordable 6★, then fills the other slots randomly.',
   'exhaust-hope': 'Maximizes total Hope spending.',
-}
-
-function GameArt({ src, alt }: { src: string; alt: string }): React.JSX.Element {
-  const [failed, setFailed] = useState(false)
-  return failed ? (
-    <span className="is-opening__art-unavailable">Artwork unavailable</span>
-  ) : (
-    <MirroredImage src={src} alt={alt} draggable={false} onError={() => setFailed(true)} />
-  )
 }
 
 function KeepButton({
@@ -129,15 +118,11 @@ export default function ISOpeningFeature({
   if (!history.current) history.current = new ISOpeningSquadHistoryRecorder(saveSquadHistoryEntry)
   const [picker, setPicker] = useState<{ kind: 'class' | 'operator'; slot: number } | null>(null)
   const squad = theme.squads.find((value) => value.id === squadId) ?? leader
-  const squadDescription = useOverflowScroll<HTMLParagraphElement>(
-    squad.description,
-    true,
-    'vertical',
-  )
   const pool = isOpeningPool(operators)
   const current = selected.map((op) =>
     op && pool.some((candidate) => candidate.id === op.id) ? op : null,
   )
+  const voucher = theme.voucherSets.find((set) => set.id === voucherSetId)!
   const randomVouchers = voucherSetId === IS_RANDOM_VOUCHER_SET_ID
   const classes = randomVouchers ? voucherChoices : IS_VOUCHER_CLASSES[voucherSetId]
   const canRandomize = ready && classes.every(Boolean)
@@ -496,7 +481,8 @@ export default function ISOpeningFeature({
                         theme: `IS${theme.number}: ${theme.name}`,
                         squad: squad.name,
                         squadIconUrl: isSquadArtUrl(squad),
-                        voucherSet: theme.voucherSets.find((set) => set.id === voucherSetId)!.name,
+                        display: { theme, squad, voucher, costs },
+                        voucherSet: voucher.name,
                         voucherSetIconUrl: isVoucherSetArtUrl(voucherSetId),
                         startingHope,
                       },
@@ -695,18 +681,7 @@ export default function ISOpeningFeature({
               return chooseSquad(id, true)
             }}
           />
-          <div className="is-opening__squad-details">
-            <div className="is-opening__squad-art">
-              <GameArt key={squad.id} src={isSquadArtUrl(squad)} alt={squad.name} />
-            </div>
-            <p
-              ref={squadDescription.viewportRef}
-              className="is-opening__squad-description"
-              tabIndex={0}
-            >
-              <span ref={squadDescription.textRef}>{squad.description}</span>
-            </p>
-          </div>
+          <OpeningSquadDetails squad={squad} />
           <div className="draft-operator-actions is-opening__choice-actions is-opening__control-box">
             <KeepButton
               label="squad"
@@ -861,30 +836,12 @@ export default function ISOpeningFeature({
                 return (
                   <div className="squad-slot" key={index}>
                     {op ? (
-                      <OperatorCard
-                        operator={op}
-                        showPersonalProgression={!isISTemporaryOperator(op)}
-                        animationKey={revision}
-                        overlay={actions}
-                        topRightAdornment={
-                          <span className="draft-operator-economy-cluster is-opening__card-badges">
-                            {keptSlots[index] && (
-                              <span
-                                className="draft-operator-price draft-operator-price--neutral"
-                                title="Kept"
-                              >
-                                <img className="is-opening__padlock" src={lockIcon} alt="Kept" />
-                              </span>
-                            )}
-                            <span
-                              className={`draft-operator-price draft-operator-price--${costs[index] ? 'cost' : 'neutral'}`}
-                              aria-label={`${costs[index]} Hope`}
-                              title={`${costs[index]} Hope`}
-                            >
-                              {costs[index]}
-                            </span>
-                          </span>
-                        }
+                      <OpeningOperator
+                        op={op}
+                        revision={revision}
+                        actions={actions}
+                        kept={keptSlots[index]}
+                        cost={costs[index]}
                       />
                     ) : (
                       <div
