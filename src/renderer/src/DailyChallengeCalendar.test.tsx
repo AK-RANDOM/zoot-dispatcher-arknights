@@ -4,14 +4,14 @@ import DailyChallengeCalendar, { challengeWeek, calendarMonth } from './DailyCha
 
 describe('Daily Challenge week navigation', () => {
   it('centers the viewed day between the previous and next three dates', () => {
-    const week = challengeWeek('2026-12-18')
+    const week = challengeWeek('2026-12-18', '2027-01-31')
     expect(week.map((entry) => entry.day)).toEqual([15, 16, 17, 18, 19, 20, 21])
     expect(week[3].weekday).toBe('Friday')
     expect(week[3].label).toBe('18 Dec')
   })
 
   it('disables dates outside the available calendar across both month boundaries', () => {
-    expect(challengeWeek('2026-12-01').map((entry) => entry.available)).toEqual([
+    expect(challengeWeek('2026-12-01', '2027-01-31').map((entry) => entry.available)).toEqual([
       false,
       false,
       false,
@@ -20,8 +20,10 @@ describe('Daily Challenge week navigation', () => {
       true,
       true,
     ])
-    expect(challengeWeek('2026-12-31').map((entry) => entry.available)).toEqual(Array(7).fill(true))
-    expect(challengeWeek('2027-01-31').map((entry) => entry.available)).toEqual([
+    expect(challengeWeek('2026-12-31', '2027-01-31').map((entry) => entry.available)).toEqual(
+      Array(7).fill(true),
+    )
+    expect(challengeWeek('2027-01-31', '2027-01-31').map((entry) => entry.available)).toEqual([
       true,
       true,
       true,
@@ -30,7 +32,39 @@ describe('Daily Challenge week navigation', () => {
       false,
       false,
     ])
-    expect(challengeWeek('2026-12-31')[4].label).toBe('1 Jan')
+    expect(challengeWeek('2026-12-31', '2027-01-31')[4].label).toBe('1 Jan')
+  })
+
+  it('unlocks the next date at 18:00 Jakarta time across the year boundary', () => {
+    vi.useFakeTimers()
+    try {
+      vi.setSystemTime(new Date('2027-01-01T17:59:59.999+07:00'))
+      const render = () =>
+        renderToStaticMarkup(<DailyChallengeCalendar date="2026-12-31" onChange={() => {}} />)
+      expect(challengeWeek('2026-12-31').map((entry) => entry.available)).toEqual([
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+        false,
+      ])
+      expect(render()).toContain('aria-label="Next day" disabled')
+      vi.advanceTimersByTime(1)
+      expect(challengeWeek('2026-12-31').map((entry) => entry.available)).toEqual([
+        true,
+        true,
+        true,
+        true,
+        true,
+        false,
+        false,
+      ])
+      expect(render()).not.toContain('aria-label="Next day" disabled')
+    } finally {
+      vi.useRealTimers()
+    }
   })
 
   it('renders seven day boxes, selected state and calendar/arrow controls', () => {
@@ -48,7 +82,7 @@ describe('Daily Challenge week navigation', () => {
 
 it('marks today independently from the selected date and never reuses last yearâ€™s date', () => {
   vi.useFakeTimers()
-  vi.setSystemTime(new Date(2026, 11, 18))
+  vi.setSystemTime(new Date(Date.UTC(2026, 11, 18, 11)))
   try {
     for (const day of [18, 19]) {
       const html = renderToStaticMarkup(
@@ -59,7 +93,7 @@ it('marks today independently from the selected date and never reuses last yearâ
       expect(html).not.toContain('<small')
       expect(html.match(/aria-current="date"/g)).toHaveLength(1)
     }
-    vi.setSystemTime(new Date(2027, 11, 18))
+    vi.setSystemTime(new Date(Date.UTC(2027, 11, 18, 11)))
     expect(
       renderToStaticMarkup(<DailyChallengeCalendar date="2026-12-18" onChange={() => {}} />),
     ).not.toContain('daily-challenge-today')
@@ -69,7 +103,7 @@ it('marks today independently from the selected date and never reuses last yearâ
 })
 
 it('builds month grids with correct weekdays, lengths and year rollover', () => {
-  const december = calendarMonth(new Date(2026, 11, 1).getTime())
+  const december = calendarMonth(new Date(Date.UTC(2026, 11, 1, 11)).getTime())
   expect(december.label).toBe('December 2026')
   expect(december.offset).toBe(1)
   expect(december.dates).toHaveLength(31)

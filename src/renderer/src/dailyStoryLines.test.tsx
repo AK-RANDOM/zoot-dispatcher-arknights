@@ -21,7 +21,7 @@ it('uses the game story-map assignments for events and main chapters', () => {
 
 it('shows the curator event and mode label above the stage', () => {
   vi.useFakeTimers()
-  vi.setSystemTime(new Date(2026, 11, 7))
+  vi.setSystemTime(new Date(Date.UTC(2026, 11, 7, 11)))
   try {
     const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
     expect(html).toContain('Side Story KA: ')

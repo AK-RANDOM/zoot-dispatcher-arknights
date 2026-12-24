@@ -969,7 +969,7 @@
       {
         "id": "rogue_6_band_1",
         "name": "Leader Squad",
-        "description": "+2 Max Life Points; recover 1 additional Life Point after each battle. After each battle, gain 1 Shield if you have fewer than 5 Shield points.",
+        "description": "+2 Max Life Points, recover 1 additional Life Point after each battle; if a battle ends with less than 5 Shield, obtain 1 extra Shield",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_1.png",
         "classes": [],
         "hopeBonus": 0,
@@ -979,7 +979,7 @@
       {
         "id": "rogue_6_band_3",
         "name": "Special Squad",
-        "description": "Squad Size Limit +2, Deployment Limit +2; start with Mechanist and five Rhodes Island Reserve Operators recruited.",
+        "description": "Squad Size Limit +2, Deployment Limit +2; start with Mechanist and 5 Rhodes Island Reserve Operators recruited",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_3.png",
         "classes": [],
         "hopeBonus": 0,
@@ -989,7 +989,7 @@
       {
         "id": "rogue_6_band_4",
         "name": "Support Squad",
-        "description": "Start with +20 Originium Ingots, +2 Hope, and Proliferating Moss.",
+        "description": "Start with +20 Originium Ingots, +2 Hope, and 'Multiplying Moss'",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_4.png",
         "classes": [],
         "hopeBonus": 2,
@@ -999,7 +999,7 @@
       {
         "id": "rogue_6_band_6",
         "name": "Spearhead Squad",
-        "description": "Start with 1 Life Point; all allied units gain +15% ATK, DEF, and Max HP. Start with End of Times.",
+        "description": "Start with 1 Life Point; All allied units gain +15% ATK, +15% DEF, +15% HP, and start with 'End of Times'",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_6.png",
         "classes": [],
         "hopeBonus": 0,
@@ -1009,7 +1009,7 @@
       {
         "id": "rogue_6_band_8",
         "name": "Tactical Assault Squad",
-        "description": "4-star or above Vanguard and Guard Operators cost 2 less Hope to recruit and 1 less to promote. Initial recruits are promoted; matching vouchers appear more often in shops.",
+        "description": "4-star or above Guard and Vanguard Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_8.png",
         "classes": ["Vanguard", "Guard"],
         "hopeBonus": 0,
@@ -1024,7 +1024,7 @@
       {
         "id": "rogue_6_band_9",
         "name": "Tactical Fortification Squad",
-        "description": "4-star or above Defender and Supporter Operators cost 2 less Hope to recruit and 1 less to promote. Initial recruits are promoted; matching vouchers appear more often in shops.",
+        "description": "4-star or above Defender and Supporter Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_9.png",
         "classes": ["Defender", "Supporter"],
         "hopeBonus": 0,
@@ -1039,7 +1039,7 @@
       {
         "id": "rogue_6_band_10",
         "name": "Tactical Ranged Squad",
-        "description": "4-star or above Sniper and Medic Operators cost 2 less Hope to recruit and 1 less to promote. Initial recruits are promoted; matching vouchers appear more often in shops.",
+        "description": "4-star or above Medic and Sniper Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_10.png",
         "classes": ["Medic", "Sniper"],
         "hopeBonus": 0,
@@ -1054,7 +1054,7 @@
       {
         "id": "rogue_6_band_11",
         "name": "Tactical Destruction Squad",
-        "description": "4-star or above Caster and Specialist Operators cost 2 less Hope to recruit and 1 less to promote. Initial recruits are promoted; matching vouchers appear more often in shops.",
+        "description": "4-star or above Caster and Specialist Operators cost 2 less Hope to recruit and 1 less Hope to promote. Operators from first recruitment will already be promoted and Recruitment Vouchers are more likely to appear in shops",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_11.png",
         "classes": ["Caster", "Specialist"],
         "hopeBonus": 0,
@@ -1069,7 +1069,7 @@
       {
         "id": "rogue_6_band_12",
         "name": "High Ground Breaching Squad",
-        "description": "4-star or above Caster, Sniper, Medic, and Supporter Operators cost 2 less Hope to recruit.",
+        "description": "All Caster, Sniper, Medic, and Supporter Operators above 4-star cost 2 less Hope to recruit",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_12.png",
         "classes": ["Medic", "Sniper", "Caster", "Supporter"],
         "hopeBonus": 0,
@@ -1083,8 +1083,8 @@
       },
       {
         "id": "rogue_6_band_13",
-        "name": "Ground Breaching Squad",
-        "description": "4-star or above Vanguard, Guard, Defender, and Specialist Operators cost 2 less Hope to recruit.",
+        "name": "Low Ground Breaching Squad",
+        "description": "All Vanguard, Guard, Defender, and Specialist Operators above 4-star cost 2 less Hope to recruit",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_13.png",
         "classes": ["Vanguard", "Guard", "Defender", "Specialist"],
         "hopeBonus": 0,
@@ -1098,8 +1098,8 @@
       },
       {
         "id": "rogue_6_band_14",
-        "name": "Primal Studies Squad",
-        "description": "4-star or above Primal Caster, Primal Protector, Primal Guard, and Ritualist Operators cost 2 less Hope to recruit and promote. Start with River Valley Prayer.",
+        "name": "Root Research Squad",
+        "description": "4-star or above Primal Caster, Primal Protector, Primal Guard, and Ritualist Operators cost 2 less Hope to recruit and promote; start with 'Convallis's Prayer'",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_14.png",
         "classes": ["Caster", "Defender", "Guard", "Supporter"],
         "subclasses": ["primcaster", "primprotector", "primguard", "ritualist"],
@@ -1115,12 +1115,16 @@
       },
       {
         "id": "rogue_6_band_15",
-        "name": "Enlightenment Squad",
+        "name": "Civilization Advancement Squad",
         "description": "After eliminating an ideal source in a utopia, gain 2 Action Points and 4 random Collectibles, unaffected by utopia policies. Entering the next region through a pursuit increases the chance of a utopia.",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_15.png",
         "classes": [],
         "hopeBonus": 0,
         "costModifiers": [],
+        "globalEffect": {
+          "effectId": "rogue_6_band_16",
+          "description": "Eliminating Practopia Ideal Sources will grant 2 Energy and 2 random Collectibles; unaffected by Practopia Policy"
+        },
         "effectId": "rogue_6_band_25"
       },
       {
@@ -1131,22 +1135,30 @@
         "classes": [],
         "hopeBonus": 0,
         "costModifiers": [],
+        "globalEffect": {
+          "effectId": "rogue_6_band_18",
+          "description": "Start with 1 Artifact; gain 1 random Artifact or Conceptual upon entering a new Floor"
+        },
         "effectId": "rogue_6_band_26"
       },
       {
         "id": "rogue_6_band_19",
-        "name": "Multilateral Trade Squad",
+        "name": "Supertrader Squad",
         "description": "Parts Case capacity +4; sell three parts at the same trader node to gain 8 Originium Ingots. Gain a Withered Moss Ball upon entering a trader node; start with three Withered Moss Balls.",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_19.png",
         "classes": [],
         "hopeBonus": 0,
         "costModifiers": [],
+        "globalEffect": {
+          "effectId": "rogue_6_band_20",
+          "description": "Receptacle Capacity +4, gain 8 ingots whenever you sell 3 Parts at a Trader node, and obtain 1 Withered Mossball whenever you enter a Trader Node"
+        },
         "effectId": "rogue_6_band_27"
       },
       {
         "id": "rogue_6_band_21",
-        "name": "Geological Survey Squad",
-        "description": "Visiting different node types increases the chance of obtaining Collectibles after battles.",
+        "name": "Geological Investigation Squad",
+        "description": "Can explore different nodes; increases the likelihood of obtaining a collectible after battle",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_21.png",
         "classes": [],
         "hopeBonus": 0,
@@ -1154,6 +1166,7 @@
       },
       {
         "id": "rogue_6_band_23",
+        "cnOnly": true,
         "name": "United Front Squad",
         "description": "Refreshing emergency support nodes no longer costs Originium Ingots. Start with Familiar Chess Box.",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_23.png",
@@ -1163,6 +1176,7 @@
       },
       {
         "id": "rogue_6_band_24",
+        "cnOnly": true,
         "name": "Trailblazer Squad",
         "description": "After moving with a processed product, reveal three random nodes. Start with Go Explore.",
         "artPath": "topics/rogue_6/init/initreliciconpic/rogue_6_band_24.png",
@@ -1198,7 +1212,6 @@
         "temporaryRarity": 5
       }
     ],
-    "cnOnly": true,
     "representativeId": "char_4229_aphris"
   }
 ]

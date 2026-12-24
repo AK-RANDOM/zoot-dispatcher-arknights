@@ -354,12 +354,14 @@ describe('prepared data producer', () => {
     expect(validatePreparedDataPackage(extra).valid).toBe(false)
   })
 
-  it('includes every inherited correction and preserves null overrides and membership sets', () => {
+  it('includes every inherited correction and preserves release dates and membership sets', () => {
     const snapshot = correctionsSnapshot() as Record<string, unknown>
     expect(snapshot.RELEASE_DATE_OVERRIDES).toEqual(RELEASE_DATE_OVERRIDES)
     expect(snapshot.SUBCLASS_LABELS).toEqual(SUBCLASS_LABELS)
     expect(snapshot.MODE_ONLY_OPERATOR_IDS).toEqual([...MODE_ONLY_OPERATOR_IDS].sort())
-    expect(snapshot.RELEASE_DATE_OVERRIDES).toMatchObject({ char_4230_mcnist: { global: null } })
+    expect(snapshot.RELEASE_DATE_OVERRIDES).toMatchObject({
+      char_4230_mcnist: { global: '2026-12-23' },
+    })
     expect(canonicalPackageJson({ z: 1, A: 2, a: [2, 1] })).toBe(
       '{\n  "A": 2,\n  "a": [\n    2,\n    1\n  ],\n  "z": 1\n}\n',
     )
