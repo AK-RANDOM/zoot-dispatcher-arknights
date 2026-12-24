@@ -2,10 +2,9 @@ name: Daily metadata refresh
 
 on:
   schedule:
-    # 12:00 Asia/Jakarta (UTC+7).
-    - cron: '0 5 * * *'
-    # Off-peak catch-up if GitHub delays or drops the top-of-hour trigger.
-    - cron: '17 5 * * *'
+    # Follow the 05:00 and 05:17 UTC artwork starts. The script checks completion too.
+    - cron: '7 5 * * *'
+    - cron: '27 5 * * *'
   workflow_dispatch:
     inputs:
       dry_run:
@@ -48,9 +47,11 @@ jobs:
         with:
           node-version: 24
       # The producer and validators use Node built-ins; no dependency install or app build.
-      - name: Check, validate, and update data only
+      - name: Wait for artwork, validate, and update data only
         working-directory: main
         env:
+          ARTWORK_SCHEDULE: ${{ github.event.schedule }}
+          REQUIRE_ARTWORK_SYNC: 'true'
           PUBLISH_DATA: ${{ github.event_name == 'schedule' || inputs.dry_run == false }}
           GH_TOKEN: ${{ github.token }}
         run: |

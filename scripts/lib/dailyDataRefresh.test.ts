@@ -4,6 +4,8 @@ import { join, resolve, sep } from 'node:path'
 import { createHash } from 'node:crypto'
 import type { DataPackageInputSnapshot } from '../../src/shared/dataPackage'
 import {
+  artworkSyncSince,
+  waitForArtworkMirror,
   assertCleanCheckout,
   commitDataChanges,
   DATA_PIN_PATH,
@@ -422,5 +424,90 @@ describe('protected-main CI gate', () => {
         },
       }),
     ).rejects.toThrow(/GitHub CI request failed \(403\)/)
+  })
+})
+
+describe('artwork prerequisite for daily metadata', () => {
+  const since = '2026-12-24T05:17:00.000Z'
+  const success = {
+    head_branch: 'main',
+    created_at: since,
+    status: 'completed',
+    conclusion: 'success',
+    html_url: 'https://github.com/AK-RANDOM/zoot-artwork/actions/runs/123',
+  }
+
+  it('uses the corresponding artwork slot and a rolling hour for manual runs', () => {
+    const now = new Date('2026-12-24T05:27:00Z')
+    expect(artworkSyncSince('7 5 * * *', now)).toBe('2026-12-24T05:00:00.000Z')
+    expect(artworkSyncSince('27 5 * * *', now)).toBe(since)
+    expect(artworkSyncSince('27 5 * * *', new Date('2026-12-25T01:00:00Z'))).toBe(since)
+    expect(artworkSyncSince('', now)).toBe('2026-12-24T04:27:00.000Z')
+    expect(() => artworkSyncSince('unexpected', now)).toThrow(/Unknown metadata schedule/)
+  })
+
+  it('waits through stale, wrong-branch, queued and running results', async () => {
+    const previous = { ...success, created_at: '2026-12-24T05:00:00Z' }
+    const next = { ...success, created_at: '2026-12-24T05:20:00Z' }
+    const snapshots = [
+      [previous, { ...success, head_branch: 'dev' }],
+      [success, { ...next, status: 'queued', conclusion: null }],
+      [success, { ...next, status: 'in_progress', conclusion: null }],
+      [success, next],
+    ]
+    let pauses = 0
+    await waitForArtworkMirror({
+      since,
+      fetchImpl: async (url) => {
+        expect(String(url)).toContain('zoot-artwork/actions/workflows/sync.yml/runs?branch=main')
+        return Response.json({ workflow_runs: snapshots.shift() })
+      },
+      pause: async () => {
+        expect(++pauses).toBeLessThan(4)
+      },
+    })
+    expect(pauses).toBe(3)
+  })
+
+  it('ignores stale queued runs and accepts a fresh retry of a previous run', async () => {
+    const stale = { ...success, created_at: '2026-12-16T04:54:47Z' }
+    await waitForArtworkMirror({
+      since,
+      fetchImpl: async () =>
+        Response.json({
+          workflow_runs: [
+            { ...stale, status: 'queued', conclusion: null },
+            { ...stale, run_started_at: since },
+          ],
+        }),
+      pause: async () => {
+        throw new Error('A stale queue entry blocked a fresh sync')
+      },
+    })
+  })
+
+  it.each(['failure', 'cancelled', 'skipped'])(
+    'blocks publication after %s despite an earlier success',
+    async (conclusion) => {
+      await expect(
+        waitForArtworkMirror({
+          since,
+          fetchImpl: async () =>
+            Response.json({
+              workflow_runs: [
+                success,
+                { ...success, created_at: '2026-12-24T05:28:00Z', conclusion },
+              ],
+            }),
+        }),
+      ).rejects.toThrow('Artwork sync failed: ' + conclusion)
+    },
+  )
+
+  it('fails closed when sync status cannot be verified', async () => {
+    await expect(waitForArtworkMirror({ since, timeoutMs: 0 })).rejects.toThrow(/Timed out/)
+    await expect(
+      waitForArtworkMirror({ since, fetchImpl: async () => new Response('', { status: 403 }) }),
+    ).rejects.toThrow(/403/)
   })
 })
