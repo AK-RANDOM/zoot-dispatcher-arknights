@@ -92,6 +92,7 @@ interface ChainSession {
 function numericSummary(label: string, constraint: NumericConstraint | undefined): string | null {
   const resolved = resolveNumericConstraint(constraint)
   if (numericConstraintIsDefault(resolved)) return null
+  if (resolved.min === 0 && resolved.max === 0) return `No ${label}`
   if (resolved.min === resolved.max) return `Exactly ${resolved.min} ${label}`
   if (resolved.min > 0 && resolved.max === 12) return `At least ${resolved.min} ${label}`
   if (resolved.min === 0 && resolved.max < 12) return `At most ${resolved.max} ${label}`
