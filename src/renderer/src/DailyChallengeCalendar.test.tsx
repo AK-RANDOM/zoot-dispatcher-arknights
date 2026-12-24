@@ -3,6 +3,24 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import DailyChallengeCalendar, { challengeWeek, calendarMonth } from './DailyChallengeCalendar'
 
 describe('Daily Challenge week navigation', () => {
+  it('can preview future openings without moving the today marker', () => {
+    const render = (availableThrough?: string) =>
+      renderToStaticMarkup(
+        <DailyChallengeCalendar
+          date="2026-12-31"
+          today="2026-12-31"
+          dates={['2026-12-31', '2027-01-01']}
+          availableThrough={availableThrough}
+          onChange={() => {}}
+        />,
+      )
+    expect(render()).toContain('aria-label="Next day" disabled')
+    const preview = render('2027-01-31')
+    expect(preview).not.toContain('aria-label="Next day" disabled')
+    expect(preview).toContain('aria-current="date"')
+    expect(preview).not.toContain('Unlocks at')
+  })
+
   it('centers the viewed day between the previous and next three dates', () => {
     const week = challengeWeek('2026-12-18', '2027-01-31')
     expect(week.map((entry) => entry.day)).toEqual([15, 16, 17, 18, 19, 20, 21])

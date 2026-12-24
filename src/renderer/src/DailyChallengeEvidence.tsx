@@ -1,7 +1,9 @@
 export default function DailyChallengeEvidence({
   completed = false,
+  opening = false,
 }: {
   completed?: boolean
+  opening?: boolean
 }): React.JSX.Element {
   return (
     <div
@@ -13,7 +15,15 @@ export default function DailyChallengeEvidence({
       <span className="daily-challenge-warning-icon" aria-hidden="true">
         {completed ? '✓' : '!'}
       </span>
-      <strong>{completed ? 'Stage cleared' : 'Stage clear not verified'}</strong>
+      <strong>
+        {opening
+          ? completed
+            ? 'Run completed'
+            : 'Run completion not verified'
+          : completed
+            ? 'Stage cleared'
+            : 'Stage clear not verified'}
+      </strong>
     </div>
   )
 }

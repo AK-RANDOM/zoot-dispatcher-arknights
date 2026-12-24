@@ -62,6 +62,17 @@ describe('Daily Challenge personal logging', () => {
     expect(dailyLogStatus(loadDailyChallengeLog(storage), '2027-01-15')).toBe('Cleared')
     expect(loadDailyChallengeLog(storage)).toContainEqual(attempted)
   })
+  it('keeps IS clears separate from Standard on the same date', () => {
+    const storage = new MemoryStorage()
+    const date = '2026-12-23'
+    expect(setDailyChallengeCompleted(date, true, storage)).toBe(true)
+    expect(setDailyChallengeCompleted(date, true, storage, 'is-opening')).toBe(true)
+    expect(loadDailyChallengeLog(storage)).toHaveLength(2)
+    expect(setDailyChallengeCompleted(date, false, storage)).toBe(true)
+    expect(loadDailyChallengeLog(storage).map((e) => e.mode)).toEqual(['is-opening'])
+    expect(setDailyChallengeCompleted(date, false, storage, 'is-opening')).toBe(true)
+    expect(loadDailyChallengeLog(storage)).toHaveLength(0)
+  })
   it('reports failed storage writes without claiming the entry was saved', () => {
     const storage = new MemoryStorage()
     storage.setItem = () => {

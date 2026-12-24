@@ -226,7 +226,7 @@
 }
 
 /* Standard unavailable capacity uses the very same frame as Draft's locked slots. */
-.app-shell .squad-grid .disabled-slot.disabled-slot--shared-frame {
+:is(.app-shell, .squad-share-image--daily) .squad-grid .disabled-slot.disabled-slot--shared-frame {
   display: block;
   padding: 0;
   border: 0;

@@ -51,17 +51,28 @@ export function challengeWeek(viewedDate: string, today = challengeToday()) {
 export default function DailyChallengeCalendar({
   date: viewedDate,
   today = challengeToday(),
+  availableThrough = today,
   onChange,
   entries = [],
+  dates,
 }: {
   date: string
+  dates?: readonly string[]
   today?: string
+  availableThrough?: string
   entries?: readonly DailyChallengeLogEntry[]
   onChange: (date: string) => void
 }): React.JSX.Element {
   const [pickerOpen, setPickerOpen] = useState(false)
   const [month, setMonth] = useState(() => monthStart(viewedDate))
-  const available = (key: string) => challengeAvailable(key, today)
+  const available = (key: string) =>
+    dates
+      ? key <= availableThrough && dates.includes(key)
+      : challengeAvailable(key, availableThrough)
+  const adjacent = (offset: number) =>
+    dates ? dates[dates.indexOf(viewedDate) + offset] : shiftChallengeDate(viewedDate, offset)
+  const previous = adjacent(-1),
+    next = adjacent(1)
   const currentMonth = calendarMonth(month)
   return (
     <div className="daily-challenge-calendar">
@@ -69,13 +80,13 @@ export default function DailyChallengeCalendar({
         type="button"
         className="daily-challenge-arrow"
         aria-label="Previous day"
-        disabled={!available(shiftChallengeDate(viewedDate, -1))}
-        onClick={() => onChange(shiftChallengeDate(viewedDate, -1))}
+        disabled={!previous || !available(previous)}
+        onClick={() => previous && onChange(previous)}
       >
         ‹
       </button>
       <nav className="daily-challenge-week" aria-label="Challenge week">
-        {challengeWeek(viewedDate, today).map((entry, index) => (
+        {challengeWeek(viewedDate, availableThrough).map((entry, index) => (
           <button
             type="button"
             className={[
@@ -84,9 +95,11 @@ export default function DailyChallengeCalendar({
               dateKey(entry.date) === today ? 'is-today' : '',
             ].join(' ')}
             key={entry.date.getTime()}
-            disabled={!entry.available}
+            disabled={!available(dateKey(entry.date))}
             title={
-              dateKey(entry.date) > today ? 'Unlocks at 18:00 Jakarta time on this date' : undefined
+              dateKey(entry.date) > availableThrough
+                ? 'Unlocks at 18:00 Jakarta time on this date'
+                : undefined
             }
             aria-current={dateKey(entry.date) === today ? 'date' : undefined}
             aria-pressed={index === 3}
@@ -136,8 +149,8 @@ export default function DailyChallengeCalendar({
         type="button"
         className="daily-challenge-arrow"
         aria-label="Next day"
-        disabled={!available(shiftChallengeDate(viewedDate, 1))}
-        onClick={() => onChange(shiftChallengeDate(viewedDate, 1))}
+        disabled={!next || !available(next)}
+        onClick={() => next && onChange(next)}
       >
         ›
       </button>
@@ -225,7 +238,11 @@ export default function DailyChallengeCalendar({
                     aria-current={key === today ? 'date' : undefined}
                     aria-pressed={key === viewedDate}
                     disabled={!available(key)}
-                    title={key > today ? 'Unlocks at 18:00 Jakarta time on this date' : undefined}
+                    title={
+                      key > availableThrough
+                        ? 'Unlocks at 18:00 Jakarta time on this date'
+                        : undefined
+                    }
                     className={[
                       key === viewedDate ? 'is-selected' : '',
                       dailyLogStatus(entries, key) === 'Cleared' ? 'is-completed' : '',

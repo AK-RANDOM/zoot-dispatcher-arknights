@@ -7,9 +7,11 @@ export default function MirroredImage({ src, ...props }: ImgHTMLAttributes<HTMLI
   useEffect(() => {
     if (!src || !remote) return
     let active = true
-    void mirroredImage(src).then((url) => {
-      if (active) setResolved({ source: src, url })
-    })
+    void mirroredImage(src)
+      .catch(() => null)
+      .then((url) => {
+        if (active) setResolved({ source: src, url })
+      })
     return () => {
       active = false
     }
@@ -18,6 +20,9 @@ export default function MirroredImage({ src, ...props }: ImgHTMLAttributes<HTMLI
   return url ? (
     <img {...props} src={url} />
   ) : (
-    <span aria-label={props.alt || 'Artwork unavailable'} />
+    <span
+      data-artwork-loading={(remote && resolved?.source !== src) || undefined}
+      aria-label={props.alt || 'Artwork unavailable'}
+    />
   )
 }
