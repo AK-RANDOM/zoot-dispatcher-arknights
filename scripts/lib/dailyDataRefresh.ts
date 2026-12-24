@@ -296,17 +296,20 @@ export async function waitForArtworkMirror(options: {
     )) as {
       workflow_runs?: Array<{
         head_branch: string
+        run_started_at?: string
         created_at: string
         status: string
         conclusion: string | null
         html_url: string
       }>
     }
-    const runs = (body.workflow_runs ?? []).filter((run) => run.head_branch === 'main')
-    const latest = runs
-      .filter((run) => Date.parse(run.created_at) >= Date.parse(options.since))
-      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0]
-    // A queued sync or an older run being retried can still change the selected manifest.
+    // GitHub may retain stale queued entries. A retry has a new start but its original creation date.
+    const runs = (body.workflow_runs ?? [])
+      .filter((run) => run.head_branch === 'main')
+      .map((run) => ({ ...run, started: Date.parse(run.run_started_at ?? run.created_at) }))
+      .filter((run) => run.started >= Date.parse(options.since))
+      .sort((a, b) => b.started - a.started)
+    const latest = runs[0]
     if (latest && !runs.some((run) => run.status !== 'completed')) {
       if (latest.conclusion !== 'success')
         throw new Error(

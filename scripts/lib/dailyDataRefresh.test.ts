@@ -469,6 +469,23 @@ describe('artwork prerequisite for daily metadata', () => {
     expect(pauses).toBe(3)
   })
 
+  it('ignores stale queued runs and accepts a fresh retry of a previous run', async () => {
+    const stale = { ...success, created_at: '2026-12-16T04:54:47Z' }
+    await waitForArtworkMirror({
+      since,
+      fetchImpl: async () =>
+        Response.json({
+          workflow_runs: [
+            { ...stale, status: 'queued', conclusion: null },
+            { ...stale, run_started_at: since },
+          ],
+        }),
+      pause: async () => {
+        throw new Error('A stale queue entry blocked a fresh sync')
+      },
+    })
+  })
+
   it.each(['failure', 'cancelled', 'skipped'])(
     'blocks publication after %s despite an earlier success',
     async (conclusion) => {
