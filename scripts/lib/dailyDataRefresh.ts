@@ -269,6 +269,17 @@ export async function validateArtworkAdvance(
     throw new Error('Artwork candidate lacks mirror directories/manifest.')
 }
 
+/** Each scheduled attempt waits for its corresponding artwork start, even across UTC midnight. */
+export function artworkSyncSince(schedule: string | undefined, now = new Date()): string {
+  if (!schedule) return new Date(now.getTime() - 60 * 60_000).toISOString()
+  const minute = schedule === '7 5 * * *' ? 0 : schedule === '27 5 * * *' ? 17 : null
+  if (minute === null) throw new Error('Unknown metadata schedule. Check the artwork start time.')
+  const start = new Date(now)
+  start.setUTCHours(5, minute, 0, 0)
+  if (start > now) start.setUTCDate(start.getUTCDate() - 1)
+  return start.toISOString()
+}
+
 /** The mirror writes its own repository with its own token; this job only reads the result. */
 export async function waitForArtworkMirror(options: {
   fetchImpl?: typeof fetch
@@ -278,27 +289,30 @@ export async function waitForArtworkMirror(options: {
 }): Promise<void> {
   const deadline = Date.now() + (options.timeoutMs ?? 60 * 60_000)
   while (Date.now() < deadline) {
-    const response = await (options.fetchImpl ?? fetch)(
-      'https://api.github.com/repos/AK-RANDOM/zoot-artwork/actions/workflows/sync.yml/runs?per_page=10',
-      {
-        headers: {
-          'User-Agent': 'zoot-daily-data',
-          ...(process.env['GH_TOKEN']
-            ? { Authorization: `Bearer ${process.env['GH_TOKEN']}` }
-            : {}),
-        },
-        signal: AbortSignal.timeout(30_000),
-      },
-    )
-    if (!response.ok) throw new Error(`Cannot observe artwork sync (${response.status}).`)
-    const body = (await response.json()) as {
-      workflow_runs?: Array<{ created_at: string; status: string; conclusion: string }>
+    const body = (await artworkApi(
+      'AK-RANDOM/zoot-artwork',
+      'actions/workflows/sync.yml/runs?branch=main&per_page=30',
+      options.fetchImpl ?? fetch,
+    )) as {
+      workflow_runs?: Array<{
+        head_branch: string
+        created_at: string
+        status: string
+        conclusion: string | null
+        html_url: string
+      }>
     }
-    const run = body.workflow_runs?.find(
-      (run) => Date.parse(run.created_at) >= Date.parse(options.since),
-    )
-    if (run?.status === 'completed') {
-      if (run.conclusion !== 'success') throw new Error(`Artwork sync failed: ${run.conclusion}`)
+    const runs = (body.workflow_runs ?? []).filter((run) => run.head_branch === 'main')
+    const latest = runs
+      .filter((run) => Date.parse(run.created_at) >= Date.parse(options.since))
+      .sort((a, b) => Date.parse(b.created_at) - Date.parse(a.created_at))[0]
+    // A queued sync or an older run being retried can still change the selected manifest.
+    if (latest && !runs.some((run) => run.status !== 'completed')) {
+      if (latest.conclusion !== 'success')
+        throw new Error(
+          `Artwork sync failed: ${latest.conclusion} (${latest.html_url}). Retry it before publishing.`,
+        )
+      console.log(`Confirmed successful artwork sync: ${latest.html_url}`)
       return
     }
     await (options.pause ?? (() => sleep(60_000)))()
