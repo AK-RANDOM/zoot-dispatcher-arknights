@@ -1,8 +1,7 @@
 import DailyChallengeCalendar from './DailyChallengeCalendar'
 import { useEffect, useState } from 'react'
 import type { Operator } from '../../shared/operator'
-import OperatorCard from './OperatorCard'
-import { DraftEmptySlotFrame } from './DraftSquadGrid'
+import DailyChallengeSquad from './DailyChallengeSquad'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import {
   challengeByDate,
@@ -93,38 +92,9 @@ export default function DailyChallengeFeature({
         <SquadShareButton result={shareResult} label="Share Daily Challenge" />
       </div>
       {saveError && <p role="alert">{saveError}</p>}
-      <DailyChallengeStage challenge={challenge} />
-      <div className="squad-grid squad-grid--responsive" aria-label="Challenge squad">
-        {Array.from({ length: 12 }, (_, index) => {
-          const member = challenge.squad[index]
-          const operator = member ? byId.get(member.id) : undefined
-          return (
-            <div className="squad-slot" key={index}>
-              {operator ? (
-                <OperatorCard
-                  responsiveCompact
-                  operator={operator}
-                  replayOnRandomize={false}
-                  animationKey={date}
-                />
-              ) : member ? (
-                <div className="daily-challenge-missing">
-                  {member.name}
-                  <br />
-                  Operator data unavailable
-                </div>
-              ) : (
-                <div
-                  className="disabled-slot disabled-slot--shared-frame"
-                  aria-label={`Squad slot ${index + 1} locked`}
-                >
-                  <DraftEmptySlotFrame slotNumber={index + 1} variant="expandable" label="Locked" />
-                </div>
-              )}
-            </div>
-          )
-        })}
-      </div>
+      <DailyChallengeStage challenge={challenge}>
+        <DailyChallengeSquad challenge={challenge} operators={operators} />
+      </DailyChallengeStage>
     </section>
   )
 }
