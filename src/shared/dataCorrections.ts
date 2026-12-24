@@ -180,7 +180,7 @@ export const RELEASE_DATE_OVERRIDES: Record<
   char_4102_threye: { cn: '2023-07-13', global: '2024-03-05' }, // Valarqvin — IS4
   char_4151_tinman: { cn: '2024-07-16', global: '2025-02-14' }, // Tin Man — IS5
   char_4195_radian: { cn: '2025-07-15', global: '2025-12-18' }, // Raidian — IS6
-  char_4230_mcnist: { cn: '2026-07-17', global: null }, // Mechanist — IS7, Global TBA
+  char_4230_mcnist: { cn: '2026-07-17', global: '2026-12-23' }, // Mechanist — IS7
   char_4023_rfalcn: { cn: '2024-02-03', global: '2024-08-07' }, // Kestrel — RA
 
   // April Fools operator; explicit release dates by server.

@@ -32,7 +32,23 @@ export function shiftChallengeDate(value: string, offset: number): string {
   return dateKey(date)
 }
 
-export function initialChallengeDate(now = new Date()): string {
-  const today = dateKey(now)
-  return challengeByDate.has(today) ? today : firstChallengeDate
+// EN resets at 18:00 in Jakarta (11:00 UTC), independent of the device timezone.
+const resetOffset = 11 * 60 * 60 * 1000
+const dayMs = 24 * 60 * 60 * 1000
+
+export function challengeToday(now = new Date()): string {
+  return new Date(now.getTime() - resetOffset).toISOString().slice(0, 10)
+}
+
+export function untilChallengeReset(now = new Date()): number {
+  return dayMs - ((now.getTime() - resetOffset) % dayMs)
+}
+
+export function challengeAvailable(date: string, today: string): boolean {
+  return date <= today && challengeByDate.has(date)
+}
+
+export function initialChallengeDate(now = new Date()): string | null {
+  const today = challengeToday(now)
+  return challengeByDate.has(today) ? today : today < firstChallengeDate ? null : firstChallengeDate
 }

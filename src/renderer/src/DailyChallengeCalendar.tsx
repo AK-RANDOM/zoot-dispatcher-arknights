@@ -1,15 +1,15 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { dailyLogStatus, type DailyChallengeLogEntry } from './dailyChallengeLog'
 
 import {
-  challengeByDate,
+  challengeAvailable,
+  challengeToday,
   dailyChallenges,
   dateKey,
   parseChallengeDate,
   shiftChallengeDate,
 } from './dailyChallenges'
 
-const availableDates = new Set(dailyChallenges.map((entry) => entry.date))
 const firstDate = dailyChallenges[0].date
 const lastDate = dailyChallenges[dailyChallenges.length - 1].date
 function monthStart(value: string): number {
@@ -35,13 +35,13 @@ export function calendarMonth(month: number) {
   }
 }
 
-export function challengeWeek(viewedDate: string) {
+export function challengeWeek(viewedDate: string, today = challengeToday()) {
   return Array.from({ length: 7 }, (_, index) => {
     const date = parseChallengeDate(shiftChallengeDate(viewedDate, index - 3))
     return {
       date,
       day: date.getDate(),
-      available: challengeByDate.has(dateKey(date)),
+      available: challengeAvailable(dateKey(date), today),
       weekday: date.toLocaleDateString('en-GB', { weekday: 'long' }),
       label: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
     }
@@ -50,25 +50,18 @@ export function challengeWeek(viewedDate: string) {
 
 export default function DailyChallengeCalendar({
   date: viewedDate,
+  today = challengeToday(),
   onChange,
   entries = [],
 }: {
   date: string
+  today?: string
   entries?: readonly DailyChallengeLogEntry[]
   onChange: (date: string) => void
 }): React.JSX.Element {
   const [pickerOpen, setPickerOpen] = useState(false)
   const [month, setMonth] = useState(() => monthStart(viewedDate))
-  const [today, setToday] = useState(() => dateKey(new Date()))
-  useEffect(() => {
-    const refresh = () => setToday(dateKey(new Date()))
-    const timer = window.setInterval(refresh, 60_000)
-    window.addEventListener('focus', refresh)
-    return () => {
-      window.clearInterval(timer)
-      window.removeEventListener('focus', refresh)
-    }
-  }, [])
+  const available = (key: string) => challengeAvailable(key, today)
   const currentMonth = calendarMonth(month)
   return (
     <div className="daily-challenge-calendar">
@@ -76,13 +69,13 @@ export default function DailyChallengeCalendar({
         type="button"
         className="daily-challenge-arrow"
         aria-label="Previous day"
-        disabled={!availableDates.has(shiftChallengeDate(viewedDate, -1))}
+        disabled={!available(shiftChallengeDate(viewedDate, -1))}
         onClick={() => onChange(shiftChallengeDate(viewedDate, -1))}
       >
         ‹
       </button>
       <nav className="daily-challenge-week" aria-label="Challenge week">
-        {challengeWeek(viewedDate).map((entry, index) => (
+        {challengeWeek(viewedDate, today).map((entry, index) => (
           <button
             type="button"
             className={[
@@ -92,6 +85,9 @@ export default function DailyChallengeCalendar({
             ].join(' ')}
             key={entry.date.getTime()}
             disabled={!entry.available}
+            title={
+              dateKey(entry.date) > today ? 'Unlocks at 18:00 Jakarta time on this date' : undefined
+            }
             aria-current={dateKey(entry.date) === today ? 'date' : undefined}
             aria-pressed={index === 3}
             aria-label={
@@ -140,7 +136,7 @@ export default function DailyChallengeCalendar({
         type="button"
         className="daily-challenge-arrow"
         aria-label="Next day"
-        disabled={!availableDates.has(shiftChallengeDate(viewedDate, 1))}
+        disabled={!available(shiftChallengeDate(viewedDate, 1))}
         onClick={() => onChange(shiftChallengeDate(viewedDate, 1))}
       >
         ›
@@ -228,7 +224,8 @@ export default function DailyChallengeCalendar({
                     }
                     aria-current={key === today ? 'date' : undefined}
                     aria-pressed={key === viewedDate}
-                    disabled={!availableDates.has(key)}
+                    disabled={!available(key)}
+                    title={key > today ? 'Unlocks at 18:00 Jakarta time on this date' : undefined}
                     className={[
                       key === viewedDate ? 'is-selected' : '',
                       dailyLogStatus(entries, key) === 'Cleared' ? 'is-completed' : '',
@@ -255,7 +252,7 @@ export default function DailyChallengeCalendar({
             <button
               type="button"
               className="daily-challenge-jump-today"
-              disabled={!availableDates.has(today)}
+              disabled={!available(today)}
               onClick={() => {
                 onChange(today)
                 setPickerOpen(false)

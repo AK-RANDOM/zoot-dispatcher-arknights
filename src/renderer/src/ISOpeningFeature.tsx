@@ -238,6 +238,7 @@ export default function ISOpeningFeature({
           upscaleZeroHope,
           alterExclusivity,
           themeId,
+          region: metadataRegion,
           startingHope,
           difficultyLevel,
           voucherClasses: classes.filter((c) => c !== ''),
@@ -294,6 +295,7 @@ export default function ISOpeningFeature({
           upscaleZeroHope,
           alterExclusivity,
           themeId,
+          region: metadataRegion,
           startingHope,
           difficultyLevel,
           voucherClasses: classes.filter((c) => c !== ''),
@@ -462,6 +464,7 @@ export default function ISOpeningFeature({
                   const next = randomizeISOpening({
                     operators,
                     themeId,
+                    region: metadataRegion,
                     startingHope,
                     difficultyLevel,
                     strategy,

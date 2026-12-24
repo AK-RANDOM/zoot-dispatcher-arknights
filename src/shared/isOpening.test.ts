@@ -520,8 +520,56 @@ describe('IS opening selection', () => {
     expect(generateISOpening({ ...options, startingHope: 8 }).totalHopeCost).toBe(8)
   })
 
-  it('shows IS6 in both regions and IS7 only for CN metadata, with the specified representatives', () => {
-    expect(isOpeningThemesForRegion('global').map((theme) => theme.number)).toEqual([2, 3, 4, 5, 6])
+  it('uses the EN IS7 roster and upgrades without removing later CN choices', () => {
+    const global = isOpeningThemesForRegion('global').find((theme) => theme.number === 7)!
+    const cn = isOpeningThemesForRegion('cn').find((theme) => theme.number === 7)!
+    expect(global.squads.map((squad) => squad.name)).toEqual([
+      'Leader Squad',
+      'Special Squad',
+      'Support Squad',
+      'Spearhead Squad',
+      'Tactical Assault Squad',
+      'Tactical Fortification Squad',
+      'Tactical Ranged Squad',
+      'Tactical Destruction Squad',
+      'High Ground Breaching Squad',
+      'Low Ground Breaching Squad',
+      'Root Research Squad',
+      'Civilization Advancement Squad',
+      'Pioneer Squad',
+      'Supertrader Squad',
+      'Geological Investigation Squad',
+    ])
+    expect(global.squads.slice(11, 14).map((squad) => squad.effectId)).toEqual([
+      'rogue_6_band_16',
+      'rogue_6_band_18',
+      'rogue_6_band_20',
+    ])
+    expect(cn.squads.slice(11, 14).map((squad) => squad.effectId)).toEqual([
+      'rogue_6_band_25',
+      'rogue_6_band_26',
+      'rogue_6_band_27',
+    ])
+    expect(cn.squads).toHaveLength(17)
+    expect(isOpeningDifficultyLabel(global.id, 0)).toContain('Security Clearance')
+    const options = {
+      themeId: global.id,
+      operators: pool,
+      startingHope: 6,
+      difficultyLevel: 0,
+      alterExclusivity: true,
+      keptSquadId: 'rogue_6_band_23',
+    }
+    expect(() => randomizeISOpening({ ...options, region: 'global' })).toThrow(
+      'No IS opening choices',
+    )
+    expect(randomizeISOpening({ ...options, region: 'cn' }).squadId).toBe(options.keptSquadId)
+  })
+
+  it('shows IS2 through IS7 in both regions with the specified representatives', () => {
+    expect(isOpeningThemesForRegion('global').map((theme) => theme.number)).toEqual([
+      2, 3, 4, 5, 6, 7,
+    ])
     expect(isOpeningThemesForRegion('cn').map((theme) => theme.number)).toEqual([2, 3, 4, 5, 6, 7])
     expect(IS_OPENING_THEMES.map((theme) => theme.representativeId)).toEqual([
       'char_250_phatom',
