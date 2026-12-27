@@ -221,8 +221,7 @@
 .faction-tree .source-tree-children {
   --branch-color: color-mix(in srgb, var(--app-accent-text) 48%, transparent);
   margin: 0 0 6px 36px;
-  padding: 0 0 0 17px;
-  border-left: 1px solid var(--branch-color);
+  padding: 0 0 0 18px;
 }
 .faction-tree .source-tree-children .source-check {
   position: relative;
@@ -230,10 +229,21 @@
 .faction-tree .source-tree-children .source-check::before {
   content: '';
   position: absolute;
+  top: 50%;
   left: -17px;
   width: 11px;
   height: 1px;
   background: var(--branch-color);
+}
+.faction-tree .source-tree-children .source-check::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 -18px;
+  width: 1px;
+  background: var(--branch-color);
+}
+.faction-tree .source-tree-children .source-check:last-child::after {
+  bottom: calc(50% - 1px);
 }
 .faction-tree .source-tree-children .operator-filter-faction-icon {
   width: 19px;
