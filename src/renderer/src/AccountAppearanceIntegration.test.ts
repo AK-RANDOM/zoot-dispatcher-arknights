@@ -24,10 +24,12 @@ describe('Issue #78 M5 account appearance UI', () => {
     expect(poolPanelSource).toContain('importedAccountOwnsSkin(importedAccount, skin.id)')
   })
 
-  it('scrolls outfit names only when the popup label overflows', () => {
+  it('automatically scrolls overflowing outfit names at a fixed speed', () => {
     expect(poolPanelSource).toContain('ScrollingOutfitName')
     expect(poolPanelSource).toContain('label.scrollWidth - viewport.clientWidth')
-    expect(poolPanelCss).toContain('.pool-appearance-outfit-name.is-overflowing')
+    expect(poolPanelSource).toContain('overflow / SCROLL_PIXELS_PER_SECOND')
+    expect(poolPanelCss).toContain('.pool-appearance-outfit-name.is-overflowing strong {')
+    expect(poolPanelCss).toContain('animation-timing-function: linear(')
     expect(poolPanelCss).toContain('animation: pool-appearance-text-scroll')
   })
 

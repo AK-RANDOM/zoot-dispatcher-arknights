@@ -38,13 +38,12 @@ describe('Curate operator appearance picker', () => {
     expect(panelSource).toContain('.sort(compareSkinsByRelease)')
   })
 
-  it('uses the same fixed tile size for default art and outfits with a three-column dialog cap', () => {
-    expect(styleSource).toContain('width: min(400px, 100%)')
-    expect(styleSource).toContain('--appearance-tile-size: 100px')
-    expect(styleSource).toContain(
-      'grid-template-columns: repeat(auto-fill, var(--appearance-tile-size))',
-    )
-    expect(styleSource).toContain('width: var(--appearance-tile-size)')
+  it('uses the same responsive square grid for default art and outfits', () => {
+    expect(styleSource).toContain('width: min(470px, 100%)')
+    expect(styleSource).toContain('grid-template-columns: repeat(auto-fill, minmax(76px, 1fr))')
+    expect(styleSource).toContain('grid-template-columns: repeat(4, minmax(0, 1fr))')
+    expect(styleSource).toContain('aspect-ratio: 1')
+    expect(panelSource).toContain('pool-appearance-scroll')
     expect(styleSource).toContain('.pool-appearance-random')
   })
 

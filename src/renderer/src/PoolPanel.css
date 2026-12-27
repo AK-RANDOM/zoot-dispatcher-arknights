@@ -387,58 +387,83 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: 1.5rem;
+  padding: 10px;
   background: rgba(0, 0, 0, 0.68);
 }
 
 .pool-appearance-dialog {
-  width: min(400px, 100%);
-  max-height: min(760px, calc(100vh - 3rem));
-  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(470px, 100%);
+  min-width: 0;
+  max-height: calc(100dvh - 20px);
+  overflow: hidden;
   border: 1px solid var(--theme-line, var(--line, rgba(255, 255, 255, 0.14)));
-  border-radius: 14px;
-  padding: 1rem;
+  border-radius: 9px;
+  padding: 12px;
   background: var(--theme-panel, var(--panel, #17191d));
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.55);
 }
 
 .pool-appearance-dialog__heading {
   display: flex;
-  align-items: start;
+  flex: none;
+  align-items: center;
   justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1rem;
+  gap: 6px;
 }
-
+.pool-appearance-dialog__heading .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  margin: 0 0 4px;
+}
 .pool-appearance-dialog__heading h3 {
   margin: 0;
+  font-size: 17px;
+  overflow-wrap: anywhere;
 }
-
+.pool-appearance-dialog__heading button {
+  font-size: 14px;
+  padding-inline: 12px;
+}
+.pool-appearance-scroll {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 0;
+  overflow: auto;
+  gap: 12px;
+  align-content: start;
+}
 .pool-appearance-section {
   display: grid;
-  gap: 0.6rem;
-  margin-top: 1rem;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
 }
-
 .pool-appearance-section h4 {
   margin: 0;
   font-size: 0.9rem;
 }
 
 .pool-appearance-grid {
-  --appearance-tile-size: 100px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, var(--appearance-tile-size));
-  gap: 0.65rem;
+  grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 8px;
   align-items: start;
-  justify-content: start;
 }
-
+@media (min-width: 600px) {
+  .pool-appearance-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 .pool-appearance-tile {
   display: grid;
-  width: var(--appearance-tile-size);
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  justify-items: stretch;
   min-width: 0;
-  gap: 0.45rem;
+  width: 100%;
+  gap: 4px;
   padding: 0;
   border: 0;
   border-radius: 0;
@@ -461,14 +486,20 @@
 
 .pool-appearance-tile:focus-visible {
   outline: 2px solid var(--app-accent);
-  outline-offset: 4px;
+  outline-offset: -2px;
 }
 
 .pool-appearance-tile:hover .pool-appearance-art {
   filter: brightness(1.1);
 }
 
-.pool-appearance-art {
+.app-shell .pool-appearance-art.mini-operator-card-host[data-rarity] {
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 1;
   display: block;
   position: relative;
   min-width: 0;
@@ -486,8 +517,8 @@
   bottom: 0;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 21px;
+  height: 21px;
   padding-bottom: 3px;
   color: #58e58a;
   background: rgba(0, 0, 0, 0.8);
@@ -520,6 +551,9 @@
 }
 
 .pool-appearance-tile__copy {
+  font-size: 13px;
+  line-height: 1.15;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   min-width: 0;
 }
@@ -536,51 +570,42 @@
   font-size: 0.78rem;
 }
 
-.pool-appearance-tile:hover .pool-appearance-outfit-name.is-overflowing strong,
-.pool-appearance-tile:focus-visible .pool-appearance-outfit-name.is-overflowing strong {
-  animation: pool-appearance-text-scroll 2.75s ease-in-out infinite alternate;
+@media (prefers-reduced-motion: no-preference) {
+  .pool-appearance-outfit-name.is-overflowing strong {
+    animation: pool-appearance-text-scroll var(--scroll-duration) infinite alternate;
+    animation-timing-function: linear(
+      0,
+      0 var(--scroll-pause),
+      1 calc(100% - var(--scroll-pause)),
+      1
+    );
+  }
 }
 
 @keyframes pool-appearance-text-scroll {
-  0%,
-  18% {
-    transform: translateX(0);
-  }
-  82%,
-  100% {
-    transform: translateX(calc(-1 * var(--pool-appearance-text-overflow, 0px)));
+  to {
+    transform: translateX(calc(-1 * var(--pool-appearance-text-overflow)));
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pool-appearance-tile:hover .pool-appearance-outfit-name.is-overflowing strong,
-  .pool-appearance-tile:focus-visible .pool-appearance-outfit-name.is-overflowing strong {
-    animation: none;
-    transform: none;
+  .pool-appearance-outfit-name strong {
+    min-width: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
   }
 }
 
 .pool-appearance-random {
   width: 100%;
-  margin-top: 1rem;
+  flex: none;
+  font-size: 14px;
   min-height: 42px;
   border: 1px solid var(--theme-line, rgba(255, 255, 255, 0.18));
   border-radius: 6px;
   color: inherit;
   background: var(--theme-control, rgba(255, 255, 255, 0.04));
   font-weight: 700;
-}
-
-@media (max-width: 520px) {
-  .pool-appearance-backdrop {
-    padding: 0.75rem;
-  }
-  .pool-appearance-dialog {
-    padding: 0.8rem;
-  }
-  .pool-appearance-grid {
-    --appearance-tile-size: 96px;
-  }
 }
 
 .pool-appearance-account-state {
