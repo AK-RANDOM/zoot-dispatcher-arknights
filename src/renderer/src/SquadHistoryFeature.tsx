@@ -1,3 +1,4 @@
+import DispatchModeIcon from './DispatchModeIcon'
 import { useEffect, useState } from 'react'
 import MirroredImage from './MirroredImage'
 import type { Operator } from '../../shared/operator'
@@ -28,7 +29,7 @@ export function SquadHistoryBrowser({
   const filtered = entries.filter((entry) => entry.mode === mode)
   return (
     <>
-      <nav className="squad-mode-tabs" aria-label="History mode">
+      <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label="History mode">
         {(['standard', 'draft', 'is-opening'] as const).map((item) => (
           <button
             type="button"
@@ -37,8 +38,11 @@ export function SquadHistoryBrowser({
             aria-pressed={mode === item}
             onClick={() => onModeChange(item)}
           >
-            {{ standard: 'Standard', draft: 'Draft', 'is-opening': 'IS Opening' }[item]} (
-            {entries.filter((entry) => entry.mode === item).length})
+            <DispatchModeIcon mode={item} />
+            <span>
+              {{ standard: 'Standard', draft: 'Draft', 'is-opening': 'IS Opening' }[item]} (
+              {entries.filter((entry) => entry.mode === item).length})
+            </span>
           </button>
         ))}
       </nav>

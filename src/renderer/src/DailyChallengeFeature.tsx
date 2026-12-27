@@ -1,3 +1,4 @@
+import DispatchModeIcon from './DispatchModeIcon'
 import DailyChallengeCalendar from './DailyChallengeCalendar'
 import { useEffect, useState, useRef } from 'react'
 import type { Operator } from '../../shared/operator'
@@ -127,7 +128,7 @@ export default function DailyChallengeFeature({
           This challenge is locked or unavailable. Showing an available challenge instead.
         </p>
       )}
-      <nav className="squad-mode-tabs" aria-label="Daily Challenge mode">
+      <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label="Daily Challenge mode">
         {['Standard', 'IS Opening'].map((label, i) => (
           <button
             type="button"
@@ -139,6 +140,7 @@ export default function DailyChallengeFeature({
               setSaveError('')
             }}
           >
+            <DispatchModeIcon mode={i === 0 ? 'standard' : 'is-opening'} />
             {label}
           </button>
         ))}
