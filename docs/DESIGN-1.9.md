@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.15. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.16. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -25,6 +25,7 @@ Keep the main navigation in a single row with responsive spacing and type. Maint
 - In Operators, use a funnel for Global Filter and a user with a check mark for Curate. Follow the mode tab layout with equal-width buttons through 620px.
 - In Global Filter, show the eligible pool count against the selected region’s total beside a compact Reset filters button. Include account filters and Curate exclusions in the eligible count. Reset preserves individual exclusions.
 - Show compact release bounds side by side from 640px and stack them below that width. Each preview reserves seven equal portrait slots capped at 42px, even for events with fewer operators.
+- Give Acquisition and Collaboration Source separate fieldsets with legends matching Release. Stack them below 640px. Start groups collapsed with live selection counts and independent group checkboxes. Indent child options without additional borders.
 - Group Settings with icons. Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
 - Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Give Chain Mode a separate explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
 - Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.

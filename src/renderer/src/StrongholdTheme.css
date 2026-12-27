@@ -155,7 +155,7 @@
   color: var(--stronghold-muted);
 }
 
-[data-theme='stronghold'] :is(.draft-status-shell, .source-tree-group, .source-standalone) {
+[data-theme='stronghold'] .draft-status-shell {
   border-color: var(--line);
   background: var(--stronghold-inset);
 }

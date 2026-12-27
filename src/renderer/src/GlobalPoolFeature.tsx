@@ -69,10 +69,6 @@ const welfareLabels: Record<WelfareAcquisitionGroup, string> = {
   creditShop: 'Credit Shop',
 }
 
-function allAndSome(values: boolean[]): { all: boolean; some: boolean } {
-  return { all: values.length > 0 && values.every(Boolean), some: values.some(Boolean) }
-}
-
 function TriStateCheckbox({
   label,
   checked,
@@ -103,18 +99,18 @@ function TriStateCheckbox({
 
 function TreeGroup({
   label,
-  checked,
-  indeterminate,
+  selections,
   onChange,
   children,
 }: {
   label: string
-  checked: boolean
-  indeterminate: boolean
+  selections: boolean[]
   onChange: (checked: boolean) => void
   children: ReactNode
 }): React.JSX.Element {
-  const [open, setOpen] = useState(true)
+  const [open, setOpen] = useState(false)
+  const selected = selections.filter(Boolean).length
+  const total = selections.length
   return (
     <div className="source-tree-group">
       <div className="source-tree-heading">
@@ -129,10 +125,13 @@ function TreeGroup({
         </button>
         <TriStateCheckbox
           label={<strong>{label}</strong>}
-          checked={checked}
-          indeterminate={indeterminate}
+          checked={total > 0 && selected === total}
+          indeterminate={selected > 0 && selected < total}
           onChange={onChange}
         />
+        <span className="source-selection-count">
+          {selected} / {total}
+        </span>
       </div>
       {open && <div className="source-tree-children">{children}</div>}
     </div>
@@ -339,17 +338,6 @@ export default function GlobalPoolFeature({
         operator.acquisition.family === 'welfare' && operator.acquisition.group === group,
     ),
   )
-  const limitedState = allAndSome(
-    visibleLimitedGroups.map((group) => constraints.acquisition.limited[group]),
-  )
-  const standardState = allAndSome(Object.values(constraints.acquisition.standard))
-  const welfareState = allAndSome(
-    visibleWelfareGroups.map((group) => constraints.acquisition.welfare[group]),
-  )
-  const collaborationState = allAndSome(
-    collaborationSources.map((source) => constraints.collaboration.sources[source] ?? true),
-  )
-
   useEffect(() => {
     saveRaceExclusions(constraints.race?.excludedIds ?? [])
   }, [constraints.race?.excludedIds])
@@ -491,8 +479,9 @@ export default function GlobalPoolFeature({
         <legend>Acquisition</legend>
         <TreeGroup
           label="Standard"
-          checked={standardState.all}
-          indeterminate={!standardState.all && standardState.some}
+          selections={standardAcquisitionGroups.map(
+            (group) => constraints.acquisition.standard[group],
+          )}
           onChange={setStandardAll}
         >
           {standardAcquisitionGroups.map((group) => (
@@ -514,8 +503,7 @@ export default function GlobalPoolFeature({
         </TreeGroup>
         <TreeGroup
           label="Limited"
-          checked={limitedState.all}
-          indeterminate={!limitedState.all && limitedState.some}
+          selections={visibleLimitedGroups.map((group) => constraints.acquisition.limited[group])}
           onChange={setLimitedAll}
         >
           {visibleLimitedGroups.map((group) => (
@@ -537,8 +525,7 @@ export default function GlobalPoolFeature({
         </TreeGroup>
         <TreeGroup
           label="Welfare"
-          checked={welfareState.all}
-          indeterminate={!welfareState.all && welfareState.some}
+          selections={visibleWelfareGroups.map((group) => constraints.acquisition.welfare[group])}
           onChange={setWelfareAll}
         >
           {visibleWelfareGroups.map((group) => (
@@ -575,8 +562,9 @@ export default function GlobalPoolFeature({
         </div>
         <TreeGroup
           label="Collaboration pool"
-          checked={collaborationState.all}
-          indeterminate={!collaborationState.all && collaborationState.some}
+          selections={collaborationSources.map(
+            (source) => constraints.collaboration.sources[source] ?? true,
+          )}
           onChange={setCollaborationAll}
         >
           {collaborationSources.map((source) => (
