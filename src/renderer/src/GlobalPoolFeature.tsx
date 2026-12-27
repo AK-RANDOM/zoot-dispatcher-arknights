@@ -812,6 +812,7 @@ export default function GlobalPoolFeature({
 
           {dataset && (
             <OperatorFilters
+              activeOperators={finalOperatorPool}
               dataset={dataset}
               constraints={constraints}
               onChange={mutateFilters}

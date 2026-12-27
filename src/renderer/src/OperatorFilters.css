@@ -195,11 +195,16 @@
   min-width: 0;
 }
 .faction-tree strong,
-.faction-tree .source-tree-children .source-check span {
+.faction-tree .source-tree-children .source-check > span {
   display: flex;
   align-items: center;
   gap: 8px;
   overflow-wrap: anywhere;
+}
+.faction-count {
+  white-space: nowrap;
+  color: var(--app-accent-text);
+  font-variant-numeric: tabular-nums;
 }
 .faction-tree .operator-filter-faction-icon {
   width: 22px;

@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import type { RandomizerConstraints } from '../../shared/constraints'
 import {
   operatorGenders,
+  type Operator,
   type OperatorClass,
   type OperatorDataset,
   type OperatorGender,
@@ -73,12 +74,28 @@ function searchKey(value: string): string {
   return value.trim().toLowerCase().replaceAll('æ', 'ae').normalize('NFD').replace(/\p{M}/gu, '')
 }
 
+function FactionLabel({ node }: { node: FactionNode }): React.JSX.Element {
+  return (
+    <>
+      <FactionIcon id={node.id} className="operator-filter-faction-icon" />
+      <span>
+        {node.name}{' '}
+        <span className="faction-count" title="Active operators / total operators">
+          ({node.activeCount}/{node.operatorCount})
+        </span>
+      </span>
+    </>
+  )
+}
+
 export default function OperatorFilters({
   dataset: fullDataset,
+  activeOperators,
   constraints,
   onChange,
   sourceFilters,
 }: {
+  activeOperators: readonly Operator[]
   dataset: OperatorDataset
   constraints: RandomizerConstraints
   onChange: (update: (current: RandomizerConstraints) => RandomizerConstraints) => void
@@ -101,7 +118,11 @@ export default function OperatorFilters({
   }))
   const [selectedClass, setSelectedClass] = useState<OperatorClass | null>(null)
   const subclassFilterRef = useRef<HTMLFieldSetElement>(null)
-  const factionTree = useMemo(() => buildFactionTree(dataset), [dataset])
+  const factionTree = useMemo(
+    () =>
+      buildFactionTree(dataset, constraints.faction, new Set(activeOperators.map((op) => op.id))),
+    [dataset, constraints.faction, activeOperators],
+  )
   const [factionSearch, setFactionSearch] = useState('')
   const factionQuery = searchKey(factionSearch)
   const factionSections = factionTree.map((parent) => {
@@ -493,8 +514,7 @@ export default function OperatorFilters({
                   <TriStateCheckbox
                     label={
                       <strong>
-                        <FactionIcon id={parent.id} className="operator-filter-faction-icon" />
-                        {parent.name}
+                        <FactionLabel node={parent} />
                       </strong>
                     }
                     checked={!excludedFactions.has(parent.id)}
@@ -506,7 +526,7 @@ export default function OperatorFilters({
               <TreeGroup
                 key={parent.id}
                 label={parent.name}
-                icon={<FactionIcon id={parent.id} className="operator-filter-faction-icon" />}
+                customHeading={<FactionLabel node={parent} />}
                 parentEnabled={!excludedFactions.has(parent.id)}
                 selections={parent.children.map(
                   (node) => factionNodeState(node, excludedFactions).allEnabled,
@@ -518,12 +538,7 @@ export default function OperatorFilters({
                 {matches.map((node) => (
                   <TriStateCheckbox
                     key={node.id}
-                    label={
-                      <>
-                        <FactionIcon id={node.id} className="operator-filter-faction-icon" />
-                        {node.name}
-                      </>
-                    }
+                    label={<FactionLabel node={node} />}
                     checked={!excludedFactions.has(node.id)}
                     onChange={(enabled) => toggleFaction(node, enabled)}
                   />
