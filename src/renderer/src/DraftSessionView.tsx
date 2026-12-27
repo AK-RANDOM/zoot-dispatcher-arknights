@@ -1,3 +1,4 @@
+import type { SetupActions } from './DispatchSetupPanel'
 import ClearSquadButton from './ClearSquadButton'
 import DispatchSetupPanel from './DispatchSetupPanel'
 import { draftSetupSummary } from './draftSetupSummary'
@@ -196,6 +197,8 @@ export interface DraftSessionViewProps {
   onAction?: (action: DraftAction) => void
   onFinalize?: () => void
   rulebookControl?: ReactNode
+  previewRulebook?: DraftRulebook
+  setup?: SetupActions
   onClear?: () => void
 }
 export default function DraftSessionView({
@@ -214,6 +217,8 @@ export default function DraftSessionView({
   onAction,
   onFinalize,
   rulebookControl,
+  previewRulebook,
+  setup,
   onClear,
 }: DraftSessionViewProps): React.JSX.Element {
   const operatorById = useMemo(
@@ -340,8 +345,13 @@ export default function DraftSessionView({
     <section className="panel squad-panel draft-panel" aria-label="Draft mode">
       <DispatchSetupPanel
         mode="draft"
+        setup={setup}
         secondaryActions={
-          <ClearSquadButton disabled={!state || !onClear} onClick={() => onClear?.()} />
+          <ClearSquadButton
+            label="Clear draft"
+            disabled={!state || !onClear}
+            onClick={() => onClear?.()}
+          />
         }
         summary={
           <>
@@ -364,28 +374,22 @@ export default function DraftSessionView({
             <SquadShareButton result={shareResult} />
           </div>
         }
-        submenu={
-          <>
-            {validationErrors.length === 0 && (
-              <DraftProbabilitySummary
-                distribution={
-                  configuration?.pullDistribution ?? rulebook.generalRules.pullDistribution
-                }
-              />
-            )}
-          </>
-        }
       >
-        <div className="preset-toolbar draft-status-shell">
-          <span className="preset-toolbar-label">Preset</span>
+        <div className="preset-toolbar">
           <label className="preset-select">
-            <span className="sr-only">Draft preset</span>
+            <span>Preset</span>
             {rulebookControl ?? <strong>{rulebook.identifier.name}</strong>}
           </label>
-          <div className="preset-actions draft-status-actions">
-            <span className="preset-actions-spacer" aria-hidden="true" />
-          </div>
         </div>
+        {validationErrors.length === 0 && (
+          <DraftProbabilitySummary
+            distribution={
+              previewRulebook?.generalRules.pullDistribution ??
+              configuration?.pullDistribution ??
+              rulebook.generalRules.pullDistribution
+            }
+          />
+        )}
       </DispatchSetupPanel>
 
       {validationErrors.length > 0 && (
@@ -418,7 +422,7 @@ export default function DraftSessionView({
             {!ready
               ? 'Draft will be available after the operator dataset finishes loading.'
               : validationErrors.length > 0
-                ? 'Fix the Rulebook in Setup → Draft Rulebooks before starting this draft.'
+                ? 'Select a valid Rulebook in Edit setup before starting this draft.'
                 : operators.length >= rulebook.generalRules.offerSize
                   ? 'The selected Draft Rulebook controls the effective pool, economy, actions, and pull distribution.'
                   : `A Draft offer requires ${rulebook.generalRules.offerSize} distinct eligible operators. Adjust the Rulebook or Global Pool before starting.`}

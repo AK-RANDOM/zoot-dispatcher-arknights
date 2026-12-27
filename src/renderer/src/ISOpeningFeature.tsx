@@ -1,6 +1,7 @@
 import DispatchSetupPanel from './DispatchSetupPanel'
 import { GameArt, OpeningOperator, OpeningSquadDetails } from './ISOpeningDisplay'
-import { useEffect, useId, useRef, useState } from 'react'
+import ModalLayer from './ModalLayer'
+import { useId, useRef, useState } from 'react'
 import ClearSquadButton from './ClearSquadButton'
 import { ISOpeningSquadHistoryRecorder } from './isOpeningSquadHistory'
 import { saveSquadHistoryEntry } from './rendererPersistence'
@@ -103,6 +104,7 @@ export default function ISOpeningFeature({
   const [voucherChoices, setVoucherChoices] = useState<(OperatorClass | '')[]>(['', '', ''])
   const [strategy, setStrategy] = useState<ISOpeningStrategy>('true-random')
   const strategyHelpId = useId()
+  const upscaleHelpId = useId()
   const selectedStrategy = IS_OPENING_STRATEGIES.find((value) => value.id === strategy)!
   const [startingHope, setStartingHope] = useState(6)
   const [hopeInput, setHopeInput] = useState('6')
@@ -133,16 +135,29 @@ export default function ISOpeningFeature({
   const keptOperatorIds = current.map((op, index) => (keptSlots[index] ? (op?.id ?? null) : null))
   const fixedOperatorIds = keptOperatorIds
 
-  useEffect(() => setHopeInput(String(startingHope)), [startingHope])
-
-  useEffect(() => {
-    if (!picker) return
-    const close = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape') setPicker(null)
-    }
-    document.addEventListener('keydown', close)
-    return () => document.removeEventListener('keydown', close)
-  }, [picker])
+  const [pending, setPending] = useState({ themeId, difficultyLevel, strategy, upscaleZeroHope })
+  const [setupError, setSetupError] = useState('')
+  const pendingHope = Number(hopeInput)
+  const validHope = Number.isInteger(pendingHope) && pendingHope >= 4 && pendingHope <= 12
+  const changingTheme = pending.themeId !== themeId
+  const changingBudget = pendingHope !== startingHope || pending.difficultyLevel !== difficultyLevel
+  const preserved = current.map((op, index) => (fixedOperatorIds[index] ? op : null))
+  const pendingSpent = changingTheme
+    ? 0
+    : changingBudget
+      ? isOpeningSelectionCosts(
+          preserved,
+          theme,
+          squad,
+          voucherSetId,
+          pending.difficultyLevel,
+        ).reduce((sum, cost) => sum + cost, 0)
+      : spent
+  const openSetup = () => {
+    setPending({ themeId, difficultyLevel, strategy, upscaleZeroHope })
+    setHopeInput(String(startingHope))
+    setSetupError('')
+  }
 
   const clearOpening = (): void => {
     history.current!.clear()
@@ -155,22 +170,35 @@ export default function ISOpeningFeature({
     setVoucherChoices(['', '', ''])
     onError(null)
   }
-  const changeBudget = (hope: number, difficulty: number): void => {
-    const preserved = current.map((op, index) => (fixedOperatorIds[index] ? op : null))
-    if (
-      isOpeningSelectionCosts(preserved, theme, squad, voucherSetId, difficulty).reduce(
-        (sum, cost) => sum + cost,
-        0,
-      ) >
-      hope + squad.hopeBonus
-    ) {
-      onError('Kept operators exceed the new Hope budget. Release Keep or clear a slot first.')
-      return
+  const applySetup = (): boolean => {
+    if (!validHope) {
+      setSetupError('Enter a starting Hope value from 4 to 12.')
+      return false
     }
-    setStartingHope(hope)
-    setDifficultyLevel(difficulty)
-    setSelected(preserved)
+    if (changingTheme) {
+      const next = themes.find((value) => value.id === pending.themeId)!
+      clearOpening()
+      setThemeId(next.id)
+      setSquadId(
+        next.squads.find((value) => value.name === 'Leader Squad')?.id ?? next.squads[0].id,
+      )
+      setKeptVouchers(false)
+      setPicker(null)
+    } else if (changingBudget) {
+      if (pendingSpent > pendingHope + squad.hopeBonus) {
+        setSetupError(
+          'Kept operators exceed the new Hope budget. Release Keep or clear a slot first.',
+        )
+        return false
+      }
+      setSelected(preserved)
+    }
+    setStartingHope(pendingHope)
+    setDifficultyLevel(pending.difficultyLevel)
+    setStrategy(pending.strategy)
+    setUpscaleZeroHope(pending.upscaleZeroHope)
     onError(null)
+    return true
   }
   const reportError = (error: unknown): void =>
     onError(error instanceof Error ? error.message : String(error))
@@ -426,14 +454,14 @@ export default function ISOpeningFeature({
     <section className="panel squad-panel is-opening" aria-label="IS Opening">
       <DispatchSetupPanel
         mode="is-opening"
+        setup={{ onOpen: openSetup, onApply: applySetup, onCancel: openSetup, error: setupError }}
         summary={
           <>
             <strong>
               IS{theme.number}: {theme.name}
             </strong>
             <span>
-              {isOpeningDifficultyLabel(themeId, difficultyLevel)} · {startingHope} Hope ·{' '}
-              {selectedStrategy.name}
+              {isOpeningDifficultyLabel(themeId, difficultyLevel)} · {selectedStrategy.name}
               {upscaleZeroHope ? ' · Upscale on' : ''}
             </span>
           </>
@@ -508,116 +536,14 @@ export default function ISOpeningFeature({
             }}
           />
         }
-        submenu={
-          <>
-            <div className="is-opening__submenu">
-              <div className="is-opening__hope-summary" role="group" aria-label="Opening Hope">
-                <div className="is-opening__hope-total">
-                  <img className="is-opening__hope-icon" src={hopeIcon} alt="" />
-                  <div aria-live="polite">
-                    <strong>Hope: {budget - spent}</strong>
-                    {squad.hopeBonus > 0 && <small>Includes +{squad.hopeBonus} from squad</small>}
-                  </div>
-                </div>
-                <div className="is-opening__hope-control" role="group" aria-label="Starting Hope">
-                  <span>Starting Hope</span>
-                  <div className="is-opening__hope-stepper">
-                    <button
-                      className="secondary-button"
-                      type="button"
-                      aria-label="Decrease starting Hope"
-                      disabled={startingHope <= 4}
-                      onClick={() => changeBudget(startingHope - 1, difficultyLevel)}
-                    >
-                      −
-                    </button>
-                    <input
-                      type="number"
-                      aria-label="Starting Hope value"
-                      min={4}
-                      max={12}
-                      step={1}
-                      value={hopeInput}
-                      onChange={(event) => {
-                        setHopeInput(event.target.value)
-                        const hope = event.target.valueAsNumber
-                        if (Number.isInteger(hope) && hope >= 4 && hope <= 12)
-                          changeBudget(hope, difficultyLevel)
-                      }}
-                      onBlur={() => setHopeInput(String(startingHope))}
-                      onKeyDown={(event) => {
-                        if (event.key === 'Enter') event.currentTarget.blur()
-                      }}
-                    />
-                    <button
-                      className="secondary-button"
-                      type="button"
-                      aria-label="Increase starting Hope"
-                      disabled={startingHope >= 12}
-                      onClick={() => changeBudget(startingHope + 1, difficultyLevel)}
-                    >
-                      +
-                    </button>
-                  </div>
-                </div>
-              </div>
-              <div
-                className="is-opening__generation-options"
-                role="group"
-                aria-label="Generation options"
-              >
-                <div className="is-opening__strategy-control">
-                  <label className="field is-opening__strategy">
-                    <span>Strategy</span>
-                    <select
-                      value={strategy}
-                      onChange={(event) => setStrategy(event.target.value as ISOpeningStrategy)}
-                    >
-                      {IS_OPENING_STRATEGIES.map((value) => (
-                        <option key={value.id} value={value.id}>
-                          {value.name}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <span className="is-opening__strategy-help">
-                    <button
-                      type="button"
-                      aria-label={`About ${selectedStrategy.name}`}
-                      aria-describedby={strategyHelpId}
-                    >
-                      ?
-                    </button>
-                    <span
-                      id={strategyHelpId}
-                      role="tooltip"
-                      className="is-opening__strategy-tooltip"
-                    >
-                      <strong>{selectedStrategy.name}</strong>
-                      <span>{strategyDescriptions[strategy]}</span>
-                    </span>
-                  </span>
-                </div>
-                <label className="is-opening__upscale">
-                  <input
-                    type="checkbox"
-                    checked={upscaleZeroHope}
-                    onChange={(event) => setUpscaleZeroHope(event.target.checked)}
-                  />
-                  <span>Upscale 0 Hope options</span>
-                </label>
-              </div>
-            </div>
-          </>
-        }
       >
-        <div className="preset-toolbar is-opening__toolbar">
-          <span className="preset-toolbar-label">Theme</span>
+        <div className="preset-toolbar">
           <div className="preset-select is-opening__theme">
+            <span>Theme</span>
             <EventSelectorDropdown
               label="Theme"
               showLabel={false}
-              value={themeId}
+              value={pending.themeId}
               options={themes.map((value) => ({
                 id: value.id,
                 name: `IS${value.number}: ${value.name}`,
@@ -626,40 +552,126 @@ export default function ISOpeningFeature({
                 imageKind: 'avatar',
               }))}
               onChange={(id) => {
-                const next = themes.find((value) => value.id === id)!
-                clearOpening()
-                setThemeId(next.id)
-                setSquadId(
-                  next.squads.find((value) => value.name === 'Leader Squad')?.id ??
-                    next.squads[0].id,
-                )
-                setVoucherSetId(IS_RANDOM_VOUCHER_SET_ID)
-                setVoucherChoices(['', '', ''])
-                setDifficultyLevel(0)
-                setKeptSquad(false)
-                setKeptVouchers(false)
-                setPicker(null)
+                setPending({
+                  ...pending,
+                  themeId: id,
+                  difficultyLevel: id === themeId ? difficultyLevel : 0,
+                })
+                setSetupError('')
                 return true
               }}
             />
           </div>
-          <label className="field is-opening__difficulty">
-            <span className="mode-toolbar-secondary-label">Difficulty</span>
+        </div>
+        <div className="preset-toolbar">
+          <label className="preset-select is-opening__difficulty">
+            <span>Difficulty</span>
             <select
               aria-label="Difficulty Level"
-              value={difficultyLevel}
+              value={pending.difficultyLevel}
               onChange={(event) => {
-                changeBudget(startingHope, Number(event.target.value))
+                setPending({ ...pending, difficultyLevel: Number(event.target.value) })
+                setSetupError('')
               }}
             >
-              {isOpeningDifficultyLevels(themeId).map((level) => (
+              {isOpeningDifficultyLevels(pending.themeId).map((level) => (
                 <option key={level} value={level}>
-                  {isOpeningDifficultyLabel(themeId, level)}
+                  {isOpeningDifficultyLabel(pending.themeId, level)}
                 </option>
               ))}
             </select>
           </label>
         </div>
+        <div className="is-opening__hope-summary" role="group" aria-label="Opening Hope">
+          <div className="is-opening__hope-control" role="group" aria-label="Starting Hope">
+            <span>
+              <img className="is-opening__hope-icon" src={hopeIcon} alt="" />
+              Starting Hope
+            </span>
+            <div className="is-opening__hope-stepper">
+              <button
+                className="secondary-button"
+                type="button"
+                aria-label="Decrease starting Hope"
+                disabled={pendingHope <= 4}
+                onClick={() => {
+                  setHopeInput(String(pendingHope - 1))
+                  setSetupError('')
+                }}
+              >
+                −
+              </button>
+              <input
+                type="number"
+                aria-label="Starting Hope value"
+                min={4}
+                max={12}
+                step={1}
+                value={hopeInput}
+                onChange={(event) => {
+                  setHopeInput(event.target.value)
+                  setSetupError('')
+                }}
+                onKeyDown={(event) => {
+                  if (event.key === 'Enter') event.currentTarget.blur()
+                }}
+              />
+              <button
+                className="secondary-button"
+                type="button"
+                aria-label="Increase starting Hope"
+                disabled={pendingHope >= 12}
+                onClick={() => {
+                  setHopeInput(String(pendingHope + 1))
+                  setSetupError('')
+                }}
+              >
+                +
+              </button>
+            </div>
+          </div>
+          <div>
+            <label className="dispatch-setup__checkbox">
+              <input
+                type="checkbox"
+                aria-describedby={upscaleHelpId}
+                checked={pending.upscaleZeroHope}
+                onChange={(event) =>
+                  setPending({ ...pending, upscaleZeroHope: event.target.checked })
+                }
+              />
+              <span>Upscale 0 Hope options</span>
+            </label>
+            <p id={upscaleHelpId}>
+              When 0 hope ops is randomly selected, it will be converted to the highest rarity
+              possible for the particular IS theme
+            </p>
+          </div>
+        </div>
+        <section className="is-opening__generation-options" aria-label="Generation options">
+          <div className="preset-toolbar">
+            <label className="preset-select is-opening__strategy">
+              <span>Strategy</span>
+              <select
+                aria-describedby={strategyHelpId}
+                value={pending.strategy}
+                onChange={(event) =>
+                  setPending({
+                    ...pending,
+                    strategy: event.target.value as ISOpeningStrategy,
+                  })
+                }
+              >
+                {IS_OPENING_STRATEGIES.map((value) => (
+                  <option key={value.id} value={value.id}>
+                    {value.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
+          <p id={strategyHelpId}>{strategyDescriptions[pending.strategy]}</p>
+        </section>
       </DispatchSetupPanel>
 
       <div className="is-opening__columns">
@@ -880,6 +892,13 @@ export default function ISOpeningFeature({
                 )
               })}
             </div>
+            <div className="is-opening__hope-total" aria-live="polite">
+              <strong>
+                <img className="is-opening__hope-icon" src={hopeIcon} alt="" />
+                Hope Left: {budget - spent}
+              </strong>
+              {squad.hopeBonus > 0 && <small>Includes +{squad.hopeBonus} from squad</small>}
+            </div>
           </div>
           <div className="is-opening__squad-actions is-opening__control-box">
             <button
@@ -894,77 +913,81 @@ export default function ISOpeningFeature({
         </div>
       </div>
       {picker && (
-        <div
-          className="slot-editor-backdrop"
-          role="presentation"
-          onMouseDown={() => setPicker(null)}
-        >
+        <ModalLayer labelledBy="is-opening-picker-title" onCancel={() => setPicker(null)}>
           <div
-            className="slot-editor garrison-operator-picker"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="is-opening-picker-title"
-            onMouseDown={(event) => event.stopPropagation()}
+            className="slot-editor-backdrop"
+            role="presentation"
+            onMouseDown={() => setPicker(null)}
           >
-            <div className="slot-editor-heading">
-              <div>
-                <p className="eyebrow">
-                  SLOT {picker.slot + 1} · {classes[picker.slot] || 'RECRUITMENT'}
-                </p>
-                <h3 id="is-opening-picker-title">
-                  {picker.kind === 'class' ? 'Select Class Voucher' : 'Add Operator'}
-                </h3>
+            <div
+              className="slot-editor garrison-operator-picker"
+              onMouseDown={(event) => event.stopPropagation()}
+            >
+              <div className="slot-editor-heading">
+                <div>
+                  <p className="eyebrow">
+                    SLOT {picker.slot + 1} · {classes[picker.slot] || 'RECRUITMENT'}
+                  </p>
+                  <h3 id="is-opening-picker-title">
+                    {picker.kind === 'class' ? 'Select Class Voucher' : 'Add Operator'}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label="Close operator picker"
+                  onClick={() => setPicker(null)}
+                >
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Close operator picker"
-                onClick={() => setPicker(null)}
-              >
-                ×
-              </button>
-            </div>
-            {picker.kind === 'class' ? (
-              <div className="slot-editor-section is-opening__class-picker">
-                {operatorClasses.map((value) => (
-                  <ClassPickerOption
-                    className="operator-selector-option is-opening__class-option"
-                    key={value}
-                    operatorClass={value}
-                    aria-label={value}
-                    type="button"
-                    onClick={() => {
-                      setVoucherChoices((values) =>
-                        values.map((c, i) => (i === picker.slot ? value : c)),
-                      )
-                      setSelected(current.map((op, i) => (i === picker.slot ? null : op)))
-                      setKeptSlots((slots) =>
-                        slots.map((value, i) => (i === picker.slot ? false : value)),
-                      )
+              {picker.kind === 'class' ? (
+                <div className="slot-editor-section is-opening__class-picker">
+                  {operatorClasses.map((value) => (
+                    <ClassPickerOption
+                      className="operator-selector-option is-opening__class-option"
+                      key={value}
+                      operatorClass={value}
+                      aria-label={value}
+                      type="button"
+                      onClick={() => {
+                        setVoucherChoices((values) =>
+                          values.map((c, i) => (i === picker.slot ? value : c)),
+                        )
+                        setSelected(current.map((op, i) => (i === picker.slot ? null : op)))
+                        setKeptSlots((slots) =>
+                          slots.map((value, i) => (i === picker.slot ? false : value)),
+                        )
+                        setPicker(null)
+                        onError(null)
+                      }}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="garrison-operator-picker-search">
+                  <OperatorSelector
+                    allowShowAll
+                    options={operatorOptions}
+                    valueKey={null}
+                    includeInternalId={false}
+                    placeholder="Search eligible operators…"
+                    onSelect={(option) => {
+                      if (!option || option.disabled) return
+                      selectOperator(option.operator, picker.slot, true)
                       setPicker(null)
-                      onError(null)
                     }}
                   />
-                ))}
+                </div>
+              )}
+              <div className="slot-editor-actions">
+                <button type="button" className="secondary-button" onClick={() => setPicker(null)}>
+                  Cancel
+                </button>
               </div>
-            ) : (
-              <div className="slot-editor-section garrison-operator-picker-search">
-                <OperatorSelector
-                  allowShowAll
-                  options={operatorOptions}
-                  valueKey={null}
-                  includeInternalId={false}
-                  placeholder="Search eligible operators..."
-                  onSelect={(option) => {
-                    if (!option || option.disabled) return
-                    selectOperator(option.operator, picker.slot, true)
-                    setPicker(null)
-                  }}
-                />
-              </div>
-            )}
+            </div>
           </div>
-        </div>
+        </ModalLayer>
       )}
     </section>
   )

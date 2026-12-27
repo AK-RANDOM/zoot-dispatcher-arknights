@@ -1,7 +1,9 @@
+import { useSetupDraft } from './useSetupDraft'
 import DispatchSetupPanel from './DispatchSetupPanel'
 import { useAppDialogs } from './AppDialogs'
 import {
   useCallback,
+  useId,
   useEffect,
   useMemo,
   useRef,
@@ -125,16 +127,16 @@ function BatchRerollWarning({ reason }: { reason: string }): React.JSX.Element {
 }
 
 export default function StandardSquadFeature({
-  userPresets,
-  setUserPresets,
+  userPresets: savedPresets,
+  setUserPresets: savePresets,
   dataset,
-  constraints,
+  constraints: liveConstraints,
   finalOperatorPool,
   resetRevision,
   historyPreferences,
   dataPackageId,
-  onConstraintsChange,
-  onMessage,
+  onConstraintsChange: commitConstraints,
+  onMessage: reportMessage,
   onError,
 
   garrisonDispatch,
@@ -153,15 +155,16 @@ export default function StandardSquadFeature({
 
   garrisonDispatch?: GarrisonDispatchControls
 }): React.JSX.Element {
-  const { confirmAction } = useAppDialogs()
+  const { confirmAction, showNotice } = useAppDialogs()
+  const filtersRef = useRef<HTMLDivElement>(null)
   const history = useRef<StandardSquadHistoryRecorder | null>(null)
   if (!history.current) history.current = new StandardSquadHistoryRecorder(saveSquadHistoryEntry)
   const [squad, setSquad] = useState<Operator[]>([])
   const [generatedAt, setGeneratedAt] = useState<Date | null>(null)
   const [keptSlots, setKeptSlots] = useState<number[]>([])
-  const [chainMode, setChainMode] = useState(false)
-  const [chainPoolOpen, setChainPoolOpen] = useState(false)
-  const [chainPoolView, setChainPoolView] = useState<'available' | 'exhausted'>('available')
+  const [liveChainMode, commitChainMode] = useState(false)
+  const modeGroupId = useId()
+  const [chainPoolView, setChainPoolView] = useState<'available' | 'exhausted'>('exhausted')
   const [chainPoolSort, setChainPoolSort] = useState('default')
   const [selectedChainPoolGroup, setChainPoolGroup] = useState('rarity')
   const importedAccount = useImportedArknightsAccount()
@@ -169,11 +172,27 @@ export default function StandardSquadFeature({
     selectedChainPoolGroup === 'accountState' && !importedAccount ? 'none' : selectedChainPoolGroup
   const [chain, setChain] = useState<ChainSession | null>(null)
   const [editingSlot, setEditingSlot] = useState<number | null>(null)
-  const [constraintMode, setConstraintMode] = useState<'simple' | 'advanced'>(() =>
-    squadBoundsAreSimple(constraints) ? 'simple' : 'advanced',
+  const [liveMode, commitMode] = useState<'simple' | 'advanced'>(() =>
+    squadBoundsAreSimple(liveConstraints) ? 'simple' : 'advanced',
   )
+  const [livePresetId, commitPresetId] = useState('builtin:none')
+  const setup = useSetupDraft({
+    constraints: liveConstraints,
+    presets: savedPresets,
+    mode: liveMode,
+    chain: liveChainMode,
+    preset: livePresetId,
+  })
+  const [constraints, onConstraintsChange] = setup.field('constraints', (update) =>
+    commitConstraints((current) => (typeof update === 'function' ? update(current) : update)),
+  )
+  const [userPresets, setUserPresets] = setup.field('presets', savePresets)
+  const [constraintMode, setConstraintMode] = setup.field('mode', commitMode)
+  const [chainMode, setChainMode] = setup.field('chain', commitChainMode)
+  const chainPoolOpen = Boolean(setup.draft && chainMode)
+  const [selectedPresetId, setSelectedPresetId] = setup.field('preset', commitPresetId)
+  const onMessage = setup.draft ? setup.setNotice : reportMessage
   const advancedConstraints = constraintMode === 'advanced' || !squadBoundsAreSimple(constraints)
-  const [selectedPresetId, setSelectedPresetId] = useState('builtin:none')
   const [presetNameDialog, setPresetNameDialog] = useState<{
     mode: 'save' | 'duplicate' | 'rename'
     initialValue: string
@@ -277,7 +296,6 @@ export default function StandardSquadFeature({
     }))
     setEditingSlot((current) => (current !== null && current >= squadSize ? null : current))
     markCustom()
-    onError(null)
   }
   const saveSlotConstraint = (slotIndex: number, value: SlotConstraint): void => {
     onConstraintsChange((current) => {
@@ -327,19 +345,25 @@ export default function StandardSquadFeature({
   const resetConstraints = (): void => {
     if (!canResetConstraints) return
     onConstraintsChange((current) => applySquadConfiguration(current, resetConfiguration))
-    if (chain) {
-      resetGeneratedSquad()
-    }
+
     setEditingSlot(null)
     if (!selectedPreset) setSelectedPresetId('custom')
-    onError(null)
     onMessage(
       selectedPreset
         ? `Constraints reset to preset “${selectedPreset.name}”.`
         : 'Custom constraints reset to a blank slate. Global Pool filters were preserved.',
     )
   }
-  const clearSquad = (): void => {
+  const clearSquad = async (): Promise<void> => {
+    if (
+      chain &&
+      !(await confirmAction({
+        title: 'Clear Chain Mode progress?',
+        message: 'This will clear your current squad, Keep selections and exhausted operator list.',
+        confirmLabel: 'Clear',
+      }))
+    )
+      return
     resetGeneratedSquad()
     onError(null)
     onMessage('Squad cleared. Slot constraints are ready to edit.')
@@ -359,10 +383,7 @@ export default function StandardSquadFeature({
     )
       return
     onConstraintsChange((current) => ({ ...update(current), slots: createEmptySlotConstraints() }))
-    resetGeneratedSquad()
-    setEditingSlot(null)
     markCustom()
-    onError(null)
     onMessage(`${label} bound saved. Slot constraints were reset.`)
   }
   const saveBound = <K extends 'rarity' | 'rarityGroups' | 'class'>(
@@ -400,11 +421,8 @@ export default function StandardSquadFeature({
       ...toSimpleSquadBounds(current),
       slots: createEmptySlotConstraints(),
     }))
-    resetGeneratedSquad()
-    setEditingSlot(null)
     markCustom()
     setConstraintMode('simple')
-    onError(null)
     onMessage(
       'Simple mode enabled. Numeric limits cleared; excluded rarities and classes were kept.',
     )
@@ -412,10 +430,7 @@ export default function StandardSquadFeature({
   const applyPreset = async (preset: SquadPreset): Promise<void> => {
     const apply = (): void => {
       onConstraintsChange((current) => applySquadConfiguration(current, preset.configuration))
-      resetGeneratedSquad()
-      setEditingSlot(null)
       setSelectedPresetId(preset.id)
-      onError(null)
       onMessage(`Applied squad preset “${preset.name}”.`)
     }
     if (squadConfigurationEquals(currentSquadConfiguration, preset.configuration)) {
@@ -577,24 +592,44 @@ export default function StandardSquadFeature({
     importedAccount,
   ])
 
-  const toggleChainMode = async (enabled: boolean): Promise<void> => {
-    const apply = (): void => {
-      setChainMode(enabled)
-      resetGeneratedSquad()
-      onError(null)
-    }
-    if (squad.length === 0) {
-      apply()
-      return
-    }
-    if (
-      await confirmAction({
-        title: enabled ? 'Enable Chain Mode?' : 'Disable Chain Mode?',
-        message: 'Changing Chain Mode clears the current squad and any exhausted operators.',
-        confirmLabel: enabled ? 'Enable & Clear' : 'Disable & Clear',
+  const applySetup = async (): Promise<boolean> => {
+    const pendingBound = filtersRef.current?.querySelector('.bound-popover')
+    if (pendingBound) {
+      pendingBound.scrollIntoView({ block: 'nearest' })
+      showNotice({
+        title: 'Finish editing the bound',
+        message: 'Save or cancel the open bound before applying the squad setup.',
       })
+      return false
+    }
+    const reset =
+      liveChainMode !== chainMode ||
+      !squadConfigurationEquals(
+        squadConfigurationFromConstraints(liveConstraints),
+        currentSquadConfiguration,
+      )
+    if (
+      reset &&
+      squad.length &&
+      !(await confirmAction({
+        title: 'Clear current squad?',
+        message:
+          'Applying these changes clears the current squad, Keep selections and any exhausted operators.',
+        confirmLabel: 'Apply & Clear',
+      }))
     )
-      apply()
+      return false
+    if (reset) resetGeneratedSquad()
+    if (constraints !== liveConstraints)
+      commitConstraints((current) => applySquadConfiguration(current, currentSquadConfiguration))
+    if (userPresets !== savedPresets) savePresets(userPresets)
+    commitMode(constraintMode)
+    commitChainMode(chainMode)
+    commitPresetId(selectedPresetId)
+    setup.onCancel()
+    onError(null)
+    reportMessage(setup.notice || 'Standard setup applied.')
+    return true
   }
 
   const historyContext = (): HistoryContext =>
@@ -716,7 +751,7 @@ export default function StandardSquadFeature({
           hint="Generate a Standard squad, then confirm it here."
         />
       )}
-      <section className="panel squad-panel" aria-labelledby="squad-heading">
+      <section className="panel squad-panel standard-squad-panel" aria-labelledby="squad-heading">
         <div className="section-heading">
           <div>
             <p className="eyebrow">GET SQUAD • STANDARD</p>
@@ -726,6 +761,12 @@ export default function StandardSquadFeature({
 
         <DispatchSetupPanel
           mode="standard"
+          setup={{
+            onOpen: setup.onOpen,
+            onCancel: setup.onCancel,
+            onApply: applySetup,
+            disabled: rolling,
+          }}
           summary={
             <>
               <strong>{presetIsDirty ? 'Custom' : (selectedPreset?.name ?? 'Custom')}</strong>
@@ -739,6 +780,17 @@ export default function StandardSquadFeature({
           }
           actions={
             <div className="mode-primary-actions">
+              {squad.length > 0 && (
+                <button
+                  className="secondary-button"
+                  type="button"
+                  disabled={rolling || keepableSlots.length === 0}
+                  onClick={() => setKeptSlots(allKept ? [] : keepableSlots)}
+                >
+                  {allKept ? 'Unkeep All' : 'Keep All'}
+                </button>
+              )}
+
               <button
                 className="randomize-button"
                 type="button"
@@ -773,10 +825,10 @@ export default function StandardSquadFeature({
           }
         >
           <div className="preset-toolbar" aria-busy={rolling || checkingInitial || checkingRerolls}>
-            <span className="preset-toolbar-label">Preset</span>
             <label className="preset-select">
-              <span className="sr-only">Squad preset</span>
+              <span>Preset</span>
               <select
+                aria-label="Squad preset"
                 disabled={rolling}
                 value={presetIsDirty ? 'custom' : selectedPresetId}
                 onChange={(event) => {
@@ -855,112 +907,93 @@ export default function StandardSquadFeature({
                   </svg>
                 </button>
               )}
-              <label className="mode-checkbox">
-                <input
-                  type="checkbox"
-                  checked={chainMode}
-                  disabled={rolling}
-                  onChange={(event) => toggleChainMode(event.target.checked)}
-                />
-                <span>Chain Mode</span>
-              </label>
-              {selectedPreset && !selectedPreset.builtIn && (
-                <>
-                  <button type="button" className="secondary-button" onClick={updateSelectedPreset}>
-                    Update
-                  </button>
-                  <button type="button" className="secondary-button" onClick={renameSelectedPreset}>
-                    Rename
-                  </button>
-                  <button type="button" className="secondary-button" onClick={deleteSelectedPreset}>
-                    Delete
-                  </button>
-                </>
-              )}
-              <span className="preset-actions-spacer" aria-hidden="true" />
-              {squad.length > 0 && (
-                <button
-                  className="secondary-button"
-                  type="button"
-                  disabled={rolling || keepableSlots.length === 0}
-                  onClick={() => setKeptSlots(allKept ? [] : keepableSlots)}
-                >
-                  {allKept ? 'Unkeep All' : 'Keep All'}
-                </button>
-              )}
             </div>
+            {selectedPreset && !selectedPreset.builtIn && (
+              <div className="preset-actions">
+                <button type="button" className="secondary-button" onClick={updateSelectedPreset}>
+                  Update
+                </button>
+                <button type="button" className="secondary-button" onClick={renameSelectedPreset}>
+                  Rename
+                </button>
+                <button type="button" className="secondary-button" onClick={deleteSelectedPreset}>
+                  Delete
+                </button>
+              </div>
+            )}
           </div>
 
-          <details className="squad-filter-disclosure">
-            <summary>Squad filters</summary>
-            <div className="squad-filter-content">
-              <div className="squad-filter-summary-row">
-                <div className="current-constraint-summary" aria-label="Current squad constraints">
-                  <div className="current-constraint-summary-content">
-                    <strong>Current constraints</strong>
-                    {currentConstraintSummary.length > 0 ? (
-                      <div className="constraint-summary-chips">
-                        {currentConstraintSummary.map((summary) => (
-                          <span key={summary}>{summary}</span>
-                        ))}
-                      </div>
-                    ) : (
-                      <p>No active squad-wide constraints.</p>
-                    )}
-                  </div>
-                </div>
-                <div className="squad-filter-summary-actions">
-                  <div
-                    className="squad-constraint-mode"
-                    role="group"
-                    aria-label="Squad constraint mode"
-                  >
-                    <button
-                      type="button"
-                      className="secondary-button"
-                      aria-pressed={advancedConstraints}
-                      title={`Switch to ${advancedConstraints ? 'Simple' : 'Advanced'}`}
+          <div className="squad-size-control">
+            <div className="squad-size-slider-row">
+              <span>Squad Size</span>
+              <input
+                type="range"
+                min={1}
+                max={12}
+                step={1}
+                value={constraints.squadSize}
+                disabled={squad.length > 0}
+                aria-label="Squad Size"
+                onChange={(event) => changeSquadSize(Number(event.target.value))}
+              />
+              <strong>{constraints.squadSize}</strong>
+            </div>
+            {squad.length > 0 && (
+              <small>Clear the generated squad to change its size or slot constraints.</small>
+            )}
+          </div>
+
+          <section className="standard-setup-section" aria-label="Squad Composition">
+            <div className="breakdown-heading">
+              <h3>Squad Composition</h3>
+              <div
+                className="squad-constraint-mode"
+                role="radiogroup"
+                aria-label="Squad constraint mode"
+              >
+                {(['simple', 'advanced'] as const).map((mode) => (
+                  <label key={mode}>
+                    <input
+                      type="radio"
+                      name={modeGroupId}
+                      value={mode}
+                      checked={advancedConstraints === (mode === 'advanced')}
                       disabled={squad.length > 0}
-                      onClick={() =>
-                        void changeConstraintMode(advancedConstraints ? 'simple' : 'advanced')
-                      }
-                    >
-                      {advancedConstraints ? 'Advanced' : 'Simple'}
-                    </button>
-                  </div>
-                  <button
-                    className="danger-button"
-                    type="button"
-                    disabled={!canResetConstraints}
-                    onClick={resetConstraints}
-                    title={
-                      selectedPreset
-                        ? `Reset to ${selectedPreset.name}`
-                        : 'Reset custom squad constraints'
-                    }
-                  >
-                    Reset
-                  </button>
-                </div>
+                      onChange={() => void changeConstraintMode(mode)}
+                    />
+                    {mode === 'simple' ? 'Simple' : 'Advanced'}
+                  </label>
+                ))}
               </div>
-              <div className="squad-size-control">
-                <div className="squad-size-slider-row">
-                  <span>Squad size</span>
-                  <input
-                    type="range"
-                    min={1}
-                    max={12}
-                    step={1}
-                    value={constraints.squadSize}
-                    disabled={squad.length > 0}
-                    aria-label="Squad size"
-                    onChange={(event) => changeSquadSize(Number(event.target.value))}
-                  />
-                  <strong>{constraints.squadSize}</strong>
+            </div>
+            <div ref={filtersRef} className="squad-filter-content">
+              <div className="current-constraint-summary" aria-label="Current squad constraints">
+                <div className="current-constraint-summary-content">
+                  <strong>Current constraints</strong>
+                  {currentConstraintSummary.length > 0 ? (
+                    <div className="constraint-summary-chips">
+                      {currentConstraintSummary.map((summary) => (
+                        <span key={summary}>{summary}</span>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>No active squad-wide constraints.</p>
+                  )}
                 </div>
-                {squad.length > 0 && (
-                  <small>Clear the generated squad to change its size or slot constraints.</small>
-                )}
+
+                <button
+                  className="danger-button"
+                  type="button"
+                  disabled={!canResetConstraints}
+                  onClick={resetConstraints}
+                  title={
+                    selectedPreset
+                      ? `Reset to ${selectedPreset.name}`
+                      : 'Reset custom squad constraints'
+                  }
+                >
+                  Reset
+                </button>
               </div>
               {!advancedConstraints ? (
                 <SimpleSquadConstraints
@@ -972,7 +1005,7 @@ export default function StandardSquadFeature({
               ) : (
                 <div className="squad-bounds-layout">
                   <fieldset className="constraint-group squad-bound-group">
-                    <legend>Rarity bounds</legend>
+                    <legend>Rarity Limits</legend>
                     <div className="bound-grid">
                       {[...operatorRarities].reverse().map((rarity) => (
                         <BoundPill
@@ -994,7 +1027,7 @@ export default function StandardSquadFeature({
                     </div>
                   </fieldset>
                   <fieldset className="constraint-group squad-bound-group">
-                    <legend>Aggregate rarity group</legend>
+                    <legend>Combined Rarity Limits</legend>
                     <div className="bound-grid bound-grid--aggregate">
                       {rarityGroupKeys.map((group) => (
                         <BoundPill
@@ -1015,7 +1048,7 @@ export default function StandardSquadFeature({
                     </div>
                   </fieldset>
                   <fieldset className="constraint-group squad-bound-group squad-bound-group--classes">
-                    <legend>Class bounds</legend>
+                    <legend>Class Limits</legend>
                     <div className="bound-grid bound-grid--classes">
                       {operatorClasses.map((operatorClass) => {
                         const classLabel = dataset?.classLabels?.[operatorClass] ?? operatorClass
@@ -1045,7 +1078,114 @@ export default function StandardSquadFeature({
                 </div>
               )}
             </div>
-          </details>
+          </section>
+          {dataset && !validation.valid && validation.errors.length > 0 && (
+            <SquadValidationBox errors={validation.errors} />
+          )}
+          <section className="standard-setup-section" aria-label="Chain Mode">
+            <div>
+              <label className="dispatch-setup__checkbox">
+                <input
+                  type="checkbox"
+                  aria-describedby={modeGroupId + '-chain-description'}
+                  checked={chainMode}
+                  disabled={rolling}
+                  onChange={(event) => setChainMode(event.target.checked)}
+                />
+                <span>Chain Mode</span>
+              </label>
+
+              <p id={modeGroupId + '-chain-description'}>
+                For each session, operator that are rolled away will not go back into pool
+              </p>
+            </div>
+            {chainPoolOpen && (
+              <fieldset className="constraint-group chain-history">
+                <legend>Chain history</legend>
+                <div className="chain-pool-toolbar">
+                  <div
+                    className="draft-status-main chain-pool-views"
+                    role="group"
+                    aria-label="Operator Pool view"
+                  >
+                    <div className="draft-status-item">
+                      <span>Pool</span>
+                      <strong>{chainPoolSize}</strong>
+                    </div>
+                    <button
+                      type="button"
+                      className="draft-status-item"
+                      aria-pressed={chainPoolView === 'exhausted'}
+                      onClick={() => setChainPoolView('exhausted')}
+                    >
+                      <span>Exhausted</span>
+                      <strong>{chain?.exhausted.length ?? 0}</strong>
+                    </button>
+                    <button
+                      type="button"
+                      className="draft-status-item"
+                      aria-pressed={chainPoolView === 'available'}
+                      onClick={() => setChainPoolView('available')}
+                    >
+                      <span>Available to draw</span>
+                      <strong>{availableChainOperators.length}</strong>
+                    </button>
+                  </div>
+                  <div className="chain-pool-sort">
+                    <PoolSortControls
+                      hasAccount={Boolean(importedAccount)}
+                      operatorSort={chainPoolSort}
+                      groupBy={chainPoolGroup}
+                      onSortChange={setChainPoolSort}
+                      onGroupChange={setChainPoolGroup}
+                    />
+                  </div>
+                </div>
+
+                <div className="chain-pool-operators">
+                  {displayedChainOperators.length === 0 ? (
+                    <p>
+                      {showingExhausted
+                        ? 'No exhausted operators yet.'
+                        : 'No operators available to draw.'}
+                    </p>
+                  ) : (
+                    <>
+                      {!showingExhausted && (
+                        <p>Slot requirements and squad composition rules still apply.</p>
+                      )}
+                      {chainOperatorGroups.map(([label, operators]) => (
+                        <section
+                          key={label}
+                          data-rarity={
+                            chainPoolGroup === 'rarity' ? operators[0].rarity : undefined
+                          }
+                        >
+                          {chainPoolGroup !== 'none' && (
+                            <h3>
+                              {label} ({operators.length})
+                            </h3>
+                          )}
+                          <ul>
+                            {operators.map((operator) => (
+                              <li key={operator.id}>
+                                <span className="chain-pool-operator-icons" aria-hidden="true">
+                                  <CompactOperatorAvatar operator={operator} />
+                                </span>
+                                <span>
+                                  {operator.name} <small>{operator.class}</small>
+                                </span>
+                              </li>
+                            ))}
+                          </ul>
+                        </section>
+                      ))}
+                    </>
+                  )}
+                </div>
+              </fieldset>
+            )}
+          </section>
         </DispatchSetupPanel>
 
         {dataset && !validation.valid && validation.errors.length > 0 && (
@@ -1171,117 +1311,6 @@ export default function StandardSquadFeature({
             )
           })}
         </div>
-
-        {chainMode && (
-          <details
-            className="squad-filter-disclosure"
-            onToggle={(event) => setChainPoolOpen(event.currentTarget.open)}
-          >
-            <summary>
-              Operator Pool ({availableChainOperators.length} / {chainPoolSize})
-            </summary>
-            <div className="squad-filter-content">
-              <div className="squad-size-heading">
-                <span>Squad constraints</span>
-                <button
-                  className="danger-button"
-                  type="button"
-                  disabled={!canResetConstraints}
-                  onClick={resetConstraints}
-                  title={
-                    selectedPreset
-                      ? `Reset to ${selectedPreset.name}`
-                      : 'Reset custom squad constraints'
-                  }
-                >
-                  Reset
-                </button>
-              </div>
-              <div className="chain-pool-toolbar">
-                <div
-                  className="draft-status-main chain-pool-views"
-                  role="group"
-                  aria-label="Operator Pool view"
-                >
-                  <div className="draft-status-item">
-                    <span>Pool</span>
-                    <strong>{chainPoolSize}</strong>
-                  </div>
-                  <button
-                    type="button"
-                    className="draft-status-item"
-                    aria-pressed={chainPoolView === 'exhausted'}
-                    onClick={() => setChainPoolView('exhausted')}
-                  >
-                    <span>Exhausted</span>
-                    <strong>{chain?.exhausted.length ?? 0}</strong>
-                  </button>
-                  <button
-                    type="button"
-                    className="draft-status-item"
-                    aria-pressed={chainPoolView === 'available'}
-                    onClick={() => setChainPoolView('available')}
-                  >
-                    <span>Available to draw</span>
-                    <strong>{availableChainOperators.length}</strong>
-                  </button>
-                </div>
-                <div className="chain-pool-sort">
-                  <PoolSortControls
-                    hasAccount={Boolean(importedAccount)}
-                    operatorSort={chainPoolSort}
-                    groupBy={chainPoolGroup}
-                    onSortChange={setChainPoolSort}
-                    onGroupChange={setChainPoolGroup}
-                  />
-                </div>
-              </div>
-              {chainPoolOpen && (
-                <div className="chain-pool-operators">
-                  {displayedChainOperators.length === 0 ? (
-                    <p>
-                      {showingExhausted
-                        ? 'No exhausted operators yet.'
-                        : 'No operators available to draw.'}
-                    </p>
-                  ) : (
-                    <>
-                      {!showingExhausted && (
-                        <p>Slot requirements and squad composition rules still apply.</p>
-                      )}
-                      {chainOperatorGroups.map(([label, operators]) => (
-                        <section
-                          key={label}
-                          data-rarity={
-                            chainPoolGroup === 'rarity' ? operators[0].rarity : undefined
-                          }
-                        >
-                          {chainPoolGroup !== 'none' && (
-                            <h3>
-                              {label} ({operators.length})
-                            </h3>
-                          )}
-                          <ul>
-                            {operators.map((operator) => (
-                              <li key={operator.id}>
-                                <span className="chain-pool-operator-icons" aria-hidden="true">
-                                  <CompactOperatorAvatar operator={operator} />
-                                </span>
-                                <span>
-                                  {operator.name} <small>{operator.class}</small>
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      ))}
-                    </>
-                  )}
-                </div>
-              )}
-            </div>
-          </details>
-        )}
       </section>
       {editingSlot !== null &&
         dataset &&

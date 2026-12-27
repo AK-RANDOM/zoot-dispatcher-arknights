@@ -1,3 +1,4 @@
+import useCompactDispatchViewport from './useCompactDispatchViewport'
 import { useMemo, useState } from 'react'
 import type { Operator } from '../../shared/operator'
 import {
@@ -7,6 +8,7 @@ import {
 } from '../../shared/garrison'
 import OperatorSelector, { type OperatorSelectorOption } from './OperatorSelector'
 import { DraftEmptySlotFrame, DraftRosterAvatar } from './DraftSquadGrid'
+import ModalLayer from './ModalLayer'
 import GarrisonActionIcon from './GarrisonActionIcon'
 
 const PRIMARY_SLOT_COUNT = GARRISON_STAGE_CAPACITY - 1
@@ -205,7 +207,56 @@ export default function GarrisonStageEditor({
     )
   }
 
-  return (
+  const compact = useCompactDispatchViewport()
+  const actions = (
+    <div className="garrison-stage-editor-actions" aria-label="Stage editor actions">
+      <button
+        type="button"
+        className="danger-button"
+        aria-label="Clear squad"
+        title="Clear squad"
+        disabled={stage.operatorIds.length === 0}
+        onClick={() => {
+          setEditingSlotIndex(null)
+          onChange({ ...stage, operatorIds: [] })
+        }}
+      >
+        <GarrisonActionIcon action="clear" />
+        <span className="garrison-stage-editor-action-label">Clear</span>
+      </button>
+      <button
+        type="button"
+        className="secondary-button"
+        aria-label="Random squad"
+        title="Generate squad · Standard / Draft"
+        onClick={onGenerate}
+      >
+        <GarrisonActionIcon action="generate" />
+        <span className="garrison-stage-editor-action-label">Random</span>
+      </button>
+      <button
+        type="button"
+        className="secondary-button"
+        aria-label="Cancel squad edits"
+        title="Cancel"
+        onClick={onCancel}
+      >
+        <GarrisonActionIcon action="cancel" />
+        <span className="garrison-stage-editor-action-label">Cancel</span>
+      </button>
+      <button
+        type="button"
+        className="randomize-button"
+        aria-label="Confirm squad"
+        title="Confirm squad"
+        onClick={onConfirm}
+      >
+        <GarrisonActionIcon action="confirm" />
+        <span className="garrison-stage-editor-action-label">Confirm</span>
+      </button>
+    </div>
+  )
+  const editor = (
     <section
       className="garrison-stage-editor"
       aria-label={`${mode === 'new' ? 'Add' : 'Edit'} Garrison stage`}
@@ -223,107 +274,91 @@ export default function GarrisonStageEditor({
             >
               {rosterSlot(PRIMARY_SLOT_COUNT)}
             </div>
-            <div className="garrison-stage-editor-actions" aria-label="Stage editor actions">
-              <button
-                type="button"
-                className="danger-button"
-                aria-label="Clear squad"
-                title="Clear squad"
-                disabled={stage.operatorIds.length === 0}
-                onClick={() => {
-                  setEditingSlotIndex(null)
-                  onChange({ ...stage, operatorIds: [] })
-                }}
-              >
-                <GarrisonActionIcon action="clear" />
-                <span className="garrison-stage-editor-action-label">Clear</span>
-              </button>
-              <button
-                type="button"
-                className="secondary-button"
-                aria-label="Random squad"
-                title="Generate squad · Standard / Draft"
-                onClick={onGenerate}
-              >
-                <GarrisonActionIcon action="generate" />
-                <span className="garrison-stage-editor-action-label">Random</span>
-              </button>
-              <button
-                type="button"
-                className="secondary-button"
-                aria-label="Cancel squad edits"
-                title="Cancel"
-                onClick={onCancel}
-              >
-                <GarrisonActionIcon action="cancel" />
-                <span className="garrison-stage-editor-action-label">Cancel</span>
-              </button>
-              <button
-                type="button"
-                className="randomize-button"
-                aria-label="Confirm squad"
-                title="Confirm squad"
-                onClick={onConfirm}
-              >
-                <GarrisonActionIcon action="confirm" />
-                <span className="garrison-stage-editor-action-label">Confirm</span>
-              </button>
-            </div>
+            {!compact && actions}
           </div>
         </div>
       </div>
 
       {editingSlotIndex !== null && (
-        <div
-          className="slot-editor-backdrop"
-          role="presentation"
-          onMouseDown={() => setEditingSlotIndex(null)}
+        <ModalLayer
+          labelledBy="garrison-operator-picker-title"
+          onCancel={() => setEditingSlotIndex(null)}
         >
           <div
-            className="slot-editor garrison-operator-picker"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="garrison-operator-picker-title"
-            onMouseDown={(event) => event.stopPropagation()}
+            className="slot-editor-backdrop"
+            role="presentation"
+            onMouseDown={() => setEditingSlotIndex(null)}
           >
-            <div className="slot-editor-heading">
-              <div>
-                <p className="eyebrow">GARRISON OPERATOR</p>
-                <h3 id="garrison-operator-picker-title">
-                  {editingOperatorId ? 'Modify Operator' : 'Add Operator'}
-                </h3>
+            <div
+              className="slot-editor garrison-operator-picker"
+              onMouseDown={(event) => event.stopPropagation()}
+            >
+              <div className="slot-editor-heading">
+                <div>
+                  <p className="eyebrow">GARRISON OPERATOR</p>
+                  <h3 id="garrison-operator-picker-title">
+                    {editingOperatorId ? 'Modify Operator' : 'Add Operator'}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  className="icon-button"
+                  aria-label="Close operator picker"
+                  onClick={() => setEditingSlotIndex(null)}
+                >
+                  ×
+                </button>
               </div>
-              <button
-                type="button"
-                className="icon-button"
-                aria-label="Close operator picker"
-                onClick={() => setEditingSlotIndex(null)}
-              >
-                ×
-              </button>
-            </div>
-            <div className="slot-editor-section garrison-operator-picker-search">
-              <OperatorSelector
-                allowShowAll
-                options={operatorOptions}
-                valueKey={null}
-                includeInternalId={false}
-                placeholder="Search eligible operators…"
-                onSelect={(option) => {
-                  if (!option || option.disabled) return
-                  replaceSlot(editingSlotIndex, option.operator.id)
-                  setEditingSlotIndex(null)
-                }}
-              />
-              {!duplicateOperatorsAllowed && (
-                <small className="garrison-operator-picker-note">
-                  Operators already assigned to another stage appear in search but are unavailable.
-                </small>
-              )}
+              <div className="garrison-operator-picker-search">
+                <OperatorSelector
+                  allowShowAll
+                  options={operatorOptions}
+                  valueKey={null}
+                  includeInternalId={false}
+                  placeholder="Search eligible operators…"
+                  onSelect={(option) => {
+                    if (!option || option.disabled) return
+                    replaceSlot(editingSlotIndex, option.operator.id)
+                    setEditingSlotIndex(null)
+                  }}
+                />
+                {!duplicateOperatorsAllowed && (
+                  <small className="garrison-operator-picker-note">
+                    Operators on other stages appear in search but are unavailable.
+                  </small>
+                )}
+              </div>
+              <div className="slot-editor-actions">
+                <button
+                  type="button"
+                  className="secondary-button"
+                  onClick={() => setEditingSlotIndex(null)}
+                >
+                  Cancel
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        </ModalLayer>
       )}
     </section>
+  )
+  if (!compact) return editor
+  return (
+    <ModalLayer labelledBy="stage-mobile-title" onCancel={onCancel}>
+      <div className="stage-mobile">
+        <header>
+          <div>
+            <small>GARRISON SQUAD</small>
+            <h3 id="stage-mobile-title">Stage {stage.name.trim() || 'Untitled'}</h3>
+          </div>
+          <button type="button" aria-label="Close squad editor" onClick={onCancel}>
+            ×
+          </button>
+        </header>
+        <div className="stage-mobile-scroll">{editor}</div>
+        {actions}
+      </div>
+    </ModalLayer>
   )
 }

@@ -57,6 +57,7 @@ const noop = () => undefined
 function renderOptions() {
   return renderToStaticMarkup(
     <OptionsPanel
+      version="1.9.0"
       operatorData={{ dataset, busy: false, updateCheck: null } as OperatorDatasetController}
       preferences={preferences}
       theme="rhodes"
@@ -103,6 +104,22 @@ function renderPicker() {
 }
 
 afterEach(() => vi.unstubAllGlobals())
+
+it('groups desktop settings on one page with account first and About last', () => {
+  vi.stubGlobal('window', { desktop: { platform: 'win32' } })
+  account.snapshot = null
+  const html = renderOptions()
+  const headings = Array.from(html.matchAll(/<h2 class="settings-heading">.*?<\/svg>(.*?)<\/h2>/g))
+  expect(headings.map((match) => match[1])).toEqual([
+    'Account',
+    'Region &amp; Language',
+    'Appearance',
+    'Gameplay',
+    'Data &amp; Updates',
+    'About',
+  ])
+  expect(html).toContain('Version 1.9.0')
+})
 
 describe('account-dependent controls', () => {
   it.each([undefined, null])('hides account controls while the snapshot is %s', (state) => {

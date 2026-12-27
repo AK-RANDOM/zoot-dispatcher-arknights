@@ -74,6 +74,31 @@
   min-height: 260px;
 }
 
+.settings-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 1.1rem;
+  margin: 26px 0 12px;
+}
+
+.settings-heading:first-child {
+  margin-top: 0;
+}
+
+.settings-heading svg,
+.settings-links a {
+  color: var(--app-accent-text);
+}
+
+.settings-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 0.9rem;
+  text-underline-offset: 3px;
+}
+
 .windows-download-notice {
   display: flex;
   flex-wrap: wrap;

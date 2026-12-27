@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import DispatchSetupPanel from './DispatchSetupPanel'
 
 describe('Dispatch setup panel', () => {
-  it('renders summaries and primary actions independently of collapsible settings', () => {
+  it('renders summaries and primary actions outside the setup dialog', () => {
     const html = renderToStaticMarkup(
       <DispatchSetupPanel
         mode="standard"
@@ -17,10 +17,14 @@ describe('Dispatch setup panel', () => {
         </select>
       </DispatchSetupPanel>,
     )
-    expect(html).toContain('aria-expanded="false"')
-    expect(html).toMatch(
-      /class="dispatch-setup__actions">.*<button>Randomize<\/button><\/div><\/div><div class="dispatch-setup__settings"[^>]*>.*Squad preset/,
-    )
+    expect(html).toContain('aria-haspopup="dialog"')
+    expect(html).not.toContain('Hide setup')
+    expect(html.indexOf('Randomize')).toBeLessThan(html.indexOf('<dialog'))
+    const modal = html.slice(html.indexOf('<dialog'))
+    expect(modal).toContain('Standard setup')
+    expect(modal).toContain('Squad preset')
+    expect(modal).toContain('>Cancel</button>')
+    expect(modal).toContain('>Apply</button>')
     expect(html.indexOf('Clear squad')).toBeLessThan(html.indexOf('Edit setup'))
     expect(html.indexOf('Edit setup')).toBeLessThan(html.indexOf('Randomize'))
     expect(html).toContain('No constraint</strong>')

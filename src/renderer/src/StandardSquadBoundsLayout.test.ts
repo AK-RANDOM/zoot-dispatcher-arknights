@@ -12,13 +12,15 @@ const boundPillSource = readFileSync(new URL('./BoundPill.tsx', import.meta.url)
 describe('Standard Squad bounds layout structure', () => {
   it('keeps rarity, aggregate rarity, and class bounds as three sibling fieldsets', () => {
     const layoutStart = featureSource.indexOf('<div className="squad-bounds-layout">')
-    const layoutEnd = featureSource.indexOf('</div>\n        </div>\n      </details>', layoutStart)
+    const layoutEnd = featureSource.indexOf('</section>', layoutStart)
     const layoutSource = featureSource.slice(layoutStart, layoutEnd)
 
     expect(layoutStart).toBeGreaterThanOrEqual(0)
+    expect(layoutEnd).toBeGreaterThan(layoutStart)
     expect(layoutSource.match(/<fieldset/g)).toHaveLength(3)
-    expect(layoutSource).toContain('<legend>Rarity bounds</legend>')
-    expect(layoutSource).toContain('<legend>Aggregate rarity group</legend>')
+    expect(layoutSource).toContain('<legend>Rarity Limits</legend>')
+    expect(layoutSource).toContain('<legend>Combined Rarity Limits</legend>')
+    expect(layoutSource).toContain('<legend>Class Limits</legend>')
     expect(layoutSource).toContain('squad-bound-group--classes')
   })
 

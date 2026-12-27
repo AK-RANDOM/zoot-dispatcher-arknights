@@ -456,6 +456,30 @@
     }
   }
 
+  /* Make room for three full-size Standard cards on 360px phones. */
+  @media (max-width: 374px) {
+    .standard-squad-panel {
+      padding-inline: 12px;
+    }
+  }
+
+  /* Tighten only the horizontal gutters when the usual 6px gaps won't fit. */
+  @container dispatch-squad (308px <= width < 312px) {
+    .standard-squad-panel > .squad-grid--responsive {
+      --compact-squad-columns: 3;
+      --compact-squad-rows: 4;
+      column-gap: 4px;
+    }
+  }
+
+  @container dispatch-squad (412px <= width < 418px) {
+    .standard-squad-panel > .squad-grid--responsive {
+      --compact-squad-columns: 4;
+      --compact-squad-rows: 3;
+      column-gap: 4px;
+    }
+  }
+
   /* Use the nearest container: the inline editor can be narrower than the panel. */
 
   @container (width < 736px) {

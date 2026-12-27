@@ -1,3 +1,4 @@
+import { restoreChallenges } from './challengeDownloads'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
@@ -29,5 +30,8 @@ if (!window.desktop) {
       <App />
     </AppDialogProvider>
   )
-  createRoot(rootElement).render(<StrictMode>{app}</StrictMode>)
+  rootElement.textContent = 'Loading ZOOT Squad Dispatcher…'
+  void restoreChallenges()
+    .catch(() => console.warn('Using bundled challenges.'))
+    .finally(() => createRoot(rootElement).render(<StrictMode>{app}</StrictMode>))
 }

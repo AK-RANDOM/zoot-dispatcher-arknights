@@ -19,10 +19,10 @@ export default function DailyChallengeEvidence({
         {opening
           ? completed
             ? 'Run completed'
-            : 'Run completion not verified'
+            : 'Run not completed'
           : completed
             ? 'Stage cleared'
-            : 'Stage clear not verified'}
+            : 'Stage not cleared'}
       </strong>
     </div>
   )

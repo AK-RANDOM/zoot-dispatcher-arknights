@@ -1,3 +1,4 @@
+import { shareLink } from './shareLinks'
 import type { ISOpeningSquad, ISOpeningTheme } from '../../shared/isOpening'
 import type { Operator } from '../../shared/operator'
 
@@ -49,7 +50,7 @@ export interface SquadShareResult {
 const slotCount = 12
 export const squadShareTitle = 'ZOOT Squad Dispatcher'
 
-const generatedDateFormat = new Intl.DateTimeFormat('en-GB', {
+export const generatedDateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
@@ -109,7 +110,7 @@ export function formatSquadShareText(result: SquadShareResult): string {
       'Members',
       ...memberLines,
       '',
-      'https://zoot-dispatcher.github.io/',
+      shareLink(result),
     ].join('\n')
   return [
     ...(opening ? [] : [squadShareTitle, mode, squadShareGeneratedLabel(generatedAt)]),
@@ -117,6 +118,7 @@ export function formatSquadShareText(result: SquadShareResult): string {
     '',
     'Members',
     ...memberLines,
+    ...(opening?.challengeDate ? ['', shareLink(result)] : []),
   ].join('\n')
 }
 

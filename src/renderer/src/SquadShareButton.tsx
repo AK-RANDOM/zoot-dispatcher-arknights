@@ -1,3 +1,7 @@
+import QRCode from 'qrcode'
+import zootIcon from './assets/zoot.png'
+import { shareLink } from './shareLinks'
+import { generatedDateFormat } from './squadShare'
 import ISOpeningSummary from './ISOpeningSummary'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import DailyChallengeStage from './DailyChallengeStage'
@@ -70,12 +74,40 @@ async function captureSquadImage(node: HTMLElement): Promise<Blob> {
   return png
 }
 
+function ShareCode({ url }: { url: string }) {
+  const matrix = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules
+  const width = matrix.size + 8
+  let path = ''
+  matrix.data.forEach((bit, i) => {
+    if (bit)
+      path += 'M' + (4 + (i % matrix.size)) + ' ' + (4 + Math.floor(i / matrix.size)) + 'h1v1h-1z'
+  })
+  return (
+    <svg
+      aria-label={url}
+      width={width * 1.5}
+      height={width * 1.5}
+      viewBox={'0 0 ' + width + ' ' + width}
+      shapeRendering="crispEdges"
+    >
+      <rect width={width} height={width} fill="white" />
+      <path fill="#101621" d={path} />
+    </svg>
+  )
+}
+
 function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element {
   const dailyStage = result.daily ? challengeByDate.get(result.daily.date) : undefined
   const openingDate = result.opening?.challengeDate
   const operators = result.members.filter((member) => member !== null)
   const opening = result.opening?.display
-  const imageLabel = openingDate ? 'Daily IS Opening' : result.mode
+  const imageLabel = openingDate
+    ? 'Daily IS Run'
+    : result.mode === 'Standard Mode'
+      ? 'Standard Dispatch'
+      : result.mode === 'Draft Mode'
+        ? 'Draft'
+        : result.mode
   const image = useRef<HTMLElement>(null)
   const [preview, setPreview] = useState<{ png: Blob; url: string } | null>(null)
   const [failed, setFailed] = useState(false)
@@ -188,12 +220,22 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
             ref={image}
             className={`squad-share-image${opening ? ' squad-share-image--opening-summary' : result.mode === 'IS Opening' ? ' squad-share-image--is-opening' : ''}${result.daily ? ' squad-share-image--daily daily-challenge-panel' : ''}`}
           >
-            <header className="squad-share-image-header">
-              <h2>{squadShareTitle}</h2>
+            <header className="share-banner">
+              <img src={zootIcon} width="54" height="54" alt="" />
               <div>
-                <strong>{imageLabel}</strong>
-                <span>{generatedLabel}</span>
+                <strong>{squadShareTitle}</strong>
+                <div>zoot-dispatcher.github.io</div>
               </div>
+              <div>
+                <b>{imageLabel}</b>
+                {!openingDate && !result.daily && (
+                  <>
+                    {' '}
+                    generated on<strong>{generatedDateFormat.format(result.generatedAt)}</strong>
+                  </>
+                )}
+              </div>
+              <ShareCode url={shareLink(result)} />
             </header>
             {opening && (
               <ISOpeningSummary

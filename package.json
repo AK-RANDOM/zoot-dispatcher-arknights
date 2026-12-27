@@ -9,6 +9,7 @@
   },
   "scripts": {
     "dev": "electron-vite dev",
+    "dev:web": "vite --config vite.web.config.ts --host 127.0.0.1 --port 5179 --strictPort",
     "start": "electron-vite preview",
     "typecheck:node": "tsc --noEmit -p tsconfig.node.json --composite false",
     "typecheck:web": "tsc --noEmit -p tsconfig.web.json --composite false",
@@ -37,14 +38,17 @@
   },
   "dependencies": {
     "html-to-image": "^1.11.13",
+    "qrcode": "^1.5.4",
     "react": "^19.2.1",
-    "react-dom": "^19.2.1"
+    "react-dom": "^19.2.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@electron-toolkit/eslint-config-prettier": "^3.0.0",
     "@electron-toolkit/tsconfig": "^2.0.0",
     "@eslint/js": "^10.0.1",
     "@types/node": "^22.19.1",
+    "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.1.2",
@@ -60,8 +64,8 @@
   },
   "build": {
     "appId": "com.arknightsrandomizer.desktop",
-    "productName": "Arknights Randomizer",
-    "artifactName": "Arknights-Randomizer-${version}-${arch}.${ext}",
+    "productName": "ZOOT Squad Dispatcher",
+    "artifactName": "ZOOT-Squad-Dispatcher-${version}-${arch}.${ext}",
     "directories": {
       "output": "dist"
     },
@@ -85,12 +89,13 @@
       }
     ],
     "win": {
+      "icon": "src/renderer/src/assets/zoot.png",
       "target": [
         "portable"
       ]
     },
     "portable": {
-      "artifactName": "Arknights-Randomizer-${version}-${arch}-Portable.${ext}"
+      "artifactName": "ZOOT-Squad-Dispatcher-${version}-${arch}-Portable.${ext}"
     },
     "electronLanguages": [
       "en-US"

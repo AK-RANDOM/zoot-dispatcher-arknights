@@ -1,3 +1,4 @@
+import type { SetupActions } from './DispatchSetupPanel'
 import { useAppDialogs } from './AppDialogs'
 import { useEffect, useMemo, useState } from 'react'
 import type { DraftConfigurationInput } from '../../shared/draft'
@@ -41,6 +42,8 @@ function ConfiguredRulebookDraft({
   ready,
   pricingProfiles,
   rulebookControl,
+  setup,
+  previewRulebook,
   onActiveDraftChange,
   garrisonDispatch,
   allowedOperatorIds,
@@ -53,6 +56,8 @@ function ConfiguredRulebookDraft({
   ready: boolean
   pricingProfiles: readonly DraftPricingProfile[]
   rulebookControl?: React.ReactNode
+  setup: SetupActions
+  previewRulebook: DraftRulebook
   onActiveDraftChange?: (active: boolean) => void
   garrisonDispatch?: GarrisonDispatchControls
   allowedOperatorIds?: ReadonlySet<string>
@@ -120,6 +125,8 @@ function ConfiguredRulebookDraft({
         onPick={session.pick}
         onAction={session.act}
         onFinalize={session.finalize}
+        setup={setup}
+        previewRulebook={previewRulebook}
         rulebookControl={rulebookControl}
         onClear={async () => {
           if (
@@ -157,8 +164,12 @@ export default function DraftPanel({
     BUILT_IN_DRAFT_RULEBOOKS.find((rulebook) => rulebook.identifier.id === selectedId) ??
     STANDARD_DRAFT_RULEBOOK
 
-  const selectRulebook = async (rulebookId: string): Promise<void> => {
-    if (rulebookId === selected.identifier.id) return
+  const [pendingId, setPendingId] = useState<string | null>(null)
+  const previewRulebook =
+    BUILT_IN_DRAFT_RULEBOOKS.find((r) => r.identifier.id === pendingId) ?? selected
+  const selectRulebook = async (): Promise<boolean> => {
+    const rulebookId = previewRulebook.identifier.id
+    if (rulebookId === selected.identifier.id) return true
     if (
       draftActive &&
       !(await confirmAction({
@@ -166,9 +177,11 @@ export default function DraftPanel({
         message: 'Changing Draft Rulebook will abandon the current Draft.',
       }))
     )
-      return
+      return false
     setSelectedId(rulebookId)
     saveSelectedDraftRulebookId(rulebookId)
+    setPendingId(null)
+    return true
   }
 
   const builtInOptions = BUILT_IN_DRAFT_RULEBOOKS.map((rulebook) => (
@@ -179,9 +192,9 @@ export default function DraftPanel({
   const rulebookControl = (
     <select
       className="draft-rulebook-select"
-      value={selected.identifier.id}
+      value={previewRulebook.identifier.id}
       aria-label="Draft preset"
-      onChange={(event) => selectRulebook(event.target.value)}
+      onChange={(event) => setPendingId(event.target.value)}
     >
       {builtInOptions}
     </select>
@@ -202,6 +215,12 @@ export default function DraftPanel({
         targetSize={targetSize}
         ready={ready}
         pricingProfiles={BUILT_IN_DRAFT_PRICING_PROFILES}
+        setup={{
+          onOpen: () => setPendingId(null),
+          onCancel: () => setPendingId(null),
+          onApply: selectRulebook,
+        }}
+        previewRulebook={previewRulebook}
         rulebookControl={rulebookControl}
         onActiveDraftChange={handleActiveDraftChange}
         garrisonDispatch={garrisonDispatch}

@@ -29,7 +29,10 @@ describe('Garrison operator picker and overview review refinements', () => {
 
   it('uses the current accent for duplicate toggle and standard Delete font sizing', () => {
     const css = source('./GarrisonSquadFeature.css')
-    expect(css).toContain('accent-color: var(--app-accent);')
+    expect(source('./GarrisonSquadFeature.tsx')).toContain('className="dispatch-setup__checkbox"')
+    expect(source('./DispatchSetupPanel.css')).toMatch(
+      /\.dispatch-setup__checkbox input\s*\{[^}]*accent-color: var\(--app-accent\);/,
+    )
     expect(css).toContain('.garrison-stage-actions .danger-button {\n  font-size: inherit;')
   })
 

@@ -1,4 +1,4 @@
-import calendar from './isDailyChallenges.json'
+import bundled from './isDailyChallenges.json'
 import {
   isOpeningThemesForRegion,
   IS_OPENING_DIFFICULTIES,
@@ -11,6 +11,17 @@ import { isOpeningPool } from '../../shared/isOpeningTemporaryOperators'
 import type { Operator } from '../../shared/operator'
 import type { SquadShareResult } from './squadShare'
 
+const calendar = [...bundled]
+export function mergeOpenings(days: typeof bundled) {
+  const byDate = new Map(calendar.map((day) => [day.date, day]))
+  for (const day of days) byDate.set(day.date, day)
+  calendar.splice(
+    0,
+    calendar.length,
+    ...Array.from(byDate.values()).sort((a, b) => a.date.localeCompare(b.date)),
+  )
+  isDailyDates.splice(0, isDailyDates.length, ...calendar.map((day) => day.date))
+}
 export const isDailyDates = calendar.map((d) => d.date)
 const themes = isOpeningThemesForRegion('global')
 export function dailyOpening(date: string, operators: readonly Operator[], completed: boolean) {

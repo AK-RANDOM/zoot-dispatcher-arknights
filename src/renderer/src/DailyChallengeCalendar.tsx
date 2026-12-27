@@ -11,13 +11,12 @@ import {
 } from './dailyChallenges'
 
 const firstDate = dailyChallenges[0].date
-const lastDate = dailyChallenges[dailyChallenges.length - 1].date
+
 function monthStart(value: string): number {
   const date = parseChallengeDate(value)
   return new Date(date.getFullYear(), date.getMonth(), 1).getTime()
 }
 const firstMonth = monthStart(firstDate)
-const lastMonth = monthStart(lastDate)
 
 export function calendarMonth(month: number) {
   const date = new Date(month)
@@ -63,6 +62,7 @@ export default function DailyChallengeCalendar({
   entries?: readonly DailyChallengeLogEntry[]
   onChange: (date: string) => void
 }): React.JSX.Element {
+  const lastMonth = monthStart(dates?.at(-1) ?? dailyChallenges[dailyChallenges.length - 1].date)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [month, setMonth] = useState(() => monthStart(viewedDate))
   const available = (key: string) =>

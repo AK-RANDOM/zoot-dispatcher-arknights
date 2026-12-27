@@ -1,0 +1,42 @@
+# ZOOT Squad Dispatcher 1.9.x design
+
+This guide describes the approved design through 5F.8. The private project workboard remains authoritative for implementation and release status.
+
+## Challenges and sharing
+
+- Keep the curator private. Publish finalized Standard and IS calendars monthly to the public zoot-challenges repository. Public files may reveal upcoming days. The app unlocks them at EN reset, 11:00 UTC.
+- Check for current operator data before fetching new months. Preserve bundled content and previously installed months offline. Keep calendar updates independent of app releases.
+- Preserve the viewed date at reset and offer a notification to view the new day. Fall back to the latest available unlocked entry when a date cannot be opened.
+- Completion is personal and user-marked. Show “Stage not cleared” or “Run not completed” until checked. Keep completion history separate for each mode.
+- Use the existing zoot-dispatcher.github.io domain. Standard and IS daily links use `#/daily/standard/YYYY-MM-DD` and `#/daily/is/YYYY-MM-DD`. Dispatch links use `#/dispatch/standard`, `#/dispatch/draft`, `#/dispatch/garrison` and `#/dispatch/is`.
+- PNGs have one header with the icon, product name and domain at left. Place the small QR at right with a bold accent label beside it. Use “Daily Challenge” or “Daily IS Run” on dated shares. For Dispatch, pair “Standard Dispatch”, “Draft” or “IS Opening” with “generated on” in the same size and put the long date below. Separate the divider and run information. Omit footer, scan instructions and completion text from the header.
+
+## Identity and navigation
+
+Use ZOOT Squad Dispatcher everywhere, including the Windows executable. Preserve the existing portable data directory so updates keep saved preferences. Use the site typography, icon on the left, enlarged Arknights line, flat social card background and no tagline. Lead with Standard Dispatch. Use GIFs for interactive walkthroughs and PNGs for static examples.
+
+Keep the main navigation in a single row with responsive spacing and type. Maintain usable action targets on compact cards. Put version, operator count, data date and data source at bottom right. On phones, use one full-width row for all four values and put the status message beneath it.
+
+## Interaction and setup
+
+- Preserve session state across navigation and the existing Draft abandonment flow. Use “Clear draft”. Confirm clearing an active Chain Mode session. Preserve the existing invalidation rules when settings change.
+- Keep contextual errors and loading indicators near the operation. Use dismissible persistent notifications for general failures. Reserve full-page loading for initialization. Keep notifications selective.
+- Group Settings with icons. Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
+- Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Give Chain Mode a separate explanation and a boxed Chain history. Omit the redundant Squad Filters dropdown.
+- Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds.
+- IS Opening places the Hope icon beside Starting Hope, followed by Upscale 0 Hope options and its explanation. Show Hope Left with its icon at the bottom right of the cards.
+- Garrison keeps participating operators outside setup. Align checkbox descriptions consistently.
+
+## Responsive editors
+
+Use consistent dialogs for Standard slot editing, Garrison operator selection and IS Opening selection. Keep 42px Garrison preview thumbnails and adjust spacing to fit more columns. Use the same Add Event dialog across viewport widths.
+
+On mobile, edit the Garrison stage squad in a full-screen dialog with a stage heading and close control. Scroll only the squad. Keep Clear, Random, Cancel and Confirm pinned in one labelled row. Preserve 100px cards in two columns at 320px and three at 390px. Keep desktop editing inline.
+
+The 5F.9 confirmation ribbon remains open for discussion. Its current behavior is unchanged.
+
+## Monthly download format
+
+The client reads `index.json` from the main branch of AK-RANDOM/zoot-challenges. Version 1 lists months with positive integer revisions. Each `months/YYYY-MM.json` includes the matching month and revision, ordered `standard` and `is` arrays covering each date, and an optional `artwork` map from filenames to PNG or WebP data URLs. Include any images missing from the bundled app. The schema and checks are in [challengeDownloads.ts](../src/renderer/src/challengeDownloads.ts). Downloads are validated before an IndexedDB transaction replaces the installed months.
+
+For local review, use `npm run dev:web`. Add `?preview` before the hash on loopback to inspect future content in development. Ordinary links keep the EN reset gate.

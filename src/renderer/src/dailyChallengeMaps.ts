@@ -1,3 +1,4 @@
+import { challengeArtwork } from './challengeArtwork'
 // Original map reference snapshot in the owned artwork repository.
 // January previews additionally use original 512px WebP files from the curator
 // Closure cache (static.closure.wiki/v3/mappreviews/), replacing 320px PNGs.
@@ -9,5 +10,5 @@ const mapAssets = import.meta.glob('./assets/maps/*.{webp,png}', {
 }) as Record<string, string>
 
 export function dailyChallengeMapUrl(filename: string): string {
-  return mapAssets[`./assets/maps/${filename}`]
+  return challengeArtwork.get(filename) ?? mapAssets[`./assets/maps/${filename}`]
 }

@@ -297,10 +297,12 @@
 
 .status-line {
   display: flex;
+  flex: 1 1 240px;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  min-height: 24px;
-  padding: 10px 2px 0;
+  gap: 6px 20px;
+  overflow-wrap: anywhere;
   color: #707077;
   font-size: 0.72rem;
 }

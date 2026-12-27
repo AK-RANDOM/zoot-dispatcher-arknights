@@ -8,9 +8,9 @@ import { dailyChallengeBossUrl } from './dailyChallengeBosses'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 
 describe('December Daily Challenge', () => {
-  it('selects today during December and the first challenge outside the month', () => {
+  it('selects today during December and the latest unlocked challenge after the calendar ends', () => {
     expect(initialChallengeDate(new Date(Date.UTC(2026, 11, 18, 11)))).toBe('2026-12-18')
-    expect(initialChallengeDate(new Date(Date.UTC(2027, 11, 18, 11)))).toBe('2026-12-01')
+    expect(initialChallengeDate(new Date(Date.UTC(2027, 11, 18, 11)))).toBe('2027-01-31')
     expect(initialChallengeDate(new Date(Date.UTC(2026, 10, 30, 11)))).toBeNull()
   })
 
@@ -45,7 +45,7 @@ describe('December Daily Challenge', () => {
 
   it('renders the warning and stage above the shared card grid', () => {
     const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
-    expect(html).toContain('Stage clear not verified')
+    expect(html).toContain('Stage not cleared')
     expect(html.indexOf('aria-label="Selected stage"')).toBeLessThan(
       html.indexOf('aria-label="Challenge squad"'),
     )

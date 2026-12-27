@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
+import ModalLayer from './ModalLayer'
 import OperatorSelector, { type OperatorSelectorOption } from './OperatorSelector'
 import ClassIcon from './ClassIcon'
 import SlotSubclassSelector from './SlotSubclassSelector'
@@ -412,264 +413,271 @@ export default function SquadConstraintEditor({
   const selectedClassLabel = selectedClass ? (classLabels?.[selectedClass] ?? selectedClass) : null
 
   return (
-    <div className="slot-editor-backdrop" role="presentation" onMouseDown={onClose}>
+    <ModalLayer labelledBy="slot-editor-title" onCancel={onClose}>
       <div
-        className="slot-editor"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="slot-editor-title"
-        onMouseDown={(event) => event.stopPropagation()}
+        className="slot-editor-backdrop standard-slot-backdrop"
+        role="presentation"
+        onMouseDown={onClose}
       >
-        <div className="slot-editor-heading">
-          <div>
-            <p className="eyebrow">SLOT CONSTRAINT</p>
-            <h3 id="slot-editor-title">Slot {slotIndex + 1}</h3>
+        <div
+          className="slot-editor standard-slot-editor"
+          onMouseDown={(event) => event.stopPropagation()}
+        >
+          <div className="slot-editor-heading">
+            <div>
+              <p className="eyebrow">SLOT CONSTRAINT</p>
+              <h3 id="slot-editor-title">Slot {slotIndex + 1}</h3>
+            </div>
+            <button
+              type="button"
+              className="icon-button"
+              aria-label="Close slot editor"
+              onClick={onClose}
+            >
+              ×
+            </button>
           </div>
-          <button
-            type="button"
-            className="icon-button"
-            aria-label="Close slot editor"
-            onClick={onClose}
-          >
-            ×
-          </button>
-        </div>
 
-        <div className="slot-editor-section">
-          <div className="slot-editor-label-row">
-            <strong>Rarity</strong>
-            <span>
-              {draft.rarities.length === 0 ? 'Any rarity' : 'OR within selected rarities'}
-            </span>
-          </div>
-          <div className="criteria-chip-row" aria-label="Allowed rarities">
-            {operatorRarities.map((rarity) => {
-              const selected = draft.rarities.includes(rarity)
-              const availability = rarityAvailability.get(rarity)!
-              const disabled = !selected && !availability.valid
-              return (
-                <button
-                  key={rarity}
-                  type="button"
-                  className={`criteria-chip${selected ? ' is-selected' : ''}${!availability.valid ? ' is-unavailable' : ''}`}
-                  aria-pressed={selected}
-                  disabled={disabled}
-                  title={availability.reason || `${rarity} star is available`}
-                  onClick={() =>
+          <div className="standard-slot-editor__body">
+            <div className="slot-editor-section">
+              <div className="slot-editor-label-row">
+                <strong>Rarity</strong>
+                <span>
+                  {draft.rarities.length === 0 ? 'Any rarity' : 'OR within selected rarities'}
+                </span>
+              </div>
+              <div className="criteria-chip-row" aria-label="Allowed rarities">
+                {operatorRarities.map((rarity) => {
+                  const selected = draft.rarities.includes(rarity)
+                  const availability = rarityAvailability.get(rarity)!
+                  const disabled = !selected && !availability.valid
+                  return (
+                    <button
+                      key={rarity}
+                      type="button"
+                      className={`criteria-chip${selected ? ' is-selected' : ''}${!availability.valid ? ' is-unavailable' : ''}`}
+                      aria-pressed={selected}
+                      disabled={disabled}
+                      title={availability.reason || `${rarity} star is available`}
+                      onClick={() =>
+                        setDraft((current) => ({
+                          ...current,
+                          rarities: toggleValue(current.rarities, rarity),
+                        }))
+                      }
+                    >
+                      {rarity}★
+                    </button>
+                  )
+                })}
+              </div>
+              <div className="quick-select-row">
+                <span>Quick select</span>
+                {(['lte3', 'lte4', 'lte5', 'gte4', 'gte5'] as const).map((group) => {
+                  const definition = rarityGroupDefinitions[group]
+                  const selected = sameSet(draft.rarities, definition.rarities)
+                  return (
+                    <button
+                      key={group}
+                      type="button"
+                      className={`quick-select${selected ? ' is-selected' : ''}`}
+                      onClick={() => setRaritySet(definition.rarities)}
+                    >
+                      {definition.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
+            <div ref={classSectionRef} className="slot-editor-section slot-editor-class-section">
+              <div className="slot-editor-label-row">
+                <strong>Class &amp; subclass</strong>
+                <span>
+                  {draft.classes.length === 0 ? 'Any class' : 'OR within selected classes'} ·{' '}
+                  {draft.subclasses === undefined ? 'Any subclass' : 'Filtered subclasses'}
+                </span>
+              </div>
+              <div
+                className="slot-constraint-class-selector"
+                role="group"
+                aria-label="Allowed classes and subclass parent"
+              >
+                <div className="slot-constraint-selector-icons">
+                  {subclassesByClass.map(({ operatorClass, subclasses }) => {
+                    const active = draft.classes.includes(operatorClass)
+                    const open = !operatorLocked && selectedClass === operatorClass
+                    const availability = classAvailability.get(operatorClass)!
+                    const disabled = !availability.valid
+                    const displayClass = classLabels?.[operatorClass] ?? operatorClass
+                    const enabledSubclassCount = subclasses.filter(
+                      ({ id }) =>
+                        availableSubclassIds.has(id) &&
+                        (draft.subclasses === undefined || draft.subclasses.includes(id)),
+                    ).length
+                    const hasSubclassFilter = enabledSubclassCount < subclasses.length
+                    const subclassSummary = hasSubclassFilter
+                      ? ` · ${enabledSubclassCount} of ${subclasses.length} subclasses active`
+                      : ''
+                    const actionSummary = operatorLocked
+                      ? active
+                        ? 'Click to deactivate this class.'
+                        : 'Click to activate this class.'
+                      : open && active
+                        ? 'Click again to deactivate this class.'
+                        : active
+                          ? 'Click to view subclasses.'
+                          : 'Click to activate this class and view subclasses.'
+
+                    return (
+                      <button
+                        key={operatorClass}
+                        type="button"
+                        className={`slot-constraint-class-icon-button${active ? ' is-active' : ''}${
+                          open ? ' is-open' : ''
+                        }${!availability.valid ? ' is-unavailable' : ''}`}
+                        aria-pressed={active}
+                        aria-expanded={operatorLocked ? false : open}
+                        disabled={disabled}
+                        title={
+                          availability.reason ||
+                          `${displayClass}${subclassSummary}. ${actionSummary}`
+                        }
+                        onClick={() => handleClassClick(operatorClass)}
+                      >
+                        <ClassIcon operatorClass={operatorClass} />
+                        {hasSubclassFilter && (
+                          <span className="slot-constraint-class-subcount" aria-hidden="true">
+                            {enabledSubclassCount}
+                          </span>
+                        )}
+                        <span className="sr-only">
+                          {displayClass}
+                          {subclassSummary}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+                <div className="slot-constraint-selector-actions">
+                  <button
+                    type="button"
+                    className="quick-select"
+                    onClick={() => {
+                      setDraft((current) => ({
+                        ...current,
+                        classes: operatorClasses.filter((id) => classAvailability.get(id)?.valid),
+                        subclasses: undefined,
+                      }))
+                    }}
+                  >
+                    All
+                  </button>
+                  <button
+                    type="button"
+                    className="quick-select"
+                    onClick={() => {
+                      setDraft((current) => ({ ...current, classes: [], subclasses: [] }))
+                      setSelectedClass(null)
+                    }}
+                  >
+                    None
+                  </button>
+                </div>
+              </div>
+              {!operatorLocked && selectedClass && selectedClassLabel && (
+                <SlotSubclassSelector
+                  classLabel={selectedClassLabel}
+                  subclasses={selectedSubclassOptions}
+                  allowedIds={draft.subclasses}
+                  availableIds={availableSubclassIds}
+                  onToggle={toggleSubclass}
+                  onSelectAll={() =>
                     setDraft((current) => ({
                       ...current,
-                      rarities: toggleValue(current.rarities, rarity),
+                      subclasses: normalizeAllowedSubclasses(
+                        [
+                          ...allSubclassIds.filter(
+                            (id) =>
+                              !selectedSubclassOptions.some((option) => option.id === id) &&
+                              (current.subclasses === undefined || current.subclasses.includes(id)),
+                          ),
+                          ...selectedSubclassOptions
+                            .filter(({ id }) => availableSubclassIds.has(id))
+                            .map(({ id }) => id),
+                        ],
+                        allSubclassIds,
+                      ),
                     }))
                   }
-                >
-                  {rarity}★
-                </button>
-              )
-            })}
-          </div>
-          <div className="quick-select-row">
-            <span>Quick select</span>
-            {(['lte3', 'lte4', 'lte5', 'gte4', 'gte5'] as const).map((group) => {
-              const definition = rarityGroupDefinitions[group]
-              const selected = sameSet(draft.rarities, definition.rarities)
-              return (
-                <button
-                  key={group}
-                  type="button"
-                  className={`quick-select${selected ? ' is-selected' : ''}`}
-                  onClick={() => setRaritySet(definition.rarities)}
-                >
-                  {definition.label}
-                </button>
-              )
-            })}
-          </div>
-        </div>
-
-        <div ref={classSectionRef} className="slot-editor-section slot-editor-class-section">
-          <div className="slot-editor-label-row">
-            <strong>Class &amp; subclass</strong>
-            <span>
-              {draft.classes.length === 0 ? 'Any class' : 'OR within selected classes'} ·{' '}
-              {draft.subclasses === undefined ? 'Any subclass' : 'Filtered subclasses'}
-            </span>
-          </div>
-          <div
-            className="slot-constraint-class-selector"
-            role="group"
-            aria-label="Allowed classes and subclass parent"
-          >
-            <div className="slot-constraint-selector-icons">
-              {subclassesByClass.map(({ operatorClass, subclasses }) => {
-                const active = draft.classes.includes(operatorClass)
-                const open = !operatorLocked && selectedClass === operatorClass
-                const availability = classAvailability.get(operatorClass)!
-                const disabled = !availability.valid
-                const displayClass = classLabels?.[operatorClass] ?? operatorClass
-                const enabledSubclassCount = subclasses.filter(
-                  ({ id }) =>
-                    availableSubclassIds.has(id) &&
-                    (draft.subclasses === undefined || draft.subclasses.includes(id)),
-                ).length
-                const hasSubclassFilter = enabledSubclassCount < subclasses.length
-                const subclassSummary = hasSubclassFilter
-                  ? ` · ${enabledSubclassCount} of ${subclasses.length} subclasses active`
-                  : ''
-                const actionSummary = operatorLocked
-                  ? active
-                    ? 'Click to deactivate this class.'
-                    : 'Click to activate this class.'
-                  : open && active
-                    ? 'Click again to deactivate this class.'
-                    : active
-                      ? 'Click to view subclasses.'
-                      : 'Click to activate this class and view subclasses.'
-
-                return (
-                  <button
-                    key={operatorClass}
-                    type="button"
-                    className={`slot-constraint-class-icon-button${active ? ' is-active' : ''}${
-                      open ? ' is-open' : ''
-                    }${!availability.valid ? ' is-unavailable' : ''}`}
-                    aria-pressed={active}
-                    aria-expanded={operatorLocked ? false : open}
-                    disabled={disabled}
-                    title={
-                      availability.reason || `${displayClass}${subclassSummary}. ${actionSummary}`
-                    }
-                    onClick={() => handleClassClick(operatorClass)}
-                  >
-                    <ClassIcon operatorClass={operatorClass} />
-                    {hasSubclassFilter && (
-                      <span className="slot-constraint-class-subcount" aria-hidden="true">
-                        {enabledSubclassCount}
-                      </span>
-                    )}
-                    <span className="sr-only">
-                      {displayClass}
-                      {subclassSummary}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
-            <div className="slot-constraint-selector-actions">
-              <button
-                type="button"
-                className="quick-select"
-                onClick={() => {
-                  setDraft((current) => ({
-                    ...current,
-                    classes: operatorClasses.filter((id) => classAvailability.get(id)?.valid),
-                    subclasses: undefined,
-                  }))
-                }}
-              >
-                All
-              </button>
-              <button
-                type="button"
-                className="quick-select"
-                onClick={() => {
-                  setDraft((current) => ({ ...current, classes: [], subclasses: [] }))
-                  setSelectedClass(null)
-                }}
-              >
-                None
-              </button>
-            </div>
-          </div>
-          {!operatorLocked && selectedClass && selectedClassLabel && (
-            <SlotSubclassSelector
-              classLabel={selectedClassLabel}
-              subclasses={selectedSubclassOptions}
-              allowedIds={draft.subclasses}
-              availableIds={availableSubclassIds}
-              onToggle={toggleSubclass}
-              onSelectAll={() =>
-                setDraft((current) => ({
-                  ...current,
-                  subclasses: normalizeAllowedSubclasses(
-                    [
-                      ...allSubclassIds.filter(
+                  onSelectNone={() =>
+                    setDraft((current) => ({
+                      ...current,
+                      subclasses: allSubclassIds.filter(
                         (id) =>
                           !selectedSubclassOptions.some((option) => option.id === id) &&
                           (current.subclasses === undefined || current.subclasses.includes(id)),
                       ),
-                      ...selectedSubclassOptions
-                        .filter(({ id }) => availableSubclassIds.has(id))
-                        .map(({ id }) => id),
-                    ],
-                    allSubclassIds,
-                  ),
-                }))
-              }
-              onSelectNone={() =>
-                setDraft((current) => ({
-                  ...current,
-                  subclasses: allSubclassIds.filter(
-                    (id) =>
-                      !selectedSubclassOptions.some((option) => option.id === id) &&
-                      (current.subclasses === undefined || current.subclasses.includes(id)),
-                  ),
-                }))
-              }
-            />
-          )}
-        </div>
+                    }))
+                  }
+                />
+              )}
+            </div>
 
-        <div className="slot-editor-section">
-          <div className="slot-editor-label-row">
-            <strong>Specific Operator</strong>
-            <span>Optional · searches the current eligible pool</span>
+            <div className="slot-editor-section">
+              <div className="slot-editor-label-row">
+                <strong>Specific Operator</strong>
+                <span>Optional · searches the current eligible pool</span>
+              </div>
+              <OperatorSelector
+                allowShowAll
+                options={operatorOptions}
+                valueKey={operatorSelectionKey}
+                onSelect={selectOperator}
+              />
+            </div>
+
+            <div className={`slot-feasibility${validation.valid ? ' is-valid' : ' is-invalid'}`}>
+              {validation.valid ? (
+                <span>
+                  ✓ {candidateCount} eligible operator{candidateCount === 1 ? '' : 's'} match this
+                  slot; a complete squad remains feasible.
+                </span>
+              ) : (
+                <span>
+                  ⚠{' '}
+                  {validation.errors[0] ??
+                    'This slot cannot participate in a complete valid squad.'}
+                </span>
+              )}
+            </div>
           </div>
-          <OperatorSelector
-            allowShowAll
-            options={operatorOptions}
-            valueKey={operatorSelectionKey}
-            onSelect={selectOperator}
-          />
-        </div>
-
-        <div className={`slot-feasibility${validation.valid ? ' is-valid' : ' is-invalid'}`}>
-          {validation.valid ? (
-            <span>
-              ✓ {candidateCount} eligible operator{candidateCount === 1 ? '' : 's'} match this slot;
-              a complete squad remains feasible.
-            </span>
-          ) : (
-            <span>
-              ⚠ {validation.errors[0] ?? 'This slot cannot participate in a complete valid squad.'}
-            </span>
-          )}
-        </div>
-
-        <div className="slot-editor-actions">
-          <button
-            type="button"
-            className="danger-button"
-            onClick={() => {
-              setDraft(cloneDraft(resetValue))
-              setSelectedClass(null)
-            }}
-          >
-            Reset Constraint
-          </button>
-          <span className="slot-editor-spacer" />
-          <button type="button" className="secondary-button" onClick={onClose}>
-            Cancel
-          </button>
-          <button
-            type="button"
-            className="randomize-button"
-            disabled={!validation.valid}
-            onClick={() => onApply(draft)}
-          >
-            Apply
-          </button>
+          <div className="slot-editor-actions">
+            <button
+              type="button"
+              className="danger-button"
+              onClick={() => {
+                setDraft(cloneDraft(resetValue))
+                setSelectedClass(null)
+              }}
+            >
+              Reset Constraint
+            </button>
+            <span className="slot-editor-spacer" />
+            <button type="button" className="secondary-button" onClick={onClose}>
+              Cancel
+            </button>
+            <button
+              type="button"
+              className="randomize-button"
+              disabled={!validation.valid}
+              onClick={() => onApply(draft)}
+            >
+              Apply
+            </button>
+          </div>
         </div>
       </div>
-    </div>
+    </ModalLayer>
   )
 }

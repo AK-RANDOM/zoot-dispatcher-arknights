@@ -25,37 +25,47 @@ export default function DraftProbabilitySummary({
   const totalWeight = buckets.reduce((total, bucket) => total + bucket.weight, 0)
 
   return (
-    <section
-      className="current-constraint-summary draft-probability-summary"
-      aria-labelledby="draft-probability-heading"
-    >
-      <div className="current-constraint-summary-content">
-        <h2 id="draft-probability-heading">Pull probability</h2>
-        {totalWeight > 0 ? (
-          <>
-            <dl aria-label="Base rates per candidate">
+    <section className="draft-probability-summary" aria-labelledby="draft-probability-heading">
+      <h3 id="draft-probability-heading">Pull Probability</h3>
+      {totalWeight > 0 ? (
+        <>
+          <table aria-label="Base rates per candidate">
+            <thead>
+              <tr>
+                <th scope="col">Rarity</th>
+                <th scope="col">Base Rate</th>
+              </tr>
+            </thead>
+            <tbody>
               {buckets.map(({ id, rarities, weight }) => (
-                <div className="constraint-summary-chip" key={id}>
-                  <dt>{rarities.map((rarity) => `${rarity}★`).join(' / ')}</dt>
-                  <dd>{percent.format(weight / totalWeight)}</dd>
-                </div>
+                <tr key={id}>
+                  <th scope="row">
+                    {rarities.map((rarity, index) => (
+                      <span key={rarity}>
+                        {index > 0 && ' / '}
+                        <span style={{ color: `var(--rarity-${rarity})` }}>{rarity}★</span>
+                      </span>
+                    ))}
+                  </th>
+                  <td>{percent.format(weight / totalWeight)}</td>
+                </tr>
               ))}
-            </dl>
+            </tbody>
+          </table>
+          <p>
+            Base rates per candidate. Odds adjust when a rarity group has no eligible operators.
+          </p>
+          {distribution?.type === 'arknights' && (
             <p>
-              Base rates per candidate. Odds adjust when a rarity group has no eligible operators.
+              The 6★ rate rises after 50 candidates without a 6★.
+              {distribution.firstTenActualFiveStarGuarantee &&
+                ' A 5★ is guaranteed in the first 10 candidates if one is eligible.'}
             </p>
-            {distribution?.type === 'arknights' && (
-              <p>
-                The 6★ rate rises after 50 candidates without a 6★.
-                {distribution.firstTenActualFiveStarGuarantee &&
-                  ' A 5★ is guaranteed in the first 10 candidates if one is eligible.'}
-              </p>
-            )}
-          </>
-        ) : (
-          <p>Every eligible operator has the same chance to appear in each candidate slot.</p>
-        )}
-      </div>
+          )}
+        </>
+      ) : (
+        <p>Every eligible operator has the same chance to appear in each candidate slot.</p>
+      )}
     </section>
   )
 }

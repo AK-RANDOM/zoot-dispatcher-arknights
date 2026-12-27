@@ -1,3 +1,4 @@
+import { downloadChallenges } from './challengeDownloads'
 import type { DraftConfirmationMode } from './draftConfirmationPolicy'
 import { useState } from 'react'
 import type { OperatorPreferences } from '../../shared/operatorPool'
@@ -13,9 +14,43 @@ import {
   useDraftActionConfirmationPreference,
 } from './draftConfirmationPreferences'
 
-const WINDOWS_DOWNLOAD = 'https://github.com/AK-RANDOM/zoot-dispatcher-arknights/releases/latest'
+const REPOSITORY = 'https://github.com/AK-RANDOM/zoot-dispatcher-arknights'
+const WINDOWS_DOWNLOAD = REPOSITORY + '/releases/latest'
+
+const icons = {
+  account: 'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM4 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2',
+  region: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c-5 5-5 15 0 20 5-5 5-15 0-20Z',
+  appearance:
+    'M12 2a10 10 0 1 0 0 20c4 0-1-6 4-6h2c6 0 5-14-6-14ZM7 11h.5M10 7h.5M15 7h.5M18 11h.5',
+  gameplay:
+    'M7 5h10c3 0 4 4 5 11 1 6-4 4-7 0H9c-3 4-8 6-7 0C3 9 4 5 7 5ZM6 11h4M8 9v4m7-1h.5M18 10h.5',
+  updates: 'M12 3v12m-5-5 5 5 5-5M3 15v4a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4',
+  about: 'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 11v6m0-10v.3',
+}
+
+function SettingsHeading({ icon, children }: { icon: keyof typeof icons; children: string }) {
+  return (
+    <h2 className="settings-heading">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d={icons[icon]} />
+      </svg>
+      {children}
+    </h2>
+  )
+}
 
 export default function OptionsPanel({
+  version,
   operatorData,
   preferences,
   theme,
@@ -24,6 +59,7 @@ export default function OptionsPanel({
   onGameLocaleChange,
   onBulkAppearanceChange,
 }: {
+  version: string
   operatorData: OperatorDatasetController
   preferences: OperatorPreferences
   theme: AppTheme
@@ -44,12 +80,35 @@ export default function OptionsPanel({
   const bulkAppearanceChoice =
     selectedBulkAppearance === 'account' && !hasAccount ? 'e2' : selectedBulkAppearance
   const { dataset, busy, updateCheck, checkUpdates, installUpdate } = operatorData
+  const [downloading, setDownloading] = useState(false)
+  const [downloadStatus, setDownloadStatus] = useState('')
+  async function updateChallenges() {
+    if (!dataset) return
+    setDownloading(true)
+    try {
+      const count = await downloadChallenges(dataset.operators)
+      setDownloadStatus(count ? 'Challenge calendar updated.' : 'Challenges are up to date.')
+    } catch (e) {
+      setDownloadStatus(
+        e instanceof Error && !(e instanceof SyntaxError) && e.name !== 'ZodError'
+          ? e.message
+          : 'Invalid challenge download. Existing challenges are still available.',
+      )
+    } finally {
+      setDownloading(false)
+    }
+  }
   const updateAvailable = updateCheck?.updateAvailable
 
   return (
-    <section className="panel options-panel" aria-label="Options">
-      {accountSyncAvailable && <ArknightsAccountPanel dataset={dataset} />}
-
+    <section className="panel options-panel" aria-label="Settings">
+      {accountSyncAvailable && (
+        <>
+          <SettingsHeading icon="account">Account</SettingsHeading>
+          <ArknightsAccountPanel dataset={dataset} />
+        </>
+      )}
+      <SettingsHeading icon="region">Region &amp; Language</SettingsHeading>
       <div className="option-setting option-setting--compact">
         <div className="option-setting__copy">
           <strong id="metadata-region-heading">Metadata region</strong>
@@ -93,6 +152,7 @@ export default function OptionsPanel({
         </label>
       </div>
 
+      <SettingsHeading icon="appearance">Appearance</SettingsHeading>
       <div className="option-setting option-setting--compact">
         <div className="option-setting__copy">
           <strong>Theme</strong>
@@ -108,36 +168,12 @@ export default function OptionsPanel({
         </label>
       </div>
 
-      <div className="option-setting option-setting--compact">
-        <div className="option-setting__copy">
-          <strong>Draft action confirmations</strong>
-          <p>
-            Choose when to confirm Draft actions. A Draft run lasts until it is finalized or
-            abandoned. An app session lasts until the app is closed or the page is reloaded.
-          </p>
-        </div>
-        <label className="field">
-          <span>Confirmation frequency</span>
-          <select
-            value={confirmDraftActions}
-            onChange={(event) =>
-              setDraftActionConfirmationPreference(event.target.value as DraftConfirmationMode)
-            }
-          >
-            <option value="action">Confirm every action</option>
-            <option value="run">Confirm every Draft run</option>
-            <option value="session">Confirm every app session</option>
-            <option value="never">Never</option>
-          </select>
-        </label>
-      </div>
-
       <div className="option-setting">
         <div className="option-setting__copy">
           <strong>Bulk operator appearance</strong>
           <p>
             Apply one appearance choice to every currently loaded operator. Individual operators can
-            then be changed from Setup → Curate. This is presentation-only.
+            then be changed from Operators → Curate. This is presentation-only.
           </p>
         </div>
         <div className="bulk-appearance-control">
@@ -165,26 +201,87 @@ export default function OptionsPanel({
         </div>
       </div>
 
-      {!isBrowser && (
-        <>
-          <div className="option-setting option-setting--compact">
-            <div className="option-setting__copy">
-              <strong>Operator data</strong>
-              <p>Check for and install updated operator and event data.</p>
-            </div>
-            <button
-              type="button"
-              className="secondary-button"
-              disabled={busy || !dataset}
-              onClick={() => void (updateAvailable ? installUpdate() : checkUpdates())}
-            >
-              {busy ? 'Working…' : updateAvailable ? 'Update data' : 'Check data updates'}
-            </button>
-          </div>
-          <ArtworkDownloadStatus />
-        </>
-      )}
+      <SettingsHeading icon="gameplay">Gameplay</SettingsHeading>
+      <div className="option-setting option-setting--compact">
+        <div className="option-setting__copy">
+          <strong>Draft action confirmations</strong>
+          <p>
+            Choose when to confirm Draft actions. A Draft run lasts until it is finalized or
+            abandoned. An app session lasts until the app is closed or the page is reloaded.
+          </p>
+        </div>
+        <label className="field">
+          <span>Confirmation frequency</span>
+          <select
+            value={confirmDraftActions}
+            onChange={(event) =>
+              setDraftActionConfirmationPreference(event.target.value as DraftConfirmationMode)
+            }
+          >
+            <option value="action">Confirm every action</option>
+            <option value="run">Confirm every Draft run</option>
+            <option value="session">Confirm every app session</option>
+            <option value="never">Never</option>
+          </select>
+        </label>
+      </div>
 
+      <>
+        <SettingsHeading icon="updates">Data &amp; Updates</SettingsHeading>
+        <div className="option-setting option-setting--compact">
+          <div className="option-setting__copy">
+            <strong>Operator data</strong>
+            <p>Check for and install updated operator and event data.</p>
+          </div>
+          <button
+            type="button"
+            className="secondary-button"
+            disabled={downloading || busy || !dataset}
+            onClick={() => void (updateAvailable ? installUpdate() : checkUpdates())}
+          >
+            {busy ? 'Working…' : updateAvailable ? 'Update data' : 'Check data updates'}
+          </button>
+        </div>
+        <div className="option-setting option-setting--compact">
+          <div className="option-setting__copy">
+            <strong>Daily challenges</strong>
+            <p>Download published months after updating operator data.</p>
+            <p role="status">{downloadStatus}</p>
+          </div>
+          <button
+            className="secondary-button"
+            type="button"
+            disabled={busy || downloading || !dataset}
+            onClick={() => void updateChallenges()}
+          >
+            {downloading ? 'Checking…' : 'Download challenges'}
+          </button>
+        </div>
+        {!isBrowser && <ArtworkDownloadStatus />}
+      </>
+
+      <SettingsHeading icon="about">About</SettingsHeading>
+      <div className="option-setting option-setting--compact">
+        <div className="option-setting__copy">
+          <strong>ZOOT Squad Dispatcher</strong>
+          <p>Version {version}</p>
+        </div>
+        <div className="settings-links">
+          <a href={REPOSITORY} target="_blank" rel="noreferrer">
+            GitHub repository
+          </a>
+          <a href={REPOSITORY + '/blob/main/LICENSE'} target="_blank" rel="noreferrer">
+            MIT license
+          </a>
+          <a
+            href={REPOSITORY + '/blob/main/THIRD_PARTY_NOTICES.md'}
+            target="_blank"
+            rel="noreferrer"
+          >
+            Credits &amp; notices
+          </a>
+        </div>
+      </div>
       {isBrowser && (
         <div className="option-setting option-setting--compact options-windows">
           <div className="option-setting__copy">

@@ -56,17 +56,35 @@ body {
 }
 
 .app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   width: min(1416px, calc(100% - 40px));
   margin: 0 auto;
   padding: 38px 0 28px;
 }
 
 .hero {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
   margin-bottom: 22px;
+}
+
+.hero-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.342em;
+  font-size: min(5vw, 4.2rem);
+  white-space: nowrap;
+}
+
+.hero-brand img {
+  width: 1.756em;
+  height: 1.756em;
+  border-radius: 21%;
+}
+
+.hero-brand .eyebrow {
+  margin-bottom: 0.368em;
+  font-size: 0.324em;
 }
 
 .hero h1,
@@ -76,7 +94,7 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-size: 1em;
   line-height: 0.98;
 }
 
@@ -88,7 +106,17 @@ body {
   letter-spacing: 0.17em;
 }
 
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
 .data-summary {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -97,7 +125,7 @@ body {
   font-size: 0.72rem;
 }
 
-.data-summary span {
+.data-summary > span {
   padding: 6px 9px;
   border: 1px solid var(--theme-line, #2d2d31);
   background: var(--theme-inset, #141416);
@@ -335,12 +363,11 @@ body {
   .app-shell {
     width: min(100% - 24px, 1180px);
   }
-  .hero {
-    align-items: flex-start;
-    flex-direction: column;
+  .hero-brand {
+    font-size: min(7.9vw, 3rem);
   }
-  .data-summary {
-    justify-content: flex-start;
+  .hero-brand .eyebrow {
+    font-size: max(0.324em, 0.68rem);
   }
   .squad-panel {
     overflow-x: auto;
@@ -354,4 +381,61 @@ body {
   .section-actions {
     justify-content: flex-start;
   }
+  .app-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .data-summary {
+    grid-row: 1;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    gap: clamp(3px, 1vw, 7px);
+    font-size: clamp(10.5px, 3vw, 0.72rem);
+    text-align: center;
+  }
+  .data-summary > span {
+    flex: 1 0 auto;
+    padding-inline: clamp(2px, 2vw - 4.4px, 9px);
+    white-space: nowrap;
+  }
+  .app-footer .status-line {
+    flex-direction: column;
+    text-align: center;
+  }
+  .app-footer .status-error {
+    text-align: inherit;
+  }
+}
+
+@media (max-width: 409px) {
+  .data-summary .footer-prefix {
+    display: none;
+  }
+}
+
+.app-error-toast {
+  position: fixed;
+  z-index: 101;
+  bottom: 16px;
+  right: 16px;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 32px));
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #35191f;
+  border: 1px solid #803e47;
+  border-radius: 6px;
+  padding: 8px 12px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.app-error-toast button {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  font-size: 22px;
 }

@@ -1,5 +1,5 @@
 import DailyChallengeCalendar from './DailyChallengeCalendar'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import type { Operator } from '../../shared/operator'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
@@ -24,11 +24,22 @@ import './DailyChallengeFeature.css'
 
 export default function DailyChallengeFeature({
   operators,
+  link,
 }: {
+  link?: { date: string; isMode: boolean } | null
   operators: readonly Operator[]
 }): React.JSX.Element {
-  const [isMode, setISMode] = useState(false)
-  const [selected, setDate] = useState(initialChallengeDate)
+  const [isMode, setISMode] = useState(link?.isMode ?? false)
+  const [selected, setDate] = useState(() => link?.date ?? initialChallengeDate())
+  const handled = useRef(link)
+  useEffect(() => {
+    if (link && link !== handled.current) {
+      handled.current = link
+      setISMode(link.isMode)
+      setDate(link.date)
+    }
+  }, [link])
+  const [lastSeen, setLastSeen] = useState(challengeToday)
   const [today, setToday] = useState(challengeToday)
   useEffect(() => {
     let timer: number
@@ -52,6 +63,7 @@ export default function DailyChallengeFeature({
   const localPreview =
     import.meta.env.DEV &&
     typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).has('preview') &&
     ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
   const availableThrough = localPreview ? lastChallengeDate : today
   const standardDate =
@@ -91,6 +103,30 @@ export default function DailyChallengeFeature({
     : null
   return (
     <>
+      {lastSeen < today &&
+        date !== today &&
+        (isMode ? isDailyDates.includes(today) : challengeAvailable(today, today)) && (
+          <div role="status" className="validation-box">
+            A new challenge is available.{' '}
+            <button
+              className="secondary-button"
+              onClick={() => {
+                setDate(today)
+                setLastSeen(today)
+              }}
+            >
+              View today
+            </button>
+            <button className="secondary-button" onClick={() => setLastSeen(today)}>
+              Dismiss
+            </button>
+          </div>
+        )}
+      {link && selected === link.date && date !== selected && (
+        <p role="status">
+          This challenge is locked or unavailable. Showing an available challenge instead.
+        </p>
+      )}
       <nav className="squad-mode-tabs" aria-label="Daily Challenge mode">
         {['Standard', 'IS Opening'].map((label, i) => (
           <button
@@ -113,7 +149,7 @@ export default function DailyChallengeFeature({
         ) : (
           <>
             <DailyChallengeCalendar
-              key={String(isMode)}
+              key={String(isMode) + date}
               dates={isMode ? isDailyDates : undefined}
               today={today}
               availableThrough={availableThrough}

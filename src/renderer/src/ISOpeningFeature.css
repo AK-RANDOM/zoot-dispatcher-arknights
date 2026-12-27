@@ -2,30 +2,11 @@
   container-type: inline-size;
 }
 
-.is-opening .preset-toolbar.is-opening__toolbar {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 12px;
-}
-.is-opening__theme {
-  flex: 1 1 320px;
-  text-transform: none;
-  letter-spacing: normal;
-}
 .is-opening__theme > .release-date-field {
   flex: 1;
   min-width: 0;
   text-transform: none;
   letter-spacing: normal;
-}
-.is-opening .is-opening__theme > span {
-  text-transform: uppercase;
-}
-.is-opening__theme .release-date-dropdown summary {
-  min-height: 38px;
-  height: 38px;
-  padding: 4px 8px;
 }
 .is-opening .draft-operator-action.danger-button {
   color: #ffd9dc;
@@ -44,21 +25,12 @@
 .is-opening .is-opening__voucher-action:hover {
   background: #eeeeef;
 }
-.is-opening__difficulty {
-  flex: 1 1 310px;
-}
 .is-opening .field {
   min-width: 0;
 }
 .is-opening .field select {
   width: 100%;
   min-width: 0;
-}
-.is-opening__toolbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-left: auto;
 }
 .is-opening__hope-stepper {
   display: flex;
@@ -67,8 +39,9 @@
   min-height: 38px;
 }
 .is-opening__hope-stepper .secondary-button {
-  min-width: 32px;
-  padding: 0 8px;
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
 }
 .is-opening__columns {
   display: grid;
@@ -157,56 +130,39 @@
   text-transform: none;
   letter-spacing: normal;
 }
-.is-opening__submenu {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-.is-opening__generation-options {
-  display: flex;
-  flex: 2 1 560px;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  min-width: 0;
-  padding: 10px 12px;
-  border: 1px solid #2c2c31;
-  border-radius: 4px;
-  background: #111113;
-}
-.is-opening__generation-options .is-opening__strategy-control {
-  flex: 1 1 0;
-  min-width: 0;
-}
-.is-opening__generation-options .is-opening__upscale {
-  flex: 0 0 auto;
-}
+.is-opening__generation-options,
 .is-opening__hope-summary {
-  --is-opening-hope-color: #ffe000;
-  display: flex;
-  flex: 1 1 320px;
-  min-width: 0;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 0;
-  padding: 10px 12px;
-  border: 1px solid #554b20;
-  border-radius: 4px;
-  background: #1b1a12;
-  color: var(--is-opening-hope-color);
-  font-size: 0.85rem;
+  border-top: 1px solid var(--theme-line, #2c2c31);
+  padding-top: 14px;
+  font-size: 0.875rem;
 }
+
+.is-opening__hope-summary,
+.is-opening__generation-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.is-opening__generation-options p {
+  margin: 0;
+  color: var(--theme-muted, #aaaab1);
+  line-height: 1.5;
+}
+
+.is-opening__hope-control > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .is-opening__hope-stepper input {
-  width: 64px;
+  width: 54px;
   min-width: 0;
-  min-height: 36px;
+  min-height: 38px;
   color: inherit;
-  background: #111113;
-  border: 1px solid #554b20;
+  background: var(--mode-control-background, #111113);
+  border: 1px solid var(--mode-control-border, #3a3a40);
   border-radius: 4px;
   text-align: center;
   appearance: textfield;
@@ -217,28 +173,21 @@
   margin: 0;
   -webkit-appearance: none;
 }
-.is-opening__upscale {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
-  gap: 4px 8px;
-  font: inherit;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: none;
-  letter-spacing: normal;
-}
-.is-opening__upscale input {
-  width: 16px;
-  min-width: 16px;
-  height: 16px;
-  margin: 0;
-}
 .is-opening__hope-total {
+  align-self: flex-end;
+  margin-top: auto;
+  text-align: right;
+  color: #ffe000;
+  font-size: 0.875rem;
+}
+
+.is-opening__hope-total strong {
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: flex-end;
+  gap: 6px;
 }
+
 .is-opening__hope-icon {
   width: 24px;
   height: 28px;
@@ -247,22 +196,16 @@
 .is-opening__hope-total small {
   display: block;
   margin-top: 3px;
-  font-size: 0.65rem;
 }
 .is-opening__hope-control {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
   gap: 10px;
-}
-.is-opening__hope-control > span {
-  font-size: 0.65rem;
   font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.055em;
 }
-.is-opening__hope-summary .secondary-button {
-  color: var(--is-opening-hope-color);
-}
+
 .is-opening .is-opening__operators {
   width: 100%;
   min-width: 0;
@@ -325,8 +268,14 @@
   vertical-align: middle;
   margin-right: 4px;
 }
-.is-opening__class-picker {
+.is-opening .is-opening__class-picker {
   display: grid;
+  padding: 16px var(--slot-gutter);
+  border-top: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+  flex: 1 1 auto;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
 }
@@ -368,92 +317,13 @@
   border: 0;
   background: none;
 }
-.is-opening__strategy-control {
-  display: flex;
-  flex: 1;
-  min-width: 0;
-  align-items: center;
-  gap: 8px;
-}
-.is-opening .is-opening__strategy {
-  display: flex;
-  flex: 1;
-  align-items: center;
-  gap: 8px;
-  text-transform: none;
-  letter-spacing: normal;
-}
-.is-opening__strategy select {
-  height: 40px;
-}
-.is-opening .is-opening__strategy > span {
-  text-transform: none;
-}
-.is-opening__strategy-help {
-  position: relative;
-  display: inline-flex;
-  flex: 0 0 24px;
-}
-.is-opening__strategy-help > button {
-  width: 24px;
-  height: 24px;
-  padding: 0;
-  border: 1px solid var(--theme-line, #62626c);
-  border-radius: 50%;
-  color: var(--theme-text, #d7d7dd);
-  background: var(--theme-control, #202024);
-  font-weight: 750;
-}
-.is-opening__strategy-help > button:hover,
-.is-opening__strategy-help > button:focus-visible {
-  border-color: var(--app-accent);
-  color: var(--app-accent-light);
-}
-.is-opening__strategy-help::before {
-  position: absolute;
-  right: 0;
-  bottom: 100%;
-  width: 100%;
-  height: 10px;
-  content: '';
-}
-.is-opening__strategy-tooltip {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 8px);
-  z-index: 30;
-  display: grid;
-  gap: 6px;
-  width: min(280px, calc(100vw - 48px));
-  padding: 12px;
-  border: 1px solid var(--theme-line, #414149);
-  border-radius: 5px;
-  color: var(--theme-text, #d7d7dd);
-  background: var(--theme-control, #202024);
-  box-shadow: 0 4px 16px #0008;
-  font-size: 0.8rem;
-  line-height: 1.45;
-  visibility: hidden;
-  opacity: 0;
-}
-.is-opening__strategy-tooltip strong {
-  color: #f3f3f3;
-}
-.is-opening__strategy-help:hover .is-opening__strategy-tooltip,
-.is-opening__strategy-help:focus-within .is-opening__strategy-tooltip {
-  visibility: visible;
-  opacity: 1;
-}
 .is-opening__control-box .confirmation-checkbox {
   margin: 0;
 }
-.is-opening button,
+.is-opening button:where(:not(.garrison-operator-picker button)),
 .is-opening select,
 .is-opening summary {
   font-size: 0.8rem;
-}
-.is-opening .is-opening__toolbar button {
-  font-size: inherit;
 }
 .is-opening .is-opening__card-badges {
   display: flex;
@@ -472,34 +342,6 @@
 .is-opening__card-badges .is-opening__padlock {
   margin: 0;
 }
-@media (max-width: 960px) {
-  .is-opening__submenu {
-    flex-direction: column;
-  }
-  .is-opening__hope-summary,
-  .is-opening__generation-options {
-    flex: none;
-    width: 100%;
-  }
-}
-
-@media (max-width: 520px) {
-  .is-opening__generation-options {
-    gap: 8px;
-  }
-  .is-opening__generation-options .is-opening__upscale {
-    flex: 0 0 112px;
-  }
-  .is-opening__generation-options .is-opening__strategy > span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 /* Normal cards are (542px - 2 * 10px) / 3 = 174px wide.
    Stack before recruitment falls below 90%: 3 * 156.6px + 20px,
    alongside the 326px squad panel and 24px column gap. */

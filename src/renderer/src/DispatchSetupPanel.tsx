@@ -1,10 +1,27 @@
-import { useId, useState, type ReactNode } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
+import { slidersIconPath } from './slidersIcon'
 import './DispatchSetupPanel.css'
 
 type DispatchMode = 'standard' | 'draft' | 'garrison' | 'is-opening'
 
+export interface SetupActions {
+  onOpen: () => void
+  onCancel: () => void
+  onApply: () => boolean | Promise<boolean>
+  disabled?: boolean
+  error?: string | null
+}
+
+const titles: Record<DispatchMode, string> = {
+  standard: 'Standard',
+  draft: 'Draft',
+  garrison: 'Garrison',
+  'is-opening': 'IS Opening',
+}
+
 export default function DispatchSetupPanel({
   mode,
+  setup,
   summary,
   actions,
   secondaryActions,
@@ -12,32 +29,31 @@ export default function DispatchSetupPanel({
   children,
 }: {
   mode: DispatchMode
+  setup?: SetupActions
   summary: ReactNode
   actions: ReactNode
   secondaryActions?: ReactNode
   submenu?: ReactNode
   children: ReactNode
 }): React.JSX.Element {
-  const storageKey = `dispatch-setup-expanded:${mode}`
-  const [expanded, setExpanded] = useState(() => {
-    try {
-      return sessionStorage.getItem(storageKey) === 'true'
-    } catch {
-      return false
-    }
-  })
   const id = useId()
-  const changeExpanded = (value: boolean): void => {
-    setExpanded(value)
-    try {
-      sessionStorage.setItem(storageKey, String(value))
-    } catch {
-      // Expansion still works when browser storage is unavailable.
-    }
+  const dialog = useRef<HTMLDialogElement>(null)
+  // Remount nested editors on close so unsubmitted local input never survives a session.
+  const [session, setSession] = useState(0)
+  function close() {
+    dialog.current?.close()
+    setSession((n) => n + 1)
+  }
+  function cancel() {
+    setup?.onCancel()
+    close()
+  }
+  async function apply() {
+    if (!setup || (await setup.onApply())) close()
   }
 
   return (
-    <div className="dispatch-setup" data-mode={mode} data-expanded={expanded}>
+    <div className="dispatch-setup" data-mode={mode}>
       <div className="dispatch-setup__bar">
         <div className="dispatch-setup__heading">
           <div className="dispatch-setup__summary">{summary}</div>
@@ -49,22 +65,82 @@ export default function DispatchSetupPanel({
           <button
             type="button"
             className="secondary-button dispatch-setup__toggle"
-            aria-expanded={expanded}
-            aria-controls={`${id}-settings ${id}-submenu`}
-            onClick={() => changeExpanded(!expanded)}
+            aria-haspopup="dialog"
+            aria-controls={id}
+            disabled={setup?.disabled}
+            onClick={() => {
+              setup?.onOpen()
+              dialog.current?.showModal()
+              dialog.current?.querySelector('.dispatch-setup__body')?.scrollTo(0, 0)
+            }}
           >
-            {expanded ? 'Hide setup' : 'Edit setup'}{' '}
-            <span aria-hidden="true">{expanded ? '▴' : '▾'}</span>
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={slidersIconPath} />
+            </svg>
+            Edit setup
           </button>
           {actions}
         </div>
       </div>
-      <div className="dispatch-setup__settings" id={`${id}-settings`}>
-        {children}
-      </div>
-      <div className="dispatch-setup__submenu" id={`${id}-submenu`}>
-        {submenu}
-      </div>
+      <dialog
+        ref={dialog}
+        id={id}
+        aria-labelledby={id + '-title'}
+        className="setup-dialog"
+        onCancel={(event) => {
+          event.preventDefault()
+          cancel()
+        }}
+      >
+        <header>
+          <h2 id={id + '-title'}>
+            <svg
+              aria-hidden="true"
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={slidersIconPath} />
+            </svg>
+            {titles[mode]} setup
+          </h2>
+          <button type="button" className="icon-button" aria-label="Close setup" onClick={cancel}>
+            ×
+          </button>
+        </header>
+        <div key={session} className="dispatch-setup__body">
+          <div className="dispatch-setup__settings">{children}</div>
+          {submenu && <div className="dispatch-setup__submenu">{submenu}</div>}
+        </div>
+        {setup?.error && (
+          <p className="setup-error" role="alert">
+            {setup.error}
+          </p>
+        )}
+        <footer>
+          <button type="button" className="secondary-button" onClick={cancel}>
+            Cancel
+          </button>
+          <button type="button" className="randomize-button" onClick={() => void apply()}>
+            Apply
+          </button>
+        </footer>
+      </dialog>
     </div>
   )
 }
