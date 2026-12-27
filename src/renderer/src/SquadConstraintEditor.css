@@ -319,7 +319,8 @@
   font-size: 0.8rem;
 }
 
-.standard-slot-editor :is(.criteria-chip, .quick-select) {
+.standard-slot-editor :is(.criteria-chip, .quick-select),
+.operator-filter-subclass-filter .quick-select {
   font-size: 0.85rem;
   min-height: 38px;
 }
@@ -391,23 +392,28 @@
     grid-column: 1 / -1;
   }
 
-  .standard-slot-editor :is(.slot-constraint-class-selector, .slot-constraint-subclass-selector),
+  :is(.standard-slot-editor, .operator-filter-subclass-filter)
+    :is(.slot-constraint-class-selector, .slot-constraint-subclass-selector),
   :is(.standard-slot-editor, .garrison-operator-picker) .operator-selector-search-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
   }
 
-  .standard-slot-editor .slot-constraint-class-selector .slot-constraint-selector-icons {
+  :is(.standard-slot-editor, .operator-filter-subclass-filter)
+    .slot-constraint-class-selector
+    .slot-constraint-selector-icons {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .standard-slot-editor .slot-constraint-class-icon-button {
+  :is(.standard-slot-editor, .operator-filter-subclass-filter) .slot-constraint-class-icon-button {
     width: 100%;
   }
 
-  .standard-slot-editor .slot-constraint-selector-actions button {
+  :is(.standard-slot-editor, .operator-filter-subclass-filter)
+    .slot-constraint-selector-actions
+    button {
     flex: 1;
   }
 

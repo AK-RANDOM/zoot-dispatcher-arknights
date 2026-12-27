@@ -16,8 +16,9 @@ import {
   regionalFilterDataset,
   type FactionNode,
 } from '../../shared/operatorFilterCatalog'
-import ClassPickerOption from './ClassPickerOption'
-import { FactionIcon, SubclassIcon } from './FilterAssetIcon'
+import ClassSelector, { resolveSlotClassClick } from './ClassSelector'
+import SlotSubclassSelector from './SlotSubclassSelector'
+import { FactionIcon } from './FilterAssetIcon'
 import './OperatorFilters.css'
 
 function withExclusion<Id extends string>(current: readonly Id[], id: Id, enabled: boolean): Id[] {
@@ -138,6 +139,13 @@ export default function OperatorFilters({
     () => subclassesByClass.flatMap(({ subclasses }) => subclasses.map(({ id }) => id)),
     [subclassesByClass],
   )
+  const availableSubclassIds = useMemo(() => new Set(allSubclassIds), [allSubclassIds])
+  const allowedIds = allSubclassIds.filter((id) => !excludedSubclasses.has(id))
+  const classes = subclassesByClass
+    .filter((group) => group.subclasses.some(({ id }) => !excludedSubclasses.has(id)))
+    .map((group) => group.operatorClass)
+  // Global filters store only subclass exclusions. Remember partial selections while a class is off.
+  const previousSelections = useRef(new Map<OperatorClass, string[]>())
   const allFactionIds = useMemo(
     () => [...new Set(factionTree.flatMap(descendantFactionIds))],
     [factionTree],
@@ -160,6 +168,8 @@ export default function OperatorFilters({
   }, [])
 
   const setAllSubclassState = (enabled: boolean): void => {
+    previousSelections.current.clear()
+    if (!enabled) setSelectedClass(null)
     onChange((current) => ({
       ...current,
       subclass: {
@@ -200,6 +210,31 @@ export default function OperatorFilters({
       return { ...current, subclass: { excludedIds: [...next] } }
     })
   }
+  const handleClassClick = (operatorClass: OperatorClass): void => {
+    const next = resolveSlotClassClick(classes, selectedClass, operatorClass)
+    setSelectedClass(next.openClass)
+    const enable = next.classes.includes(operatorClass)
+    if (enable === classes.includes(operatorClass)) return
+
+    const ids = subclassesByClass
+      .find((group) => group.operatorClass === operatorClass)!
+      .subclasses.map(({ id }) => id)
+    if (!enable)
+      previousSelections.current.set(
+        operatorClass,
+        ids.filter((id) => !excludedSubclasses.has(id)),
+      )
+    const restore = previousSelections.current.get(operatorClass) ?? ids
+    if (enable) previousSelections.current.delete(operatorClass)
+    onChange((current) => ({
+      ...current,
+      subclass: {
+        excludedIds: enable
+          ? current.subclass.excludedIds.filter((id) => !restore.includes(id))
+          : [...new Set([...current.subclass.excludedIds, ...ids])],
+      },
+    }))
+  }
   const toggleFaction = (node: FactionNode, enabled: boolean): void => {
     onChange((current) => {
       const next = new Set(current.faction.excludedIds)
@@ -229,102 +264,39 @@ export default function OperatorFilters({
         ref={subclassFilterRef}
         className="constraint-group detail-group operator-filter-subclass-filter"
       >
-        <legend>Subclass</legend>
-        <div className="operator-filter-global-actions">
-          <span>All classes</span>
-          <div className="operator-filter-subclass-actions">
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => setAllSubclassState(true)}
-            >
-              All
-            </button>
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => setAllSubclassState(false)}
-            >
-              None
-            </button>
-          </div>
-        </div>
-        <div
-          className="operator-filter-class-selector"
-          role="tablist"
-          aria-label="Subclass parent class"
-        >
-          {subclassesByClass.map(({ operatorClass, subclasses }) => {
-            const enabledCount = subclasses.filter(({ id }) => !excludedSubclasses.has(id)).length
-            const classLabel = dataset.classLabels?.[operatorClass] ?? operatorClass
-            return (
-              <ClassPickerOption
-                key={operatorClass}
-                operatorClass={operatorClass}
-                label={classLabel}
-                type="button"
-                className={`operator-filter-class-tab${selectedClass === operatorClass ? ' is-active' : ''}`}
-                aria-selected={selectedClass === operatorClass}
-                onClick={() => setSelectedClass(operatorClass)}
-              >
-                <small>
-                  {enabledCount}/{subclasses.length}
-                </small>
-              </ClassPickerOption>
-            )
-          })}
-        </div>
-        {selectedClass && selectedClassLabel && (
-          <div className="operator-filter-subclass-panel">
-            <div className="operator-filter-subclass-panel-heading">
-              <strong>{selectedClassLabel} subclasses</strong>
-              <div className="operator-filter-subclass-actions">
-                <button
-                  type="button"
-                  className="secondary-button"
-                  onClick={() => setSelectedClassState(true)}
-                >
-                  All
-                </button>
-                <button
-                  type="button"
-                  className="secondary-button"
-                  onClick={() => setSelectedClassState(false)}
-                >
-                  None
-                </button>
-              </div>
-            </div>
-            <div className="operator-filter-subclass-tiles">
-              {selectedSubclasses.map((subclass) => {
-                const enabled = !excludedSubclasses.has(subclass.id)
-                return (
-                  <ClassPickerOption
-                    key={subclass.id}
-                    operatorClass={selectedClass}
-                    label={subclass.name}
-                    icon={<SubclassIcon id={subclass.id} />}
-                    title={subclass.name}
-                    type="button"
-                    className={`operator-filter-subclass-tile${enabled ? ' is-enabled' : ''}`}
-                    aria-pressed={enabled}
-                    onClick={() =>
-                      onChange((current) => ({
-                        ...current,
-                        subclass: {
-                          excludedIds: withExclusion(
-                            current.subclass.excludedIds,
-                            subclass.id,
-                            !enabled,
-                          ),
-                        },
-                      }))
-                    }
-                  />
-                )
-              })}
-            </div>
-          </div>
+        <legend>Class &amp; subclass</legend>
+        <ClassSelector
+          subclassesByClass={subclassesByClass}
+          classes={classes}
+          selectedClass={selectedClass}
+          classLabels={dataset.classLabels}
+          availableSubclassIds={availableSubclassIds}
+          allowedIds={allowedIds}
+          onClassClick={handleClassClick}
+          onSelectAll={() => setAllSubclassState(true)}
+          onSelectNone={() => setAllSubclassState(false)}
+        />
+        {selectedClassLabel && (
+          <SlotSubclassSelector
+            classLabel={selectedClassLabel}
+            subclasses={selectedSubclasses}
+            availableIds={availableSubclassIds}
+            allowedIds={allowedIds}
+            onToggle={(id) =>
+              onChange((current) => ({
+                ...current,
+                subclass: {
+                  excludedIds: withExclusion(
+                    current.subclass.excludedIds,
+                    id,
+                    current.subclass.excludedIds.includes(id),
+                  ),
+                },
+              }))
+            }
+            onSelectAll={() => setSelectedClassState(true)}
+            onSelectNone={() => setSelectedClassState(false)}
+          />
         )}
       </fieldset>
 

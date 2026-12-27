@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ModalLayer from './ModalLayer'
 import OperatorSelector, { type OperatorSelectorOption } from './OperatorSelector'
-import ClassIcon from './ClassIcon'
+import ClassSelector, { resolveSlotClassClick } from './ClassSelector'
 import SlotSubclassSelector from './SlotSubclassSelector'
 import { buildSubclassFilterGroups } from '../../shared/operatorFilterCatalog'
 import {
@@ -25,7 +25,7 @@ import {
   validateConstraints,
 } from '../../shared/randomizer'
 import './OperatorFilters.css'
-import './SquadConstraintEditor.css'
+export { resolveSlotClassClick }
 
 const AMIYA_MANDATORY_GROUP = 'amiya-forms'
 const AMIYA_CLASS_ORDER: readonly OperatorClass[] = ['Caster', 'Guard', 'Medic']
@@ -37,34 +37,6 @@ function toggleValue<T>(values: readonly T[], value: T): T[] {
 
 function sameSet<T>(left: readonly T[], right: readonly T[]): boolean {
   return left.length === right.length && left.every((value) => right.includes(value))
-}
-
-export function resolveSlotClassClick(
-  classes: readonly OperatorClass[],
-  openClass: OperatorClass | null,
-  clickedClass: OperatorClass,
-): { classes: OperatorClass[]; openClass: OperatorClass | null } {
-  const isActive = classes.includes(clickedClass)
-
-  if (openClass === clickedClass && isActive) {
-    return {
-      classes: operatorClasses.filter(
-        (operatorClass) => operatorClass !== clickedClass && classes.includes(operatorClass),
-      ),
-      openClass: null,
-    }
-  }
-
-  if (!isActive) {
-    return {
-      classes: operatorClasses.filter(
-        (operatorClass) => operatorClass === clickedClass || classes.includes(operatorClass),
-      ),
-      openClass: clickedClass,
-    }
-  }
-
-  return { classes: [...classes], openClass: clickedClass }
 }
 
 function cloneDraft(value: SlotConstraint): SlotConstraint {
@@ -498,93 +470,28 @@ export default function SquadConstraintEditor({
                   {draft.subclasses === undefined ? 'Any subclass' : 'Filtered subclasses'}
                 </span>
               </div>
-              <div
-                className="slot-constraint-class-selector"
-                role="group"
-                aria-label="Allowed classes and subclass parent"
-              >
-                <div className="slot-constraint-selector-icons">
-                  {subclassesByClass.map(({ operatorClass, subclasses }) => {
-                    const active = draft.classes.includes(operatorClass)
-                    const open = !operatorLocked && selectedClass === operatorClass
-                    const availability = classAvailability.get(operatorClass)!
-                    const disabled = !availability.valid
-                    const displayClass = classLabels?.[operatorClass] ?? operatorClass
-                    const enabledSubclassCount = subclasses.filter(
-                      ({ id }) =>
-                        availableSubclassIds.has(id) &&
-                        (draft.subclasses === undefined || draft.subclasses.includes(id)),
-                    ).length
-                    const hasSubclassFilter = enabledSubclassCount < subclasses.length
-                    const subclassSummary = hasSubclassFilter
-                      ? ` · ${enabledSubclassCount} of ${subclasses.length} subclasses active`
-                      : ''
-                    const actionSummary = operatorLocked
-                      ? active
-                        ? 'Click to deactivate this class.'
-                        : 'Click to activate this class.'
-                      : open && active
-                        ? 'Click again to deactivate this class.'
-                        : active
-                          ? 'Click to view subclasses.'
-                          : 'Click to activate this class and view subclasses.'
-
-                    return (
-                      <button
-                        key={operatorClass}
-                        type="button"
-                        className={`slot-constraint-class-icon-button${active ? ' is-active' : ''}${
-                          open ? ' is-open' : ''
-                        }${!availability.valid ? ' is-unavailable' : ''}`}
-                        aria-pressed={active}
-                        aria-expanded={operatorLocked ? false : open}
-                        disabled={disabled}
-                        title={
-                          availability.reason ||
-                          `${displayClass}${subclassSummary}. ${actionSummary}`
-                        }
-                        onClick={() => handleClassClick(operatorClass)}
-                      >
-                        <ClassIcon operatorClass={operatorClass} />
-                        {hasSubclassFilter && (
-                          <span className="slot-constraint-class-subcount" aria-hidden="true">
-                            {enabledSubclassCount}
-                          </span>
-                        )}
-                        <span className="sr-only">
-                          {displayClass}
-                          {subclassSummary}
-                        </span>
-                      </button>
-                    )
-                  })}
-                </div>
-                <div className="slot-constraint-selector-actions">
-                  <button
-                    type="button"
-                    className="quick-select"
-                    onClick={() => {
-                      setDraft((current) => ({
-                        ...current,
-                        classes: operatorClasses.filter((id) => classAvailability.get(id)?.valid),
-                        subclasses: undefined,
-                      }))
-                    }}
-                  >
-                    All
-                  </button>
-                  <button
-                    type="button"
-                    className="quick-select"
-                    onClick={() => {
-                      setDraft((current) => ({ ...current, classes: [], subclasses: [] }))
-                      setSelectedClass(null)
-                    }}
-                  >
-                    None
-                  </button>
-                </div>
-              </div>
+              <ClassSelector
+                subclassesByClass={subclassesByClass}
+                classes={draft.classes}
+                selectedClass={selectedClass}
+                classLabels={classLabels}
+                availableSubclassIds={availableSubclassIds}
+                allowedIds={draft.subclasses}
+                classAvailability={classAvailability}
+                operatorLocked={operatorLocked}
+                onClassClick={handleClassClick}
+                onSelectAll={() =>
+                  setDraft((current) => ({
+                    ...current,
+                    classes: operatorClasses.filter((id) => classAvailability.get(id)?.valid),
+                    subclasses: undefined,
+                  }))
+                }
+                onSelectNone={() => {
+                  setDraft((current) => ({ ...current, classes: [], subclasses: [] }))
+                  setSelectedClass(null)
+                }}
+              />
               {!operatorLocked && selectedClass && selectedClassLabel && (
                 <SlotSubclassSelector
                   classLabel={selectedClassLabel}
