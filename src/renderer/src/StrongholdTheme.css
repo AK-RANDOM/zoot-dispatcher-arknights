@@ -262,12 +262,7 @@
 }
 
 [data-theme='stronghold']
-  :is(
-    .randomize-button,
-    .draft-operator-action--pick,
-    .draft-candidate__action,
-    .operator-card__interaction-indicator
-  ) {
+  :is(.randomize-button, .draft-operator-action--pick, .draft-candidate__action) {
   color: #09251f;
 }
 

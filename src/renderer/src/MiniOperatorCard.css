@@ -128,7 +128,7 @@
   margin: 0;
   padding: 1px 4px;
   border-radius: 0 3px 0 0;
-  background: rgba(8, 9, 12, 0.55);
+  background: var(--progression-background);
   pointer-events: none;
 }
 
@@ -223,13 +223,6 @@
     font-size: var(--mini-action-font-size);
     line-height: normal;
   }
-}
-
-.app-shell .operator-card--mini .operator-card__interaction-indicator {
-  width: var(--mini-action-target);
-  min-width: var(--mini-action-target);
-  height: var(--mini-action-target);
-  min-height: var(--mini-action-target);
 }
 
 /* Non-square Curate entries retain their default actions. */

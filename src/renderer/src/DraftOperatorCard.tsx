@@ -1,5 +1,7 @@
 import type { Operator } from '../../shared/operator'
-import OperatorCard, { type OperatorCardInteractionDetails } from './OperatorCard'
+import OperatorCard from './OperatorCard'
+import DraftCostButton from './DraftCostButton'
+import type { LiveDraftCost } from './draftInteractionPresentation'
 import type {
   DraftActionPresentation,
   DraftEconomyValuePresentation,
@@ -9,7 +11,7 @@ import type {
 interface DraftOperatorCardProps {
   operator: Operator
   presentation: DraftOperatorPresentation
-  interactionDetails?: OperatorCardInteractionDetails
+  interactionDetails?: LiveDraftCost
   currentUpkeep?: DraftEconomyValuePresentation | null
   showHold?: boolean
   onPick: () => void
@@ -53,11 +55,13 @@ export default function DraftOperatorCard({
     <OperatorCard
       responsiveCompact
       operator={operator}
-      interactionDetails={interactionDetails}
       variant="draft-compact"
       topRightAdornment={
         presentation.price || currentUpkeep ? (
-          <span className="draft-operator-economy-cluster">
+          <span
+            className="draft-operator-economy-cluster"
+            data-long-price={(presentation.price?.amount ?? 0) >= 100_000 || undefined}
+          >
             {currentUpkeep && (
               <span
                 className={`draft-hold-upkeep draft-hold-upkeep--${currentUpkeep.tone}`}
@@ -68,14 +72,22 @@ export default function DraftOperatorCard({
                 {currentUpkeep.amount}
               </span>
             )}
-            {presentation.price && (
-              <span
-                className={`draft-operator-price draft-operator-price--${presentation.price.tone}`}
-                aria-label={priceAriaLabel ?? undefined}
-                title={priceAriaLabel ?? undefined}
-              >
-                {presentation.price.amount}
-              </span>
+            {presentation.price && interactionDetails ? (
+              <DraftCostButton
+                name={operator.name}
+                details={interactionDetails}
+                price={presentation.price}
+              />
+            ) : (
+              presentation.price && (
+                <span
+                  className={`draft-operator-price draft-operator-price--${presentation.price.tone}`}
+                  aria-label={priceAriaLabel ?? undefined}
+                  title={priceAriaLabel ?? undefined}
+                >
+                  {presentation.price.amount}
+                </span>
+              )
             )}
           </span>
         ) : undefined

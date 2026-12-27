@@ -1,0 +1,134 @@
+.draft-cost-button {
+  position: relative;
+  cursor: pointer;
+}
+.operator-card .draft-operator-economy-cluster :is(.draft-cost-button, .draft-operator-price) {
+  background: var(--progression-background);
+}
+.draft-cost-button svg {
+  color: var(--app-accent-text);
+}
+.draft-cost-button:focus-visible {
+  outline: 2px solid var(--app-accent-text);
+  outline-offset: -2px;
+}
+.draft-cost-button::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: max(100%, 44px);
+  height: 44px;
+}
+.operator-card--mini .draft-cost-button svg {
+  width: 14px;
+  height: 14px;
+}
+.operator-card--mini:not([data-touch-actions-open])
+  .operator-card__top-right-adornment:has(.draft-cost-button) {
+  z-index: 11;
+}
+.operator-card--mini[data-touch-actions-open] .draft-cost-button:not(:focus-visible) {
+  pointer-events: none;
+}
+@media (hover: hover) {
+  .operator-card--mini:hover .draft-cost-button::before {
+    height: 100%;
+  }
+  .app-shell
+    .operator-card--mini.mini-operator-card-host:has(.draft-cost-button)
+    .draft-operator-actions {
+    justify-content: flex-start;
+    gap: 4px;
+    padding-top: 1px;
+  }
+}
+.draft-cost-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(336px, calc(100% - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--theme-line, #44444c);
+  border-radius: 7px;
+  background: var(--theme-panel, #1c1c20);
+  color: var(--theme-text, #eeeef3);
+  box-shadow: 0 10px 32px #0009;
+  font-size: 14px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.draft-cost-popover header {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.draft-cost-popover header b {
+  white-space: nowrap;
+}
+.draft-cost-popover header b,
+.draft-cost-popover dl div:last-child dd {
+  color: var(--app-accent-text);
+}
+.draft-cost-popover button {
+  margin: -5px -5px -5px auto;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  background: transparent;
+  font-size: 24px;
+  color: inherit;
+}
+.draft-cost-popover dl {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 9px 10px;
+  background: var(--theme-inset, #111114);
+  border-radius: 4px;
+}
+.draft-cost-popover dt,
+.draft-cost-rule small {
+  display: block;
+  color: var(--theme-muted, #bdbdc7);
+  font-size: 13px;
+}
+.draft-cost-popover dd {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 3px 0 0;
+}
+.draft-cost-rule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--theme-line, #34343a);
+}
+.draft-cost-rule small {
+  margin-top: 3px;
+}
+.draft-cost-rule:last-child {
+  border: 0;
+  padding-bottom: 0;
+}
+.draft-cost-rule b {
+  white-space: nowrap;
+}
+.draft-cost-rule .discount {
+  color: #82dcb0;
+}
+.draft-cost-rule .surcharge {
+  color: #ffac9e;
+}
+.draft-cost-rule .draft-cost-status {
+  margin: 0 auto 0 0;
+}

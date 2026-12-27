@@ -83,17 +83,6 @@
     filter: brightness(0) invert(1);
   }
 
-  .operator-card.operator-card--mini .operator-card__interaction-control {
-    top: 22px;
-    right: 2px;
-  }
-
-  .operator-card--mini .operator-card__interaction-indicator {
-    width: 20px;
-    height: 20px;
-    font-size: 0.65rem;
-  }
-
   .squad-grid--responsive .disabled-slot > .slot-config-number {
     top: 0;
     left: 0;

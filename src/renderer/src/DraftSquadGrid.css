@@ -217,7 +217,7 @@
   left: 5px;
   padding: 2px 5px;
   border-radius: 4px;
-  background: rgba(7, 7, 9, 0.78);
+  background: var(--progression-background);
   pointer-events: none;
 }
 
