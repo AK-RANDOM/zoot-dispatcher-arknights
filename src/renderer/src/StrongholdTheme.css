@@ -23,6 +23,9 @@
   --theme-control: var(--stronghold-control);
   --theme-line: var(--line);
   --theme-selected: #193b37;
+  --class-card-background: var(--stronghold-control);
+  --class-card-border: var(--line);
+  --class-card-count: var(--stronghold-muted);
 }
 
 :root[data-theme='stronghold'] [data-rarity] {

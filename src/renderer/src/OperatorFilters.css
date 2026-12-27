@@ -43,8 +43,8 @@
 
 .operator-filter-class-selector
   .operator-filter-class-tab[aria-pressed='true'][aria-expanded='false'] {
-  border-color: #57575e;
-  background: #29292d;
+  border-color: var(--class-card-border, #57575e);
+  background: var(--class-card-background, #29292d);
 }
 
 .operator-filter-class-selector
@@ -63,7 +63,7 @@
 
 .operator-filter-class-tab small {
   padding-right: 7px;
-  color: #c2c2ca;
+  color: var(--class-card-count, #c2c2ca);
   font-size: 0.72rem;
   font-variant-numeric: tabular-nums;
 }
