@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.11. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.12. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -38,6 +38,8 @@ During Garrison-linked Standard and Draft attempts, pin the stage name, readines
 Resolve Garrison conflicts in a full-screen dialog at every width. By Operator opens first. Each dropdown offers Remove from all stages first, followed by the operator’s original stages. Keep resolved rows editable and allow restoring individual assignments. By Stage shares these pending changes and retains portrait removal, Remove All for conflicts and Clear for the whole stage. Pin Cancel and Apply Changes at the bottom. Confirm before applying unresolved conflicts and keep Allow duplicates enabled in that case.
 
 Show completed Draft History as individually expandable rounds, initially collapsed, with Expand All and Collapse All. Use neutral charcoal (#171717) for expanded rows at every width. Keep 42px portraits, highlighted selections and held operators. Stack offers and rerolls on narrow screens and show counts beside the result on wider screens.
+
+Use six columns and two rows for saved Standard and Draft squads at every width. Fill each column from top to bottom, retaining empty boxes for unused slots. Scale portraits down from 40px as needed. Keep IS Opening separate.
 
 ## Monthly download format
 

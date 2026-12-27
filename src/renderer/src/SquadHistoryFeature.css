@@ -25,9 +25,8 @@
   width: 100%;
 }
 .squad-history-list > li:not([data-mode='is-opening']) {
-  /* Twelve 40px cards, eleven 6px gaps, and the entry padding/border. */
-  flex-basis: 572px;
-  container-type: inline-size;
+  /* Six 40px cards, five 6px gaps, and the entry padding/border. */
+  flex-basis: 296px;
 }
 .squad-history-entry {
   padding: 12px;
@@ -74,22 +73,21 @@
 }
 .squad-history-entry--squad .squad-history-thumbnails {
   display: grid;
-  grid-template-columns: repeat(12, minmax(0, 40px));
-  grid-auto-flow: row;
+  grid-template-columns: repeat(6, minmax(0, 40px));
+  grid-template-rows: repeat(2, auto);
+  grid-auto-flow: column;
+  justify-content: center;
 }
-.squad-history-entry--squad .squad-history-thumbnails .release-representative {
+.squad-history-entry--squad .squad-history-thumbnails > span {
   width: 100%;
   height: auto;
   aspect-ratio: 1;
   min-width: 0;
 }
-@container (width < 572px) {
-  .squad-history-entry--squad .squad-history-thumbnails {
-    grid-template-columns: repeat(6, minmax(0, 40px));
-    grid-template-rows: repeat(2, auto);
-    grid-auto-flow: column;
-    justify-content: center;
-  }
+.squad-history-empty-slot {
+  border: 1px solid #414149;
+  border-radius: 5px;
+  background: #171717;
 }
 @media (max-width: 759px) {
   .squad-history-panel button {

@@ -101,8 +101,16 @@ export function SquadHistoryBrowser({
                       {result.members.map(
                         (op) => op && <CompactOperatorAvatar key={op.id} operator={op} />,
                       )}
-                      {!entry.members.length && <span>No operators selected</span>}
+                      {entry.mode !== 'is-opening' &&
+                        Array.from({ length: 12 - result.members.length }, (_, index) => (
+                          <span
+                            className="squad-history-empty-slot"
+                            aria-hidden="true"
+                            key={`empty-${index}`}
+                          />
+                        ))}
                     </div>
+                    {!entry.members.length && <span>No operators selected</span>}
                   </article>
                 </li>
               )

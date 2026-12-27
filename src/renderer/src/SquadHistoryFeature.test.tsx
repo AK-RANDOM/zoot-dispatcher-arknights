@@ -102,6 +102,23 @@ describe('read-only history browser', () => {
     expect(html).not.toContain('Restore')
   })
 
+  it.each([0, 1, 7, 12])('fills the remaining history slots for %i operators', (count) => {
+    const saved = entry()
+    const members = Array.from({ length: count }, (_, index) => ({
+      ...saved.members[0],
+      id: `member-${index}`,
+    }))
+    const html = renderToStaticMarkup(
+      <SquadHistoryBrowser
+        entries={[{ ...saved, members }]}
+        mode="draft"
+        onModeChange={() => {}}
+        operators={[]}
+      />,
+    )
+    expect(html.match(/squad-history-empty-slot/g) ?? []).toHaveLength(12 - count)
+  })
+
   it('does not display Draft entries in the Standard list', () => {
     const html = renderToStaticMarkup(
       <SquadHistoryBrowser
@@ -150,6 +167,7 @@ describe('read-only history browser', () => {
     expect(html).not.toContain('Formal Investigation')
     expect(html).not.toContain('Ascension modifier:')
     expect(html).toContain('8 starting hope')
+    expect(html).not.toContain('squad-history-empty-slot')
     delete saved.opening.difficultyLabel
     expect(render()).not.toContain('Not recorded')
   })
