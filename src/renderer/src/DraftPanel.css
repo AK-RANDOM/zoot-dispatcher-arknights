@@ -22,6 +22,28 @@
   flex-wrap: nowrap;
 }
 
+.dispatch-mode-tabs button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+
+.dispatch-is-icon {
+  width: 20px;
+  height: 20px;
+  background: currentColor;
+  mask: url('./assets/is-opening.png') center / contain no-repeat;
+}
+
+@media (max-width: 620px) {
+  .dispatch-mode-tabs button {
+    flex-direction: column;
+    gap: 3px;
+    min-height: 52px;
+  }
+}
+
 @media (max-width: 520px) {
   .dispatch-mode-tabs {
     gap: clamp(2px, 2vw - 4.4px, 6px);
@@ -29,7 +51,6 @@
 
   .dispatch-mode-tabs button {
     flex: 1 1 auto;
-    min-height: 40px;
     white-space: nowrap;
     font-size: clamp(13px, 1.5vw + 8.2px, 16px);
     padding-inline: clamp(3px, 7.5vw - 21px, 18px);
