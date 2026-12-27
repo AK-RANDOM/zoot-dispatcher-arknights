@@ -39,7 +39,7 @@ Resolve Garrison conflicts in a full-screen dialog at every width. By Operator o
 
 Show completed Draft History as individually expandable rounds, initially collapsed, with Expand All and Collapse All. Use neutral charcoal (#171717) for expanded rows at every width. Keep 42px portraits, highlighted selections and held operators. Stack offers and rerolls on narrow screens and show counts beside the result on wider screens.
 
-Use six columns and two rows for saved Standard and Draft squads at every width. Fill each column from top to bottom, retaining empty boxes for unused slots. Scale portraits down from 40px as needed. Keep IS Opening separate.
+Fit up to four history entries per row, sharing the available width evenly. Use six columns and two rows for saved Standard and Draft squads at every width. Fill each column from top to bottom, retaining empty boxes for unused slots. Scale portraits down from 40px as needed. Keep IS Opening separate.
 
 ## Monthly download format
 

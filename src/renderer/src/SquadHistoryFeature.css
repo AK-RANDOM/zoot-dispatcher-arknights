@@ -11,22 +11,17 @@
   font-size: 0.95rem;
 }
 .squad-history-list {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
+  display: grid;
+  /* 254px fits six 33px portraits. Share extra space across at most four cards. */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(254px, 25% - 9px)), 1fr));
+  align-items: start;
   gap: 12px;
   padding: 0;
   margin: 0;
   list-style: none;
 }
 .squad-history-list > li {
-  flex: 0 1 360px;
   min-width: 0;
-  width: 100%;
-}
-.squad-history-list > li:not([data-mode='is-opening']) {
-  /* Six 40px cards, five 6px gaps, and the entry padding/border. */
-  flex-basis: 296px;
 }
 .squad-history-entry {
   padding: 12px;
