@@ -83,12 +83,17 @@ describe('faction operator counts', () => {
   ].map((faction, index) => ({ ...operator(String(index), 'lord', 'Lord', null), faction }))
   const dataset = { operators, factionLabels: {} } as OperatorDataset
   const active = new Set(['0', '1', '3', '5'])
+  it('keeps Any affiliation ordering across mode changes and exclusions', () => {
+    const any = buildFactionTree(dataset, { matchMode: 'any', excludedIds: [] })
+    const main = buildFactionTree(dataset, { matchMode: 'main', excludedIds: ['Hidden'] }, active)
+    expect(main.map((n) => n.id)).toEqual(any.map((n) => n.id))
+  })
   it('counts only direct main matches, keeping team members separate from the parent', () => {
     const tree = buildFactionTree(dataset, { matchMode: 'main', excludedIds: [] }, active)
     expect(tree.map((n) => [n.id, n.activeCount, n.operatorCount])).toEqual([
-      ['Solo', 1, 2],
-      ['Parent', 0, 1],
       ['Hidden', 0, 0],
+      ['Parent', 0, 1],
+      ['Solo', 1, 2],
     ])
     expect(tree[1].children[0]).toMatchObject({ id: 'Team', activeCount: 2, operatorCount: 2 })
   })
