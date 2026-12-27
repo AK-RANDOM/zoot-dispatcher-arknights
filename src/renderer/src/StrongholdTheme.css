@@ -387,8 +387,12 @@
   background: #24343b;
 }
 
+:root[data-theme='stronghold'] .operator-filter-class-tab[aria-pressed='true'] {
+  background: color-mix(in srgb, var(--app-accent) 16%, transparent);
+}
+
 :root[data-theme='stronghold']
-  :is(.operator-filter-class-tab.is-active, .operator-filter-subclass-tile.is-enabled) {
+  :is(.operator-filter-class-tab[aria-pressed='true'], .operator-filter-subclass-tile.is-enabled) {
   border-color: var(--app-accent);
 }
 
