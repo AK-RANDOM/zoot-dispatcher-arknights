@@ -35,26 +35,10 @@
 
 .release-group {
   margin-top: 14px;
-  container: release-range / inline-size;
 }
 
 .release-alter-exclusivity {
   padding: 4px 12px;
-}
-
-/* Both previews change composition together, even when one event has fewer
-   portraits and could otherwise stay on a single row. */
-@media (min-width: 961px) {
-  @container release-range (max-width: 1000px) {
-    .release-bounds-grid .release-preview {
-      flex-direction: column;
-      align-items: flex-start;
-    }
-
-    .release-bounds-grid .release-preview__portraits {
-      justify-content: flex-start;
-    }
-  }
 }
 
 .release-group > .option-toggle {
@@ -102,56 +86,61 @@
   bottom: 12px;
 }
 
+.release-bounds-grid {
+  gap: 26px;
+}
+
 .release-bound-card {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px 12px;
+  grid-template-columns: minmax(0, 1fr) 43%;
+  gap: 7px;
+  align-items: center;
   align-content: start;
   min-width: 0;
-  padding: 12px;
-  border: 0;
-  border-radius: 0;
-  background: transparent;
+  padding: 6px 0;
 }
 
 .release-bound-card h3 {
-  grid-column: 1 / -1;
   margin: 0;
   color: #e6e6e8;
-  font-size: 0.8rem;
+  font-size: 14px;
   letter-spacing: 0.02em;
 }
 
-.release-bound-card .field input,
 .release-bound-card .field select {
   width: 100%;
   min-width: 0;
+  min-height: 38px;
+}
+
+.release-bound-card .release-date-field {
+  grid-column: 1 / -1;
+  gap: 4px;
+  overflow-wrap: anywhere;
 }
 
 .release-preview {
   grid-column: 1 / -1;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 58px;
-  padding: 8px 9px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding: 6px;
   border: 1px solid var(--theme-line, #303036);
   border-radius: 4px;
   background: var(--theme-inset, #0b0b0d);
 }
 
 .release-preview--empty {
-  justify-content: center;
+  text-align: center;
   color: #696970;
   font-size: 0.7rem;
 }
 
 .release-preview__meta {
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 3px;
-  flex: 0 0 auto;
   color: #77777e;
   font-size: 0.62rem;
   font-weight: 750;
@@ -167,16 +156,14 @@
 }
 
 .release-preview__portraits {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 5px;
-  max-width: 100%;
+  /* Reserve seven tracks even when the event has fewer representatives. */
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 42px));
+  gap: 4px;
 }
 
 .release-preview__portraits .release-representative {
-  flex: 0 1 42px;
+  width: 100%;
   min-width: 0;
   height: auto;
   aspect-ratio: 1;
@@ -213,6 +200,7 @@
 }
 
 .release-preview__none {
+  grid-column: 1 / -1;
   color: #66666d;
   font-size: 0.68rem;
 }
@@ -349,12 +337,10 @@
 }
 
 @media (max-width: 960px) {
-  .release-bounds-grid::before,
   .source-filter-layout::before {
     display: none;
   }
 
-  .release-bounds-grid,
   .source-filter-layout {
     grid-template-columns: 1fr;
   }
@@ -364,20 +350,23 @@
   }
 }
 
+@media (width < 640px) {
+  .release-bounds-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .release-bounds-grid::before {
+    display: none;
+  }
+
+  .release-bound-card + .release-bound-card {
+    border-top: 1px solid var(--theme-line, #38383d);
+    padding-top: 12px;
+  }
+}
+
 @media (max-width: 760px) {
-  .release-bound-card {
-    grid-template-columns: 1fr;
-  }
-
-  .release-preview {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .release-preview__portraits {
-    justify-content: flex-start;
-  }
-
   .source-tree-children {
     grid-template-columns: 1fr;
   }

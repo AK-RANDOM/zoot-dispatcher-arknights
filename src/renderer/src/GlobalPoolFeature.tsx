@@ -789,7 +789,7 @@ export default function GlobalPoolFeature({
               <div className="release-bound-card">
                 <h3>Minimum bound</h3>
                 <label className="field">
-                  <span>Release group</span>
+                  <span className="sr-only">Minimum release group</span>
                   <select
                     value={releaseGroupSelectValue(
                       constraints.release.minYear,
@@ -824,7 +824,7 @@ export default function GlobalPoolFeature({
               <div className="release-bound-card">
                 <h3>Maximum bound</h3>
                 <label className="field">
-                  <span>Release group</span>
+                  <span className="sr-only">Maximum release group</span>
                   <select
                     value={releaseGroupSelectValue(
                       constraints.release.maxYear,
