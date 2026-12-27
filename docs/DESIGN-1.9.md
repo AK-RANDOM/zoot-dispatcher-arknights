@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.16. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.17. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -26,6 +26,8 @@ Keep the main navigation in a single row with responsive spacing and type. Maint
 - In Global Filter, show the eligible pool count against the selected region’s total beside a compact Reset filters button. Include account filters and Curate exclusions in the eligible count. Reset preserves individual exclusions.
 - Show compact release bounds side by side from 640px and stack them below that width. Each preview reserves seven equal portrait slots capped at 42px, even for events with fewer operators.
 - Give Acquisition and Collaboration Source separate fieldsets with legends matching Release. Stack them below 640px. Start groups collapsed with live selection counts and independent group checkboxes. Indent child options without additional borders.
+- Keep labeled class cards, enabled counts and compact subclass cards in Global Filter. Follow the slot editor interaction. Open an enabled class to inspect it, click again to deactivate it, and restore partial selections when reactivated during the session. Clicking outside closes the panel. Keep separate All and None controls for each level.
+- Dim inactive cards. Use neutral theme colors for enabled classes and the theme accent with a uniform border for the expanded class. Match subclass hover feedback, including on inactive classes. Use Stronghold control, border and muted text colors in Stronghold.
 - Group Settings with icons. Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
 - Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Give Chain Mode a separate explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
 - Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.
