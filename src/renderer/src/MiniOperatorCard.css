@@ -114,18 +114,45 @@
   line-height: 1.1;
 }
 
-.mini-operator-card-host
+/* Keep synced progression above the rarity stripe and below card actions. */
+.app-shell
+  .mini-operator-card-host
   > :is(.operator-card__account-progression, .draft-squad-avatar__progression) {
   position: absolute;
   z-index: 2;
   top: auto;
   bottom: 3px;
   left: 0;
+  display: flex;
+  align-items: center;
   margin: 0;
-  padding: 1px 3px;
-  background: rgba(0, 0, 0, 0.6);
-  transform: scale(0.8);
-  transform-origin: left bottom;
+  padding: 1px 4px;
+  border-radius: 0 3px 0 0;
+  background: rgba(8, 9, 12, 0.55);
+  pointer-events: none;
+}
+
+.mini-operator-card-host .operator-elite-level {
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 14px;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* The smaller level text centers without the portrait card's 1px offset. */
+.mini-operator-card-host .operator-elite-level > span:not(.operator-elite-level__icon) {
+  transform: none;
+}
+
+.mini-operator-card-host .operator-elite-level__icon {
+  flex-basis: 14px;
+  width: 14px;
+  height: 14px;
+}
+
+.mini-operator-card-host .operator-elite-level.is-unowned {
+  color: #ffadad;
 }
 
 /* Curate is the action-layout reference for every square operator card. */

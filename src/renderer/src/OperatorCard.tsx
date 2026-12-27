@@ -161,7 +161,7 @@ function OperatorCardBody({
       {progression ? (
         <OperatorEliteLevel elite={progression.elite} level={progression.level} />
       ) : (
-        <UnownedOperatorIndicator />
+        <UnownedOperatorIndicator iconOnly={compact} />
       )}
     </span>
   )

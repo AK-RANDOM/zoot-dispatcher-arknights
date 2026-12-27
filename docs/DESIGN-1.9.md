@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.25. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.26. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -35,6 +35,7 @@ Keep the main navigation in a single row with responsive spacing and type. Reser
 - In Curate, keep search and the eligible, displayed and Global Filter counts visible. From 640px show the view controls directly and place the destructive Reset exclusion button left of the main sort arrow. Below 640px place it beside View options.
 - Make every group individually collapsible, including All operators. Show eligible and total counts just before the activate, deactivate and sort buttons. At 420px and below place all counts under the labels. Eye buttons affect only matching operators in their group, even when collapsed. Reset clears individual exclusions across the pool.
 - Use compact Curate headers without an outer group border. Leave 5px extra after expanded groups. Keep the operator card styling. Curate uses square cards at least 100px wide, sharing available space equally with 5px gaps. Preserve the existing action sizes. Use standard class icons, faction and account icons, and colored rarity stars. Label the faction grouping Faction. Gender uses Male, Female and Others in Global Filter order.
+- On all Curate-style square cards with synced progression (5F.26, Option B), show a 14px elite icon and an 11px level number, or just the unowned icon. Center the number vertically with the icon, omitting the 1px downward offset used on portrait cards. Use a dark background at 55% opacity and keep the badge at the lower left above the rarity stripe. Preserve progression visibility settings and omit personal data from shared images.
 - Curate outfit picker (5F.23, Option B) uses matching responsive grids for Default Art and Outfits. Keep Close and Random Outfit visible while the choices scroll. Automatically scroll overflowing names at 24 pixels per second with pauses at both ends. Wrap names when reduced motion is enabled.
 - Settings (5F.24, Option D) groups related rows under icon headings. Keep descriptions brief, with the Account notice in an information popup beside the heading. Place login actions beside their fields. Show the disabled login form in local development when the account service is unavailable.
 - Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.

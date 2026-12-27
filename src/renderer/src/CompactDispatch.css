@@ -55,16 +55,6 @@
     background: var(--rarity-border-color);
   }
 
-  .operator-card--mini .operator-card__account-progression {
-    position: absolute;
-    top: 65px;
-    left: -18px;
-    padding: 1px 3px;
-    background: rgba(0, 0, 0, 0.6);
-    transform: scale(0.8);
-    transform-origin: left bottom;
-  }
-
   .operator-card--mini .operator-card__top-right-adornment {
     top: auto;
     right: 0;
