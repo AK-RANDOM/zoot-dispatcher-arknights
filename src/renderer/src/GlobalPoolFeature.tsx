@@ -1,5 +1,6 @@
 import { useAppDialogs } from './AppDialogs'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { TreeGroup, TriStateCheckbox } from './FilterTreeGroup'
 import SquadValidationBox from './SquadValidationBox'
 import { createDefaultConstraints, type RandomizerConstraints } from '../../shared/constraints'
 import {
@@ -67,75 +68,6 @@ const welfareLabels: Record<WelfareAcquisitionGroup, string> = {
   isRa: 'IS / RA',
   recruitment: 'Recruitment',
   creditShop: 'Credit Shop',
-}
-
-function TriStateCheckbox({
-  label,
-  checked,
-  indeterminate = false,
-  onChange,
-}: {
-  label: ReactNode
-  checked: boolean
-  indeterminate?: boolean
-  onChange: (checked: boolean) => void
-}): React.JSX.Element {
-  const inputRef = useRef<HTMLInputElement>(null)
-  useEffect(() => {
-    if (inputRef.current) inputRef.current.indeterminate = indeterminate
-  }, [indeterminate])
-  return (
-    <label className="source-check">
-      <input
-        ref={inputRef}
-        type="checkbox"
-        checked={checked}
-        onChange={(event) => onChange(event.target.checked)}
-      />
-      <span>{label}</span>
-    </label>
-  )
-}
-
-function TreeGroup({
-  label,
-  selections,
-  onChange,
-  children,
-}: {
-  label: string
-  selections: boolean[]
-  onChange: (checked: boolean) => void
-  children: ReactNode
-}): React.JSX.Element {
-  const [open, setOpen] = useState(false)
-  const selected = selections.filter(Boolean).length
-  const total = selections.length
-  return (
-    <div className="source-tree-group">
-      <div className="source-tree-heading">
-        <button
-          type="button"
-          className="tree-toggle"
-          aria-label={`${open ? 'Collapse' : 'Expand'} ${label}`}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? '▾' : '▸'}
-        </button>
-        <TriStateCheckbox
-          label={<strong>{label}</strong>}
-          checked={total > 0 && selected === total}
-          indeterminate={selected > 0 && selected < total}
-          onChange={onChange}
-        />
-        <span className="source-selection-count">
-          {selected} / {total}
-        </span>
-      </div>
-      {open && <div className="source-tree-children">{children}</div>}
-    </div>
-  )
 }
 
 function RepresentativePortrait({ operator }: { operator: Operator }): React.JSX.Element {

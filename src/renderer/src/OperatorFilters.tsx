@@ -19,6 +19,7 @@ import {
 import { resolveSlotClassClick } from './ClassSelector'
 import ClassPickerOption from './ClassPickerOption'
 import { FactionIcon, SubclassIcon } from './FilterAssetIcon'
+import { TreeGroup } from './FilterTreeGroup'
 import './OperatorFilters.css'
 
 function withExclusion<Id extends string>(current: readonly Id[], id: Id, enabled: boolean): Id[] {
@@ -117,6 +118,14 @@ export default function OperatorFilters({
     [dataset, fullDataset],
   )
   const raceGroups = useMemo(() => buildRaceFilterGroups(dataset), [dataset])
+  const [raceSearch, setRaceSearch] = useState('')
+  const query = raceSearch.trim().toLowerCase().replaceAll('æ', 'ae')
+  const raceSections = raceGroups.map((group) => ({
+    ...group,
+    matches: group.races.filter((race) =>
+      race.name.toLowerCase().replaceAll('æ', 'ae').includes(query),
+    ),
+  }))
   const [selectedClass, setSelectedClass] = useState<OperatorClass | null>(null)
   const subclassFilterRef = useRef<HTMLFieldSetElement>(null)
   const factionTree = useMemo(() => buildFactionTree(dataset), [dataset])
@@ -188,13 +197,13 @@ export default function OperatorFilters({
       },
     }))
   }
-  const setAllRaceState = (enabled: boolean): void => {
+  const setRaceState = (ids: string[], enabled: boolean): void => {
     onChange((current) => ({
       ...current,
       race: {
         excludedIds: enabled
-          ? (current.race?.excludedIds ?? []).filter((id) => !allRaceIds.includes(id))
-          : [...new Set([...(current.race?.excludedIds ?? []), ...allRaceIds])],
+          ? (current.race?.excludedIds ?? []).filter((id) => !ids.includes(id))
+          : [...new Set([...(current.race?.excludedIds ?? []), ...ids])],
       },
     }))
   }
@@ -394,52 +403,85 @@ export default function OperatorFilters({
         </div>
       </fieldset>
 
-      <fieldset className="constraint-group detail-group operator-filter-faction-filter">
+      <fieldset className="constraint-group detail-group operator-filter-race">
         <legend>Race</legend>
         <div className="operator-filter-global-actions">
-          <span>All races</span>
+          <span aria-live="polite">
+            {allRaceIds.filter((id) => !excludedRaces.has(id)).length} / {allRaceIds.length} races
+          </span>
           <div className="operator-filter-subclass-actions">
             <button
               type="button"
               className="secondary-button"
-              onClick={() => setAllRaceState(true)}
+              onClick={() => setRaceState(allRaceIds, true)}
             >
               All
             </button>
             <button
               type="button"
               className="secondary-button"
-              onClick={() => setAllRaceState(false)}
+              onClick={() => setRaceState(allRaceIds, false)}
             >
               None
             </button>
           </div>
         </div>
-        {raceGroups.map(
-          (group) =>
-            group.races.length > 0 && (
-              <div className="operator-filter-faction-standalone" key={group.key}>
-                <span className="operator-filter-faction-standalone-label">{group.label}</span>
-                <div className="operator-filter-faction-standalone-chips">
-                  {group.races.map((race) => {
-                    const enabled = !excludedRaces.has(race.id)
-                    return (
-                      <button
-                        key={race.id}
-                        type="button"
-                        className={`operator-filter-faction-chip operator-filter-race-chip is-standalone${enabled ? ' is-enabled' : ''}`}
-                        aria-pressed={enabled}
-                        title={`${race.operatorCount} operator${race.operatorCount === 1 ? '' : 's'}`}
-                        onClick={() => toggleRace(race.id, !enabled)}
-                      >
-                        <span>{race.name}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            ),
+        <div className="race-search">
+          <input
+            type="search"
+            aria-label="Search races"
+            placeholder="Search races"
+            value={raceSearch}
+            onChange={(event) => setRaceSearch(event.currentTarget.value)}
+          />
+          {!raceSearch && (
+            <svg
+              aria-hidden="true"
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              fill="none"
+              strokeWidth="2"
+            >
+              <circle cx="10" cy="10" r="7" />
+              <path d="m15 15 6 6" />
+            </svg>
+          )}
+        </div>
+        {raceSections.every((group) => !group.matches.length) && (
+          <p role="status">No matching races.</p>
         )}
+        {raceSections.map(({ key, label, races, matches }) => (
+          <TreeGroup
+            key={key}
+            label={label}
+            hidden={!matches.length}
+            search={query}
+            selections={races.map((race) => !excludedRaces.has(race.id))}
+            onChange={(enabled) =>
+              setRaceState(
+                races.map((race) => race.id),
+                enabled,
+              )
+            }
+          >
+            {matches.map((race) => (
+              <label
+                className="source-check"
+                key={race.id}
+                title={`${race.operatorCount} operator${race.operatorCount === 1 ? '' : 's'}`}
+              >
+                <input
+                  type="checkbox"
+                  checked={!excludedRaces.has(race.id)}
+                  onChange={(event) => toggleRace(race.id, event.currentTarget.checked)}
+                />
+                <span>{race.name}</span>
+              </label>
+            ))}
+          </TreeGroup>
+        ))}
         <p className="filter-note">
           Common races have 5+ operators, Rare races have 2–4, and One-off races have 1 in the
           currently loaded dataset. Stable Race IDs remain the filter identity.
