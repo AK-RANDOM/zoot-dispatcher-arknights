@@ -1,4 +1,4 @@
-import DispatchModeIcon from './DispatchModeIcon'
+import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import { useEffect, useState } from 'react'
 import MirroredImage from './MirroredImage'
 import type { Operator } from '../../shared/operator'
@@ -40,7 +40,7 @@ export function SquadHistoryBrowser({
           >
             <DispatchModeIcon mode={item} />
             <span>
-              {{ standard: 'Standard', draft: 'Draft', 'is-opening': 'IS Opening' }[item]} (
+              {{ standard: 'Standard', draft: 'Draft', 'is-opening': isStarterTabLabel }[item]} (
               {entries.filter((entry) => entry.mode === item).length})
             </span>
           </button>

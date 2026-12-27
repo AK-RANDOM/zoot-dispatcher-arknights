@@ -1,5 +1,7 @@
 .squad-mode-tabs {
-  display: flex;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
   gap: 6px;
   margin: -2px 0 12px;
   padding: 4px;
@@ -10,16 +12,12 @@
 
 .squad-mode-tabs button {
   min-height: 36px;
-  padding: 0 18px;
+  padding: 0 4px;
   border: 1px solid transparent;
   border-radius: 4px;
   color: var(--theme-muted, #8f8f96);
   background: transparent;
   font-weight: 800;
-}
-
-.squad-mode-tabs.dispatch-mode-tabs {
-  flex-wrap: nowrap;
 }
 
 .dispatch-mode-tabs button {
@@ -50,10 +48,8 @@
   }
 
   .dispatch-mode-tabs button {
-    flex: 1 1 auto;
-    white-space: nowrap;
     font-size: clamp(13px, 1.5vw + 8.2px, 16px);
-    padding-inline: clamp(3px, 7.5vw - 21px, 18px);
+    padding-inline: 1px;
   }
 }
 

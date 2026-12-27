@@ -1,4 +1,4 @@
-import DispatchModeIcon from './DispatchModeIcon'
+import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import DailyChallengeCalendar from './DailyChallengeCalendar'
 import { useEffect, useState, useRef } from 'react'
 import type { Operator } from '../../shared/operator'
@@ -129,19 +129,19 @@ export default function DailyChallengeFeature({
         </p>
       )}
       <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label="Daily Challenge mode">
-        {['Standard', 'IS Opening'].map((label, i) => (
+        {(['standard', 'is-opening'] as const).map((mode) => (
           <button
             type="button"
-            key={label}
-            className={isMode === Boolean(i) ? 'is-active' : ''}
-            aria-pressed={isMode === Boolean(i)}
+            key={mode}
+            className={isMode === (mode === 'is-opening') ? 'is-active' : ''}
+            aria-pressed={isMode === (mode === 'is-opening')}
             onClick={() => {
-              setISMode(Boolean(i))
+              setISMode(mode === 'is-opening')
               setSaveError('')
             }}
           >
-            <DispatchModeIcon mode={i === 0 ? 'standard' : 'is-opening'} />
-            {label}
+            <DispatchModeIcon mode={mode} />
+            {mode === 'standard' ? 'Standard' : isStarterTabLabel}
           </button>
         ))}
       </nav>

@@ -21,6 +21,7 @@
   background: transparent;
   font-weight: 850;
   letter-spacing: 0.03em;
+  white-space: nowrap;
 }
 
 .main-tabs button svg {
@@ -46,6 +47,13 @@
     padding-inline: 2px;
     font-size: clamp(0.65rem, 3.1vw, 0.875rem);
     letter-spacing: normal;
+  }
+}
+
+@media (max-width: 365px) {
+  .main-tabs button {
+    font-stretch: 78%;
+    padding-inline: 1px;
   }
 }
 

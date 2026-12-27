@@ -1,9 +1,3 @@
-@media (max-width: 620px) {
-  .squad-mode-tabs.operator-mode-tabs button {
-    flex: 1 1 0;
-  }
-}
-
 .global-filter-header {
   display: flex;
   align-items: center;

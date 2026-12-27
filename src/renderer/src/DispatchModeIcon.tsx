@@ -1,3 +1,5 @@
+export const isStarterTabLabel = 'IS Starter'
+
 const modeIcons = {
   standard:
     'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1',

@@ -1,4 +1,4 @@
-import DispatchModeIcon from './DispatchModeIcon'
+import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import { parseShareLink, type ShareRoute } from './shareLinks'
 import zootIcon from './assets/zoot.png'
 import { slidersIconPath } from './slidersIcon'
@@ -449,8 +449,8 @@ export default function App(): React.JSX.Element {
             [
               ['standard', 'Standard'],
               ['draft', 'Draft'],
+              ['is-opening', isStarterTabLabel],
               ['garrison', 'Garrison'],
-              ['is-opening', 'IS Opening'],
             ] as const
           ).map(([mode, label]) => (
             <button
