@@ -87,7 +87,7 @@ export default function DispatchSetupPanel({
             >
               <path d={slidersIconPath} />
             </svg>
-            Edit setup
+            Setup
           </button>
           {actions}
         </div>

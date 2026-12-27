@@ -422,7 +422,7 @@ export default function DraftSessionView({
             {!ready
               ? 'Draft will be available after the operator dataset finishes loading.'
               : validationErrors.length > 0
-                ? 'Select a valid Rulebook in Edit setup before starting this draft.'
+                ? 'Select a valid Rulebook in Setup before starting this draft.'
                 : operators.length >= rulebook.generalRules.offerSize
                   ? 'The selected Draft Rulebook controls the effective pool, economy, actions, and pull distribution.'
                   : `A Draft offer requires ${rulebook.generalRules.offerSize} distinct eligible operators. Adjust the Rulebook or Global Pool before starting.`}

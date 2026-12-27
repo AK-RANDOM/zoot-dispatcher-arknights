@@ -892,13 +892,6 @@ export default function ISOpeningFeature({
                 )
               })}
             </div>
-            <div className="is-opening__hope-total" aria-live="polite">
-              <strong>
-                <img className="is-opening__hope-icon" src={hopeIcon} alt="" />
-                Hope Left: {budget - spent}
-              </strong>
-              {squad.hopeBonus > 0 && <small>Includes +{squad.hopeBonus} from squad</small>}
-            </div>
           </div>
           <div className="is-opening__squad-actions is-opening__control-box">
             <button
@@ -909,6 +902,13 @@ export default function ISOpeningFeature({
             >
               Randomize
             </button>
+            <div className="is-opening__hope-total" aria-live="polite">
+              <strong>
+                <img className="is-opening__hope-icon" src={hopeIcon} alt="" />
+                Hope Left: {budget - spent}
+              </strong>
+              {squad.hopeBonus > 0 && <small>Includes +{squad.hopeBonus} from squad</small>}
+            </div>
           </div>
         </div>
       </div>

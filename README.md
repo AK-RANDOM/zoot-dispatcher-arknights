@@ -18,7 +18,7 @@ Closing the application or reloading the browser ends these temporary sessions. 
 
 Generate a squad in one roll. Set the squad size, limit how many operators of each class or rarity can appear, and constrain individual slots. Use a built-in preset or save your own setup for repeat runs.
 
-Use **Keep** to protect individual operators while rerolling other slots, or **Keep All** to mark the entire squad. In **Chain Mode**, operators you reroll out are exhausted for the rest of the chain. Open **Edit setup → Chain history** to see who is out and how many are still available.
+Use **Keep** to protect individual operators while rerolling other slots, or **Keep All** to mark the entire squad. In **Chain Mode**, operators you reroll out are exhausted for the rest of the chain. Open **Setup → Chain history** to see who is out and how many are still available.
 
 ![Standard squad results showing the rolled operators](docs/screenshots/standard.gif)
 
