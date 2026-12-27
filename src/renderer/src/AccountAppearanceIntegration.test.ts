@@ -58,7 +58,9 @@ const operatorCardSource = readFileSync(new URL('./OperatorCard.tsx', import.met
 
 describe('Issue #78 follow-up account UX', () => {
   it('places compact account management at the top of Options without an Account subtab', () => {
-    expect(optionsSource).toContain('<ArknightsAccountPanel dataset={dataset} />')
+    expect(optionsSource).toContain(
+      '<ArknightsAccountPanel dataset={dataset} previewOnly={!accountSyncAvailable} />',
+    )
     expect(optionsSource).not.toContain("['preferences', 'Preferences']")
     expect(optionsSource).not.toContain("['account', 'Account']")
     expect(optionsSource).not.toContain("activeSection === 'account'")

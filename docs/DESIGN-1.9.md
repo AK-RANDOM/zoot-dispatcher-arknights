@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.23. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.24. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -35,7 +35,8 @@ Keep the main navigation in a single row with responsive spacing and type. Reser
 - Make every group individually collapsible, including All operators. Show eligible and total counts just before the activate, deactivate and sort buttons. At 420px and below place all counts under the labels. Eye buttons affect only matching operators in their group, even when collapsed. Reset clears individual exclusions across the pool.
 - Use compact Curate headers without an outer group border. Leave 5px extra after expanded groups. Keep the operator card styling. Curate uses square cards at least 100px wide, sharing available space equally with 5px gaps. Preserve the existing action sizes. Use standard class icons, faction and account icons, and colored rarity stars. Label the faction grouping Faction. Gender uses Male, Female and Others in Global Filter order.
 - Curate outfit picker (5F.23, Option B) uses matching responsive grids for Default Art and Outfits. Keep Close and Random Outfit visible while the choices scroll. Automatically scroll overflowing names at 24 pixels per second with pauses at both ends. Wrap names when reduced motion is enabled.
-- Group Settings with icons. Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
+- Settings (5F.24, Option D) groups related rows under icon headings. Keep descriptions brief, with the Account notice in an information popup beside the heading. Place login actions beside their fields. Show the disabled login form in local development when the account service is unavailable.
+- Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
 - Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Give Chain Mode a separate explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
 - Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.
 - IS Opening places the Hope icon beside Starting Hope, followed by Upscale 0 Hope options and its explanation. Show Hope Left with its icon at the bottom right of the cards.

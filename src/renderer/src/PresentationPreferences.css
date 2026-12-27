@@ -71,6 +71,7 @@
 }
 
 .options-panel {
+  padding: clamp(10px, 2vw, 20px);
   min-height: 260px;
 }
 
@@ -79,7 +80,7 @@
   align-items: center;
   gap: 9px;
   font-size: 1.1rem;
-  margin: 26px 0 12px;
+  margin: 18px 0 9px;
 }
 
 .settings-heading:first-child {
@@ -117,10 +118,6 @@
   margin: 0;
 }
 
-.options-windows {
-  margin-top: 14px;
-}
-
 .options-windows-download {
   display: inline-flex;
   align-items: center;
@@ -128,29 +125,58 @@
   text-decoration: none;
 }
 
-.option-setting {
-  display: grid;
-  grid-template-columns: minmax(220px, 0.75fr) minmax(320px, 1.25fr);
-  gap: 28px;
-  align-items: start;
-  padding: 20px;
-  border: 1px solid var(--theme-line, #2c2c31);
-  border-radius: 6px;
+.settings-group {
+  border: 1px solid var(--theme-line, #303035);
+  border-radius: 7px;
   background: var(--theme-inset, rgba(12, 12, 14, 0.58));
 }
-
+.option-setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  align-items: center;
+  padding: 12px;
+}
+.option-setting + .option-setting {
+  border-top: 1px solid var(--theme-line, #303035);
+}
 .option-setting__copy strong {
   font-size: 0.98rem;
 }
-
-.option-setting__copy p,
+.option-setting__copy p {
+  margin: 4px 0 0;
+  color: #b6b6bf;
+  font-size: 14px;
+  line-height: 1.32;
+  overflow-wrap: anywhere;
+}
+.option-setting__copy p:empty {
+  margin: 0;
+}
+.option-setting :is(.field, select, .bulk-appearance-control) {
+  min-width: 0;
+  width: 100%;
+}
+.option-setting select {
+  font-size: 14px;
+  padding-inline: 9px;
+}
 .bulk-appearance-control {
   display: grid;
-  grid-template-columns: minmax(220px, 1fr) auto;
-  gap: 10px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
   align-items: end;
 }
-
+@media (min-width: 640px) {
+  .option-setting {
+    grid-template-columns: minmax(0, 1fr) minmax(226px, 34%);
+    gap: 24px;
+    padding-block: 15px;
+  }
+  .option-setting__copy p {
+    font-size: 15px;
+  }
+}
 .artwork-download-status {
   display: grid;
   border: 1px solid var(--theme-line, #2c2c31);
@@ -238,8 +264,7 @@
     min-width: 880px;
   }
 
-  .option-setting,
-  .bulk-appearance-control {
+  .artwork-download-status .bulk-appearance-control {
     grid-template-columns: 1fr;
   }
 }
@@ -250,14 +275,6 @@
     img:not(.operator-card__faction-logo) {
     animation: operator-art-in 160ms ease-out both;
   }
-}
-
-.option-setting + .option-setting {
-  margin-top: 14px;
-}
-
-.option-setting--compact {
-  align-items: center;
 }
 
 .option-toggle {

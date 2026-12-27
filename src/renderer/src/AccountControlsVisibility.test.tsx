@@ -103,7 +103,31 @@ function renderPicker() {
   )
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
+})
+
+it.each([
+  [true, '', 'preview'],
+  [false, '', 'hidden'],
+  [true, 'https://example.test', 'enabled'],
+  [false, 'https://example.test', 'enabled'],
+] as const)(
+  'shows browser account controls in dev=%s with origin "%s" as %s',
+  (dev, origin, mode) => {
+    vi.stubGlobal('window', { desktop: { platform: 'browser' } })
+    vi.stubEnv('DEV', dev)
+    vi.stubEnv('VITE_WEB_ACCOUNT_API_ORIGIN', origin)
+    account.snapshot = null
+    const html = renderOptions()
+    expect(html).not.toContain('Import account')
+    expect(html.includes('popoverTarget="account-info"')).toBe(mode !== 'hidden')
+    expect(html.includes('popover="auto"')).toBe(mode !== 'hidden')
+    expect(html.includes('Preview only')).toBe(mode === 'preview')
+    expect(/<input[^>]*type="email"[^>]*disabled/.test(html)).toBe(mode === 'preview')
+  },
+)
 
 it('groups desktop settings on one page with account first and About last', () => {
   vi.stubGlobal('window', { desktop: { platform: 'win32' } })
@@ -126,7 +150,7 @@ describe('account-dependent controls', () => {
     vi.stubGlobal('window', { desktop: { platform: 'win32' } })
     account.snapshot = state
     const options = renderOptions()
-    expect(options).toContain('Import account')
+    expect(options).toContain('YoStar email')
     expect(options).not.toContain('Sync account outfits')
     expect(options).toContain('<option value="e2" selected="">')
     const curate = renderCurate()
