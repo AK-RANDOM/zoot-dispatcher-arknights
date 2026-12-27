@@ -195,6 +195,18 @@
 
 @media (max-width: 960px) {
   .arknights-account__compact {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (max-width: 549px) {
+  .arknights-account__account-info,
+  .arknights-account__operator-info {
+    grid-column: 1 / -1;
+  }
+
+  .arknights-account__operator-info {
+    border-left: 0;
+    padding-left: 0;
   }
 }

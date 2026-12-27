@@ -177,11 +177,11 @@ export default function ArknightsAccountPanel({
 
           <div className="arknights-account__operator-info">
             <span>
-              <small>Operator Owned</small>
+              <small>Operators Owned</small>
               <strong>{snapshot.operators.length}</strong>
             </span>
             <span>
-              <small>Outfit Owned</small>
+              <small>Outfits Owned</small>
               <strong>{snapshot.ownedSkinIds.length}</strong>
             </span>
           </div>
