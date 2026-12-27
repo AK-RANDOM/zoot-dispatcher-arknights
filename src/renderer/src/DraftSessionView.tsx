@@ -1,3 +1,4 @@
+import DraftFeatureSummary from './DraftFeatureSummary'
 import type { SetupActions } from './DispatchSetupPanel'
 import ClearSquadButton from './ClearSquadButton'
 import DispatchSetupPanel from './DispatchSetupPanel'
@@ -389,6 +390,9 @@ export default function DraftSessionView({
               rulebook.generalRules.pullDistribution
             }
           />
+        )}
+        {validationErrors.length === 0 && (
+          <DraftFeatureSummary rulebook={previewRulebook ?? rulebook} />
         )}
       </DispatchSetupPanel>
 

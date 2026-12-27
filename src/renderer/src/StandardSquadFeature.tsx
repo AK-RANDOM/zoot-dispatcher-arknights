@@ -189,7 +189,7 @@ export default function StandardSquadFeature({
   const [userPresets, setUserPresets] = setup.field('presets', savePresets)
   const [constraintMode, setConstraintMode] = setup.field('mode', commitMode)
   const [chainMode, setChainMode] = setup.field('chain', commitChainMode)
-  const chainPoolOpen = Boolean(setup.draft && chainMode)
+  const showChainHistory = Boolean(setup.draft && chainMode)
   const [selectedPresetId, setSelectedPresetId] = setup.field('preset', commitPresetId)
   const onMessage = setup.draft ? setup.setNotice : reportMessage
   const advancedConstraints = constraintMode === 'advanced' || !squadBoundsAreSimple(constraints)
@@ -562,7 +562,7 @@ export default function StandardSquadFeature({
     ? (chain?.exhausted ?? [])
     : availableChainOperators
   const chainOperatorGroups = useMemo(() => {
-    if (!dataset || !chainPoolOpen) return []
+    if (!dataset || !showChainHistory) return []
     const poolConstraints = chain?.constraints ?? constraints
     const groups = new Map<string, Operator[]>()
     for (const operator of displayedChainOperators) {
@@ -583,7 +583,7 @@ export default function StandardSquadFeature({
     )
   }, [
     dataset,
-    chainPoolOpen,
+    showChainHistory,
     chain,
     constraints,
     displayedChainOperators,
@@ -1099,9 +1099,9 @@ export default function StandardSquadFeature({
                 For each session, operator that are rolled away will not go back into pool
               </p>
             </div>
-            {chainPoolOpen && (
-              <fieldset className="constraint-group chain-history">
-                <legend>Chain history</legend>
+            {showChainHistory && (
+              <details className="constraint-group chain-history">
+                <summary>Chain history</summary>
                 <div className="chain-pool-toolbar">
                   <div
                     className="draft-status-main chain-pool-views"
@@ -1183,7 +1183,7 @@ export default function StandardSquadFeature({
                     </>
                   )}
                 </div>
-              </fieldset>
+              </details>
             )}
           </section>
         </DispatchSetupPanel>

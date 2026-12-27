@@ -1,0 +1,78 @@
+import { resolveDraftConfiguration } from '../../shared/draft'
+import type { DraftRulebook } from '../../shared/draftRulebook'
+
+export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRulebook }) {
+  const {
+    actionRules: actions,
+    capacityRules: capacity,
+    economyRules: economy,
+    maxRounds,
+  } = resolveDraftConfiguration(rulebook.generalRules)
+  const features: [string, string][] = []
+  const points = (delta: number) =>
+    economy.enabled && delta ? ' (' + (delta > 0 ? '+' : '') + delta + ' points)' : ''
+  if (economy.enabled)
+    features.push([
+      'Economy',
+      'Start with ' + economy.startingPoints + ' points. Picks can cost or earn points.',
+    ])
+  if (maxRounds != null)
+    features.push(['Round limit', 'Finish your squad within ' + maxRounds + ' rounds.'])
+  if (capacity.enabled)
+    features.push([
+      'Capacity',
+      'Start with ' +
+        capacity.startingActiveSlots +
+        ' active slots' +
+        (capacity.overflowSlots
+          ? ' and ' +
+            capacity.overflowSlots +
+            ' overflow slot' +
+            (capacity.overflowSlots === 1 ? '' : 's')
+          : '') +
+        '.',
+    ])
+  if (actions.hold.enabled)
+    features.push([
+      'Hold' + points(economy.holdCost),
+      'End the round and save an operator for later.' +
+        (economy.enabled && economy.holdUpkeep.mode !== 'none'
+          ? ' Keeping them on hold can cost extra points.'
+          : ''),
+    ])
+  if (actions.forfeit.enabled)
+    features.push([
+      'Forfeit' + points(economy.forfeitRebate),
+      'End the round and permanently lose one open squad slot.',
+    ])
+  if (actions.reroll.enabled) {
+    const { perDraftLimit, cooldownRounds } = actions.reroll
+    features.push([
+      'Reroll' + points(economy.rerollCost),
+      'Replace the offer without ending the round.' +
+        (perDraftLimit != null ? ' Up to ' + perDraftLimit + ' per draft.' : '') +
+        (cooldownRounds ? ' Cooldown of ' + cooldownRounds + ' rounds.' : ''),
+    ])
+  }
+  if (actions.slotExpansion.enabled)
+    features.push([
+      'Expand' + points(economy.slotExpansionCost),
+      'Unlock an active slot without ending the round. Maximum of ' +
+        capacity.maxActiveSlots +
+        ' active slots.',
+    ])
+  if (!features.length) return null
+  return (
+    <section className="draft-features" aria-label="Additional Features">
+      <h3>Additional Features</h3>
+      <dl>
+        {features.map(([name, info]) => (
+          <div key={name}>
+            <dt>{name}</dt>
+            <dd>{info}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+  )
+}

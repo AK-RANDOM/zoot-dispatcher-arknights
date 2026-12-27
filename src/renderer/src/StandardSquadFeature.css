@@ -758,13 +758,37 @@
 }
 
 .chain-history {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 12px;
+  padding: 0;
 }
-
-.chain-history legend {
+.chain-history summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 12px;
   font-size: 0.875rem;
+  font-weight: 700;
+  list-style: none;
+  cursor: pointer;
+}
+.chain-history summary::-webkit-details-marker {
+  display: none;
+}
+.chain-history summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin: 0 4px 4px;
+}
+.chain-history[open] summary::after {
+  transform: rotate(225deg);
+  margin-block: 4px 0;
+}
+.chain-history > div {
+  margin: 0 12px 12px;
 }
 
 .chain-pool-toolbar,
