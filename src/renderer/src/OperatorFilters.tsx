@@ -370,54 +370,27 @@ export default function OperatorFilters({
         )}
       </fieldset>
 
-      <fieldset className="constraint-group detail-group operator-filter-faction-filter">
+      <fieldset className="constraint-group detail-group operator-filter-gender">
         <legend>Gender</legend>
-        <div className="operator-filter-global-actions">
-          <span>All genders</span>
-          <div className="operator-filter-subclass-actions">
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => onChange((current) => ({ ...current, gender: { excludedIds: [] } }))}
-            >
-              All
-            </button>
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() =>
-                onChange((current) => ({
-                  ...current,
-                  gender: { excludedIds: [...operatorGenders] },
-                }))
-              }
-            >
-              None
-            </button>
-          </div>
-        </div>
-        <div className="operator-filter-faction-standalone-chips">
-          {operatorGenders.map((id) => {
-            const enabled = !constraints.gender?.excludedIds.includes(id)
-            return (
-              <button
-                key={id}
-                type="button"
-                className={`operator-filter-faction-chip operator-filter-race-chip is-standalone${enabled ? ' is-enabled' : ''}`}
-                aria-pressed={enabled}
-                onClick={() =>
+        <div className="operator-filter-gender-options">
+          {operatorGenders.map((id) => (
+            <label key={id}>
+              <input
+                type="checkbox"
+                checked={!constraints.gender?.excludedIds.includes(id)}
+                onChange={(event) => {
+                  const enabled = event.currentTarget.checked
                   onChange((current) => ({
                     ...current,
                     gender: {
-                      excludedIds: withExclusion(current.gender?.excludedIds ?? [], id, !enabled),
+                      excludedIds: withExclusion(current.gender?.excludedIds ?? [], id, enabled),
                     },
                   }))
-                }
-              >
-                <span>{genderLabels[id]}</span>
-              </button>
-            )
-          })}
+                }}
+              />
+              {genderLabels[id]}
+            </label>
+          ))}
         </div>
       </fieldset>
 

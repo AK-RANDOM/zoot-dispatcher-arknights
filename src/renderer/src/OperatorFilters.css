@@ -142,6 +142,34 @@
   background: var(--theme-selected, rgba(255, 255, 255, 0.09));
 }
 
+.constraint-group.operator-filter-gender {
+  padding-block: 8px 10px;
+}
+
+.operator-filter-gender-options {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  max-width: 420px;
+}
+
+.operator-filter-gender-options label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  font-size: clamp(13px, 3.6vw, 15px);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.operator-filter-gender-options input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--app-accent);
+}
+
 .operator-filter-faction-mode {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
