@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.12. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.13. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -22,6 +22,7 @@ Keep the main navigation in a single row with responsive spacing and type. Maint
 - Preserve session state across navigation and the existing Draft abandonment flow. Use “Clear draft”. Confirm clearing an active Chain Mode session. Preserve the existing invalidation rules when settings change.
 - Keep contextual errors and loading indicators near the operation. Use dismissible persistent notifications for general failures. Reserve full-page loading for initialization. Keep notifications selective.
 - Use the same mode icons across Dispatch, Daily Challenge and History. Standard uses a die, Draft uses stacked cards, Garrison uses the outlined castle and IS Opening uses the supplied emblem. Keep one row of buttons with icons above labels through 620px and beside labels on wider screens. Keep History counts beside their labels.
+- In Operators, use a funnel for Global Filter and a user with a check mark for Curate. Follow the mode tab layout with equal-width buttons through 620px.
 - Group Settings with icons. Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
 - Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Give Chain Mode a separate explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
 - Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.

@@ -1,3 +1,9 @@
+@media (max-width: 620px) {
+  .squad-mode-tabs.operator-mode-tabs button {
+    flex: 1 1 0;
+  }
+}
+
 .release-group {
   margin-top: 14px;
   container: release-range / inline-size;
