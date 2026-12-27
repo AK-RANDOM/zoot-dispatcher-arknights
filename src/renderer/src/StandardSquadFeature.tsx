@@ -748,7 +748,7 @@ export default function StandardSquadFeature({
           controls={garrisonDispatch}
           operatorIds={squad.map((operator) => operator.id)}
           ready={!rolling && squad.length > 0 && squad.length === constraints.squadSize}
-          hint="Generate a Standard squad, then confirm it here."
+          hint={rolling ? 'Generating squad…' : 'Generate a squad'}
         />
       )}
       <section className="panel squad-panel standard-squad-panel" aria-labelledby="squad-heading">

@@ -656,31 +656,65 @@
   font-weight: 700;
   text-transform: none;
 }
+html:has(.garrison-dispatch-ribbon) {
+  scroll-padding-bottom: var(--garrison-panel-height);
+}
+.app-shell:has(.garrison-dispatch-ribbon) .app-footer {
+  margin-bottom: var(--garrison-panel-height);
+}
 .garrison-dispatch-ribbon {
-  position: sticky;
-  top: 12px;
-  z-index: 10;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
-  padding: 16px 20px;
-  border: 1px solid var(--theme-line, var(--app-accent));
-  border-radius: 12px;
-  background: var(--theme-inset, #171719);
-  box-shadow: 0 6px 20px #0004;
+  padding: 10px max(20px, (100% - 1416px) / 2) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--app-accent-hold-border);
+  background: var(--theme-inset, #171c21);
+  box-shadow: 0 -4px 12px #0006;
 }
-
-.garrison-dispatch-ribbon p {
-  margin: 6px 0 0;
-  font-size: 13px;
-}
-
-.garrison-dispatch-ribbon-actions {
+.garrison-dispatch-info {
   display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  min-width: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.garrison-dispatch-info span {
+  color: var(--app-accent-light);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: right;
+  flex-shrink: 0;
+}
+.garrison-dispatch-ribbon-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
   gap: 8px;
   flex-shrink: 0;
+  width: 320px;
+}
+.garrison-dispatch-ribbon-actions button {
+  min-height: 44px;
+  padding: 6px 4px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .garrison-dispatch-ribbon {
+    flex-direction: column;
+    align-items: stretch;
+    padding-inline: 12px;
+    gap: 9px;
+  }
+  .garrison-dispatch-info {
+    justify-content: space-between;
+  }
+  .garrison-dispatch-ribbon-actions {
+    width: 100%;
+  }
 }
 
 .garrison-squad-method-name,
@@ -731,12 +765,6 @@
 
   .garrison-stage-editor .draft-squad-capacity-column {
     grid-template-columns: repeat(2, minmax(0, calc((100% - 27px) / 4)));
-  }
-}
-
-@media (max-width: 960px) {
-  .garrison-dispatch-ribbon {
-    flex-wrap: wrap;
   }
 }
 

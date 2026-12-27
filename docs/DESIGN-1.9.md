@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.8. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.9. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -33,7 +33,7 @@ Use consistent dialogs for Standard slot editing, Garrison operator selection an
 
 On mobile, edit the Garrison stage squad in a full-screen dialog with a stage heading and close control. Scroll only the squad. Keep Clear, Random, Cancel and Confirm pinned in one labelled row. Preserve 100px cards in two columns at 320px and three at 390px. Keep desktop editing inline.
 
-The 5F.9 confirmation ribbon remains open for discussion. Its current behavior is unchanged.
+During Garrison-linked Standard and Draft attempts, pin the stage name, readiness, Discard and Confirm & Return to the bottom. Keep the navigation confirmation and omit the persistent warning.
 
 ## Monthly download format
 

@@ -107,7 +107,7 @@ function ConfiguredRulebookDraft({
           ready={
             session.state?.status === 'complete' && session.state.draftedOperatorIds.length > 0
           }
-          hint="Finish or finalize the Draft, then confirm it here."
+          hint="Finish or finalize the Draft"
         />
       )}
       <DraftSessionView
