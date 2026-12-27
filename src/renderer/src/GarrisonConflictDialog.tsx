@@ -1,13 +1,9 @@
+import { setConflictAssignments } from './garrisonConflictAssignments'
 import ModalLayer from './ModalLayer'
 import { useAppDialogs } from './AppDialogs'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import type { Operator } from '../../shared/operator'
-import {
-  cloneGarrison,
-  getGarrisonConflictOperatorIds,
-  getGarrisonOperatorConflicts,
-  type Garrison,
-} from '../../shared/garrison'
+import { cloneGarrison, getGarrisonOperatorConflicts, type Garrison } from '../../shared/garrison'
 import { useOperatorAppearanceAvatar } from './operatorAppearance'
 
 function ConflictOperatorIcon({ operator }: { operator: Operator | undefined }): React.JSX.Element {
@@ -56,32 +52,45 @@ export default function GarrisonConflictDialog({
   onApply: (garrison: Garrison) => void
 }): React.JSX.Element {
   const { confirmAction } = useAppDialogs()
+  const [byStage, setByStage] = useState(false)
+  // Keep original choices available even after a pending edit resolves the conflict.
+  const [original] = useState(() => cloneGarrison(garrison))
+  const initial = useMemo(() => getGarrisonOperatorConflicts(original), [original])
   const operatorById = useMemo(
     () => new Map(operators.map((operator) => [operator.id, operator] as const)),
     [operators],
   )
-  const conflictIds = useMemo(() => new Set(getGarrisonConflictOperatorIds(garrison)), [garrison])
   const conflicts = useMemo(() => getGarrisonOperatorConflicts(garrison), [garrison])
+  const conflictIds = new Set(conflicts.map((c) => c.operatorId))
   const conflictStages = garrison.stages
-    .map((stage) => ({
-      stage,
-      operatorIds: stage.operatorIds.filter((operatorId) => conflictIds.has(operatorId)),
-    }))
-    .filter((entry) => entry.operatorIds.length > 0)
+    .map((stage) => ({ stage, operatorIds: stage.operatorIds.filter((id) => conflictIds.has(id)) }))
+    .filter((row) => row.operatorIds.length)
+  const assignments = new Map<string, string[]>()
+  for (const stage of garrison.stages) {
+    for (const id of stage.operatorIds) {
+      const assigned = assignments.get(id) ?? []
+      assigned.push(stage.id)
+      assignments.set(id, assigned)
+    }
+  }
 
   const updateStage = (stageId: string, operatorIds: string[]): void => {
-    const next = cloneGarrison(garrison)
-    next.stages = next.stages.map((stage) =>
-      stage.id === stageId ? { ...stage, operatorIds } : stage,
-    )
-    onChange(next)
+    onChange({
+      ...garrison,
+      stages: garrison.stages.map((stage) =>
+        stage.id === stageId ? { ...stage, operatorIds } : stage,
+      ),
+    })
   }
 
   const applyChanges = async (): Promise<void> => {
     if (
       conflicts.length > 0 &&
       !(await confirmAction({
-        title: `${conflicts.length} operator conflict${conflicts.length === 1 ? '' : 's'} remain`,
+        title:
+          conflicts.length === 1
+            ? '1 operator conflict remains'
+            : conflicts.length + ' operator conflicts remain',
         message:
           'Apply these changes anyway? Allow duplicates will remain enabled because assignments are still duplicated.',
       }))
@@ -92,60 +101,112 @@ export default function GarrisonConflictDialog({
 
   return (
     <ModalLayer labelledBy="garrison-conflict-title" onCancel={onCancel}>
-      <div className="slot-editor-backdrop" role="presentation" onMouseDown={onCancel}>
-        <div
-          className="slot-editor garrison-conflict-dialog"
-
-          onMouseDown={(event) => event.stopPropagation()}
-        >
-          <div className="slot-editor-heading">
-            <div>
-              <p className="eyebrow">GARRISON</p>
-              <h3 id="garrison-conflict-title">Conflict detected</h3>
-            </div>
-            <button
-              type="button"
-              className="icon-button"
-              aria-label="Close conflict dialog"
-              onClick={onCancel}
+      <section className="garrison-conflict-dialog">
+        <div className="slot-editor-heading">
+          <div>
+            <p className="eyebrow">GARRISON</p>
+            <h3 id="garrison-conflict-title">Resolve conflicts</h3>
+          </div>
+          <button
+            type="button"
+            className="icon-button"
+            aria-label="Close conflict dialog"
+            onClick={onCancel}
+          >
+            ×
+          </button>
+        </div>
+        <div className="garrison-conflict-tabs" role="group" aria-label="Group conflicts">
+          <button type="button" aria-pressed={!byStage} onClick={() => setByStage(false)}>
+            By Operator
+          </button>
+          <button type="button" aria-pressed={byStage} onClick={() => setByStage(true)}>
+            By Stage
+          </button>
+        </div>
+        <div key={String(byStage)} className="garrison-conflict-body">
+          <div className="garrison-conflict-intro">
+            <strong role="status">
+              {conflicts.length === 0
+                ? 'No conflicts remain.'
+                : conflicts.length + ' unresolved conflict' + (conflicts.length === 1 ? '' : 's')}
+            </strong>
+            {byStage
+              ? conflicts.length > 0 && 'Tap a portrait to remove that operator from the stage.'
+              : 'Keep each operator on one stage or remove them from all stages.'}
+          </div>
+          {!byStage ? (
+            <div
+              className="garrison-conflict-summary"
+              aria-label="Conflicting operators and stages"
             >
-              ×
-            </button>
-          </div>
-
-          <p className="garrison-conflict-intro">
-            Operators assigned to multiple stages are listed below. Click an operator icon to remove
-            it from that stage, or use the stage actions. Applying with unresolved conflicts will
-            require confirmation and leave Allow duplicates enabled.
-          </p>
-
-          <div className="garrison-conflict-summary" aria-label="Conflicting operators and stages">
-            {conflicts.map((conflict) => {
-              const operator = operatorById.get(conflict.operatorId)
-              return (
-                <div className="garrison-conflict-summary-row" key={conflict.operatorId}>
-                  <div className="garrison-conflict-summary-operator">
-                    <ConflictOperatorIcon operator={operator} />
-                    <strong>{operator?.name ?? conflict.operatorId}</strong>
-                  </div>
-                  <span>{conflict.stageNames.join(' · ')}</span>
-                </div>
-              )
-            })}
-            {conflicts.length === 0 && (
-              <p className="garrison-conflict-resolved">No conflicts remain.</p>
-            )}
-          </div>
-
-          {conflictStages.length > 0 && (
-            <div className="garrison-conflict-table" role="table" aria-label="Operator conflicts">
-              <div className="garrison-conflict-row garrison-conflict-row--header" role="row">
-                <span role="columnheader">Stage</span>
-                <span role="columnheader">Actions</span>
-              </div>
+              {initial.map((conflict) => {
+                const id = conflict.operatorId
+                const operator = operatorById.get(id)
+                const name = operator?.name ?? id
+                const active = assignments.get(id) ?? []
+                const removed = active.length === 0
+                const resolved = active.length <= 1
+                const count = conflict.stageIds.length - active.length
+                return (
+                  <article key={id} className="garrison-conflict-summary-row">
+                    <div className="garrison-conflict-summary-operator">
+                      <ConflictOperatorIcon operator={operator} />
+                      <strong>{name}</strong>
+                      {resolved ? (
+                        <span className="garrison-conflict-resolved">✓ Resolved</span>
+                      ) : (
+                        <span>{active.length} stages</span>
+                      )}
+                    </div>
+                    <select
+                      aria-label={'Stage to keep for ' + name}
+                      data-remove={removed}
+                      value={removed ? 'remove' : resolved ? 'stage:' + active[0] : ''}
+                      onChange={(event) => {
+                        const choice = event.target.value
+                        const stages =
+                          choice === 'remove'
+                            ? []
+                            : choice === 'restore'
+                              ? conflict.stageIds
+                              : [choice.slice(6)]
+                        onChange(setConflictAssignments(original, garrison, id, stages))
+                      }}
+                    >
+                      <option value="" disabled hidden>
+                        Select stage to keep
+                      </option>
+                      <option value="remove">Remove from all stages</option>
+                      <optgroup label="Keep on">
+                        {conflict.stageIds.map((stageId, i) => (
+                          <option key={stageId} value={'stage:' + stageId}>
+                            {conflict.stageNames[i]}
+                          </option>
+                        ))}
+                      </optgroup>
+                      {count > 0 && <option value="restore">Restore original assignments</option>}
+                    </select>
+                    {count > 0 && (
+                      <small>
+                        {removed
+                          ? 'Will be removed from all ' + count + ' stages.'
+                          : 'Will be removed from ' +
+                            count +
+                            ' other stage' +
+                            (count === 1 ? '' : 's') +
+                            '.'}
+                      </small>
+                    )}
+                  </article>
+                )
+              })}
+            </div>
+          ) : (
+            <div className="garrison-conflict-table">
               {conflictStages.map(({ stage, operatorIds }) => (
-                <div className="garrison-conflict-row" role="row" key={stage.id}>
-                  <div className="garrison-conflict-stage" role="cell">
+                <article className="garrison-conflict-row" key={stage.id}>
+                  <div className="garrison-conflict-stage">
                     <strong>{stage.name}</strong>
                     <div className="garrison-conflict-operators">
                       {operatorIds.map((operatorId) => {
@@ -170,11 +231,11 @@ export default function GarrisonConflictDialog({
                       })}
                     </div>
                   </div>
-                  <div className="garrison-conflict-actions" role="cell">
+                  <div className="garrison-conflict-actions">
                     <button
                       type="button"
                       className="secondary-button"
-                      title={`Remove all conflicting operators from ${stage.name}`}
+                      title={'Remove all conflicting operators from ' + stage.name}
                       onClick={() =>
                         updateStage(
                           stage.id,
@@ -187,27 +248,26 @@ export default function GarrisonConflictDialog({
                     <button
                       type="button"
                       className="danger-button"
-                      title={`Clear every operator from ${stage.name}`}
+                      title={'Clear every operator from ' + stage.name}
                       onClick={() => updateStage(stage.id, [])}
                     >
                       Clear
                     </button>
                   </div>
-                </div>
+                </article>
               ))}
             </div>
           )}
-
-          <div className="garrison-conflict-footer">
-            <button type="button" className="secondary-button" onClick={onCancel}>
-              Cancel
-            </button>
-            <button type="button" className="randomize-button" onClick={applyChanges}>
-              Apply Changes
-            </button>
-          </div>
         </div>
-      </div>
+        <div className="garrison-conflict-footer">
+          <button type="button" className="secondary-button" onClick={onCancel}>
+            Cancel
+          </button>
+          <button type="button" className="randomize-button" onClick={applyChanges}>
+            Apply Changes
+          </button>
+        </div>
+      </section>
     </ModalLayer>
   )
 }
