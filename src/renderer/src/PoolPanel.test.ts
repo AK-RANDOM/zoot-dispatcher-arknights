@@ -2,12 +2,8 @@ import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../../shared/constraints'
 import type { Operator, OperatorClass, OperatorRarity } from '../../shared/operator'
 import type { ImportedArknightsAccount } from '../../shared/arknightsAccount'
-import {
-  collapseAllPoolGroups,
-  comparePoolGroups,
-  comparePoolOperators,
-  expandAllPoolGroups,
-} from './PoolPanel'
+import { groupLabel } from './PoolPanelPresentation'
+import { togglePoolGroup, comparePoolGroups, comparePoolOperators } from './PoolPanel'
 
 function operator(
   id: string,
@@ -39,6 +35,21 @@ function operator(
 
 describe('Pool view regressions', () => {
   const constraints = createDefaultConstraints()
+
+  it('uses the global gender categories and reverses their order', () => {
+    const sample = operator('unknown-id', 'Test', 4, 'Guard', null)
+    const entries = [
+      sample,
+      { ...sample, gender: 'female' as const },
+      { ...sample, gender: 'male' as const },
+    ].map((op) => [groupLabel(op, 'gender', {}, constraints), [op]] as const)
+    for (const direction of ['asc', 'desc'] as const) {
+      entries.sort((a, b) => comparePoolGroups(a, b, 'gender', constraints, direction))
+      expect(entries.map(([label]) => label)).toEqual(
+        direction === 'asc' ? ['Male', 'Female', 'Others'] : ['Others', 'Female', 'Male'],
+      )
+    }
+  })
 
   it('supports Default, Alphabetical, and Release Date operator sorting', () => {
     const operators = [
@@ -133,15 +144,11 @@ describe('Pool view regressions', () => {
     ).toEqual(['6★', '4★'])
   })
 
-  it('collapses every current group and expands back to none collapsed', () => {
-    const alpha = operator('alpha', 'Alpha', 6, 'Guard', '2023-01-01')
-    const beta = operator('beta', 'Beta', 5, 'Caster', '2022-01-01')
-    const groups = [
-      ['Guard', [alpha]],
-      ['Caster', [beta]],
-    ] as const
-
-    expect([...collapseAllPoolGroups(groups)]).toEqual(['Guard', 'Caster'])
-    expect(expandAllPoolGroups().size).toBe(0)
+  it('toggles only the selected group, including All operators', () => {
+    const initial = new Set(['Guard'])
+    const collapsed = togglePoolGroup(initial, 'All operators')
+    expect([...collapsed]).toEqual(['Guard', 'All operators'])
+    expect([...togglePoolGroup(collapsed, 'All operators')]).toEqual(['Guard'])
+    expect([...initial]).toEqual(['Guard'])
   })
 })

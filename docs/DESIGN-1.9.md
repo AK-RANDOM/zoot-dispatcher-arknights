@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.20. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.21. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -31,6 +31,9 @@ Keep the main navigation in a single row with responsive spacing and type. Maint
 - Keep Male, Female and Others in a single row of independent Gender checkboxes at every width. Omit the separate All and None buttons.
 - Race uses searchable, initially collapsed Common, Rare and One-off groups with enabled counts and mixed-state checkboxes. Search expands matching groups, hides group toggles for bulk selection and restores the previous expansion state when cleared. All and None apply to the whole regional race list.
 - Factions lists standalone factions alongside parent factions by descending regional operator count (always Any affiliation totals, alphabetical ties), with equal icon and label sizes. Only parents expand, with mixed selections. Indent teams beneath their parent with a branching guide. From 640px, use two independent columns so expanding one group leaves the other column in place. Show active/total operators beside each faction and team name using the eligible pool and regional totals. Main faction counts only the most specific primary faction. Any affiliation counts each explicit affiliation, including hidden ones, once per operator. Unchecked rows show zero active even if another affiliation keeps the operator eligible. Search opens matching groups and restores previous expansion when cleared. Keep both match modes and global All and None.
+- In Curate, keep search and the eligible, displayed and Global Filter counts visible. From 640px show the view controls directly and place the destructive Reset exclusion button left of the main sort arrow. Below 640px place it beside View options.
+- Make every group individually collapsible, including All operators. Show eligible and total counts just before the activate, deactivate and sort buttons. At 420px and below place all counts under the labels. Eye buttons affect only matching operators in their group, even when collapsed. Reset clears individual exclusions across the pool.
+- Use compact Curate headers without an outer group border. Leave 5px extra after expanded groups. Keep the operator card styling. Use standard class icons, faction and account icons, and colored rarity stars. Label the faction grouping Faction. Gender uses Male, Female and Others in Global Filter order.
 - Group Settings with icons. Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
 - Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Give Chain Mode a separate explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
 - Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.

@@ -7,6 +7,17 @@ import './OperatorEliteLevel.css'
 
 const eliteIcons = [elite0Icon, elite1Icon, elite2Icon] as const
 
+export function EliteIcon({ elite }: Pick<ImportedOperatorProgress, 'elite'>): React.JSX.Element {
+  return (
+    <img
+      className="operator-elite-level__icon"
+      src={eliteIcons[elite]}
+      alt={`E${elite}`}
+      draggable={false}
+    />
+  )
+}
+
 export function UnownedOperatorIndicator({
   iconOnly = false,
 }: {
@@ -34,12 +45,7 @@ export default function OperatorEliteLevel({
 }: Pick<ImportedOperatorProgress, 'elite' | 'level'>): React.JSX.Element {
   return (
     <span className="operator-elite-level">
-      <img
-        className="operator-elite-level__icon"
-        src={eliteIcons[elite]}
-        alt={`E${elite}`}
-        draggable={false}
-      />
+      <EliteIcon elite={elite} />
       <span>{level}</span>
     </span>
   )

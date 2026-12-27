@@ -1,11 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { genderLabels } from '../../shared/genderMetadata'
 import type { RandomizerConstraints } from '../../shared/constraints'
 import {
   operatorGenders,
   type Operator,
   type OperatorClass,
   type OperatorDataset,
-  type OperatorGender,
 } from '../../shared/operator'
 import {
   buildFactionTree,
@@ -26,12 +26,6 @@ import './OperatorFilters.css'
 function withExclusion<Id extends string>(current: readonly Id[], id: Id, enabled: boolean): Id[] {
   if (enabled) return current.filter((value) => value !== id)
   return current.includes(id) ? [...current] : [...current, id]
-}
-
-const genderLabels: Record<OperatorGender, string> = {
-  male: 'Male',
-  female: 'Female',
-  other: 'Others',
 }
 
 function FilterSearch({

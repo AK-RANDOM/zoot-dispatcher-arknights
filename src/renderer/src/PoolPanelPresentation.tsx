@@ -1,7 +1,8 @@
 import { promotionAvatarId } from '../../shared/portraits'
 import useTouchCardActions from './useTouchCardActions'
 import { useEffect, useState } from 'react'
-import { operatorClasses, type Operator } from '../../shared/operator'
+import { operatorClasses, operatorGenders, type Operator } from '../../shared/operator'
+import { genderLabels, operatorGender } from '../../shared/genderMetadata'
 import { releaseGroupLabel } from '../../shared/releaseBounds'
 import type { ImportedArknightsAccount } from '../../shared/arknightsAccount'
 import { importedAccountOperatorState } from '../../shared/arknightsAccountReconciliation'
@@ -98,6 +99,8 @@ function groupLabel(
       const year = operator.release[constraints.release.server].yearGroup
       return year === null ? 'Unknown release group' : releaseGroupLabel(year)
     }
+    case 'gender':
+      return genderLabels[operatorGender(operator)]
     case 'mainFaction':
       return mainFactionLabel(operator, dataset)
     case 'acquisition':
@@ -146,6 +149,7 @@ function comparePoolOperators(
 }
 function groupOrderValue(label, operators, groupBy, constraints) {
   if (groupBy === 'class') return operatorClasses.indexOf(operators[0]?.class)
+  if (groupBy === 'gender') return operatorGenders.indexOf(operatorGender(operators[0]))
   if (groupBy === 'rarity') return operators[0]?.rarity ?? 0
   if (groupBy === 'releaseYear') {
     return operators[0]?.release[constraints.release.server].yearGroup ?? Number.MAX_SAFE_INTEGER
@@ -166,11 +170,10 @@ function comparePoolGroups(leftEntry, rightEntry, groupBy, constraints, directio
       : String(left).localeCompare(String(right), void 0, { numeric: true })
   return direction === 'asc' ? comparison : -comparison
 }
-function collapseAllPoolGroups(groups) {
-  return new Set<string>(groups.map(([label]) => label))
-}
-function expandAllPoolGroups() {
-  return new Set<string>()
+function togglePoolGroup(current: ReadonlySet<string>, label: string) {
+  const next = new Set(current)
+  if (!next.delete(label)) next.add(label)
+  return next
 }
 function OperatorEntry({
   operator,
@@ -252,10 +255,9 @@ function OperatorEntry({
 
 export {
   accountStateLabel,
-  collapseAllPoolGroups,
+  togglePoolGroup,
   comparePoolGroups,
   comparePoolOperators,
-  expandAllPoolGroups,
   OperatorEntry,
   groupLabel,
 }
