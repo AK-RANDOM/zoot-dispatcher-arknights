@@ -132,6 +132,11 @@ export default function OperatorFilters({
       : parent.children.filter((node) => searchKey(node.name).includes(factionQuery))
     return { parent, matches, hidden: !match && !matches.length }
   })
+  // Keep each group mounted across searches and viewport changes.
+  const factionColumns = [
+    factionSections.filter((_, i) => i % 2 === 0),
+    factionSections.filter((_, i) => i % 2 === 1),
+  ]
   const excludedSubclasses = new Set(constraints.subclass.excludedIds)
   const excludedFactions = new Set(constraints.faction.excludedIds)
   const excludedRaces = new Set(constraints.race?.excludedIds ?? [])
@@ -506,46 +511,53 @@ export default function OperatorFilters({
         {factionSections.every((section) => section.hidden) && (
           <p role="status">No matching factions.</p>
         )}
-        <div className="faction-tree">
-          {factionSections.map(({ parent, matches, hidden }) =>
-            parent.children.length === 0 ? (
-              hidden ? null : (
-                <div key={parent.id} className="source-standalone">
-                  <TriStateCheckbox
-                    label={
-                      <strong>
-                        <FactionLabel node={parent} />
-                      </strong>
-                    }
-                    checked={!excludedFactions.has(parent.id)}
-                    onChange={(enabled) => toggleFaction(parent, enabled)}
-                  />
+        <div className={factionQuery ? 'faction-tree is-searching' : 'faction-tree'}>
+          {factionColumns.map((column, columnIndex) => (
+            <div className="faction-column" key={columnIndex}>
+              {column.map(({ parent, matches, hidden }, rowIndex) => (
+                <div
+                  className="faction-entry"
+                  key={parent.id}
+                  hidden={hidden}
+                  style={{ order: rowIndex * 2 + columnIndex }}
+                >
+                  {parent.children.length === 0 ? (
+                    <div className="source-standalone">
+                      <TriStateCheckbox
+                        label={
+                          <strong>
+                            <FactionLabel node={parent} />
+                          </strong>
+                        }
+                        checked={!excludedFactions.has(parent.id)}
+                        onChange={(enabled) => toggleFaction(parent, enabled)}
+                      />
+                    </div>
+                  ) : (
+                    <TreeGroup
+                      label={parent.name}
+                      customHeading={<FactionLabel node={parent} />}
+                      parentEnabled={!excludedFactions.has(parent.id)}
+                      selections={parent.children.map(
+                        (node) => factionNodeState(node, excludedFactions).allEnabled,
+                      )}
+                      search={factionQuery}
+                      onChange={(enabled) => toggleFaction(parent, enabled)}
+                    >
+                      {matches.map((node) => (
+                        <TriStateCheckbox
+                          key={node.id}
+                          label={<FactionLabel node={node} />}
+                          checked={!excludedFactions.has(node.id)}
+                          onChange={(enabled) => toggleFaction(node, enabled)}
+                        />
+                      ))}
+                    </TreeGroup>
+                  )}
                 </div>
-              )
-            ) : (
-              <TreeGroup
-                key={parent.id}
-                label={parent.name}
-                customHeading={<FactionLabel node={parent} />}
-                parentEnabled={!excludedFactions.has(parent.id)}
-                selections={parent.children.map(
-                  (node) => factionNodeState(node, excludedFactions).allEnabled,
-                )}
-                search={factionQuery}
-                hidden={hidden}
-                onChange={(enabled) => toggleFaction(parent, enabled)}
-              >
-                {matches.map((node) => (
-                  <TriStateCheckbox
-                    key={node.id}
-                    label={<FactionLabel node={node} />}
-                    checked={!excludedFactions.has(node.id)}
-                    onChange={(enabled) => toggleFaction(node, enabled)}
-                  />
-                ))}
-              </TreeGroup>
-            ),
-          )}
+              ))}
+            </div>
+          ))}
         </div>
         <p className="filter-note">
           Parent controls apply only to explicitly encoded descendants. Re-enabling a child leaves

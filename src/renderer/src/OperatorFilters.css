@@ -190,7 +190,13 @@
   display: grid;
   align-items: start;
   column-gap: 22px;
+  grid-template-columns: minmax(0, 1fr);
+  reading-flow: grid-rows;
 }
+.faction-column {
+  display: contents;
+}
+
 .faction-tree .source-tree-group {
   min-width: 0;
 }
@@ -213,19 +219,32 @@
   object-fit: contain;
 }
 .faction-tree .source-tree-children {
-  padding-left: 28px;
+  --branch-color: color-mix(in srgb, var(--app-accent-text) 48%, transparent);
+  margin: 0 0 6px 36px;
+  padding: 0 0 0 17px;
+  border-left: 1px solid var(--branch-color);
+}
+.faction-tree .source-tree-children .source-check {
+  position: relative;
+}
+.faction-tree .source-tree-children .source-check::before {
+  content: '';
+  position: absolute;
+  left: -17px;
+  width: 11px;
+  height: 1px;
+  background: var(--branch-color);
 }
 .faction-tree .source-tree-children .operator-filter-faction-icon {
   width: 19px;
   height: 19px;
 }
 @media (min-width: 640px) {
-  .faction-tree,
-  .faction-tree .source-tree-children {
+  .faction-tree {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .faction-tree .source-tree-group:has(.source-tree-children) {
-    grid-column: 1/-1;
+  .faction-tree:not(.is-searching) .faction-column {
+    display: block;
   }
 }
 @container (min-width: 580px) {
