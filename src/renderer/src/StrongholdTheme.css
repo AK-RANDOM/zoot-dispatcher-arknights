@@ -183,13 +183,11 @@
   background: var(--stronghold-control);
 }
 
-[data-theme='stronghold']
-  :is(.draft-history__heading, .draft-history__table th, .draft-history__table td) {
+[data-theme='stronghold'] :is(.draft-history__heading, .draft-history__round) {
   border-color: var(--line);
 }
 
-[data-theme='stronghold']
-  :is(.draft-history__entry span, .draft-history__muted, .draft-history__empty) {
+[data-theme='stronghold'] :is(.draft-history__stats, .draft-history__muted, .draft-history__empty) {
   color: var(--stronghold-muted);
 }
 

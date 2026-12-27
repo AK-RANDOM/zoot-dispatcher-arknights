@@ -42,6 +42,17 @@ export function DraftHistoryTable({
   const rounds = buildDraftHistoryRounds(state.history)
   const headingId = useId()
 
+  const [expanded, setExpanded] = useState<number[]>([])
+
+  function avatar(id: string, chosen: boolean) {
+    const operator = operatorById.get(id)
+    return (
+      <span className={chosen ? 'draft-history__chosen' : undefined} key={id}>
+        {operator ? <CompactOperatorAvatar operator={operator} /> : id}
+      </span>
+    )
+  }
+
   return (
     <section className="draft-history" aria-labelledby={headingId}>
       <div className="draft-history__heading">
@@ -49,129 +60,111 @@ export function DraftHistoryTable({
           <span className="eyebrow">Completed Run</span>
           <strong id={headingId}>Draft History</strong>
         </div>
-        <span>{rounds.length} rounds</span>
+        <span>
+          {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}
+        </span>
+        {rounds.length > 0 && (
+          <div className="draft-history__tools">
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => setExpanded(rounds.map((round) => round.roundNumber))}
+            >
+              Expand All
+            </button>
+            <button type="button" className="secondary-button" onClick={() => setExpanded([])}>
+              Collapse All
+            </button>
+          </div>
+        )}
       </div>
-      <div className="draft-history__table-shell">
-        <table className="draft-history__table">
-          <thead>
-            <tr>
-              <th scope="col">Round</th>
-              <th scope="col">Offers</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rounds.length === 0 ? (
-              <tr>
-                <td colSpan={3} className="draft-history__empty">
-                  No draft events were recorded.
-                </td>
-              </tr>
-            ) : (
-              rounds.map((round) => (
-                <tr key={round.roundNumber}>
-                  <th scope="row">{round.roundNumber}</th>
-                  <td>
-                    <div className="draft-history__stack">
-                      {round.offers.map((offer, offerIndex) => (
-                        <div
-                          className="draft-history__entry draft-history__entry--offer"
-                          key={`${round.roundNumber}-offer-${offerIndex}`}
+      {rounds.length === 0 && (
+        <p className="draft-history__empty">No draft events were recorded.</p>
+      )}
+      {rounds.map(({ roundNumber, actions, offers }) => {
+        const open = expanded.includes(roundNumber)
+        const results = actions.filter((action) => action.action !== 'reroll')
+        const last = offers.at(-1)
+        const count = last?.operatorIds.length ?? 0
+        const rerolls = offers.filter((offer) => offer.source === 'reroll').length
+        const chosen = (id: string) =>
+          results.some(
+            (action) =>
+              action.operatorId === id && (action.action === 'pick' || action.action === 'hold'),
+          )
+        return (
+          <div className="draft-history__round" key={roundNumber}>
+            <button
+              type="button"
+              className="draft-history__summary"
+              aria-expanded={open}
+              onClick={() =>
+                setExpanded((current) =>
+                  current.includes(roundNumber)
+                    ? current.filter((number) => number !== roundNumber)
+                    : [...current, roundNumber],
+                )
+              }
+            >
+              <span className="draft-history__number">
+                <span>Round </span>
+                {roundNumber}
+              </span>
+              <span className="draft-history__results">
+                {results.length === 0 && (
+                  <span className="draft-history__muted">Finalized without a round action</span>
+                )}
+                {results.map(({ action, operatorId }, index) => {
+                  const operator = operatorId ? operatorById.get(operatorId) : undefined
+                  return (
+                    <span
+                      className="draft-history__entry draft-history__entry--action"
+                      key={index}
+                      data-action={action}
+                    >
+                      {operator && <CompactOperatorAvatar operator={operator} />}
+                      {(action === 'forfeit' || action === 'slot-expansion') && (
+                        <span
+                          className={`draft-history__action-box draft-history__action-box--${action}`}
+                          aria-hidden="true"
                         >
-                          <div className="draft-history__operator-list">
-                            {offer.operatorIds.map((operatorId) => {
-                              const operator = operatorById.get(operatorId)
-                              return operator ? (
-                                <CompactOperatorAvatar key={operatorId} operator={operator} />
-                              ) : (
-                                <span className="draft-history__missing-operator" key={operatorId}>
-                                  {operatorId}
-                                </span>
-                              )
-                            })}
-                          </div>
-                          {offer.sidecarOperatorId &&
-                            offer.sidecarOperatorId !==
-                              round.offers[offerIndex - 1]?.sidecarOperatorId &&
-                            operatorById.get(offer.sidecarOperatorId) && (
-                              <span className="draft-history__sidecar" title="Sidecar">
-                                <CompactOperatorAvatar
-                                  operator={operatorById.get(offer.sidecarOperatorId)!}
-                                />
-                              </span>
-                            )}
-                          {round.offers[offerIndex + 1]?.source === 'reroll' && (
-                            <span className="draft-history__muted">Reroll</span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="draft-history__stack">
-                      {round.actions.length === 0 ? (
-                        <span className="draft-history__muted">
-                          Finalized without a round action
+                          {action === 'forfeit' ? <img src={historyForfeitIconUrl} alt="" /> : '+'}
                         </span>
-                      ) : (
-                        round.actions
-                          .filter((action) => action.action !== 'reroll')
-                          .map((action, actionIndex) => {
-                            const operator = action.operatorId
-                              ? (operatorById.get(action.operatorId) ?? null)
-                              : null
-                            return (
-                              <div
-                                className="draft-history__entry draft-history__entry--action"
-                                key={`${round.roundNumber}-action-${actionIndex}`}
-                              >
-                                <strong>{draftHistoryActionLabel(action.action)}</strong>
-                                {(action.action === 'forfeit' ||
-                                  action.action === 'slot-expansion') && (
-                                  <span
-                                    className={`draft-history__action-box draft-history__action-box--${action.action}`}
-                                    aria-label={draftHistoryActionLabel(action.action)}
-                                  >
-                                    {action.action === 'forfeit' ? (
-                                      <img src={historyForfeitIconUrl} alt="" />
-                                    ) : (
-                                      <svg
-                                        width="22"
-                                        height="22"
-                                        viewBox="0 0 24 24"
-                                        aria-hidden="true"
-                                      >
-                                        <path
-                                          d="M12 4v16M4 12h16"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          strokeWidth="3"
-                                        />
-                                      </svg>
-                                    )}
-                                  </span>
-                                )}
-                                {operator ? (
-                                  <CompactOperatorAvatar operator={operator} />
-                                ) : (
-                                  action.operatorId && (
-                                    <span className="draft-history__missing-operator">
-                                      {action.operatorId}
-                                    </span>
-                                  )
-                                )}
-                              </div>
-                            )
-                          })
                       )}
+                      <b>{draftHistoryActionLabel(action)}</b>
+                      {operatorId && <strong>{operator?.name ?? operatorId}</strong>}
+                    </span>
+                  )
+                })}
+              </span>
+              <span className="draft-history__stats">
+                {rerolls > 0 && `${rerolls} reroll${rerolls === 1 ? '' : 's'} · `}
+                {count} {count === 1 ? 'offer' : 'offers'}
+                {last?.sidecarOperatorId && ' + 1 held'}
+              </span>
+              <span className="draft-history__chevron" aria-hidden="true" />
+            </button>
+            {open && (
+              <div className="draft-history__details">
+                {offers.map((offer, index) => (
+                  <div className="draft-history__batch" key={index}>
+                    <strong>{offer.source === 'reroll' ? 'After reroll' : 'Offers'}</strong>
+                    <div className="draft-history__operator-list">
+                      {offer.operatorIds.map((id) => avatar(id, chosen(id)))}
+                      {offer.sidecarOperatorId &&
+                        offer.sidecarOperatorId !== offers[index - 1]?.sidecarOperatorId && (
+                          <span className="draft-history__sidecar">
+                            {avatar(offer.sidecarOperatorId, chosen(offer.sidecarOperatorId))} Held
+                          </span>
+                        )}
                     </div>
-                  </td>
-                </tr>
-              ))
+                  </div>
+                ))}
+              </div>
             )}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        )
+      })}
     </section>
   )
 }

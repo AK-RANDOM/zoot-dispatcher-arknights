@@ -36,7 +36,22 @@ function entry(): SquadHistoryEntry {
 }
 
 describe('read-only history browser', () => {
-  it('gives the live and saved Draft tables independent accessible headings', () => {
+  it('starts every round collapsed with results and bulk controls visible', () => {
+    const saved = entry()
+    if (saved.mode !== 'draft') throw new Error('Expected Draft fixture')
+    const html = renderToStaticMarkup(
+      <DraftHistoryTable state={saved.finalState} operatorById={new Map()} />,
+    )
+    const rounds = new Set(saved.finalState.history.map((event) => event.roundNumber))
+    expect(html.match(/aria-expanded="false"/g)).toHaveLength(rounds.size)
+    expect(html).toContain('Expand All')
+    expect(html).toContain('Collapse All')
+    expect(html).toContain('Pick')
+    expect(html).toContain('char_test_')
+    expect(html).not.toContain('draft-history__details')
+  })
+
+  it('gives the live and saved Draft histories independent accessible headings', () => {
     const saved = entry()
     if (saved.mode !== 'draft') throw new Error('Expected Draft fixture')
     const html = renderToStaticMarkup(
