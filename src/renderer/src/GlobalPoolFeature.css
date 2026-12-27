@@ -4,6 +4,35 @@
   }
 }
 
+.global-filter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 18px;
+  font-size: clamp(13px, 3.8vw, 16px);
+}
+
+.global-filter-count {
+  color: var(--app-muted, #bcbcc4);
+  font-weight: 600;
+}
+
+.global-filter-count strong {
+  color: var(--app-accent-text);
+  font-size: 1.14em;
+}
+
+.global-filter-header button {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  min-height: 44px;
+  padding-inline: clamp(7px, 3vw - 2.6px, 14px);
+  font-size: inherit;
+}
+
 .release-group {
   margin-top: 14px;
   container: release-range / inline-size;

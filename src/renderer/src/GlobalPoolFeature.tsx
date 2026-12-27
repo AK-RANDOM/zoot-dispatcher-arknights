@@ -646,17 +646,37 @@ export default function GlobalPoolFeature({
       </nav>
 
       {activeSection === 'filter' && (
-        <section className="panel operators-panel" aria-labelledby="operators-heading">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">SETUP • GLOBAL FILTER</p>
-              <h2 id="operators-heading">Global Filter</h2>
+        <section className="panel operators-panel" aria-label="Global Filter">
+          <div className="global-filter-header">
+            <div
+              className="global-filter-count"
+              role="status"
+              aria-atomic="true"
+              aria-label="Eligible operators in the selected region"
+            >
+              {regionalDataset && (
+                <>
+                  <strong>{finalOperatorPool.length}</strong> / {regionalDataset.operators.length}{' '}
+                  operators
+                </>
+              )}
             </div>
-            <div className="section-actions">
-              <button className="secondary-button" type="button" onClick={resetFilters}>
-                Reset operator filters
-              </button>
-            </div>
+            <button className="secondary-button" type="button" onClick={resetFilters}>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6" />
+              </svg>
+              Reset filters
+            </button>
           </div>
 
           {importedAccount && (
