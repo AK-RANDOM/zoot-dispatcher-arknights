@@ -461,7 +461,8 @@ export default function ISOpeningFeature({
               IS{theme.number}: {theme.name}
             </strong>
             <span>
-              {isOpeningDifficultyLabel(themeId, difficultyLevel)} · {selectedStrategy.name}
+              {isOpeningDifficultyLabel(themeId, difficultyLevel)} · {selectedStrategy.name} ·
+              Starting Hope: {startingHope}
               {upscaleZeroHope ? ' · Upscale on' : ''}
             </span>
           </>

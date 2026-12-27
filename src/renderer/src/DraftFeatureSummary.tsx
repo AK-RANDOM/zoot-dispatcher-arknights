@@ -65,14 +65,22 @@ export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRuleb
   return (
     <section className="draft-features" aria-label="Additional Features">
       <h3>Additional Features</h3>
-      <dl>
-        {features.map(([name, info]) => (
-          <div key={name}>
-            <dt>{name}</dt>
-            <dd>{info}</dd>
-          </div>
-        ))}
-      </dl>
+      <table aria-label="Additional Features">
+        <thead>
+          <tr>
+            <th scope="col">Feature</th>
+            <th scope="col">Description</th>
+          </tr>
+        </thead>
+        <tbody>
+          {features.map(([name, info]) => (
+            <tr key={name}>
+              <th scope="row">{name}</th>
+              <td>{info}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
     </section>
   )
 }

@@ -19,7 +19,9 @@ describe('Draft setup feature summary', () => {
     ['Arknights Headhunting', 55, 2],
   ] as const)('uses the selected %s rules', (name, points, rerolls) => {
     const html = summary(name)
-    expect(html).toContain('Additional Features')
+    expect(html).toContain('<table aria-label="Additional Features">')
+    expect(html).toContain('<th scope="col">Description</th>')
+    expect(html).toContain('<th scope="row">Economy</th>')
     expect(html).toContain('Start with ' + points + ' points')
     expect(html).toContain('Up to ' + rerolls + ' per draft')
     expect(html).toContain('Forfeit (+4 points)')

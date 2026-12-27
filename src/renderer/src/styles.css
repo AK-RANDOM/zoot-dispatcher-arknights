@@ -65,14 +65,14 @@ body {
 }
 
 .hero {
-  margin-bottom: 22px;
+  margin-bottom: 16px;
 }
 
 .hero-brand {
   display: flex;
   align-items: center;
   gap: 0.342em;
-  font-size: min(5vw, 4.2rem);
+  font-size: min(3.75vw, 3.15rem);
   white-space: nowrap;
 }
 
@@ -364,10 +364,10 @@ body {
     width: min(100% - 24px, 1180px);
   }
   .hero-brand {
-    font-size: min(7.9vw, 3rem);
+    font-size: min(5.925vw, 2.25rem);
   }
   .hero-brand .eyebrow {
-    font-size: max(0.324em, 0.68rem);
+    font-size: max(0.324em, 0.6rem);
   }
   .squad-panel {
     overflow-x: auto;

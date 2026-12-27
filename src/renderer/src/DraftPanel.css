@@ -104,39 +104,18 @@
   font-size: 0.875rem;
 }
 
-.draft-features :is(h3, dl, dd),
+.draft-features h3,
 .draft-probability-summary :is(h3, p) {
   margin: 0;
 }
 
-.draft-features dl {
-  display: grid;
-  gap: 10px;
-}
-.draft-features dl > div {
-  display: grid;
-  grid-template-columns: minmax(140px, 30%) 1fr;
-  gap: 4px 12px;
-  line-height: 1.4;
-}
-.draft-features dt {
-  font-weight: 700;
-}
-.draft-features dd {
-  color: var(--theme-muted, #aaaab1);
-}
-@media (max-width: 520px) {
-  .draft-features dl > div {
-    grid-template-columns: 1fr;
-  }
-}
 .draft-features h3,
 .draft-probability-summary h3 {
   font-size: 1rem;
   font-weight: 700;
 }
 
-.draft-probability-summary table {
+:is(.draft-features, .draft-probability-summary) table {
   width: 100%;
   border-spacing: 0;
   border: 1px solid var(--theme-line, #2c2c31);
@@ -146,19 +125,40 @@
   font-variant-numeric: tabular-nums;
 }
 
-.draft-probability-summary :is(th, td) {
+:is(.draft-features, .draft-probability-summary) :is(th, td) {
   padding: 8px 12px;
   text-align: left;
 }
 
-.draft-probability-summary thead {
+:is(.draft-features, .draft-probability-summary) thead {
   background: var(--theme-inset, #111113);
 }
 
-.draft-probability-summary tbody :is(th, td) {
+:is(.draft-features, .draft-probability-summary) tbody :is(th, td) {
   border-top: 1px solid var(--theme-line, #2c2c31);
 }
 
+.draft-features table {
+  table-layout: fixed;
+  line-height: 1.4;
+}
+.draft-features th:first-child {
+  width: 32%;
+}
+.draft-features :is(th, td) {
+  vertical-align: top;
+}
+.draft-features td {
+  color: var(--theme-muted, #aaaab1);
+}
+@media (max-width: 520px) {
+  .draft-features th:first-child {
+    width: 36%;
+  }
+  .draft-features table :is(th, td) {
+    padding: 8px;
+  }
+}
 .draft-probability-summary tr > :last-child {
   text-align: right;
 }
