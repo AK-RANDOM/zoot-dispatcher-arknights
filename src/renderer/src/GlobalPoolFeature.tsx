@@ -602,38 +602,23 @@ export default function GlobalPoolFeature({
           {importedAccount && (
             <fieldset className="constraint-group detail-group account-global-filter">
               <legend>Account</legend>
-              <div className="account-global-filter__controls">
-                <label className="field">
-                  <span>Account filter</span>
-                  <select
-                    value={preferences.accountFilterMode}
-                    onChange={(event) =>
-                      updatePoolPreferences({
-                        ...preferences,
-                        accountFilterMode: event.target
-                          .value as OperatorPreferences['accountFilterMode'],
-                      })
-                    }
-                  >
-                    <option value="ignore">Ignore account ownership</option>
-                    <option value="owned">Only shows owned operators</option>
-                    <option value="progression">Filter by operator progression</option>
-                  </select>
-                </label>
-                <label className="option-toggle account-global-filter__progression-toggle">
-                  <input
-                    type="checkbox"
-                    checked={preferences.showAccountProgression}
-                    onChange={(event) =>
-                      updatePoolPreferences({
-                        ...preferences,
-                        showAccountProgression: event.target.checked,
-                      })
-                    }
-                  />
-                  <span>Show synced operator progression on operator cards</span>
-                </label>
-              </div>
+              <label className="field">
+                <span className="sr-only">Account filter</span>
+                <select
+                  value={preferences.accountFilterMode}
+                  onChange={(event) =>
+                    updatePoolPreferences({
+                      ...preferences,
+                      accountFilterMode: event.target
+                        .value as OperatorPreferences['accountFilterMode'],
+                    })
+                  }
+                >
+                  <option value="ignore">All operators</option>
+                  <option value="owned">Owned operators only</option>
+                  <option value="progression">Owned operators by progression</option>
+                </select>
+              </label>
               {preferences.accountFilterMode === 'progression' && (
                 <div className="account-progression-range">
                   {(['min', 'max'] as const).map((side) => {
@@ -642,7 +627,12 @@ export default function GlobalPoolFeature({
                         ? preferences.accountProgressionMin
                         : preferences.accountProgressionMax
                     return (
-                      <div className="account-progression-bound" key={side}>
+                      <div
+                        className="account-progression-bound"
+                        key={side}
+                        role="group"
+                        aria-label={side === 'min' ? 'Start' : 'End'}
+                      >
                         <strong>{side === 'min' ? 'Start' : 'End'}</strong>
                         <label className="field">
                           <span>Elite</span>
@@ -681,25 +671,36 @@ export default function GlobalPoolFeature({
                   })}
                 </div>
               )}
-              {preferences.accountFilterMode === 'progression' && (
+              <div className="account-global-filter__controls">
                 <label className="option-toggle">
                   <input
                     type="checkbox"
-                    checked={preferences.accountIncludeCappedLowRarity}
+                    checked={preferences.showAccountProgression}
                     onChange={(event) =>
                       updatePoolPreferences({
                         ...preferences,
-                        accountIncludeCappedLowRarity: event.target.checked,
+                        showAccountProgression: event.target.checked,
                       })
                     }
                   />
-                  <span>Include 3★ and below when they can’t reach the minimum</span>
+                  <span>Show synced progression on cards</span>
                 </label>
-              )}
-              <p className="filter-note">
-                Progression filtering includes only operators present on the synced account and
-                compares their synced elite/level from E0 L1 through E2 L90.
-              </p>
+                {preferences.accountFilterMode === 'progression' && (
+                  <label className="option-toggle">
+                    <input
+                      type="checkbox"
+                      checked={preferences.accountIncludeCappedLowRarity}
+                      onChange={(event) =>
+                        updatePoolPreferences({
+                          ...preferences,
+                          accountIncludeCappedLowRarity: event.target.checked,
+                        })
+                      }
+                    />
+                    <span>Include 3★ and below if they cannot reach the minimum</span>
+                  </label>
+                )}
+              </div>
             </fieldset>
           )}
 

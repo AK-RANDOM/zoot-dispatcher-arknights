@@ -456,10 +456,6 @@ export default function OperatorFilters({
             ))}
           </TreeGroup>
         ))}
-        <p className="filter-note">
-          Common races have 5+ operators, Rare races have 2–4, and One-off races have 1 in the
-          currently loaded dataset. Stable Race IDs remain the filter identity.
-        </p>
       </fieldset>
 
       <fieldset className="constraint-group detail-group operator-filter-faction-filter">
@@ -553,10 +549,6 @@ export default function OperatorFilters({
             </div>
           ))}
         </div>
-        <p className="filter-note">
-          Parent controls apply only to explicitly encoded descendants. Re-enabling a child leaves
-          its parent in a mixed state while keeping that child selectable.
-        </p>
       </fieldset>
     </div>
   )

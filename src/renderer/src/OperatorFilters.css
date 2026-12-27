@@ -358,13 +358,6 @@
   }
 }
 
-.operator-filter-race .filter-note {
-  margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.5;
-  color: var(--theme-muted, #a3a3ac);
-}
-
 @media (min-width: 640px) {
   .operator-filter-race .source-tree-children > :last-child:nth-child(4n + 1) {
     grid-column: 1 / -1;

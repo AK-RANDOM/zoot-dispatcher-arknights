@@ -60,9 +60,9 @@ describe('Account-aware Global Filter', () => {
   it('moves active account ownership filtering into Global Filter', () => {
     expect(globalFilterSource).toContain('curateDataset')
     expect(globalFilterSource).toContain('applyAccountFilter')
-    expect(globalFilterSource).toContain('Ignore account ownership')
-    expect(globalFilterSource).toContain('Only shows owned operators')
-    expect(globalFilterSource).toContain('Filter by operator progression')
+    expect(globalFilterSource).toContain('All operators')
+    expect(globalFilterSource).toContain('Owned operators only')
+    expect(globalFilterSource).toContain('Owned operators by progression')
     expect(globalFilterSource).toContain('accountProgressionMin')
     expect(globalFilterSource).toContain('accountProgressionMax')
   })

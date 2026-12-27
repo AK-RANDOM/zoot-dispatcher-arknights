@@ -297,12 +297,3 @@
   height: 16px;
   accent-color: var(--app-accent);
 }
-
-/* Account progression is an inline Global Filter control, not a boxed option card. */
-.option-toggle.account-global-filter__progression-toggle {
-  min-height: 42px;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font-weight: 400;
-}
