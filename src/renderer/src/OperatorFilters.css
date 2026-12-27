@@ -414,6 +414,13 @@
   overflow-wrap: anywhere;
 }
 
+@media (width < 420px) {
+  .operator-filter-race .race-long-name {
+    font-size: clamp(11.5px, 6.7px + 1.5vw, 13px);
+    text-wrap: balance;
+  }
+}
+
 /* Let a lone final label use the remaining row without displacing other races. */
 @media (width < 640px) {
   .operator-filter-race .source-tree-children > :last-child:nth-child(odd) {

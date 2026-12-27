@@ -477,7 +477,9 @@ export default function OperatorFilters({
                   checked={!excludedRaces.has(race.id)}
                   onChange={(event) => toggleRace(race.id, event.currentTarget.checked)}
                 />
-                <span>{race.name}</span>
+                <span className={race.name.length > 14 ? 'race-long-name' : undefined}>
+                  {race.name}
+                </span>
               </label>
             ))}
           </TreeGroup>
