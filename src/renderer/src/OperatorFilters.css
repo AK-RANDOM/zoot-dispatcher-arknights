@@ -28,15 +28,6 @@
   gap: 0.55rem;
 }
 
-.operator-filter-faction-parent,
-.operator-filter-faction-chip {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  background: rgba(255, 255, 255, 0.035);
-  color: inherit;
-  border-radius: 10px;
-  cursor: pointer;
-}
-
 .operator-filter-class-tab[aria-pressed='false'],
 .operator-filter-subclass-tile.class-picker-option {
   opacity: 0.48;
@@ -188,135 +179,50 @@
   width: auto;
 }
 
-.operator-filter-faction-matrix {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.55rem;
-  align-items: start;
-}
-
-.operator-filter-faction-group {
-  display: grid;
-  grid-template-columns: minmax(145px, 0.72fr) minmax(0, 1.28fr);
-  gap: 0.45rem;
-  align-items: start;
-  min-width: 0;
-  padding: 0.4rem;
-  border: 1px solid var(--theme-line, rgba(255, 255, 255, 0.07));
-  border-radius: 10px;
-  background: var(--theme-inset, rgba(0, 0, 0, 0.08));
-}
-
-.operator-filter-faction-parent {
-  width: 100%;
-  min-height: 42px;
-  display: grid;
-  grid-template-columns: 28px minmax(0, 1fr) 18px;
-  align-items: center;
-  gap: 0.45rem;
-  padding: 0.38rem 0.5rem;
-  text-align: left;
-  opacity: 0.48;
-}
-
-.operator-filter-faction-parent .operator-filter-faction-icon {
-  width: 26px;
-  height: 26px;
-}
-
-.operator-filter-faction-parent.is-enabled,
-.operator-filter-faction-parent.is-mixed,
-.operator-filter-faction-chip.is-enabled,
-.operator-filter-faction-chip.is-mixed {
-  opacity: 1;
-}
-
-.operator-filter-faction-parent.is-enabled,
-.operator-filter-faction-chip.is-enabled {
-  border-color: rgba(255, 255, 255, 0.4);
-  background: rgba(255, 255, 255, 0.075);
-}
-
-.operator-filter-faction-parent.is-mixed,
-.operator-filter-faction-chip.is-mixed {
-  border-style: dashed;
-  border-color: rgba(255, 255, 255, 0.48);
-  background: rgba(255, 255, 255, 0.045);
-}
-
-.operator-filter-faction-label {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.operator-filter-faction-state {
-  font-size: 0.95rem;
-  font-weight: 800;
-  text-align: center;
-}
-
-.operator-filter-faction-child-chips,
-.operator-filter-faction-standalone-chips {
-  display: flex;
+.operator-filter-faction-filter .operator-filter-global-actions {
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 8px;
 }
-
-.operator-filter-faction-chip {
-  display: inline-grid;
-  grid-template-columns: 20px minmax(0, auto) 14px;
+.operator-filter-faction-filter .operator-filter-subclass-actions {
+  margin-left: auto;
+}
+.faction-tree {
+  display: grid;
+  align-items: start;
+  column-gap: 22px;
+}
+.faction-tree .source-tree-group {
+  min-width: 0;
+}
+.faction-tree strong,
+.faction-tree .source-tree-children .source-check span {
+  display: flex;
   align-items: center;
-  gap: 0.3rem;
-  min-height: 30px;
-  max-width: 100%;
-  padding: 0.28rem 0.4rem;
-  text-align: left;
-  opacity: 0.48;
-  font-size: 0.72rem;
-  line-height: 1.15;
+  gap: 8px;
+  overflow-wrap: anywhere;
 }
-
-.operator-filter-faction-chip-icon {
-  width: 20px;
-  height: 20px;
+.faction-tree .operator-filter-faction-icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
   object-fit: contain;
 }
-
-.operator-filter-faction-chip > span:nth-child(2) {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.faction-tree .source-tree-children {
+  padding-left: 28px;
 }
-
-.operator-filter-faction-standalone {
-  display: grid;
-  gap: 0.45rem;
-  margin-top: 0.7rem;
-  padding-top: 0.65rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
+.faction-tree .source-tree-children .operator-filter-faction-icon {
+  width: 19px;
+  height: 19px;
 }
-
-.operator-filter-faction-standalone-label {
-  color: rgba(255, 255, 255, 0.48);
-  font-size: 0.65rem;
-  font-weight: 750;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-
-.operator-filter-faction-chip.is-standalone {
-  min-height: 32px;
-}
-
-@media (max-width: 960px) {
-  .operator-filter-faction-matrix {
-    grid-template-columns: 1fr;
+@media (min-width: 640px) {
+  .faction-tree,
+  .faction-tree .source-tree-children {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .faction-tree .source-tree-group:has(.source-tree-children) {
+    grid-column: 1/-1;
   }
 }
-
 @container (min-width: 580px) {
   .operator-filter-subclass-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -364,28 +270,18 @@
   }
 }
 
-@media (max-width: 760px) {
-  .operator-filter-faction-matrix {
-    grid-template-columns: 1fr;
-  }
-
-  .operator-filter-faction-group {
-    grid-template-columns: 1fr;
-  }
-}
-
 .operator-filter-race .secondary-button {
   min-height: 38px;
   padding-inline: 12px;
   font-size: 13px;
 }
 
-.race-search {
+.filter-search {
   position: relative;
   margin-bottom: 4px;
 }
 
-.race-search input {
+.filter-search input {
   box-sizing: border-box;
   width: 100%;
   min-width: 0;
@@ -398,7 +294,7 @@
   font-size: 16px;
 }
 
-.race-search svg {
+.filter-search svg {
   position: absolute;
   top: 12px;
   right: 10px;

@@ -31,6 +31,8 @@ export function TriStateCheckbox({
 export function TreeGroup({
   label,
   selections,
+  icon,
+  parentEnabled,
   search = '',
   hidden = false,
   onChange,
@@ -38,6 +40,8 @@ export function TreeGroup({
 }: {
   label: string
   selections: boolean[]
+  icon?: ReactNode
+  parentEnabled?: boolean
   search?: string
   hidden?: boolean
   onChange: (checked: boolean) => void
@@ -50,6 +54,13 @@ export function TreeGroup({
   if (hidden) return null
   const selected = selections.filter(Boolean).length
   const total = selections.length
+  const checked = total > 0 && selected === total && parentEnabled !== false
+  const heading = (
+    <strong>
+      {icon}
+      {label}
+    </strong>
+  )
   return (
     <div className="source-tree-group">
       <div className="source-tree-heading">
@@ -66,12 +77,12 @@ export function TreeGroup({
           {open ? '▾' : '▸'}
         </button>
         {search ? (
-          <strong>{label}</strong>
+          heading
         ) : (
           <TriStateCheckbox
-            label={<strong>{label}</strong>}
-            checked={total > 0 && selected === total}
-            indeterminate={selected > 0 && selected < total}
+            label={heading}
+            checked={checked}
+            indeterminate={!checked && (selected > 0 || parentEnabled === true)}
             onChange={onChange}
           />
         )}

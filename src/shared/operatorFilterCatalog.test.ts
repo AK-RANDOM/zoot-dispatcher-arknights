@@ -68,6 +68,24 @@ describe('collaboration source display order', () => {
   })
 })
 
+it('ranks standalone and grouped factions together, counting shared memberships once', () => {
+  const operators = [
+    ['Alpine', 'Team'],
+    ['Team'],
+    ['Zulu'],
+    ['Zulu'],
+    ['Zulu'],
+    ['Beta'],
+    ['Apex'],
+  ].map((affiliations, index) => ({
+    ...operator(String(index), 'lord', 'Lord', null),
+    faction: { main: affiliations[0], primary: affiliations, affiliations },
+  }))
+  const tree = buildFactionTree({ operators, factionLabels: {} } as OperatorDataset)
+  expect(tree.map((node) => node.id)).toEqual(['Zulu', 'Alpine', 'Apex', 'Beta'])
+  expect(tree[1].children.map((node) => node.id)).toEqual(['Team'])
+})
+
 describe('subclass display order', () => {
   it('hides CN-only subclasses, races and factions from Global without mutating the source', () => {
     const shared = {

@@ -229,14 +229,27 @@ export function buildFactionTree(dataset: OperatorDataset): FactionNode[] {
     if (candidates.size === 1) parentByChild.set(child, [...candidates][0])
   }
 
+  // Rank before applying user filters. An operator can belong to both a team and its parent.
+  const counts = new Map<string, number>()
+  for (const { faction } of dataset.operators) {
+    const memberships = new Set(faction.affiliations)
+    // Set iteration also visits newly added ancestors and stops on repeated IDs.
+    for (const id of memberships) {
+      const parent = parentByChild.get(id)
+      if (parent) memberships.add(parent)
+      counts.set(id, (counts.get(id) ?? 0) + 1)
+    }
+  }
+  const byPopulation = (left: string, right: string): number =>
+    (counts.get(right) ?? 0) - (counts.get(left) ?? 0) ||
+    (dataset.factionLabels[left] ?? left).localeCompare(dataset.factionLabels[right] ?? right)
+
   const nodeFor = (id: string, seen = new Set<string>()): FactionNode => {
     if (seen.has(id)) return { id, name: dataset.factionLabels[id] ?? id, children: [] }
     const nextSeen = new Set(seen).add(id)
     const childIds = [...(children.get(id) ?? [])]
       .filter((child) => displayedIds.has(child) && parentByChild.get(child) === id)
-      .sort((left, right) =>
-        (dataset.factionLabels[left] ?? left).localeCompare(dataset.factionLabels[right] ?? right),
-      )
+      .sort(byPopulation)
     return {
       id,
       name: dataset.factionLabels[id] ?? id,
@@ -246,8 +259,6 @@ export function buildFactionTree(dataset: OperatorDataset): FactionNode[] {
 
   return [...displayedIds]
     .filter((id) => !parentByChild.has(id))
-    .sort((left, right) =>
-      (dataset.factionLabels[left] ?? left).localeCompare(dataset.factionLabels[right] ?? right),
-    )
+    .sort(byPopulation)
     .map((id) => nodeFor(id))
 }

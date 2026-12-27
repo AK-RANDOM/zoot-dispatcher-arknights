@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.19. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.20. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -30,6 +30,7 @@ Keep the main navigation in a single row with responsive spacing and type. Maint
 - Dim inactive cards. Use neutral theme colors for enabled classes and the theme accent with a uniform border for the expanded class. Match subclass hover feedback, including on inactive classes. Use Stronghold control, border and muted text colors in Stronghold.
 - Keep Male, Female and Others in a single row of independent Gender checkboxes at every width. Omit the separate All and None buttons.
 - Race uses searchable, initially collapsed Common, Rare and One-off groups with enabled counts and mixed-state checkboxes. Search expands matching groups, hides group toggles for bulk selection and restores the previous expansion state when cleared. All and None apply to the whole regional race list.
+- Factions lists standalone factions alongside parent factions by descending regional operator count (all affiliations including descendants, once per operator, alphabetical ties), with equal icon and label sizes. Only parents expand, with team counts and mixed selections. Search opens matching groups and restores previous expansion when cleared. Keep both match modes and global All and None.
 - Group Settings with icons. Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
 - Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Give Chain Mode a separate explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
 - Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.
