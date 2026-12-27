@@ -18,8 +18,10 @@
   font-weight: 700;
 }
 
-.operator-filter-subclass-filter .slot-constraint-subclass-selector {
-  margin-top: 10px;
+.operator-filter-class-selector {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.55rem;
 }
 
 .operator-filter-faction-parent,
@@ -29,6 +31,17 @@
   color: inherit;
   border-radius: 10px;
   cursor: pointer;
+}
+
+.operator-filter-class-tab.is-active {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: var(--theme-selected, rgba(255, 255, 255, 0.11));
+}
+
+.operator-filter-class-tab small {
+  padding-right: 8px;
+  opacity: 0.72;
+  font-variant-numeric: tabular-nums;
 }
 
 .operator-filter-faction-icon,
@@ -45,9 +58,41 @@
   background: rgba(255, 255, 255, 0.08);
 }
 
+.operator-filter-subclass-panel {
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  border: 1px solid var(--theme-line, rgba(255, 255, 255, 0.08));
+  border-radius: 12px;
+  background: var(--theme-inset, rgba(0, 0, 0, 0.12));
+}
+
+.operator-filter-subclass-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.7rem;
+}
+
 .operator-filter-subclass-actions {
   display: flex;
   gap: 0.4rem;
+}
+
+.operator-filter-subclass-tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.operator-filter-subclass-tile {
+  opacity: 0.48;
+}
+
+.operator-filter-subclass-tile.is-enabled {
+  opacity: 1;
+  border-color: rgba(255, 255, 255, 0.42);
+  background: var(--theme-selected, rgba(255, 255, 255, 0.09));
 }
 
 .operator-filter-faction-mode {
@@ -197,7 +242,16 @@
   }
 }
 
+@media (max-width: 960px) {
+  .operator-filter-class-selector,
+  .operator-filter-subclass-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 760px) {
+  .operator-filter-class-selector,
+  .operator-filter-subclass-tiles,
   .operator-filter-faction-matrix {
     grid-template-columns: 1fr;
   }

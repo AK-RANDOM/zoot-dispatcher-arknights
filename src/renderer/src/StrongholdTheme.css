@@ -351,6 +351,8 @@
     .bound-popover select,
     .pool-group-direction-toggle,
     .pool-group-sort-toggle,
+    .operator-filter-class-tab,
+    .operator-filter-subclass-tile,
     .operator-filter-faction-parent,
     .operator-filter-faction-chip
   ) {
@@ -376,11 +378,18 @@
     .pool-group-direction-toggle:hover:not(:disabled),
     .pool-group-sort-toggle:hover:not(:disabled),
     .operator-selector-option:hover:not(:disabled),
+    .operator-filter-class-tab:hover:not(:disabled),
+    .operator-filter-subclass-tile:hover:not(:disabled),
     .operator-filter-faction-parent:hover:not(:disabled),
     .operator-filter-faction-chip:hover:not(:disabled)
   ) {
   border-color: var(--app-accent-selected-border);
   background: #24343b;
+}
+
+:root[data-theme='stronghold']
+  :is(.operator-filter-class-tab.is-active, .operator-filter-subclass-tile.is-enabled) {
+  border-color: var(--app-accent);
 }
 
 :root[data-theme='stronghold']
