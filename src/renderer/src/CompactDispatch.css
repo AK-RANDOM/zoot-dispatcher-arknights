@@ -61,8 +61,7 @@
     bottom: 3px;
   }
 
-  .operator-card--mini .draft-operator-price,
-  .operator-card--mini .draft-hold-upkeep {
+  .operator-card--mini .draft-operator-price {
     display: grid;
     place-items: center;
     width: 18px;

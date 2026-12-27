@@ -263,26 +263,27 @@
   gap: 5px;
 }
 .draft-hold-upkeep {
-  display: inline-flex;
-  min-height: 30px;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border: 1px solid #5b4b30;
-  border-radius: 4px;
+  gap: 3px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 5px 0 0 5px;
   color: #e2bd74;
-  background: rgba(12, 12, 14, 0.92);
-  font-size: 0.72rem;
+  background: var(--progression-background);
+  font-size: 13px;
   font-weight: 900;
   line-height: 1;
 }
+.operator-card--mini .draft-hold-upkeep {
+  height: 16px;
+  font-size: 12px;
+}
 .draft-hold-upkeep--neutral {
   color: #b7b7bd;
-  border-color: #55555c;
 }
 .draft-hold-upkeep--rebate {
   color: #79d99a;
-  border-color: #4a765b;
 }
 
 .draft-hold-surface--empty {

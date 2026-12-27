@@ -230,8 +230,7 @@
   text-shadow: 0 1px 3px #000;
 }
 
-.operator-card--portrait .draft-operator-price,
-.operator-card--portrait .draft-hold-upkeep {
+.operator-card--portrait .draft-operator-price {
   display: grid;
   place-items: center;
   width: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
@@ -294,7 +293,7 @@
   padding-inline: 2px;
 }
 
-.operator-card--draft-compact .draft-operator-economy-cluster[data-long-price] {
+.operator-card--draft-compact .draft-operator-economy-cluster {
   flex-direction: column;
   align-items: flex-end;
   gap: 2px;

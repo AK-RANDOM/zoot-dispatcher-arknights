@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.28. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.29. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -39,6 +39,7 @@ Keep the main navigation in a single row with responsive spacing and type. Reser
 - Full-size portrait cards (5F.27, Option A) retain the class icon and name at the top, the rarity stripe along the bottom, and existing action placements. When synced progression is visible, keep the elite icon and level or the full "Not Owned" label at the lower left. Align the progression badge with the price above the rarity stripe and use the same badge size outside Draft.
 - Draft costs (5F.28, popup B and placement C) sit at the lower right. Show a down arrow for cheaper prices, an up arrow for more expensive prices and no arrow for unchanged prices. Size the badge to its contents, with a little extra padding for standard prices. Keep the exact value legible through 1,000,000. Open the cost breakdown from the price itself without triggering card actions.
 - Price and progression backgrounds use 60% opacity. Align both badges directly above the rarity stripe at 20px high on portrait cards and 16px on compact cards. Anchor portrait progression to the left edge with 3px before the icon across modes.
+- Draft Hold upkeep (5F.29, Option B) sits 2px above the price, flush with the right edge. Keep the recurring icon and amount on one line. Match the price badge height and opacity, round both left corners by 5px and retain the cost, neutral and rebate colors.
 - Curate outfit picker (5F.23, Option B) uses matching responsive grids for Default Art and Outfits. Keep Close and Random Outfit visible while the choices scroll. Automatically scroll overflowing names at 24 pixels per second with pauses at both ends. Wrap names when reduced motion is enabled.
 - Settings (5F.24, Option D) groups related rows under icon headings. Keep descriptions brief, with the Account notice in an information popup beside the heading. Place login actions beside their fields. Show the disabled login form in local development when the account service is unavailable.
 - Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
