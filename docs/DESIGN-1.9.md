@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.35. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.36. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -78,6 +78,10 @@ In all three History modes (5F.34), place the date and time above the title. Kee
 ## Confirmation and input dialogs (5F.35, Option B)
 
 Use a shared 480px maximum width, 16px padding, 14px gaps and 44px minimum input and button heights. Align actions right on desktop. Through 540px give two actions equal width and stack three actions. Wrap long names and allow vertical scrolling on short screens. Name the action explicitly, keep Cancel first and preserve warning preferences. Keep keyboard focus inside the active modal and return it to the opener on cancellation. Enter submits a name once.
+
+## Notifications and status messages (5F.36, Option B)
+
+Keep routine results in the footer. Place dismissible action errors beside the affected controls and clear them when the action succeeds or the user leaves that context. Reserve persistent floating alerts for general data failures. Use a 44px dismiss button and 12px side margins on phones. Show a dedicated panel during initial data loading and provide Retry on failure. Show ongoing operations locally. Empty History lists explain how to save the first entry and link directly to the corresponding Dispatch mode.
 
 ## Monthly download format
 

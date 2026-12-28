@@ -1,3 +1,4 @@
+import { useActionError } from './ActionError'
 import type { SetupActions } from './DispatchSetupPanel'
 import { useAppDialogs } from './AppDialogs'
 import { useEffect, useMemo, useState } from 'react'
@@ -23,6 +24,7 @@ import type { OperatorPreferences } from '../../shared/operatorPool'
 import type { DraftHistorySetup } from './draftSquadHistory'
 
 interface DraftPanelProps {
+  onMessage: (message: string) => void
   dataset: OperatorDataset | null
   operators: readonly Operator[]
   targetSize: number
@@ -48,6 +50,7 @@ function ConfiguredRulebookDraft({
   garrisonDispatch,
   allowedOperatorIds,
   historySetup,
+  onMessage,
 }: {
   rulebook: DraftRulebook
   dataset: OperatorDataset | null
@@ -61,10 +64,10 @@ function ConfiguredRulebookDraft({
   onActiveDraftChange?: (active: boolean) => void
   garrisonDispatch?: GarrisonDispatchControls
   allowedOperatorIds?: ReadonlySet<string>
+  onMessage: (message: string) => void
   historySetup?: DraftHistorySetup
 }): React.JSX.Element {
-  const [, setMessage] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useActionError()
 
   const execution = useMemo(
     () =>
@@ -89,7 +92,7 @@ function ConfiguredRulebookDraft({
     configuration: configuration as DraftConfigurationInput | undefined,
     sessionKey: execution?.identityKey ?? `${rulebook.identifier.id}:loading`,
     historySetup,
-    onMessage: setMessage,
+    onMessage,
     onError: setError,
   })
 
@@ -121,6 +124,7 @@ function ConfiguredRulebookDraft({
         configuration={configuration}
         validationErrors={execution?.validation.errors ?? []}
         statusError={error}
+        onDismissError={() => setError(null)}
         onStart={session.start}
         onPick={session.pick}
         onAction={session.act}
@@ -140,7 +144,7 @@ function ConfiguredRulebookDraft({
             return
           session.reset()
           setError(null)
-          setMessage('Draft cleared.')
+          onMessage('Draft cleared.')
         }}
       />
     </>
@@ -148,6 +152,7 @@ function ConfiguredRulebookDraft({
 }
 
 export default function DraftPanel({
+  onMessage,
   dataset,
   operators,
   targetSize,
@@ -210,6 +215,7 @@ export default function DraftPanel({
   return (
     <>
       <ConfiguredRulebookDraft
+        onMessage={onMessage}
         key={selected.identifier.id}
         rulebook={selected}
         dataset={dataset}

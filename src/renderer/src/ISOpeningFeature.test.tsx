@@ -13,7 +13,6 @@ function renderOpening(ready: boolean, region: 'cn' | 'global' = 'cn'): string {
       alterExclusivity={false}
       ready={ready}
       onMessage={() => {}}
-      onError={() => {}}
     />,
   )
 }

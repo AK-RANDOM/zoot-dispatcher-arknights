@@ -1,3 +1,4 @@
+import { ActionError } from './ActionError'
 import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import { parseShareLink, type ShareRoute } from './shareLinks'
 import zootIcon from './assets/zoot.png'
@@ -96,7 +97,6 @@ export default function App(): React.JSX.Element {
     return next
   })
   const [message, setMessage] = useState('Loading operator data…')
-  const [error, setError] = useState<string | null>(null)
   const [link, setLink] = useState(() =>
     parseShareLink(typeof window === 'undefined' ? '' : window.location.hash),
   )
@@ -144,7 +144,6 @@ export default function App(): React.JSX.Element {
     gameLocale: operatorPreferences.gameLocale,
     onOperatorsLoaded,
     onMessage: setMessage,
-    onError: setError,
   })
 
   const importedAccount = useImportedArknightsAccount()
@@ -208,7 +207,6 @@ export default function App(): React.JSX.Element {
         constraints: structuredClone(constraints),
         pool: garrisonDispatchPool(finalOperatorPool, request.excludedOperatorIds),
       })
-      setError(null)
       setSquadMode(request.mode)
     },
     [constraints, finalOperatorPool],
@@ -226,7 +224,6 @@ export default function App(): React.JSX.Element {
     garrisonDispatch.request.onCancel?.()
     setGarrisonDispatch(null)
     setSquadMode('garrison')
-    setError(null)
     setMessage('Squad generation discarded; the Garrison stage was not changed.')
   }
   const dispatchControls: GarrisonDispatchControls | undefined = garrisonDispatch
@@ -237,7 +234,6 @@ export default function App(): React.JSX.Element {
           if (!garrisonDispatch.request.onConfirm(operatorIds)) return
           setGarrisonDispatch(null)
           setSquadMode('garrison')
-          setError(null)
         },
       }
     : undefined
@@ -352,7 +348,6 @@ export default function App(): React.JSX.Element {
       setDraftRevision((current) => current + 1)
       setDraftActive(false)
     }
-    setError(null)
     if ('route' in pendingNavigation) openLink(pendingNavigation.route)
     else if ('tab' in pendingNavigation) setActiveTab(pendingNavigation.tab)
     else setSquadMode(pendingNavigation.mode)
@@ -375,17 +370,47 @@ export default function App(): React.JSX.Element {
     setSquadMode(mode)
   }
 
+  const header = (
+    <header className="hero">
+      <div className="hero-brand">
+        <img src={zootIcon} alt="" />
+        <div>
+          <p className="eyebrow">Arknights</p>
+          <h1>ZOOT Squad Dispatcher</h1>
+        </div>
+      </div>
+    </header>
+  )
+  if (!data.dataset) {
+    return (
+      <main className="app-shell">
+        {header}
+        <section className="panel status-panel">
+          {data.loadError ? (
+            <>
+              <div role="alert">
+                <strong>Operator data unavailable</strong>
+                <p>
+                  {window.desktop.platform === 'browser'
+                    ? 'Check your connection and try loading the operator data again.'
+                    : data.loadError}
+                </p>
+              </div>
+              <button type="button" className="randomize-button" onClick={data.retry}>
+                Retry
+              </button>
+            </>
+          ) : (
+            <strong role="status">Loading operator data…</strong>
+          )}
+        </section>
+      </main>
+    )
+  }
+
   return (
     <main className="app-shell">
-      <header className="hero">
-        <div className="hero-brand">
-          <img src={zootIcon} alt="" />
-          <div>
-            <p className="eyebrow">Arknights</p>
-            <h1>ZOOT Squad Dispatcher</h1>
-          </div>
-        </div>
-      </header>
+      {header}
 
       {showWindowsDownloadNotice && (
         <aside className="windows-download-notice" aria-label="Windows app available">
@@ -489,7 +514,6 @@ export default function App(): React.JSX.Element {
           resetRevision={poolRevision + data.updateRevision}
           onConstraintsChange={updateConstraints}
           onMessage={setMessage}
-          onError={setError}
         />
       </RetainedDispatchPage>
 
@@ -513,6 +537,10 @@ export default function App(): React.JSX.Element {
 
       <RetainedDispatchPage active={activeTab === 'history'}>
         <SquadHistoryFeature
+          onOpen={(mode) => {
+            setSquadMode(mode)
+            setActiveTab('squads')
+          }}
           active={activeTab === 'history'}
           operators={data.dataset?.operators ?? []}
         />
@@ -536,7 +564,6 @@ export default function App(): React.JSX.Element {
           alterExclusivity={constraints.alterExclusivity}
           ready={data.dataset !== null}
           onMessage={setMessage}
-          onError={setError}
         />
       </RetainedDispatchPage>
 
@@ -548,6 +575,7 @@ export default function App(): React.JSX.Element {
         }
       >
         <DraftPanel
+          onMessage={setMessage}
           key={draftRevision}
           onActiveDraftChange={setDraftActive}
           dataset={data.dataset}
@@ -574,10 +602,10 @@ export default function App(): React.JSX.Element {
               onConstraintsChange={updateDispatchConstraints}
               garrisonDispatch={dispatchControls}
               onMessage={setMessage}
-              onError={setError}
             />
           ) : (
             <DraftPanel
+              onMessage={setMessage}
               onActiveDraftChange={setGarrisonDraftActive}
               dataset={data.dataset}
               operators={garrisonDispatch.pool}
@@ -615,7 +643,6 @@ export default function App(): React.JSX.Element {
             }}
             onPoolChanged={markPoolChanged}
             onMessage={setMessage}
-            onError={setError}
           />
         </>
       )}
@@ -646,8 +673,7 @@ export default function App(): React.JSX.Element {
               : leavingManualGarrison
                 ? 'Leaving this page will discard the unconfirmed manual squad edits. The working Garrison will stay unchanged.'
                 : 'Leaving now will discard this Draft and all your picks.',
-            confirmLabel:
-              leavingActiveDraft && !leavingGarrisonAttempt ? 'Abandon' : 'Discard',
+            confirmLabel: leavingActiveDraft && !leavingGarrisonAttempt ? 'Abandon' : 'Discard',
             suppressionLabel: '',
           }}
           allowSuppression={false}
@@ -660,14 +686,9 @@ export default function App(): React.JSX.Element {
 
       <footer className="app-footer">
         <div className="status-line">
-          <span>{message}</span>
-          {error && (
-            <div role="alert" className="status-error app-error-toast">
-              {error}
-              <button type="button" aria-label="Dismiss error" onClick={() => setError(null)}>
-                ×
-              </button>
-            </div>
+          <span role="status">{message}</span>
+          {data.loadError && (
+            <ActionError floating message={data.loadError} onDismiss={data.dismissError} />
           )}
         </div>
         <div className="data-summary">

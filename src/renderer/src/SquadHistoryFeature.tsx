@@ -16,15 +16,27 @@ const dateLabel = (date: string): string =>
     timeStyle: 'short',
   })
 
+const historyLabels = { standard: 'Standard', draft: 'Draft', 'is-opening': isStarterTabLabel }
+const emptyHistory = {
+  standard: ['No Standard squads yet', 'Generate a squad to save it here.'],
+  draft: ['No Drafts yet', 'Finish or finalize a Draft to save it here.'],
+  'is-opening': [
+    'No IS Starter runs yet',
+    'Randomize a starting squad to save your first run here.',
+  ],
+}
+
 export function SquadHistoryBrowser({
   entries,
   mode,
   onModeChange,
+  onOpen,
   operators,
 }: {
   entries: readonly SquadHistoryEntry[]
   mode: SquadHistoryMode
   onModeChange: (mode: SquadHistoryMode) => void
+  onOpen: (mode: SquadHistoryMode) => void
   operators: readonly Operator[]
 }): React.JSX.Element {
   const filtered = entries.filter((entry) => entry.mode === mode)
@@ -41,21 +53,22 @@ export function SquadHistoryBrowser({
           >
             <DispatchModeIcon mode={item} />
             <span>
-              {{ standard: 'Standard', draft: 'Draft', 'is-opening': isStarterTabLabel }[item]} (
-              {entries.filter((entry) => entry.mode === item).length})
+              {historyLabels[item]} ({entries.filter((entry) => entry.mode === item).length})
             </span>
           </button>
         ))}
       </nav>
       <section className="panel squad-history-panel" aria-label="Squad history">
         {!filtered.length ? (
-          <p role="status">
-            {mode === 'standard'
-              ? 'Generate a Standard squad to start your history.'
-              : mode === 'draft'
-                ? 'Finish or finalize a Draft to start your history.'
-                : 'Generate an IS Opening to start your history.'}
-          </p>
+          <div className="status-panel">
+            <div role="status">
+              <strong>{emptyHistory[mode][0]}</strong>
+              <p>{emptyHistory[mode][1]}</p>
+            </div>
+            <button type="button" className="secondary-button" onClick={() => onOpen(mode)}>
+              Open {historyLabels[mode]}
+            </button>
+          </div>
         ) : (
           <ol className="squad-history-list" aria-label="Saved squads">
             {filtered.map((entry) => {
@@ -134,9 +147,11 @@ export function SquadHistoryBrowser({
 }
 
 export default function SquadHistoryFeature({
+  onOpen,
   operators,
   active = true,
 }: {
+  onOpen: (mode: SquadHistoryMode) => void
   operators: readonly Operator[]
   active?: boolean
 }): React.JSX.Element {
@@ -150,6 +165,7 @@ export default function SquadHistoryFeature({
       entries={entries}
       mode={mode}
       onModeChange={setMode}
+      onOpen={onOpen}
       operators={operators}
     />
   )

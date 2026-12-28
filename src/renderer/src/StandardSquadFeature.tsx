@@ -1,3 +1,4 @@
+import { ActionError, useActionError } from './ActionError'
 import { useSetupDraft } from './useSetupDraft'
 import DispatchSetupPanel from './DispatchSetupPanel'
 import { useAppDialogs } from './AppDialogs'
@@ -138,7 +139,6 @@ export default function StandardSquadFeature({
   dataPackageId,
   onConstraintsChange: commitConstraints,
   onMessage: reportMessage,
-  onError,
 
   garrisonDispatch,
 }: {
@@ -152,11 +152,11 @@ export default function StandardSquadFeature({
   dataPackageId?: string
   onConstraintsChange: (update: (current: RandomizerConstraints) => RandomizerConstraints) => void
   onMessage: (message: string) => void
-  onError: (message: string | null) => void
 
   garrisonDispatch?: GarrisonDispatchControls
 }): React.JSX.Element {
   const { confirmAction, showNotice } = useAppDialogs()
+  const [actionError, onError] = useActionError()
   const filtersRef = useRef<HTMLDivElement>(null)
   const history = useRef<StandardSquadHistoryRecorder | null>(null)
   if (!history.current) history.current = new StandardSquadHistoryRecorder(saveSquadHistoryEntry)
@@ -1194,6 +1194,7 @@ export default function StandardSquadFeature({
         {dataset && !validation.valid && validation.errors.length > 0 && (
           <SquadValidationBox errors={validation.errors} />
         )}
+        {actionError && <ActionError message={actionError} onDismiss={() => onError(null)} />}
         {chainRerolls?.error && <SquadValidationBox errors={[chainRerolls.error]} />}
 
         <div className="squad-grid squad-grid--responsive">

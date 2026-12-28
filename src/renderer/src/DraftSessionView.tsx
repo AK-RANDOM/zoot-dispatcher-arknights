@@ -1,3 +1,4 @@
+import { ActionError } from './ActionError'
 import DraftFeatureSummary from './DraftFeatureSummary'
 import type { SetupActions } from './DispatchSetupPanel'
 import ClearSquadButton from './ClearSquadButton'
@@ -186,6 +187,7 @@ export interface DraftSessionViewProps {
   configuration?: ResolvedDraftConfiguration
   validationErrors?: readonly string[]
   statusError?: string | null
+  onDismissError: () => void
   onStart: () => void
   onPick: (operatorId: string) => void
   onAction?: (action: DraftAction) => void
@@ -206,6 +208,7 @@ export default function DraftSessionView({
   configuration,
   validationErrors = [],
   statusError,
+  onDismissError,
   onStart,
   onPick,
   onAction,
@@ -420,11 +423,7 @@ export default function DraftSessionView({
           </ul>
         </div>
       )}
-      {statusError && (
-        <div className="validation-box" role="alert">
-          <strong>{statusError}</strong>
-        </div>
-      )}
+      {statusError && <ActionError message={statusError} onDismiss={onDismissError} />}
       {draftOngoing && draftProgress}
       {!state ? (
         <div className="draft-empty-state">

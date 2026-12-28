@@ -137,7 +137,6 @@ export default function GlobalPoolFeature({
   onPreferencesChange,
   onPoolChanged,
   onMessage,
-  onError,
 }: {
   curatePresentation: CuratePresentation
   dataset: OperatorDataset | null
@@ -148,7 +147,6 @@ export default function GlobalPoolFeature({
   onPreferencesChange: (preferences: OperatorPreferences) => void
   onPoolChanged: () => void
   onMessage: (message: string) => void
-  onError: (message: string | null) => void
 }): React.JSX.Element {
   const { showNotice } = useAppDialogs()
   const [activeSection, setActiveSection] = useState<GlobalPoolSection>('filter')
@@ -282,7 +280,6 @@ export default function GlobalPoolFeature({
   ): void => {
     onConstraintsChange(update)
     onPoolChanged()
-    onError(null)
   }
   const commitReleaseChange = (nextRelease: RandomizerConstraints['release']): boolean => {
     if (!releaseRangeIsValid(nextRelease)) {
@@ -340,7 +337,6 @@ export default function GlobalPoolFeature({
     onPreferencesChange(next)
     if (exclusionsChanged || accountFilterChanged) {
       onPoolChanged()
-      onError(null)
       onMessage(accountFilterChanged ? 'Account Global Filter updated.' : 'Operator pool updated.')
     }
   }

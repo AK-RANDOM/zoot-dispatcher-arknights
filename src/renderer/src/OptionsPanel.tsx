@@ -1,3 +1,4 @@
+import { ActionError } from './ActionError'
 import { downloadChallenges } from './challengeDownloads'
 import type { DraftConfirmationMode } from './draftConfirmationPolicy'
 import { useState } from 'react'
@@ -82,14 +83,17 @@ export default function OptionsPanel({
   const { dataset, busy, updateCheck, checkUpdates, installUpdate } = operatorData
   const [downloading, setDownloading] = useState(false)
   const [downloadStatus, setDownloadStatus] = useState('')
+  const [downloadError, setDownloadError] = useState<string | null>(null)
   async function updateChallenges() {
     if (!dataset) return
+    setDownloadError(null)
+    setDownloadStatus('')
     setDownloading(true)
     try {
       const count = await downloadChallenges(dataset.operators)
       setDownloadStatus(count ? 'Challenge calendar updated.' : 'Challenges are up to date.')
     } catch (e) {
-      setDownloadStatus(
+      setDownloadError(
         e instanceof Error && !(e instanceof SyntaxError) && e.name !== 'ZodError'
           ? e.message
           : 'Invalid challenge download. Existing challenges are still available.',
@@ -260,14 +264,23 @@ export default function OptionsPanel({
               disabled={downloading || busy || !dataset}
               onClick={() => void (updateAvailable ? installUpdate() : checkUpdates())}
             >
-              {busy ? 'Working…' : updateAvailable ? 'Update data' : 'Check data updates'}
+              {busy
+                ? updateAvailable
+                  ? 'Updating…'
+                  : 'Checking…'
+                : updateAvailable
+                  ? 'Update data'
+                  : 'Check data updates'}
             </button>
           </div>
           <div className="option-setting">
             <div className="option-setting__copy">
               <strong>Daily challenges</strong>
               <p>Update operator data before downloading monthly challenges.</p>
-              <p role="status">{downloadStatus}</p>
+              <p role="status">{downloading ? 'Checking for new challenges…' : downloadStatus}</p>
+              {downloadError && (
+                <ActionError message={downloadError} onDismiss={() => setDownloadError(null)} />
+              )}
             </div>
             <button
               className="secondary-button"

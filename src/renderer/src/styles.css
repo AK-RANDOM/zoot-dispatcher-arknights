@@ -406,29 +406,74 @@ body {
   }
 }
 
-.app-error-toast {
-  position: fixed;
-  z-index: 101;
-  bottom: 16px;
-  right: 16px;
-  width: max-content;
-  max-width: min(420px, calc(100vw - 32px));
+.status-panel {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-block: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.status-panel strong {
+  font-size: 17px;
+}
+.status-panel [role='alert'] strong {
+  color: #ffb5bc;
+}
+.status-panel p {
+  margin: 10px 0 0;
+  color: #bcbcc4;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.status-panel button {
+  min-height: 44px;
+}
+.action-error {
   display: flex;
+  min-width: 0;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  padding: 7px 8px 7px 12px;
+  text-align: left;
   background: #35191f;
+  color: #ffb5bc;
   border: 1px solid #803e47;
   border-radius: 6px;
-  padding: 8px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
   white-space: normal;
   overflow-wrap: anywhere;
 }
-.app-error-toast button {
+.action-error > button[aria-label] {
   flex: none;
-  width: 40px;
-  height: 40px;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
   color: inherit;
   background: transparent;
   border: none;
   font-size: 22px;
+}
+.action-error + .is-opening__choice-actions {
+  margin-top: 10px;
+}
+.app-error-toast {
+  position: fixed;
+  z-index: 101;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 16px;
+  width: max-content;
+  max-width: min(420px, calc(100% - 32px));
+  max-height: 50dvh;
+  overflow: auto;
+}
+@media (max-width: 600px) {
+  .app-error-toast {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
 }

@@ -68,15 +68,25 @@ describe('read-only history browser', () => {
   it('shows a useful empty state for each mode', () => {
     for (const mode of ['standard', 'draft', 'is-opening'] as const) {
       const html = renderToStaticMarkup(
-        <SquadHistoryBrowser entries={[]} mode={mode} onModeChange={() => {}} operators={[]} />,
+        <SquadHistoryBrowser
+          onOpen={() => {}}
+          entries={[]}
+          mode={mode}
+          onModeChange={() => {}}
+          operators={[]}
+        />,
       )
       expect(html).toContain(
         mode === 'standard'
-          ? 'Generate a Standard squad'
+          ? 'No Standard squads yet'
           : mode === 'draft'
             ? 'Finish or finalize a Draft'
-            : 'Generate an IS Opening',
+            : 'No IS Starter runs yet',
       )
+      expect(html).toContain(
+        'Open ' + { standard: 'Standard', draft: 'Draft', 'is-opening': 'IS Starter' }[mode],
+      )
+      expect(html).not.toContain('IS Opening')
       expect(html).not.toContain('Saved squad details')
     }
   })
@@ -85,6 +95,7 @@ describe('read-only history browser', () => {
     const saved = entry()
     const html = renderToStaticMarkup(
       <SquadHistoryBrowser
+        onOpen={() => {}}
         entries={[saved, { ...saved, id: 'older-run', updatedAt: '2026-11-28T00:00:00.000Z' }]}
         mode="draft"
         onModeChange={() => {}}
@@ -112,6 +123,7 @@ describe('read-only history browser', () => {
     }))
     const html = renderToStaticMarkup(
       <SquadHistoryBrowser
+        onOpen={() => {}}
         entries={[{ ...saved, members }]}
         mode="draft"
         onModeChange={() => {}}
@@ -124,13 +136,14 @@ describe('read-only history browser', () => {
   it('does not display Draft entries in the Standard list', () => {
     const html = renderToStaticMarkup(
       <SquadHistoryBrowser
+        onOpen={() => {}}
         entries={[entry()]}
         mode="standard"
         onModeChange={() => {}}
         operators={[]}
       />,
     )
-    expect(html).toContain('Generate a Standard squad')
+    expect(html).toContain('No Standard squads yet')
     expect(html).not.toContain('Saved squad details')
   })
 
@@ -152,6 +165,7 @@ describe('read-only history browser', () => {
     const render = () =>
       renderToStaticMarkup(
         <SquadHistoryBrowser
+          onOpen={() => {}}
           entries={[saved]}
           mode="is-opening"
           onModeChange={() => {}}
@@ -176,6 +190,7 @@ describe('read-only history browser', () => {
     const saved = entry()
     const html = renderToStaticMarkup(
       <SquadHistoryBrowser
+        onOpen={() => {}}
         entries={[saved, { ...saved, id: 'older-run', updatedAt: '2026-11-28T00:00:00.000Z' }]}
         mode="draft"
         onModeChange={() => {}}
