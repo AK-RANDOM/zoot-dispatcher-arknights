@@ -16,6 +16,10 @@ This guide describes the approved design through 5G. The private project workboa
 - Use the existing zoot-dispatcher.github.io domain. Standard and IS daily links use `#/daily/standard/YYYY-MM-DD` and `#/daily/is/YYYY-MM-DD`. Dispatch links use `#/dispatch/standard`, `#/dispatch/draft`, `#/dispatch/garrison` and `#/dispatch/is`.
 - PNGs have one header with the icon, product name and domain at left. Place the small QR at right with a bold accent label beside it. Use “Daily Challenge” or “Daily IS Run” on dated shares. For Dispatch, pair “Standard Dispatch”, “Draft” or “IS Opening” with “generated on” in the same size and put the long date below. Separate the divider and run information. Omit footer, scan instructions and completion text from the header.
 
+## Viewport ranges (5H.7A)
+
+Use three global CSS viewport boundaries. Mobile covers widths through 520px, large mobile covers widths above 520px through 760px, tablet covers widths above 760px through 960px, and desktop covers widths above 960px. Use inclusive upper bounds and exclusive lower bounds so fractional widths are covered. Keep JavaScript layout switches aligned with CSS. Use fluid sizing for gradual changes and container queries for components that depend on their available space.
+
 ## Identity and navigation
 
 Use ZOOT Squad Dispatcher everywhere, including the Windows executable. Preserve the existing portable data directory so updates keep saved preferences. Use the site typography, icon on the left, enlarged Arknights line, flat social card background and no tagline. Lead with Standard Dispatch. Use GIFs for interactive walkthroughs and PNGs for static examples.

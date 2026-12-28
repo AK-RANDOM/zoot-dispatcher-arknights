@@ -379,6 +379,7 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
   .data-summary {
+    container-type: inline-size;
     grid-row: 1;
     margin-left: 0;
     flex-wrap: nowrap;
@@ -400,7 +401,7 @@ body {
   }
 }
 
-@media (max-width: 409px) {
+@container (width < 370px) {
   .data-summary .footer-prefix {
     display: none;
   }
@@ -469,7 +470,7 @@ body {
   max-height: 50dvh;
   overflow: auto;
 }
-@media (max-width: 600px) {
+@media (max-width: 520px) {
   .app-error-toast {
     left: 12px;
     right: 12px;
