@@ -126,9 +126,6 @@
   border-radius: 5px;
   background: var(--theme-inset, #111113);
 }
-.is-opening__recruitment {
-  container: recruitment / inline-size;
-}
 .is-opening__recruitment-details {
   display: flex;
   flex-direction: column;
@@ -155,7 +152,8 @@
   font-size: 14px;
 }
 
-@container recruitment (max-width: 380px) {
+/* Query the outer opening panel. Size containment on recruitment disables its row subgrid. */
+@container (max-width: 380px) {
   .is-opening__voucher-toolbar {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
