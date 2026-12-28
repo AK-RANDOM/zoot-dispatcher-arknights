@@ -114,5 +114,7 @@ describe('Daily Challenge notification', () => {
     expect(html).toContain('Stage not cleared')
     expect(html).not.toContain('<p>')
     expect(html).not.toContain('<details>')
+    expect(html).not.toContain('<span')
+    expect(renderToStaticMarkup(<DailyChallengeEvidence completed opening />)).not.toContain('✓')
   })
 })

@@ -160,7 +160,6 @@ export default function DailyChallengeFeature({
               entries={entries}
             />
             <div className="daily-challenge-actions">
-              <DailyChallengeEvidence completed={completed} opening={isMode} />
               <label className="daily-challenge-complete" title="Mark day completed">
                 <input
                   type="checkbox"
@@ -176,6 +175,7 @@ export default function DailyChallengeFeature({
                 />
                 <span aria-hidden="true">✓</span>
               </label>
+              <DailyChallengeEvidence completed={completed} opening={isMode} />
               <SquadShareButton
                 result={isMode ? (opening?.share ?? null) : shareResult}
                 label="Share Daily Challenge"

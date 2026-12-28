@@ -90,6 +90,10 @@ describe('December Daily Challenge', () => {
   it('renders the warning and stage above the shared card grid', () => {
     const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
     expect(html).toContain('Stage not cleared')
+    expect(html.indexOf('aria-label="Mark day completed"')).toBeGreaterThan(-1)
+    expect(html.indexOf('aria-label="Mark day completed"')).toBeLessThan(
+      html.indexOf('Stage not cleared'),
+    )
     expect(html.indexOf('aria-label="Selected stage"')).toBeLessThan(
       html.indexOf('aria-label="Challenge squad"'),
     )

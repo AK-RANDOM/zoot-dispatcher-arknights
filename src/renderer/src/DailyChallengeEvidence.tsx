@@ -12,9 +12,6 @@ export default function DailyChallengeEvidence({
       }
       role="note"
     >
-      <span className="daily-challenge-warning-icon" aria-hidden="true">
-        {completed ? '✓' : '!'}
-      </span>
       <strong>
         {opening
           ? completed
