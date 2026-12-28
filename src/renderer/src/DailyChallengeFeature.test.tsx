@@ -19,7 +19,7 @@ describe('Standard Daily Challenge stage', () => {
           stage.stage +
           '<span class="daily-challenge-mode-pill">' +
           mode +
-          '</span></span><small><span class="daily-challenge-scroll-text">',
+          '</span></span><small><span class="scroll-text-line">',
       )
     },
   )
@@ -44,7 +44,7 @@ describe('Standard Daily Challenge stage', () => {
     expect(order.every((index) => index >= 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
     const image = render(true)
-    expect(image).not.toContain('daily-challenge-scroll-text')
+    expect(image).not.toContain('scroll-text-line')
     expect(image).not.toContain('Zoom MB-8 map')
     expect(image).toContain('Stage bosses')
     expect(image).toContain('Challenge squad')

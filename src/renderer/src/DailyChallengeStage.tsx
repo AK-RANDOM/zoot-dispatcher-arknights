@@ -1,5 +1,5 @@
 import useTouchCardActions from './useTouchCardActions'
-import DailyChallengeText from './DailyChallengeText'
+import ScrollText from './ScrollText'
 import { useRef, type ReactNode } from 'react'
 import { dailyStoryLine } from './dailyStoryLines'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
@@ -85,7 +85,7 @@ export default function DailyChallengeStage({
                 aria-hidden="true"
               />
             )}
-            <DailyChallengeText text={storyPrefix + challenge.eventTitle} forImage={forImage} />
+            <ScrollText text={storyPrefix + challenge.eventTitle} forImage={forImage} />
           </p>
           <div className="daily-challenge-stage-title">
             <h3>
@@ -96,7 +96,7 @@ export default function DailyChallengeStage({
                 )}
               </span>
               <small>
-                <DailyChallengeText text={challenge.name} forImage={forImage} />
+                <ScrollText text={challenge.name} forImage={forImage} />
               </small>
             </h3>
           </div>

@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import DailyChallengeText from './DailyChallengeText'
+import ScrollText from './ScrollText'
 import {
   isSquadArtUrl,
   isThemeAvatarUrl,
@@ -34,10 +34,10 @@ export function OpeningThemeHeading({
     <div className="is-opening__theme-heading" key={theme.id}>
       <GameArt src={isThemeAvatarUrl(theme)} alt="" />
       <p className="eyebrow">
-        <DailyChallengeText text={`Integrated Strategies ${theme.number}`} forImage={forImage} />
+        <ScrollText text={`Integrated Strategies ${theme.number}`} forImage={forImage} />
       </p>
       <h3>
-        <DailyChallengeText text={theme.name} forImage={forImage} />
+        <ScrollText text={theme.name} forImage={forImage} />
       </h3>
     </div>
   )

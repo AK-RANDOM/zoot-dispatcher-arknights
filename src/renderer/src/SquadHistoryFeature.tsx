@@ -1,5 +1,6 @@
 import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import { useEffect, useState } from 'react'
+import ScrollText from './ScrollText'
 import MirroredImage from './MirroredImage'
 import type { Operator } from '../../shared/operator'
 import type { SquadHistoryEntry, SquadHistoryMode } from '../../shared/squadHistory'
@@ -59,49 +60,55 @@ export function SquadHistoryBrowser({
           <ol className="squad-history-list" aria-label="Saved squads">
             {filtered.map((entry) => {
               const result = historyShareResult(entry, operators)
+              const date = dateLabel(entry.updatedAt)
+              const opening = entry.mode === 'is-opening' ? entry.opening : undefined
+              const difficulty = opening?.difficultyLabel?.split(':')[0]
               return (
                 <li key={entry.id} data-mode={entry.mode}>
                   <article
                     className={`squad-history-entry${entry.mode !== 'is-opening' ? ' squad-history-entry--squad' : ''}`}
-                    aria-label={`Squad generated ${dateLabel(entry.updatedAt)}`}
+                    aria-label={`Squad generated ${date}`}
                   >
                     <header className="squad-history-entry-heading">
                       <div>
-                        <h3>{entry.setupName}</h3>
-                        <time dateTime={entry.updatedAt}>{dateLabel(entry.updatedAt)}</time>
+                        <time dateTime={entry.updatedAt}>
+                          <ScrollText text={date} />
+                        </time>
+                        <h3>
+                          <ScrollText text={entry.setupName} />
+                        </h3>
                       </div>
                       <SquadShareButton result={result} label="Share saved squad" />
                     </header>
-                    {entry.mode === 'is-opening' && (
-                      <div className="squad-history-opening-info">
-                        {entry.opening.startingHope} starting hope
-                      </div>
+                    {opening && (
+                      <>
+                        <div className="squad-history-opening-info">
+                          {difficulty && `${difficulty} · `}
+                          {opening.startingHope} starting Hope
+                        </div>
+                        <div className="squad-history-setup">
+                          <div>
+                            <MirroredImage
+                              src={opening.squadIconUrl}
+                              alt=""
+                              aria-hidden="true"
+                              draggable={false}
+                            />
+                            <span>{opening.squad}</span>
+                          </div>
+                          <div>
+                            <MirroredImage
+                              src={opening.voucherSetIconUrl}
+                              alt=""
+                              aria-hidden="true"
+                              draggable={false}
+                            />
+                            <span>{opening.voucherSet}</span>
+                          </div>
+                        </div>
+                      </>
                     )}
                     <div className="squad-history-thumbnails" aria-label="Squad members">
-                      {entry.mode === 'is-opening' && (
-                        <>
-                          <span
-                            className="release-representative squad-history-setup-icon"
-                            title={entry.opening.squad}
-                          >
-                            <MirroredImage
-                              src={entry.opening.squadIconUrl}
-                              alt={entry.opening.squad}
-                              draggable={false}
-                            />
-                          </span>
-                          <span
-                            className="release-representative squad-history-setup-icon"
-                            title={entry.opening.voucherSet}
-                          >
-                            <MirroredImage
-                              src={entry.opening.voucherSetIconUrl}
-                              alt={entry.opening.voucherSet}
-                              draggable={false}
-                            />
-                          </span>
-                        </>
-                      )}
                       {result.members.map(
                         (op) => op && <CompactOperatorAvatar key={op.id} operator={op} />,
                       )}

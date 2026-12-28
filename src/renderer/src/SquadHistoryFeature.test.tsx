@@ -91,6 +91,8 @@ describe('read-only history browser', () => {
         operators={[]}
       />,
     )
+    expect(html.match(/<time [^>]*><span class="scroll-text-line"/g)).toHaveLength(2)
+    expect(html.match(/<\/time><h3><span class="scroll-text-line"/g)).toHaveLength(2)
     expect(html.match(/Share saved squad/g)).toHaveLength(2)
     expect(html).not.toContain('Draft configuration')
     expect(html).not.toContain('Rules used')
@@ -132,7 +134,7 @@ describe('read-only history browser', () => {
     expect(html).not.toContain('Saved squad details')
   })
 
-  it('shows the squad and voucher set before operators, with Hope and no ascension', () => {
+  it('shows the squad and voucher set before operators, with starting Hope and saved difficulty', () => {
     const saved: ISOpeningHistoryEntry = {
       ...entry(),
       mode: 'is-opening',
@@ -158,18 +160,16 @@ describe('read-only history browser', () => {
       )
     const html = render()
     expect(html).toContain('src="rolled-squad.png"')
-    expect(html).toContain('alt="Tactical Destruction Squad"')
-    expect(html.indexOf('alt="Tactical Destruction Squad"')).toBeLessThan(
-      html.indexOf('alt="First Move"'),
-    )
     expect(html).toContain('src="voucher.png"')
-    expect(html.indexOf('alt="First Move"')).toBeLessThan(html.indexOf(saved.members[0].name))
-    expect(html).not.toContain('Formal Investigation')
-    expect(html).not.toContain('Ascension modifier:')
-    expect(html).toContain('8 starting hope')
+    expect(html).toContain('<span>Tactical Destruction Squad</span>')
+    expect(html).toContain('<span>First Move</span>')
+    expect(html.indexOf('Tactical Destruction Squad')).toBeLessThan(html.indexOf('First Move'))
+    expect(html.indexOf('First Move')).toBeLessThan(html.indexOf(saved.members[0].name))
+    expect(html).toContain('Formal Investigation 13 · 8 starting Hope')
+    expect(html).not.toContain('Gaul Mantle')
     expect(html).not.toContain('squad-history-empty-slot')
     delete saved.opening.difficultyLabel
-    expect(render()).not.toContain('Not recorded')
+    expect(render()).toContain('class="squad-history-opening-info">8 starting Hope</div>')
   })
 
   it('uses saved squad names when the current dataset changes', () => {

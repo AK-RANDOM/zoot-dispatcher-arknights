@@ -1,19 +1,20 @@
+import './ScrollText.css'
 import { useState } from 'react'
 import useOverflowScroll from './useOverflowScroll'
 
-export default function DailyChallengeText({
+export default function ScrollText({
   text,
-  forImage,
+  forImage = false,
 }: {
   text: string
-  forImage: boolean
+  forImage?: boolean
 }) {
   const [manual, setManual] = useState(false)
   const { viewportRef, textRef } = useOverflowScroll<HTMLSpanElement>(text, !forImage && !manual)
   if (forImage) return <span>{text}</span>
   return (
     <span
-      className="daily-challenge-scroll-text"
+      className="scroll-text-line"
       ref={viewportRef}
       onPointerDown={() => setManual(true)}
       onFocus={() => setManual(true)}

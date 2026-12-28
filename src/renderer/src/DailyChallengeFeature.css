@@ -770,17 +770,6 @@
 .daily-challenge-stage-id .daily-challenge-mode-pill {
   letter-spacing: normal;
 }
-.daily-challenge-scroll-text {
-  display: block;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-  white-space: nowrap;
-}
-.daily-challenge-scroll-text > span {
-  display: block;
-  width: max-content;
-}
 @media (max-width: 600px) {
   .daily-challenge-panel .daily-challenge-detail-date {
     min-width: 62px;
