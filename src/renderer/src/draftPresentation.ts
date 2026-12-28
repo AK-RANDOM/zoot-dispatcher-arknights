@@ -118,6 +118,54 @@ export function resolveDraftActionPresentation(
   }
 }
 
+function roundsUntilReuse(
+  round: number,
+  lastUsedRound: number | null,
+  cooldownRounds: number,
+): number {
+  return lastUsedRound === null ? 1 : Math.max(1, lastUsedRound + cooldownRounds + 1 - round)
+}
+
+export function draftRerollLabel(
+  state: DraftState,
+  configuration: ResolvedDraftConfiguration,
+  presentation: DraftActionPresentation,
+): { title: string; detail: string } {
+  const rule = configuration.actionRules.reroll
+  const usage = state.actionUsage.reroll
+  const remaining = rule.perDraftLimit === null ? null : rule.perDraftLimit - usage.total
+  const exhausted = { title: 'No rerolls left', detail: '' }
+  if (remaining !== null && remaining <= 0) return exhausted
+
+  const draft = remaining === null ? '' : remaining + ' left this draft'
+  if (presentation.blockReason === 'per-round-limit' || presentation.blockReason === 'cooldown') {
+    const wait = roundsUntilReuse(state.roundNumber, usage.lastUsedRound, rule.cooldownRounds)
+    if (
+      rule.perRoundLimit === 0 ||
+      (configuration.maxRounds !== null && state.roundNumber + wait > configuration.maxRounds)
+    )
+      return exhausted
+    return {
+      title: wait === 1 ? 'Reroll next round' : 'Reroll in ' + wait + ' rounds',
+      detail: draft,
+    }
+  }
+
+  const { amount, tone } = presentation.economy
+  const cost =
+    tone === 'neutral'
+      ? ''
+      : ' · ' + amount + (amount === 1 ? ' pt' : ' pts') + (tone === 'rebate' ? ' rebate' : '')
+  const round =
+    rule.perRoundLimit === null
+      ? ''
+      : Math.max(0, rule.perRoundLimit - usage.round) + ' left this round'
+  return {
+    title: 'Reroll' + cost,
+    detail: presentation.blockReasonLabel ?? [round, draft].filter(Boolean).join(' · '),
+  }
+}
+
 export function capacityExpansionWaitLabel(
   state: DraftState,
   configuration: ResolvedDraftConfiguration,
@@ -135,12 +183,7 @@ export function capacityExpansionWaitLabel(
     return null
   }
   if (presentation.blockReason === 'per-round-limit' || presentation.blockReason === 'cooldown') {
-    const rounds = Math.max(
-      1,
-      usage.lastUsedRound === null
-        ? 1
-        : usage.lastUsedRound + rule.cooldownRounds + 1 - state.roundNumber,
-    )
+    const rounds = roundsUntilReuse(state.roundNumber, usage.lastUsedRound, rule.cooldownRounds)
     if (configuration.maxRounds !== null && state.roundNumber + rounds > configuration.maxRounds) {
       return null
     }

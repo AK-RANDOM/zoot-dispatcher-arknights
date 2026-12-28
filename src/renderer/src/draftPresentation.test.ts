@@ -8,6 +8,7 @@ import {
 import {
   capacityExpansionWaitLabel,
   draftEconomyValue,
+  draftRerollLabel,
   resolveDraftActionPresentation,
   resolveDraftHoldPresentation,
   resolveDraftOperatorPresentation,
@@ -64,6 +65,31 @@ describe('Draft renderer presentation seam', () => {
     const presentation = resolveDraftActionPresentation(state, pool, { type: 'slot-expansion' }, configuration)
     expect(presentation.blockReason).toBe('per-round-limit')
     expect(capacityExpansionWaitLabel(state, configuration, presentation)).toBe('In 3 rounds')
+  })
+
+  it('counts down from the last reroll and never promises a round beyond the draft', () => {
+    const options: DraftEngineOptions = {
+      random: () => 0,
+      actionRules: {
+        reroll: { enabled: true, perRoundLimit: 1, perDraftLimit: 4, cooldownRounds: 2 },
+      },
+    }
+    const configuration = resolveDraftEngineConfiguration(options)
+    const state = startDraft(pool, 6, options)
+    const label = () =>
+      draftRerollLabel(
+        state,
+        configuration,
+        resolveDraftActionPresentation(state, pool, { type: 'reroll' }, configuration),
+      )
+    expect(label().title).toBe('Reroll')
+    state.actionUsage.reroll = { total: 1, round: 1, lastUsedRound: state.roundNumber }
+    expect(label()).toEqual({ title: 'Reroll in 3 rounds', detail: '3 left this draft' })
+    state.actionUsage.reroll.round = 0
+    state.roundNumber += 2
+    expect(label().title).toBe('Reroll next round')
+    configuration.maxRounds = state.roundNumber
+    expect(label()).toEqual({ title: 'No rerolls left', detail: '' })
   })
 
   it('maps signed point changes to absolute semantic economy values', () => {

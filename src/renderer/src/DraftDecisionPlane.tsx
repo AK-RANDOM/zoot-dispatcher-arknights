@@ -1,15 +1,11 @@
 import type { CSSProperties } from 'react'
-import type {
-  DraftAction,
-  DraftLimitedActionRules,
-  DraftState,
-  ResolvedDraftConfiguration,
-} from '../../shared/draft'
+import type { DraftAction, DraftState, ResolvedDraftConfiguration } from '../../shared/draft'
 import type { Operator, OperatorDataset } from '../../shared/operator'
 import type { DraftRulebook } from '../../shared/draftRulebook'
 import DraftOperatorCard from './DraftOperatorCard'
 import { buildLiveRulebookOperatorInteractionDetails } from './draftInteractionPresentation'
 import {
+  draftRerollLabel,
   resolveDraftActionPresentation,
   resolveDraftHoldPresentation,
   resolveDraftOperatorPresentation,
@@ -34,18 +30,6 @@ interface DraftDecisionPlaneProps {
 function pointDeltaLabel(value: DraftEconomyValuePresentation): string {
   if (value.pointDelta === 0) return 'Free'
   return `${value.amount} pts`
-}
-
-function remainingLimitLabel(
-  rules: DraftLimitedActionRules,
-  usage: DraftState['actionUsage']['reroll'],
-): string | null {
-  const parts: string[] = []
-  if (rules.perRoundLimit !== null)
-    parts.push(`${Math.max(0, rules.perRoundLimit - usage.round)} this round`)
-  if (rules.perDraftLimit !== null)
-    parts.push(`${Math.max(0, rules.perDraftLimit - usage.total)} this draft`)
-  return parts.length > 0 ? parts.join(' · ') : null
 }
 
 function economyClass(value: DraftEconomyValuePresentation): string {
@@ -120,9 +104,7 @@ export default function DraftDecisionPlane({
     ? resolveDraftActionPresentation(state, operators, { type: 'release-hold' }, configuration)
     : null
   const holdPresentation = resolveDraftHoldPresentation(state, configuration)
-  const rerollLimit = reroll
-    ? remainingLimitLabel(configuration.actionRules.reroll, state.actionUsage.reroll)
-    : null
+  const rerollLabel = reroll ? draftRerollLabel(state, configuration, reroll) : null
   const sideCardCount = (configuration.actionRules.hold.enabled ? 1 : 0) + (forfeit ? 1 : 0)
   const offerCardCount = Math.max(1, offeredOperators.length)
   const stripCardCount = offerCardCount + sideCardCount
@@ -168,7 +150,7 @@ export default function DraftDecisionPlane({
             )
           })}
         </div>
-        {reroll && (
+        {reroll && rerollLabel && (
           <div className="draft-decision-control draft-decision-control--offers">
             <button
               type="button"
@@ -177,11 +159,8 @@ export default function DraftDecisionPlane({
               title={reroll.blockReasonLabel ?? undefined}
               onClick={() => onAction(reroll.action)}
             >
-              <strong>Reroll</strong>
-              <span>
-                {rerollLimit ? `${rerollLimit} · ` : ''}
-                {pointDeltaLabel(reroll.economy)}
-              </span>
+              <strong>{rerollLabel.title}</strong>
+              {rerollLabel.detail && <span>{rerollLabel.detail}</span>}
             </button>
           </div>
         )}

@@ -192,27 +192,36 @@
   color: #d8d8dc;
   font-size: 0.92rem;
 }
-.draft-decision-action {
+.draft-decision-control .draft-decision-action {
   display: flex;
+  flex-direction: column;
   width: 100%;
-  min-height: 38px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
+  padding: 5px 6px;
+  line-height: 1.15;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
 }
 .draft-decision-action strong {
   color: inherit;
-  font-size: 0.74rem;
+  font-size: 14px;
 }
 .draft-decision-action span {
-  color: #8f8f96;
-  font-size: 0.58rem;
+  color: #c1c1ca;
+  font-size: 12px;
   font-weight: 700;
 }
+.draft-decision-action:disabled {
+  opacity: 1;
+  color: #aaaab4;
+  background: #1b1b1f;
+  border-color: #34343a;
+}
 .draft-decision-action:disabled span {
-  color: #66666c;
+  color: #a6a6b0;
 }
 .draft-forfeit-surface {
   position: relative;
