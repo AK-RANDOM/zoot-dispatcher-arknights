@@ -17,17 +17,6 @@
   margin-inline: auto;
 }
 
-.draft-roster-heading > div {
-  display: grid;
-  gap: 3px;
-}
-
-.draft-roster-heading__capacity {
-  color: var(--theme-muted, #818187);
-  font-size: 0.72rem;
-  font-weight: 700;
-}
-
 .draft-squad-layout {
   display: grid;
   width: min(100%, 928px);

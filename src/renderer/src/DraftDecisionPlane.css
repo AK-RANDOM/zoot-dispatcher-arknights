@@ -20,21 +20,30 @@
 }
 
 .draft-play-status {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-column: 1 / -1;
-  flex: 0 0 100%;
+  display: flex;
+  margin-bottom: 12px;
   width: 100%;
-  padding: 8px 0;
+  padding: 10px 0;
   border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
   border-radius: 4px;
   background: var(--stronghold-inset, #111113);
 }
 
+:where(:root[data-compact-cards='true']) .draft-play-status {
+  margin-bottom: 6px;
+}
+
+.draft-status-capacity {
+  display: contents;
+}
+
 .draft-play-status .draft-status-item {
+  flex: 1 1 0;
   min-width: 0;
-  padding: 0 12px;
+  min-height: 0;
+  text-align: center;
+  padding: 0 3px;
+  gap: 5px;
   border: 0;
   border-right: 1px solid var(--line, rgba(255, 255, 255, 0.12));
 }
@@ -43,11 +52,61 @@
   border-right: 0;
 }
 
+.draft-play-status .draft-status-item span {
+  color: #b8bbc3;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.draft-play-status .draft-status-item strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-play-status .draft-status-points strong {
+  color: var(--app-accent-text);
+}
+
 @media (max-width: 520px) {
+  .draft-play-status {
+    flex-wrap: wrap;
+    padding: 8px 0;
+    row-gap: 8px;
+  }
+
   .draft-play-status .draft-status-item {
-    padding: 0 6px;
+    gap: 2px;
+  }
+
+  .draft-play-status .draft-status-item span {
+    font-size: 10px;
+  }
+
+  .draft-play-status .draft-status-item strong {
+    font-size: 16px;
+  }
+
+  .draft-play-status > .draft-status-item:has(+ .draft-status-capacity) {
+    border-right: 0;
+  }
+
+  .draft-status-capacity {
+    display: flex;
+    flex-basis: 100%;
+  }
+
+  .draft-status-capacity .draft-status-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .draft-status-capacity .draft-status-item strong {
+    font-size: 14px;
   }
 }
+
 .draft-decision-group--offers,
 .draft-decision-side-rail {
   /* The groups wrap as a unit when the cards would become too narrow. */

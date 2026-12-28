@@ -233,12 +233,7 @@ export default function DraftSquadGrid({
     >
       {!finalized && (
         <div className="draft-roster-heading">
-          <div>
-            <strong id="draft-selected-squad-heading">Current Draft</strong>
-            <span className="draft-roster-heading__capacity">
-              {squad.permanentCapacity} permanent / {squad.maximum} max
-            </span>
-          </div>
+          <strong id="draft-selected-squad-heading">Current Draft</strong>
         </div>
       )}
 

@@ -310,11 +310,17 @@ export default function DraftSessionView({
     execute()
   }
 
+  const roundLimit = configuration?.maxRounds
+  const { effectivePermanent, maximum, overflow } = status.capacity
+  const overflowUsed = Math.max(0, status.selectedCount - effectivePermanent)
   const draftProgress = (
     <div className="draft-play-status" role="status" aria-label="Current draft progress">
       <div className="draft-status-item">
         <span>Round</span>
-        <strong>{status.roundNumber ?? '—'}</strong>
+        <strong>
+          {status.roundNumber ?? '—'}
+          {roundLimit != null && ` / ${roundLimit}`}
+        </strong>
       </div>
       <div className="draft-status-item">
         <span>Selected</span>
@@ -323,15 +329,29 @@ export default function DraftSessionView({
         </strong>
       </div>
       {status.points !== null && (
-        <div className="draft-status-item">
+        <div className="draft-status-item draft-status-points">
           <span>Points</span>
           <strong>{status.points}</strong>
         </div>
       )}
-      <div className="draft-status-item">
-        <span>Capacity</span>
-        <strong>{status.capacity.label}</strong>
-      </div>
+      {state?.capacityRulesEnabled && (
+        <div className="draft-status-capacity">
+          <div className="draft-status-item">
+            <span>Permanent</span>
+            <strong>
+              {effectivePermanent} / {maximum}
+            </strong>
+          </div>
+          {overflow > 0 && (
+            <div className="draft-status-item">
+              <span>Overflow</span>
+              <strong>
+                {overflowUsed} / {overflow}
+              </strong>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 
@@ -404,6 +424,7 @@ export default function DraftSessionView({
           <strong>{statusError}</strong>
         </div>
       )}
+      {draftOngoing && draftProgress}
       {!state ? (
         <div className="draft-empty-state">
           <strong>
@@ -427,7 +448,6 @@ export default function DraftSessionView({
         </div>
       ) : state.status === 'complete' ? null : configuration && onAction ? (
         <DraftDecisionPlane
-          progress={draftProgress}
           state={state}
           operators={operators}
           rulebook={rulebook}
@@ -438,7 +458,6 @@ export default function DraftSessionView({
         />
       ) : (
         <>
-          {draftProgress}
           <div className="draft-offer-grid">
             {state.currentOfferIds.map((operatorId) => {
               const operator = operatorById.get(operatorId)
