@@ -4,9 +4,9 @@ import { isISTemporaryOperator } from '../../shared/isOpeningTemporaryOperators'
 import type { Operator } from '../../shared/operator'
 import MirroredImage from './MirroredImage'
 import OperatorCard from './OperatorCard'
+import OperatorPadlock from './OperatorPadlock'
 import useOverflowScroll from './useOverflowScroll'
 import './ISOpeningFeature.css'
-const lockIcon = new URL('./assets/draft/locked-slot-icon.png', import.meta.url).href
 
 export function GameArt({ src, alt }: { src: string; alt: string }): React.JSX.Element {
   const [failed, setFailed] = useState(false)
@@ -60,13 +60,9 @@ export function OpeningOperator({
       overlay={actions}
       topRightAdornment={
         <span className="draft-operator-economy-cluster is-opening__card-badges">
-          {kept && (
-            <span className="draft-operator-price draft-operator-price--neutral" title="Kept">
-              <img className="is-opening__padlock" src={lockIcon} alt="Kept" />
-            </span>
-          )}
+          {kept && <OperatorPadlock />}
           <span
-            className={`draft-operator-price draft-operator-price--${cost ? 'cost' : 'neutral'}`}
+            className="draft-operator-price draft-operator-price--neutral is-opening__hope-cost"
             aria-label={`${cost} Hope`}
             title={`${cost} Hope`}
           >

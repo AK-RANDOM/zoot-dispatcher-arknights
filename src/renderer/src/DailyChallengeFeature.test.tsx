@@ -1,11 +1,55 @@
 import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import DailyChallengeFeature from './DailyChallengeFeature'
+import DailyChallengeStage from './DailyChallengeStage'
 import { initialChallengeDate, dailyChallenges, shiftChallengeDate } from './dailyChallenges'
 import january from './januaryDailyChallenges.json'
 import calendar from './decemberDailyChallenges.json'
 import { dailyChallengeBossUrl } from './dailyChallengeBosses'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
+
+describe('Standard Daily Challenge stage', () => {
+  it.each(['Challenge', 'Adverse'])(
+    'groups the %s badge with the stage ID before the optional name',
+    (mode) => {
+      const stage = dailyChallenges.find((entry) => entry.mode === mode)!
+      const html = renderToStaticMarkup(<DailyChallengeStage challenge={stage} />)
+      expect(html).toContain(
+        '<span class="daily-challenge-stage-id">' +
+          stage.stage +
+          '<span class="daily-challenge-mode-pill">' +
+          mode +
+          '</span></span><small><span class="daily-challenge-scroll-text">',
+      )
+    },
+  )
+
+  it('places the encounter details between the map and the squad, with Zoom only in the viewer', () => {
+    const stage = dailyChallenges.find((entry) => entry.stage === 'MB-8')!
+    const render = (forImage: boolean) =>
+      renderToStaticMarkup(
+        <DailyChallengeStage challenge={stage} forImage={forImage}>
+          <div aria-label="Challenge squad" />
+        </DailyChallengeStage>,
+      )
+    const html = render(false)
+    expect(html).toContain('Zoom MB-8 map')
+    expect(html).not.toContain('daily-challenge-mode-pill')
+    const order = [
+      'daily-challenge-map-frame',
+      'daily-challenge-condition',
+      'Stage bosses',
+      'Challenge squad',
+    ].map((marker) => html.indexOf(marker))
+    expect(order.every((index) => index >= 0)).toBe(true)
+    expect(order).toEqual([...order].sort((a, b) => a - b))
+    const image = render(true)
+    expect(image).not.toContain('daily-challenge-scroll-text')
+    expect(image).not.toContain('Zoom MB-8 map')
+    expect(image).toContain('Stage bosses')
+    expect(image).toContain('Challenge squad')
+  })
+})
 
 describe('December Daily Challenge', () => {
   it('selects today during December and the latest unlocked challenge after the calendar ends', () => {

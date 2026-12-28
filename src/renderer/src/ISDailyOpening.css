@@ -27,6 +27,12 @@
   gap: 6px;
   min-width: 0;
 }
+.daily-opening-theme .daily-opening-title {
+  grid-template-columns: minmax(0, 1fr);
+}
+.daily-opening-theme > img {
+  flex: none;
+}
 .daily-opening .is-opening__squad-details {
   max-height: none;
 }
@@ -39,26 +45,41 @@
   .daily-opening .is-opening__recruitment {
     grid-row: auto;
   }
+  .daily-opening .is-opening__squad-details {
+    --squad-art-height: 115px;
+    container: daily-squad / inline-size;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    gap: 8px;
+  }
   .daily-opening .is-opening__squad-description {
+    flex: 1 1 156px;
+    min-width: 0;
+    margin: 0;
     max-height: none;
   }
   .daily-opening .is-opening__squad-art {
-    height: 115px;
-    flex-basis: 115px;
+    height: var(--squad-art-height);
+    flex: 0 1 104px;
+    min-width: 0;
+  }
+  .daily-opening .is-opening__squad-art img {
+    width: 100%;
+    height: 100%;
+  }
+}
+/* The art, gap and description share a row at 104 + 8 + 156px. */
+@container daily-squad (min-width: 268px) {
+  .daily-opening .is-opening__squad-description {
+    max-height: var(--squad-art-height);
+    overflow-y: auto;
   }
 }
 @media (max-width: 540px) {
   .daily-opening-heading img {
     width: 34px;
     height: 34px;
-  }
-  .daily-opening-heading h3 {
-    font-size: 0.95rem;
-  }
-  .daily-opening .daily-challenge-detail-date {
-    min-width: 62px;
-  }
-  .daily-opening .daily-challenge-detail-label {
-    padding: 8px;
   }
 }

@@ -2,6 +2,7 @@ import { isThemeAvatarUrl, isVoucherSetArtUrl } from '../../shared/isOpening'
 import { GameArt, OpeningOperator, OpeningSquadDetails } from './ISOpeningDisplay'
 import type { OpeningDisplay, SquadShareResult } from './squadShare'
 import { parseChallengeDate } from './dailyChallenges'
+import DailyChallengeText from './DailyChallengeText'
 import './ISDailyOpening.css'
 
 export default function ISOpeningSummary({
@@ -28,11 +29,18 @@ export default function ISOpeningSummary({
           </time>
         )}
         <div className="daily-challenge-detail-label">
-          <div className="daily-opening-heading">
+          <div className="daily-opening-heading daily-opening-theme" key={theme.id}>
             <GameArt key={theme.id} src={isThemeAvatarUrl(theme)} alt="" />
             <div className="daily-opening-title">
-              <p className="eyebrow">Integrated Strategies {theme.number}</p>
-              <h3>{theme.name}</h3>
+              <p className="eyebrow">
+                <DailyChallengeText
+                  text={`Integrated Strategies ${theme.number}`}
+                  forImage={forImage}
+                />
+              </p>
+              <h3>
+                <DailyChallengeText text={theme.name} forImage={forImage} />
+              </h3>
             </div>
           </div>
         </div>

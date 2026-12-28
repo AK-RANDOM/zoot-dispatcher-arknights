@@ -244,6 +244,7 @@
   box-shadow: none;
 }
 
+.operator-card--portrait .is-opening__hope-cost,
 .operator-card--portrait:not(.operator-card--mini) .operator-card__account-progression,
 .operator-card--draft-compact
   .draft-operator-economy-cluster
@@ -274,6 +275,7 @@
   padding: 0 3px;
 }
 
+.operator-card--portrait .is-opening__hope-cost,
 .operator-card--draft-compact .draft-operator-economy-cluster .draft-operator-price {
   padding-inline: 6px;
 }

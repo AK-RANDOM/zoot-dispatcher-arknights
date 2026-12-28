@@ -325,21 +325,18 @@
   font-size: 0.8rem;
 }
 .is-opening .is-opening__card-badges {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 5px;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
 }
-.is-opening .is-opening__card-badges .draft-operator-price {
-  box-sizing: border-box;
-  width: 32px;
-  height: 32px;
-  min-width: 32px;
-  min-height: 32px;
-  padding: 0;
+.is-opening__card-badges .operator-padlock {
+  border-bottom-left-radius: 5px;
 }
-.is-opening__card-badges .is-opening__padlock {
-  margin: 0;
+.is-opening__hope-cost::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: url('./assets/hope.webp') center / contain no-repeat;
 }
 /* Normal cards are (542px - 2 * 10px) / 3 = 174px wide.
    Stack before recruitment falls below 90%: 3 * 156.6px + 20px,

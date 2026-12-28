@@ -133,15 +133,6 @@
   opacity: 0;
   pointer-events: none;
 }
-.daily-challenge-stage-title {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.daily-challenge-stage-title h3 {
-  margin: 0;
-}
 .daily-challenge-mode-pill {
   padding: 3px 8px;
   border: 1px solid #573033;
@@ -526,7 +517,7 @@
   line-height: 1.2;
 }
 .daily-challenge-detail-label h3 small {
-  margin-left: 8px;
+  min-width: 0;
   font-size: 0.85rem;
   font-weight: 400;
   color: var(--theme-muted, #b8b8bd);
@@ -563,13 +554,6 @@
   border: 0;
   margin: 0;
 }
-@media (max-width: 600px) {
-  .daily-challenge-detail-label h3 small {
-    display: block;
-    margin: 5px 0 0;
-  }
-}
-
 /* 208px squad height × 16/9 = 370px minimum map width.
    370px map + 640px squad + 24px gap requires 1034px of content. */
 .daily-challenge-stage {
@@ -668,7 +652,7 @@
   margin-bottom: 0;
 }
 
-/* A centered media group keeps map and two-row squad at the same height. */
+/* Keep the map and its encounter details together before the squad. */
 .daily-challenge-detail-body {
   display: flex;
   flex-direction: column;
@@ -688,6 +672,13 @@
   aspect-ratio: 370/208;
   margin: 0;
 }
+.daily-challenge-media-row > .daily-challenge-stage-info {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
 .daily-challenge-media-row > .squad-grid {
   order: 1;
   width: 100%;
@@ -696,10 +687,18 @@
   justify-content: safe center;
 }
 @container (min-width:1034px) {
-  .daily-challenge-media-row {
-    grid-template-columns: 370px 640px;
+  /* The map and six-column squad share the first row. Each notice fills its own row. */
+  .daily-challenge-panel .daily-challenge-media-row {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: start;
+  }
+  .daily-challenge-panel .daily-challenge-media-row > .squad-grid {
+    flex: 0 0 640px;
+  }
+  .daily-challenge-panel .daily-challenge-media-row > .daily-challenge-stage-info {
+    display: contents;
   }
   .daily-challenge-detail-body .daily-challenge-map-frame {
     width: 370px;
@@ -714,26 +713,15 @@
   pointer-events: none;
   transition: opacity 120ms ease;
 }
-.daily-challenge-map-frame:hover .daily-challenge-map-actions,
-.daily-challenge-map-frame:focus-within .daily-challenge-map-actions {
+.daily-challenge-map-frame[data-touch-actions-open] .daily-challenge-map-actions,
+.daily-challenge-map-actions:has(:focus-visible) {
   opacity: 1;
   pointer-events: auto;
 }
-.daily-challenge-map-actions .draft-operator-action {
-  width: 64px;
-  min-width: 64px;
-  height: 35px;
-  min-height: 35px;
-  padding: 3px 8px;
-  font-size: 12px;
-  line-height: normal;
-}
-@media (hover: none) {
-  .daily-challenge-map-actions {
+@media (hover: hover) {
+  .daily-challenge-map-frame:hover .daily-challenge-map-actions {
     opacity: 1;
     pointer-events: auto;
-    background: transparent;
-    backdrop-filter: none;
   }
 }
 .daily-challenge-map-dialog {
@@ -769,14 +757,95 @@
 .daily-challenge-detail-label .eyebrow {
   margin: 0;
 }
-.daily-challenge-detail-label .daily-challenge-stage-title {
+/* Reserve the same story row in both modes, even while the artwork loads. */
+.daily-challenge-panel .daily-challenge-detail-label .eyebrow {
+  min-height: 24px;
+}
+.daily-challenge-detail-label .daily-challenge-stage-title h3,
+.daily-challenge-stage-id {
+  display: flex;
   align-items: center;
   gap: 8px;
-}
-.daily-challenge-detail-label .daily-challenge-stage-title h3 {
   margin: 0;
-  line-height: 1.2;
 }
-.daily-challenge-stage-title .daily-challenge-mode-pill {
-  align-self: center;
+.daily-challenge-stage-id {
+  flex: none;
+  white-space: nowrap;
+}
+.daily-challenge-stage-id .daily-challenge-mode-pill {
+  letter-spacing: normal;
+}
+.daily-challenge-scroll-text {
+  display: block;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  white-space: nowrap;
+}
+.daily-challenge-scroll-text > span {
+  display: block;
+  width: max-content;
+}
+@media (max-width: 600px) {
+  .daily-challenge-panel .daily-challenge-detail-date {
+    min-width: 62px;
+    padding: 6px 4px;
+  }
+  .daily-challenge-panel .daily-challenge-detail-label {
+    padding: 8px;
+  }
+  .daily-challenge-panel .daily-challenge-detail-label h3 {
+    font-size: 18px;
+    min-height: 22px;
+  }
+  .daily-challenge-panel .daily-challenge-detail-label .eyebrow {
+    letter-spacing: 0.04em;
+  }
+  .daily-challenge-panel .daily-opening-theme {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 6px 7px;
+  }
+  .daily-challenge-panel .daily-opening-theme > img {
+    width: 24px;
+    height: 24px;
+  }
+  .daily-challenge-panel .daily-opening-theme .daily-opening-title {
+    display: contents;
+  }
+  .daily-challenge-panel .daily-opening-theme .eyebrow {
+    min-width: 0;
+    grid-column: 2;
+  }
+  .daily-challenge-panel .daily-opening-theme h3 {
+    min-width: 0;
+    grid-column: 1 / -1;
+  }
+}
+
+@container (max-width: 280px) {
+  .daily-challenge-panel .daily-challenge-detail-label h3,
+  .daily-challenge-stage-id {
+    gap: 4px;
+    font-size: 16px;
+  }
+  .daily-challenge-stage-id .daily-challenge-mode-pill {
+    padding-inline: 4px;
+  }
+  .daily-challenge-panel .daily-challenge-detail-label {
+    padding-inline: 5px;
+  }
+}
+/* Three 100px cards and two 4px gaps also leave room for the stage name. */
+@container (width < 308px) {
+  .daily-challenge-panel .daily-challenge-stage-title small {
+    display: none;
+  }
+}
+@container (308px <= width < 418px) {
+  .daily-challenge-panel .daily-challenge-media-row .squad-grid.squad-grid--responsive {
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(4, 100px);
+    gap: 4px;
+  }
 }

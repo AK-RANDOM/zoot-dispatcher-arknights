@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.29. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.31. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -8,6 +8,9 @@ This guide describes the approved design through 5F.29. The private project work
 - Check for current operator data before fetching new months. Preserve bundled content and previously installed months offline. Keep calendar updates independent of app releases.
 - Preserve the viewed date at reset and offer a notification to view the new day. Fall back to the latest available unlocked entry when a date cannot be opened.
 - Daily Challenge calendar (5F.30) centers the viewed date among three dates through 430px, five through 540px and seven above. Keep completion checks beside weekdays. In the strip and month picker, mark today with a neutral grey border (#d4d4d4) and a dark inner edge independent of selection and completion.
+- Daily Challenge headers (5F.31) use matching title rows and date tiles. Through 600px, use a 70px header, 62px minimum date width and 24px icons. Place the IS avatar beside the series label with the theme name across the next line. Wider headers are about 82px tall and retain the 48px IS avatar. Scroll overflowing titles independently, supporting manual scrolling and reduced motion.
+- Standard (5F.31) keeps the stage ID and mode fixed. Show the stage name to their right when at least three 100px cards fit (308px of content width). Reveal Zoom on hover, keyboard focus or first tap. Put conditions and bosses below the map before the squad. From 1,034px of content width, center the 370×208px map beside the 640×208px squad with full-width notices below.
+- Daily IS (5F.31) keeps the full-width artwork above the description on desktop. In the compact layout use 6px padding and an 8px gap. Stack below 282px panel width, otherwise place the 104px artwork column left of the description in a 129px panel. Scroll long descriptions vertically. Daily and Dispatch IS Starter share the 20px Draft price styling, yellow Hope icon and neutral grey cost at every value. Show the kept padlock 2px above the cost.
 - Completion is personal and user-marked. Show “Stage not cleared” or “Run not completed” until checked. Keep completion history separate for each mode.
 - Use the existing zoot-dispatcher.github.io domain. Standard and IS daily links use `#/daily/standard/YYYY-MM-DD` and `#/daily/is/YYYY-MM-DD`. Dispatch links use `#/dispatch/standard`, `#/dispatch/draft`, `#/dispatch/garrison` and `#/dispatch/is`.
 - PNGs have one header with the icon, product name and domain at left. Place the small QR at right with a bold accent label beside it. Use “Daily Challenge” or “Daily IS Run” on dated shares. For Dispatch, pair “Standard Dispatch”, “Draft” or “IS Opening” with “generated on” in the same size and put the long date below. Separate the divider and run information. Omit footer, scan instructions and completion text from the header.

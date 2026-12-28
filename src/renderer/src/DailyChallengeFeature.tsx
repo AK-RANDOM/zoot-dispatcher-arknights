@@ -189,7 +189,7 @@ export default function DailyChallengeFeature({
                 <p>Opening unavailable.</p>
               )
             ) : (
-              <DailyChallengeStage challenge={challenge}>
+              <DailyChallengeStage key={challenge.date} challenge={challenge}>
                 <DailyChallengeSquad challenge={challenge} operators={operators} />
               </DailyChallengeStage>
             )}
