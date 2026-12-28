@@ -96,19 +96,21 @@ export default function ISOpeningFeature({
   onError: (message: string | null) => void
 }): React.JSX.Element {
   const themes = isOpeningThemesForRegion(metadataRegion)
-  const [themeId, setThemeId] = useState(themes[0].id)
+  const [themeId, setThemeId] = useState(
+    () => themes.find((value) => value.number === 7)?.id ?? themes[0].id,
+  )
   const theme = themes.find((value) => value.id === themeId)!
   const leader = theme.squads.find((value) => value.name === 'Leader Squad') ?? theme.squads[0]
   const [squadId, setSquadId] = useState(leader.id)
   const [voucherSetId, setVoucherSetId] = useState(IS_RANDOM_VOUCHER_SET_ID)
   const [voucherChoices, setVoucherChoices] = useState<(OperatorClass | '')[]>(['', '', ''])
-  const [strategy, setStrategy] = useState<ISOpeningStrategy>('true-random')
+  const [strategy, setStrategy] = useState<ISOpeningStrategy>('exhaust-hope')
   const strategyHelpId = useId()
   const upscaleHelpId = useId()
   const selectedStrategy = IS_OPENING_STRATEGIES.find((value) => value.id === strategy)!
   const [startingHope, setStartingHope] = useState(6)
   const [hopeInput, setHopeInput] = useState('6')
-  const [upscaleZeroHope, setUpscaleZeroHope] = useState(false)
+  const [upscaleZeroHope, setUpscaleZeroHope] = useState(true)
   const [difficultyLevel, setDifficultyLevel] = useState(0)
   const [selected, setSelected] = useState<(Operator | null)[]>([null, null, null])
   const [keptSlots, setKeptSlots] = useState([false, false, false])

@@ -1,20 +1,25 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
+import { IS_OPENING_STRATEGIES } from '../../shared/isOpening'
 import ISOpeningFeature from './ISOpeningFeature'
 
 vi.mock('./SquadShareButton', () => ({ default: () => null }))
 
-function randomizeAllButton(ready: boolean): string {
-  const html = renderToStaticMarkup(
+function renderOpening(ready: boolean, region: 'cn' | 'global' = 'cn'): string {
+  return renderToStaticMarkup(
     <ISOpeningFeature
       operators={[]}
-      metadataRegion="cn"
+      metadataRegion={region}
       alterExclusivity={false}
       ready={ready}
       onMessage={() => {}}
       onError={() => {}}
     />,
   )
+}
+
+function randomizeAllButton(ready: boolean): string {
+  const html = renderOpening(ready)
   return html.match(/<button\b[^>]*>Randomize All<\/button>/)![0]
 }
 
@@ -25,5 +30,18 @@ describe('IS Opening Randomize All availability', () => {
 
   it('waits until operator data is ready', () => {
     expect(randomizeAllButton(false)).toContain('disabled')
+  })
+})
+
+describe('IS Starter setup defaults', () => {
+  it.each(['global', 'cn'] as const)('starts on IS7 with the default setup for %s', (region) => {
+    const html = renderOpening(true, region)
+    expect(html).toContain('IS7: The Black Flow of the Drowning Seekers')
+    expect(html).toContain(
+      'Security Clearance 0: Default Cost · Exhaust Hope · Starting Hope: 6 · Upscale on',
+    )
+  })
+  it('lists True Random last', () => {
+    expect(IS_OPENING_STRATEGIES.at(-1)?.id).toBe('true-random')
   })
 })

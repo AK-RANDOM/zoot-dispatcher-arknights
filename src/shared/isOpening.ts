@@ -62,10 +62,10 @@ export function isOpeningThemesForRegion(region: ReleaseServer): ISOpeningTheme[
 export const IS_RANDOM_VOUCHER_SET_ID = 'recruit_group_random'
 
 export const IS_OPENING_STRATEGIES = [
-  { id: 'true-random', name: 'True Random' },
   { id: 'prioritize-squad', name: 'Prioritize Squad' },
   { id: 'prioritize-six', name: 'Prioritize 6★' },
   { id: 'exhaust-hope', name: 'Exhaust Hope' },
+  { id: 'true-random', name: 'True Random' },
 ] as const
 export type ISOpeningStrategy = (typeof IS_OPENING_STRATEGIES)[number]['id']
 

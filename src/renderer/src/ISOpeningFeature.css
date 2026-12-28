@@ -2,6 +2,58 @@
   container-type: inline-size;
 }
 
+.is-opening__theme-heading {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+}
+.is-opening__theme-heading > :first-child {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.is-opening__theme-heading .eyebrow,
+.is-opening__theme-heading h3 {
+  min-width: 0;
+  margin: 0;
+}
+.is-opening__theme-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+.is-opening__theme-heading h3 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 600px) {
+  .daily-challenge-panel .is-opening__theme-heading {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 7px;
+  }
+  .daily-challenge-panel .is-opening__theme-heading > :first-child {
+    grid-row: auto;
+    width: 24px;
+    height: 24px;
+  }
+  .daily-challenge-panel .is-opening__theme-heading .eyebrow {
+    letter-spacing: 0.04em;
+  }
+  .daily-challenge-panel .is-opening__theme-heading h3 {
+    grid-column: 1 / -1;
+    min-height: 22px;
+    font-size: 18px;
+  }
+}
+@container (max-width: 280px) {
+  .daily-challenge-panel .is-opening__theme-heading h3 {
+    font-size: 16px;
+  }
+}
+
 .is-opening__theme > .release-date-field {
   flex: 1;
   min-width: 0;
@@ -111,7 +163,8 @@
   object-fit: contain;
 }
 .is-opening__squad-description {
-  flex: 0 0 83.2px;
+  flex: 0 1 auto;
+  max-height: 110px;
   min-height: 0;
   margin: 12px 0 0;
   overflow-y: auto;
@@ -350,25 +403,46 @@
     width: 100%;
     justify-self: center;
   }
-  .is-opening__squad-art {
-    height: 162px;
-    flex-grow: 0;
-    flex-basis: 162px;
-  }
   .is-opening__squad-details {
+    --squad-art-height: 115px;
+    container: opening-squad / inline-size;
     height: auto;
     max-height: none;
     contain: none;
     overflow: visible;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    gap: 8px;
   }
   .is-opening__squad-description {
-    flex: none;
+    flex: 1 1 156px;
+    min-width: 0;
+    margin: 0;
+    max-height: none;
     overflow: visible;
+  }
+  .is-opening__squad-art {
+    height: var(--squad-art-height);
+    flex: 0 1 104px;
+    min-width: 0;
+  }
+  .is-opening__squad-art img {
+    width: 100%;
+    height: 100%;
   }
   .is-opening__squad,
   .is-opening__recruitment {
     grid-template-rows: auto;
     grid-row: auto;
     gap: 12px;
+  }
+}
+/* The art, gap and description share a row at 104 + 8 + 156px. */
+@container opening-squad (min-width: 268px) {
+  .is-opening__squad-description {
+    max-height: var(--squad-art-height);
+    overflow-y: auto;
   }
 }

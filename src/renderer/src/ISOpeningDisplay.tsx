@@ -1,5 +1,11 @@
 import { useState, type ReactNode } from 'react'
-import { isSquadArtUrl, type ISOpeningSquad } from '../../shared/isOpening'
+import DailyChallengeText from './DailyChallengeText'
+import {
+  isSquadArtUrl,
+  isThemeAvatarUrl,
+  type ISOpeningSquad,
+  type ISOpeningTheme,
+} from '../../shared/isOpening'
 import { isISTemporaryOperator } from '../../shared/isOpeningTemporaryOperators'
 import type { Operator } from '../../shared/operator'
 import MirroredImage from './MirroredImage'
@@ -14,6 +20,26 @@ export function GameArt({ src, alt }: { src: string; alt: string }): React.JSX.E
     <span className="is-opening__art-unavailable">Artwork unavailable</span>
   ) : (
     <MirroredImage src={src} alt={alt} draggable={false} onError={() => setFailed(true)} />
+  )
+}
+
+export function OpeningThemeHeading({
+  theme,
+  forImage = false,
+}: {
+  theme: ISOpeningTheme
+  forImage?: boolean
+}) {
+  return (
+    <div className="is-opening__theme-heading" key={theme.id}>
+      <GameArt src={isThemeAvatarUrl(theme)} alt="" />
+      <p className="eyebrow">
+        <DailyChallengeText text={`Integrated Strategies ${theme.number}`} forImage={forImage} />
+      </p>
+      <h3>
+        <DailyChallengeText text={theme.name} forImage={forImage} />
+      </h3>
+    </div>
   )
 }
 
