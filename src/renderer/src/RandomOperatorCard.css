@@ -54,7 +54,7 @@
   position: relative;
   overflow: hidden;
   padding: 0;
-  color: #77777f;
+  color: var(--app-secondary-text);
   background: #101012;
   text-align: inherit;
 }

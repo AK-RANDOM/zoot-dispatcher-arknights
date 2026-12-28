@@ -96,7 +96,7 @@
 .squad-share-dialog--text .squad-share-actions button {
   background: var(--app-accent);
   border-color: var(--app-accent);
-  color: var(--app-accent-contrast, #071016);
+  color: var(--app-on-accent);
 }
 .squad-share-preview {
   display: flex;

@@ -80,7 +80,7 @@
 
 .draft-squad-slot__frame--expandable {
   border: 2px dashed #66666e;
-  color: var(--theme-muted, #77777f);
+  color: var(--app-secondary-text);
   background: linear-gradient(135deg, transparent 49.6%, #202024 50%, transparent 50.4%), #101012;
 }
 
@@ -119,7 +119,7 @@
   position: absolute;
   top: 6px;
   left: 6px;
-  color: var(--theme-muted, #707077);
+  color: var(--app-secondary-text);
   font-size: 0.58rem;
   font-weight: 900;
   line-height: 1;

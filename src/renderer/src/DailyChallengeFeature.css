@@ -85,7 +85,7 @@
 .daily-challenge-week button.is-selected {
   background: var(--app-accent);
   border-color: var(--app-accent);
-  color: var(--app-accent-contrast, #071016);
+  color: var(--app-on-accent);
 }
 .daily-challenge-calendar button:disabled {
   opacity: 0.3;
@@ -185,7 +185,7 @@
 .daily-challenge-month-grid button.is-selected {
   background: var(--app-accent);
   border-color: var(--app-accent);
-  color: var(--app-accent-contrast, #071016);
+  color: var(--app-on-accent);
 }
 
 .daily-challenge-weekday {

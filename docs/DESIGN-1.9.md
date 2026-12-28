@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.37. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5G. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -86,6 +86,10 @@ Keep routine results in the footer. Place dismissible action errors beside the a
 ## Downloads and account sync (5F.37)
 
 Use one Offline artwork panel on Windows with 44px controls, Open Folder, Clear Cache and expandable storage details. Show one primary action. Use Download All at idle, Pause during a download, Resume when paused, Retry for incomplete or failed results and Check Artwork after success. Keep progress visible when paused. Disable cache clearing during downloads. Show operator and event update feedback in the corresponding Settings row. Windows and web share the account panel. Remember the email locally after a successful sync and prefill it when Sync opens for that account. Unlink removes it. Never persist verification codes or login tokens.
+
+## Theme consistency (5G)
+
+Use the theme foreground on filled calendar selections and primary share actions. ZOOT uses white on red. Use the theme text accent for Draft History action labels, chevrons, focus rings, selection outlines and expanded row markers. Preserve the charcoal expanded background, gold Hold labels and rarity colors. In the mobile Garrison editor, use the theme text accent for the section label and display the stage name once. Use the shared secondary text color for footer messages, empty states, slot labels and setup hints.
 
 ## Monthly download format
 

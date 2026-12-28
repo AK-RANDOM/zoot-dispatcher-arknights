@@ -118,7 +118,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 3px;
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.62rem;
   font-weight: 750;
   text-transform: uppercase;
@@ -306,7 +306,7 @@
 }
 
 .toggle-field small {
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.68rem;
   font-weight: 500;
 }
@@ -337,7 +337,7 @@
   justify-content: space-between;
   gap: 6px 20px;
   overflow-wrap: anywhere;
-  color: #707077;
+  color: var(--app-secondary-text);
   font-size: 0.72rem;
 }
 

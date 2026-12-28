@@ -350,7 +350,7 @@ export default function GarrisonStageEditor({
         <header>
           <div>
             <small>GARRISON SQUAD</small>
-            <h3 id="stage-mobile-title">Stage {stage.name.trim() || 'Untitled'}</h3>
+            <h3 id="stage-mobile-title">{stage.name.trim() || 'Untitled Stage'}</h3>
           </div>
           <button type="button" aria-label="Close squad editor" onClick={onCancel}>
             ×

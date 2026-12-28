@@ -22,7 +22,7 @@
 }
 .garrison-empty-stages {
   margin: 5px 0 0;
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.7rem;
 }
 .garrison-stage-table {
@@ -896,7 +896,7 @@ body:has(.stage-mobile) {
   white-space: nowrap;
 }
 .stage-mobile small {
-  color: var(--app-accent);
+  color: var(--app-accent-text);
   font-weight: bold;
   font-size: 11px;
   letter-spacing: 1px;

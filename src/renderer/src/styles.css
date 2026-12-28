@@ -332,7 +332,7 @@ body {
 
 .filter-note {
   margin: 12px 2px 0;
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.72rem;
   line-height: 1.45;
 }

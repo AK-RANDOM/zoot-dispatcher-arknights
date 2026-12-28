@@ -127,7 +127,7 @@
 
 .current-constraint-summary-content p {
   margin: 0;
-  color: var(--theme-muted, #727279);
+  color: var(--app-secondary-text);
   font-size: 0.68rem;
   line-height: 1.4;
 }
@@ -215,7 +215,7 @@
 .squad-size-control small {
   display: block;
   margin-top: 6px;
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.68rem;
 }
 
@@ -558,7 +558,7 @@
 }
 
 .slot-editor-label-row span {
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.65rem;
 }
 
