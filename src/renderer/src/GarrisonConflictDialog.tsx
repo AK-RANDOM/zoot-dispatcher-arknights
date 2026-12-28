@@ -87,6 +87,7 @@ export default function GarrisonConflictDialog({
     if (
       conflicts.length > 0 &&
       !(await confirmAction({
+        confirmLabel: 'Apply Anyway',
         title:
           conflicts.length === 1
             ? '1 operator conflict remains'

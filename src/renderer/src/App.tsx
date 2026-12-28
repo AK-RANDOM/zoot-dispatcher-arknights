@@ -218,6 +218,7 @@ export default function App(): React.JSX.Element {
     if (
       !(await confirmAction({
         title: 'Discard this Garrison squad attempt?',
+        confirmLabel: 'Discard',
         message: `Discard the unconfirmed squad for “${garrisonDispatch.request.stageName}”? The Garrison stage will stay unchanged.`,
       }))
     )
@@ -641,12 +642,12 @@ export default function App(): React.JSX.Element {
                 ? 'Discard Garrison squad edits?'
                 : 'Abandon this Draft?',
             body: leavingGarrisonAttempt
-              ? `Leaving this page will discard the unconfirmed squad for “${garrisonDispatch?.request.stageName}”. The Garrison stage will stay unchanged. Continue?`
+              ? `Leaving this page will discard the unconfirmed squad for “${garrisonDispatch?.request.stageName}”. The Garrison stage will stay unchanged.`
               : leavingManualGarrison
-                ? 'Leaving this page will discard the unconfirmed manual squad edits. The working Garrison will stay unchanged. Continue?'
-                : 'A Draft round is currently in progress. Leaving this page will abandon the Draft. Continue?',
+                ? 'Leaving this page will discard the unconfirmed manual squad edits. The working Garrison will stay unchanged.'
+                : 'Leaving now will discard this Draft and all your picks.',
             confirmLabel:
-              leavingActiveDraft && !leavingGarrisonAttempt ? 'Abandon & Leave' : 'Discard & Leave',
+              leavingActiveDraft && !leavingGarrisonAttempt ? 'Abandon' : 'Discard',
             suppressionLabel: '',
           }}
           allowSuppression={false}

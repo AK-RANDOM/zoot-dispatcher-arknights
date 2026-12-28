@@ -132,6 +132,7 @@ function ConfiguredRulebookDraft({
           if (
             session.state?.status === 'active' &&
             !(await confirmAction({
+              confirmLabel: 'Discard',
               title: 'Discard this Draft?',
               message: 'This clears the unfinished Draft. Completed squads in History are kept.',
             }))
@@ -173,6 +174,7 @@ export default function DraftPanel({
     if (
       draftActive &&
       !(await confirmAction({
+        confirmLabel: 'Change Rulebook',
         title: 'Change Draft Rulebook?',
         message: 'Changing Draft Rulebook will abandon the current Draft.',
       }))

@@ -387,6 +387,7 @@ export default memo(function GarrisonSquadFeature({
     if (
       hasUnsavedChanges &&
       !(await confirmAction({
+        confirmLabel: 'Discard',
         title: 'Discard unsaved Garrison changes?',
         message: 'Your saved Garrisons will not be changed.',
       }))
@@ -489,6 +490,7 @@ export default memo(function GarrisonSquadFeature({
     const extra = dirty ? ' Unsaved working changes will also be discarded.' : ''
     if (
       !(await confirmAction({
+        confirmLabel: 'Delete',
         title: `Delete Garrison “${selectedGarrison.name}”?`,
         message: `This removes the Garrison from your saved Garrisons.${extra}`,
       }))
@@ -796,6 +798,7 @@ export default memo(function GarrisonSquadFeature({
       return
     if (
       !(await confirmAction({
+        confirmLabel: 'Clear',
         title: 'Clear all operator assignments?',
         message: 'The stage table will be kept, and you can undo this edit.',
       }))
@@ -812,6 +815,7 @@ export default memo(function GarrisonSquadFeature({
     if (
       stage.operatorIds.length > 0 &&
       !(await confirmAction({
+        confirmLabel: 'Delete',
         title: `Delete stage “${stage.name}”?`,
         message: `This removes the stage and its ${stage.operatorIds.length} operator assignment${stage.operatorIds.length === 1 ? '' : 's'}.`,
       }))

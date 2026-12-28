@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.34. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.35. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -74,6 +74,10 @@ Show completed Draft History as individually expandable rounds, initially collap
 Fit up to four history entries per row, sharing the available width evenly. Use six columns and two rows for saved Standard and Draft squads at every width. Fill each column from top to bottom, retaining empty boxes for unused slots. Scale portraits down from 40px as needed.
 
 In all three History modes (5F.34), place the date and time above the title. Keep each on one line and scroll each independently on overflow. Support manual scrolling and reduced motion. IS Starter uses Option B. Show the saved difficulty name and level when available, followed by starting Hope. Give the squad and voucher set separate rows with icons and names, then center the three operator portraits in one row.
+
+## Confirmation and input dialogs (5F.35, Option B)
+
+Use a shared 480px maximum width, 16px padding, 14px gaps and 44px minimum input and button heights. Align actions right on desktop. Through 540px give two actions equal width and stack three actions. Wrap long names and allow vertical scrolling on short screens. Name the action explicitly, keep Cancel first and preserve warning preferences. Keep keyboard focus inside the active modal and return it to the opener on cancellation. Enter submits a name once.
 
 ## Monthly download format
 

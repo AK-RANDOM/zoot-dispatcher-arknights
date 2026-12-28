@@ -106,6 +106,7 @@ export default function ArtworkDownloadStatus(): React.JSX.Element {
           onClick={async () => {
             if (
               await confirmAction({
+                confirmLabel: 'Delete',
                 title: 'Delete downloaded artwork?',
                 message: 'Bundled assets and personal data will be preserved.',
               })

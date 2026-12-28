@@ -501,8 +501,9 @@ export default function StandardSquadFeature({
       !selectedPreset ||
       selectedPreset.builtIn ||
       !(await confirmAction({
-        title: `Delete squad preset “${selectedPreset.name}”?`,
-        message: `Delete “${selectedPreset.name}” from your saved squad presets.`,
+        title: 'Delete squad preset?',
+        message: `Remove “${selectedPreset.name}” from your saved presets.`,
+        confirmLabel: 'Delete',
       }))
     )
       return

@@ -38,7 +38,6 @@ export default function TextInputDialog({
       <div className="confirmation-backdrop" role="presentation" onMouseDown={onCancel}>
         <div
           className="confirmation-dialog preset-name-dialog"
-
           onMouseDown={(event) => event.stopPropagation()}
         >
           <h3 id="preset-name-dialog-title">{title}</h3>
@@ -55,7 +54,10 @@ export default function TextInputDialog({
             aria-label={inputLabel}
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={(event) => {
-              if (event.key === 'Enter') submit()
+              if (event.key !== 'Enter' || event.nativeEvent.isComposing) return
+              // Focus returns to the opener during submit. Don't activate it with the same Enter.
+              event.preventDefault()
+              submit()
             }}
           />
           <div className="confirmation-actions">

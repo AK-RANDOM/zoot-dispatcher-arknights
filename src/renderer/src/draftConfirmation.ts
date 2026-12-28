@@ -30,7 +30,7 @@ export function draftConfirmationCopy(intent: DraftConfirmationIntent): DraftCon
   if (intent.type === 'finalize-draft') {
     return {
       title: 'Finalize this Draft?',
-      body: 'This ends the Draft immediately and keeps the currently selected squad as the final result.',
+      body: 'End the Draft and keep the current squad as your final result.',
       confirmLabel: 'Finalize',
       suppressionLabel: 'Skip remaining confirmations for this Draft session',
     }

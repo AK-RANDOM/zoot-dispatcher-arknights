@@ -5,10 +5,12 @@ export default function ModalLayer({
   children,
   onCancel,
   labelledBy,
+  describedBy,
 }: {
   children: ReactNode
   onCancel: () => void
   labelledBy: string
+  describedBy?: string
 }) {
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
@@ -20,6 +22,7 @@ export default function ModalLayer({
     <dialog
       ref={ref}
       aria-labelledby={labelledBy}
+      aria-describedby={describedBy}
       className="modal-layer"
       onCancel={(event) => {
         event.preventDefault()
