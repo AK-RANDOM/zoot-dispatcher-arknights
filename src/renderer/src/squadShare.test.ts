@@ -143,7 +143,7 @@ describe('squad sharing', () => {
   })
 })
 
-it('shares the selected Daily Challenge date, encounter, modifiers, completion and members', () => {
+it('shares the selected Daily Challenge date, encounter, modifiers and members without completion status', () => {
   const text = formatSquadShareText({
     mode: 'Daily Challenge',
     generatedAt,
@@ -158,7 +158,6 @@ it('shares the selected Daily Challenge date, encounter, modifiers, completion a
       modifiers: [{ id: '1a', label: 'Level 1 A', text: 'Guard Operators cannot be deployed' }],
       mapUrl: 'map.png',
       bosses: ['Boss name'],
-      completed: true,
     },
   })
   expect(text).toContain('Daily Challenge: 2027-01-13')
@@ -166,7 +165,7 @@ it('shares the selected Daily Challenge date, encounter, modifiers, completion a
   expect(text).toContain('Mode: Adverse')
   expect(text).toContain('Level 1 A: Guard Operators cannot be deployed')
   expect(text).toContain('Boss: Boss name')
-  expect(text).toContain('Completed: Yes')
+  expect(text).not.toContain('Completed')
   expect(text).toContain('1. 6* SilverAsh')
   expect(text).toContain('2. 5* Amiya')
   expect(text).not.toContain('Generated:')

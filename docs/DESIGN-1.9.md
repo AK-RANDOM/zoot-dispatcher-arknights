@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.32. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.33. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -12,6 +12,7 @@ This guide describes the approved design through 5F.32. The private project work
 - Standard (5F.31) keeps the stage ID and mode fixed. Show the stage name to their right when at least three 100px cards fit (308px of content width). Reveal Zoom on hover, keyboard focus or first tap. Put conditions and bosses below the map before the squad. From 1,034px of content width, center the 370×208px map beside the 640×208px squad with full-width notices below.
 - Daily IS (5F.31) keeps the full-width artwork above the description on desktop. In the compact layout use 6px padding and an 8px gap. Stack below 282px panel width, otherwise place the 104px artwork column left of the description in a 129px panel. Scroll long descriptions vertically. Daily and Dispatch IS Starter share the 20px Draft price styling, yellow Hope icon and neutral grey cost at every value. Show the kept padlock 2px above the cost.
 - Daily completion (5F.32) places a separate 44px checkbox on the left, a text-only status in the middle and a 44px Share button on the right. Use 8px gaps and keep the row height stable in both modes. Completion is personal and user-marked. Show “Stage not cleared” or “Run not completed” until checked. Keep completion history separate for each mode.
+- Sharing dialog (5F.33, Option B) keeps the same dimensions when switching between Text and Image. Use equal-width format controls, a compact close button and 44px actions. Keep Copy Image and Download PNG side by side when clipboard support is available. Allow image enlargement and return to the dialog on Escape. Garrison remains text-only. Both Daily modes use “Share Daily Challenge” and exclude personal completion status from share data, text and PNGs.
 - Use the existing zoot-dispatcher.github.io domain. Standard and IS daily links use `#/daily/standard/YYYY-MM-DD` and `#/daily/is/YYYY-MM-DD`. Dispatch links use `#/dispatch/standard`, `#/dispatch/draft`, `#/dispatch/garrison` and `#/dispatch/is`.
 - PNGs have one header with the icon, product name and domain at left. Place the small QR at right with a bold accent label beside it. Use “Daily Challenge” or “Daily IS Run” on dated shares. For Dispatch, pair “Standard Dispatch”, “Draft” or “IS Opening” with “generated on” in the same size and put the long date below. Separate the divider and run information. Omit footer, scan instructions and completion text from the header.
 

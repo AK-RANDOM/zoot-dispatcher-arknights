@@ -108,6 +108,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
       : result.mode === 'Draft Mode'
         ? 'Draft'
         : result.mode
+  const enlarged = useRef<HTMLDialogElement>(null)
   const image = useRef<HTMLElement>(null)
   const [preview, setPreview] = useState<{ png: Blob; url: string } | null>(null)
   const [failed, setFailed] = useState(false)
@@ -166,9 +167,30 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
     <>
       {preview ? (
         <>
-          <div className="squad-share-preview">
+          <button
+            type="button"
+            className="squad-share-preview"
+            aria-haspopup="dialog"
+            aria-label="Enlarge image"
+            onClick={() => enlarged.current?.showModal()}
+          >
             <img src={preview.url} alt={`${squadShareTitle}. ${imageLabel}. ${generatedLabel}.`} />
-          </div>
+            <span>Enlarge image</span>
+          </button>
+          <dialog ref={enlarged} className="squad-share-enlarged" aria-label="Enlarged image">
+            <form method="dialog" className="squad-share-heading">
+              <strong>{imageLabel}</strong>
+              <button className="secondary-button" aria-label="Close enlarged image">
+                ×
+              </button>
+            </form>
+            <div tabIndex={0} className="squad-share-pan">
+              <img
+                src={preview.url}
+                alt={`${squadShareTitle}. ${imageLabel}. ${generatedLabel}.`}
+              />
+            </div>
+          </dialog>
           <div className="squad-share-actions">
             <span role="status">{message}</span>
             {canCopy && (
@@ -332,13 +354,15 @@ export default function SquadShareButton({
             ref={dialog}
             className={`squad-share-dialog squad-share-dialog--${format}`}
             aria-labelledby={titleId}
-            onClose={() => setSnapshot(null)}
+            onClose={(event) => {
+              if (event.target === event.currentTarget) setSnapshot(null)
+            }}
           >
             {snapshot && (
               <>
                 <div className="squad-share-heading">
                   <h2 id={titleId}>
-                    {snapshot.daily
+                    {snapshot.daily || snapshot.opening?.challengeDate
                       ? 'Share Daily Challenge'
                       : snapshot.mode === 'Garrison'
                         ? 'Share Garrison'
@@ -347,9 +371,10 @@ export default function SquadShareButton({
                   <button
                     className="secondary-button"
                     type="button"
+                    aria-label="Close"
                     onClick={() => dialog.current?.close()}
                   >
-                    Close
+                    ×
                   </button>
                 </div>
                 <div

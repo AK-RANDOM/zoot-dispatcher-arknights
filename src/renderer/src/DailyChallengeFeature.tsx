@@ -81,7 +81,7 @@ export default function DailyChallengeFeature({
   const challenge = challengeByDate.get(standardDate)!
   const byId = new Map(operators.map((operator) => [operator.id, operator]))
   const completed = !!date && dailyLogStatus(entries, date) === 'Cleared'
-  const opening = isMode && date ? dailyOpening(date, operators, completed) : null
+  const opening = isMode && date ? dailyOpening(date, operators) : null
   const members = challenge.squad.map((member) => byId.get(member.id) ?? null)
   const shareResult: SquadShareResult | null = members.every((member) => member !== null)
     ? {
@@ -98,7 +98,6 @@ export default function DailyChallengeFeature({
           modifiers: challenge.modifiers,
           mapUrl: dailyChallengeMapUrl(challenge.map),
           bosses: challenge.bosses.map((boss) => boss.name),
-          completed,
         },
       }
     : null

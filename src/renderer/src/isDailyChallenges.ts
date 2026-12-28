@@ -24,7 +24,7 @@ export function mergeOpenings(days: typeof bundled) {
 }
 export const isDailyDates = calendar.map((d) => d.date)
 const themes = isOpeningThemesForRegion('global')
-export function dailyOpening(date: string, operators: readonly Operator[], completed: boolean) {
+export function dailyOpening(date: string, operators: readonly Operator[]) {
   const day = calendar.find((d) => d.date === date)
   const theme = themes.find((t) => t.id === day?.themeId)
   const squad = theme?.squads.find((s) => s.id === day?.squadId)
@@ -43,7 +43,6 @@ export function dailyOpening(date: string, operators: readonly Operator[], compl
         opening: {
           display: { theme, squad, voucher, costs },
           challengeDate: date,
-          completed,
           theme: 'IS' + theme.number + ': ' + theme.name,
           squad: squad.name,
           squadIconUrl: isSquadArtUrl(squad),

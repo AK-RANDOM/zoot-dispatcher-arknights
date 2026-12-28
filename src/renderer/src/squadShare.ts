@@ -26,7 +26,6 @@ export interface SquadShareResult {
     modifiers: readonly { id: string; label: string; text: string }[]
     mapUrl: string
     bosses: readonly string[]
-    completed: boolean
   }
   overflowStart?: number
   garrison?: {
@@ -43,7 +42,6 @@ export interface SquadShareResult {
     voucherSetIconUrl: string
     startingHope?: number
     challengeDate?: string
-    completed?: boolean
   }
 }
 
@@ -63,12 +61,7 @@ export function squadShareGeneratedLabel(generatedAt: Date): string {
 export function squadShareDetails({ opening }: SquadShareResult): string[] {
   return opening
     ? [
-        ...(opening.challengeDate
-          ? [
-              'IS Daily Challenge: ' + opening.challengeDate,
-              ...(opening.completed ? ['Completed'] : []),
-            ]
-          : []),
+        ...(opening.challengeDate ? ['IS Daily Challenge: ' + opening.challengeDate] : []),
         opening.theme,
         opening.squad,
         opening.voucherSet,
@@ -151,6 +144,5 @@ export function dailyChallengeShareDetails(
     ...(daily.condition ? ['Condition: ' + daily.condition] : []),
     ...daily.modifiers.map((modifier) => modifier.label + ': ' + modifier.text),
     ...(daily.bosses.length ? ['Boss: ' + daily.bosses.join(', ')] : []),
-    'Completed: ' + (daily.completed ? 'Yes' : 'No'),
   ]
 }
