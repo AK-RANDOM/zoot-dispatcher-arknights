@@ -443,10 +443,10 @@
   }
 
   /* Make room for three full-size Standard cards on 360px phones. */
-  @media (max-width: 374px) {
-    .standard-squad-panel {
-      padding-inline: 12px;
-    }
+  /* Grow the gutters only after three 100px cards and their gaps fit. */
+  .standard-squad-panel {
+    --squad-gutter: clamp(12px, 50vw - 177px, 20px);
+    padding-inline: var(--squad-gutter);
   }
 
   /* Tighten only the horizontal gutters when the usual 6px gaps won't fit. */

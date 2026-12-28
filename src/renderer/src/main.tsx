@@ -2,6 +2,7 @@ import { restoreChallenges } from './challengeDownloads'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
+import ViewportBadge from './ViewportBadge'
 import { AppDialogProvider } from './AppDialogs'
 import { browserApi } from './browserApi'
 import './styles.css'
@@ -26,6 +27,7 @@ if (!window.desktop) {
   const app = (
     <AppDialogProvider>
       <App />
+      {import.meta.env.DEV && <ViewportBadge />}
     </AppDialogProvider>
   )
   rootElement.textContent = 'Loading ZOOT Squad Dispatcher…'

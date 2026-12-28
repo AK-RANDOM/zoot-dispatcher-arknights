@@ -29,10 +29,6 @@
   background: var(--stronghold-inset, #111113);
 }
 
-:where(:root[data-compact-cards='true']) .draft-play-status {
-  margin-bottom: 6px;
-}
-
 .draft-status-capacity {
   display: contents;
 }

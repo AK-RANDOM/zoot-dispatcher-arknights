@@ -186,7 +186,7 @@
   justify-content: flex-end;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .garrison-operator-picker-search,
   .garrison-operator-picker-search .operator-selector {
     flex: 1;
@@ -640,7 +640,7 @@ body:has(.garrison-conflict-dialog) {
   padding: 0;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .dispatch-setup[data-mode='garrison'] .garrison-toolbar > .preset-select {
     flex-basis: 100px;
   }
@@ -778,7 +778,7 @@ html:has(.garrison-dispatch-ribbon) {
   margin-top: 16px;
 }
 
-@media (min-width: 761px) and (max-width: 960px) {
+@media (760px < width <= 960px) {
   .garrison-stage-editor .draft-squad-grid,
   .garrison-stage-editor .draft-squad-capacity-column {
     /* Four 147px cards plus three 9px gaps match the desktop card limit. */

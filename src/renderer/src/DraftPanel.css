@@ -34,7 +34,7 @@
   mask: url('./assets/is-opening.png') center / contain no-repeat;
 }
 
-@media (max-width: 620px) {
+@media (max-width: 760px) {
   .dispatch-mode-tabs button {
     flex-direction: column;
     gap: 3px;

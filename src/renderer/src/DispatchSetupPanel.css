@@ -162,7 +162,7 @@
     flex-direction: column;
     align-items: stretch;
     gap: 8px;
-    padding: 8px;
+    padding: 8px clamp(4px, 10vw - 30px, 8px);
     container: dispatch-bar / inline-size;
   }
 
@@ -211,16 +211,8 @@
 }
 
 /* Standard narrows the squad gutters on small phones. Keep toolbar edges aligned. */
-@media (max-width: 374px) {
-  .standard-squad-panel .dispatch-setup__bar {
-    margin-inline: 8px;
-  }
-}
-
-@media (max-width: 360px) {
-  .dispatch-setup__bar {
-    padding-inline: 4px;
-  }
+.standard-squad-panel .dispatch-setup__bar {
+  margin-inline: calc(20px - var(--squad-gutter, 20px));
 }
 
 @container dispatch-bar (width < 286px) {
@@ -357,8 +349,8 @@
 .setup-dialog .preset-actions {
   gap: 8px;
 }
-@media (max-width: 600px) {
-  .dispatch-setup:not([data-mode='draft']) .setup-dialog {
+@media (max-width: 760px) {
+  .dispatch-setup > .setup-dialog {
     width: 100vw;
     height: 100dvh;
     max-height: none;

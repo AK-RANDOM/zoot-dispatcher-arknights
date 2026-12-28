@@ -330,7 +330,7 @@
   line-height: 1.4;
 }
 
-@media (max-width: 600px) {
+@media (max-width: 760px) {
   .slot-editor-backdrop.standard-slot-backdrop,
   .slot-editor-backdrop:has(> .garrison-operator-picker) {
     padding: 0;
