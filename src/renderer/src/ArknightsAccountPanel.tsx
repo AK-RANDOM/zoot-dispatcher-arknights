@@ -1,3 +1,4 @@
+import { accountEmailFor, forgetAccountEmail, rememberAccountEmail } from './accountEmail'
 import { useEffect, useState } from 'react'
 import type {
   ArknightsAccountServer,
@@ -84,6 +85,9 @@ export default function ArknightsAccountPanel({
 
   useEffect(() => {
     if (snapshot) setServer(snapshot.server)
+    setRefreshOpen(false)
+    setEmail('')
+    setCode('')
   }, [snapshot])
 
   useEffect(() => {
@@ -120,6 +124,7 @@ export default function ArknightsAccountPanel({
     setError(null)
     try {
       const result = await window.desktop.syncArknightsAccount(server, email, code)
+      rememberAccountEmail(result.snapshot, email)
       notifyImportedArknightsAccountChanged(result.snapshot)
       setServer(result.snapshot.server)
       setWarnings(result.warnings)
@@ -137,6 +142,7 @@ export default function ArknightsAccountPanel({
     setError(null)
     try {
       await window.desktop.clearImportedArknightsAccount()
+      forgetAccountEmail()
       notifyImportedArknightsAccountChanged(null)
       setWarnings([])
       setEmail('')
@@ -198,8 +204,14 @@ export default function ArknightsAccountPanel({
           <button
             type="button"
             className="secondary-button"
-            disabled={busy !== null}
-            onClick={() => setRefreshOpen(true)}
+            disabled={busy !== null || refreshOpen}
+            onClick={() => {
+              setServer(snapshot.server)
+              setEmail(accountEmailFor(snapshot))
+              setCode('')
+              setError(null)
+              setRefreshOpen(true)
+            }}
           >
             Sync
           </button>
@@ -214,7 +226,8 @@ export default function ArknightsAccountPanel({
         aria-label="Account information"
       >
         Unofficial read-only integration. Signing in may disconnect an active Arknights game
-        session. Your email, codes and login tokens are not saved.
+        session. After a successful sync, your email is saved on this device for the next sync.
+        Unlink removes it. Verification codes and login tokens are not saved.
       </div>
       {authOpen && (
         <div className="arknights-account__auth settings-group option-setting">
@@ -225,7 +238,12 @@ export default function ArknightsAccountPanel({
                 type="button"
                 className="secondary-button"
                 disabled={busy !== null}
-                onClick={() => setRefreshOpen(false)}
+                onClick={() => {
+                  setEmail('')
+                  setCode('')
+                  setError(null)
+                  setRefreshOpen(false)
+                }}
               >
                 Cancel
               </button>

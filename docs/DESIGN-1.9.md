@@ -85,7 +85,7 @@ Keep routine results in the footer. Place dismissible action errors beside the a
 
 ## Downloads and account sync (5F.37)
 
-Use one Offline artwork panel on Windows with 44px controls, Open Folder, Clear Cache and expandable storage details. Show one primary action. Use Download All at idle, Pause during a download, Resume when paused, Retry for incomplete or failed results and Check Artwork after success. Keep progress visible when paused. Disable cache clearing during downloads. Show operator and event update feedback in the corresponding Settings row. Windows and web share the existing account panel.
+Use one Offline artwork panel on Windows with 44px controls, Open Folder, Clear Cache and expandable storage details. Show one primary action. Use Download All at idle, Pause during a download, Resume when paused, Retry for incomplete or failed results and Check Artwork after success. Keep progress visible when paused. Disable cache clearing during downloads. Show operator and event update feedback in the corresponding Settings row. Windows and web share the account panel. Remember the email locally after a successful sync and prefill it when Sync opens for that account. Unlink removes it. Never persist verification codes or login tokens.
 
 ## Monthly download format
 

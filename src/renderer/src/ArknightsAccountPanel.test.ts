@@ -5,7 +5,7 @@ const source = readFileSync(new URL('./ArknightsAccountPanel.tsx', import.meta.u
 const styleSource = readFileSync(new URL('./ArknightsAccountPanel.css', import.meta.url), 'utf8')
 
 describe('Arknights account management panel', () => {
-  it('keeps ephemeral authentication inputs local and supports sync, refresh, and unlinking', () => {
+  it('keeps verification codes local and supports sync, refresh, and unlinking', () => {
     expect(source).toContain('requestArknightsLoginCode(server, email)')
     expect(source).toContain('syncArknightsAccount(server, email, code)')
     expect(source).toContain("setCode('')")
@@ -39,7 +39,8 @@ describe('Arknights account management panel', () => {
   it('keeps the unofficial-session warning wide on desktop while allowing responsive wrapping', () => {
     expect(source).toContain('Unofficial read-only integration')
     expect(source).toContain('disconnect an active Arknights game')
-    expect(source).toContain('are not saved')
+    expect(source).toContain('your email is saved on this device')
+    expect(source).toContain('Verification codes and login tokens are not saved')
     expect(styleSource).toContain('max-width: none')
     expect(styleSource).toContain('white-space: normal')
     expect(styleSource).toContain('@media (max-width: 960px)')
