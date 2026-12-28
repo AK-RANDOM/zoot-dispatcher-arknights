@@ -177,69 +177,72 @@
     font-size: 15px;
   }
 }
+.data-updates .option-setting button,
+.artwork-download-actions button {
+  min-height: 44px;
+}
+.data-updates .option-setting__copy .data-update-status,
+.artwork-download-status [role='status'] {
+  color: var(--app-accent-text);
+  font-size: 14px;
+}
 .artwork-download-status {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  margin-top: 10px;
+  padding: 14px;
   border: 1px solid var(--theme-line, #2c2c31);
   border-radius: 6px;
   background: var(--theme-inset, rgba(12, 12, 14, 0.58));
+  overflow-wrap: anywhere;
+  font-size: 14px;
 }
-
-.artwork-download-status__heading {
+.artwork-download-status > :not(small, details),
+.artwork-download-status details[open],
+.artwork-download-status details:not(small + details) {
+  grid-column: 1 / -1;
+}
+.artwork-download-status__heading,
+.artwork-download-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 18px;
+  gap: 12px;
 }
-
-.artwork-download-status__heading p {
-  margin: 5px 0 0;
-  color: #929299;
-  font-size: 0.76rem;
-  line-height: 1.45;
+.artwork-download-status strong {
+  font-size: 17px;
 }
-
+.artwork-download-actions {
+  gap: 8px;
+}
+.artwork-download-actions button {
+  min-width: 114px;
+  font-size: 1rem;
+}
+.artwork-download-actions button:disabled {
+  opacity: 0.55;
+}
 .artwork-download-status progress {
   width: 100%;
   height: 8px;
   accent-color: var(--app-accent);
 }
-
-.artwork-download-status > small {
-  color: #77777e;
-  font-size: 0.7rem;
+.artwork-download-status small,
+.artwork-download-status summary {
+  color: var(--theme-muted, #bcbcc4);
+  font-size: 14px;
 }
-
-/* Compact artwork controls: one toolbar, expandable details. */
-.artwork-download-status {
-  gap: 7px;
-  margin-top: 10px;
-  padding: 10px 12px;
+.artwork-download-status small {
+  display: block;
 }
-.artwork-download-status .bulk-appearance-control {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px;
-}
-.artwork-download-status .bulk-appearance-control button {
-  flex: 0 1 auto;
-  min-width: 0;
-}
-.artwork-download-status details {
-  color: #929299;
-  font-size: 0.76rem;
-}
-.artwork-download-status details summary {
+.artwork-download-status summary {
   cursor: pointer;
 }
-.artwork-download-status details > small {
-  display: block;
-  overflow-wrap: anywhere;
-  margin: 5px 0;
-}
-.artwork-download-status__heading small {
-  color: #929299;
-  font-size: 0.76rem;
+.artwork-download-status details > small,
+.artwork-download-status strong + small {
+  margin-top: 5px;
 }
 
 @keyframes operator-art-in {
@@ -262,10 +265,6 @@
 @media (max-width: 760px) {
   .squad-grid {
     min-width: 880px;
-  }
-
-  .artwork-download-status .bulk-appearance-control {
-    grid-template-columns: 1fr;
   }
 }
 

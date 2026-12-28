@@ -252,11 +252,18 @@ export default function OptionsPanel({
       </div>
       <>
         <SettingsHeading icon="updates">Data &amp; Updates</SettingsHeading>
-        <div className="settings-group">
+        <div className="settings-group data-updates">
           <div className="option-setting">
             <div className="option-setting__copy">
               <strong>Operator data</strong>
               <p>Includes Garrison events.</p>
+              <p className="data-update-status" role="status">
+                {busy
+                  ? updateAvailable
+                    ? 'Updating operator and event data…'
+                    : 'Checking for operator and event updates…'
+                  : operatorData.updateStatus}
+              </p>
             </div>
             <button
               type="button"

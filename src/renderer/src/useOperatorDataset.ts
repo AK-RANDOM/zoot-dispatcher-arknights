@@ -10,6 +10,7 @@ export interface OperatorDatasetController {
   loadError: string | null
   dismissError: () => void
   retry: () => void
+  updateStatus: string
   busy: boolean
   updateRevision: number
   checkUpdates: () => Promise<void>
@@ -34,6 +35,7 @@ export default function useOperatorDataset({
     setLoadError(null)
     setAttempt((value) => value + 1)
   }
+  const [updateStatus, setUpdateStatus] = useState('')
   const [busy, setBusy] = useState(false)
   const [updateRevision, setUpdateRevision] = useState(0)
 
@@ -72,13 +74,17 @@ export default function useOperatorDataset({
   }, [loadData, attempt])
 
   const checkUpdates = useCallback(async (): Promise<void> => {
+    setUpdateStatus('')
     setBusy(true)
     setLoadError(null)
     try {
       const result = await window.desktop.checkOperatorUpdates()
       setUpdateCheck(result)
       if (!result.online || result.latest === null) setLoadError(result.message)
-      else onMessage(result.message)
+      else {
+        setUpdateStatus(result.message)
+        onMessage(result.message)
+      }
     } catch (reason) {
       setLoadError(reason instanceof Error ? reason.message : String(reason))
     } finally {
@@ -87,6 +93,7 @@ export default function useOperatorDataset({
   }, [onMessage])
 
   const installUpdate = useCallback(async (): Promise<void> => {
+    setUpdateStatus('')
     setBusy(true)
     setLoadError(null)
     try {
@@ -94,11 +101,11 @@ export default function useOperatorDataset({
       await loadData()
       setUpdateCheck(null)
       setUpdateRevision((current) => current + 1)
-      onMessage(
-        result.updated
-          ? `Operator and event data updated. ${result.warnings.length ? `${result.warnings.length} metadata warning(s).` : ''}`
-          : 'Operator data was already current.',
-      )
+      const message = result.updated
+        ? `Operator and event data updated. ${result.warnings.length ? `${result.warnings.length} metadata warning(s).` : ''}`
+        : 'Operator data was already current.'
+      setUpdateStatus(message)
+      onMessage(message)
     } catch (reason) {
       setLoadError(reason instanceof Error ? reason.message : String(reason))
     } finally {
@@ -113,6 +120,7 @@ export default function useOperatorDataset({
     retry,
     dataInfo,
     updateCheck,
+    updateStatus,
     busy,
     updateRevision,
     checkUpdates,

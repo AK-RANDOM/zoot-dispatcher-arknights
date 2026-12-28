@@ -1,6 +1,6 @@
 # ZOOT Squad Dispatcher 1.9.x design
 
-This guide describes the approved design through 5F.36. The private project workboard remains authoritative for implementation and release status.
+This guide describes the approved design through 5F.37. The private project workboard remains authoritative for implementation and release status.
 
 ## Challenges and sharing
 
@@ -82,6 +82,10 @@ Use a shared 480px maximum width, 16px padding, 14px gaps and 44px minimum input
 ## Notifications and status messages (5F.36, Option B)
 
 Keep routine results in the footer. Place dismissible action errors beside the affected controls and clear them when the action succeeds or the user leaves that context. Reserve persistent floating alerts for general data failures. Use a 44px dismiss button and 12px side margins on phones. Show a dedicated panel during initial data loading and provide Retry on failure. Show ongoing operations locally. Empty History lists explain how to save the first entry and link directly to the corresponding Dispatch mode.
+
+## Downloads and account sync (5F.37)
+
+Use one Offline artwork panel on Windows with 44px controls, Open Folder, Clear Cache and expandable storage details. Show one primary action. Use Download All at idle, Pause during a download, Resume when paused, Retry for incomplete or failed results and Check Artwork after success. Keep progress visible when paused. Disable cache clearing during downloads. Show operator and event update feedback in the corresponding Settings row. Windows and web share the existing account panel.
 
 ## Monthly download format
 

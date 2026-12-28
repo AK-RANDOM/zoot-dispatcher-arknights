@@ -1,6 +1,22 @@
+import { ActionError } from './ActionError'
 import { useAppDialogs } from './AppDialogs'
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { ArtworkStorageInfo, PortraitSyncProgress } from '../../shared/desktop'
+
+export function artworkAction(progress: PortraitSyncProgress): string {
+  switch (progress.status) {
+    case 'idle':
+      return 'Download All'
+    case 'downloading':
+      return 'Pause'
+    case 'cancelled':
+      return 'Resume'
+    case 'failed':
+      return 'Retry'
+    case 'complete':
+      return progress.failed || progress.unavailable ? 'Retry' : 'Check Artwork'
+  }
+}
 
 export default function ArtworkDownloadStatus(): React.JSX.Element {
   const { confirmAction } = useAppDialogs()
@@ -33,90 +49,153 @@ export default function ArtworkDownloadStatus(): React.JSX.Element {
       })
     storageRequest.current = request
   }, [])
-  const run = (task: () => Promise<unknown>, refresh = false): void => {
-    setError(null)
-    void task()
-      .then(() => {
-        if (refresh) refreshStorage(true)
-      })
-      .catch((e: unknown) => setError(String(e)))
-  }
+  const [pending, setPending] = useState<'Starting…' | 'Pausing…' | 'Clearing…' | null>(null)
+  const [attempt, setAttempt] = useState(0)
 
   useEffect(() => {
     let active = true
+    let receivedEvent = false
     mounted.current = true
     refreshStorage()
-    void window.desktop.getPortraitSyncProgress().then((next) => {
-      if (active) {
-        setProgress(next)
-      }
-    })
     const unsubscribe = window.desktop.onPortraitSyncProgress((next) => {
-      if (active) {
-        setProgress(next)
-        if (next.status !== 'downloading') refreshStorage(true)
-      }
+      if (!active) return
+      receivedEvent = true
+      setProgress(next)
+      if (next.status !== 'downloading') refreshStorage(true)
+      if (next.status === 'downloading')
+        setPending((current) => (current === 'Starting…' ? null : current))
     })
+    void window.desktop.getPortraitSyncProgress().then(
+      (next) => {
+        if (active && !receivedEvent) setProgress(next)
+      },
+      (reason) => {
+        if (active && !receivedEvent) setError(String(reason))
+      },
+    )
     return () => {
       active = false
       mounted.current = false
       unsubscribe()
     }
-  }, [refreshStorage])
+  }, [refreshStorage, attempt])
 
   if (!progress) {
-    return <div className="artwork-download-status">Checking artwork cache…</div>
+    return (
+      <div className="artwork-download-status">
+        {error ? (
+          <>
+            <span role="alert">{error}</span>
+            <button
+              className="secondary-button"
+              type="button"
+              onClick={() => {
+                setError(null)
+                setAttempt((value) => value + 1)
+              }}
+            >
+              Retry
+            </button>
+          </>
+        ) : (
+          <span role="status">Checking artwork cache…</span>
+        )}
+      </div>
+    )
   }
 
   const downloading = progress.status === 'downloading'
-  const canRetry =
-    progress.status === 'cancelled' || progress.status === 'failed' || (progress.failed ?? 0) > 0
-  const percent = progress.total > 0 ? Math.round((progress.completed / progress.total) * 100) : 0
+  const showProgress =
+    progress.total > 0 &&
+    (downloading || progress.status === 'cancelled' || progress.status === 'failed')
+  const run = async (action: 'clear' | 'pause' | 'start') => {
+    if (
+      action === 'clear' &&
+      !(await confirmAction({
+        confirmLabel: 'Delete',
+        title: 'Delete downloaded artwork?',
+        message: 'Bundled assets and personal data will be preserved.',
+      }))
+    )
+      return
+    setPending(action === 'clear' ? 'Clearing…' : action === 'pause' ? 'Pausing…' : 'Starting…')
+    setError(null)
+    try {
+      if (action === 'clear') setStorage(await window.desktop.clearDownloadedArtwork())
+      else if (action === 'pause') await window.desktop.cancelPortraitSync()
+      else await window.desktop.startCompleteArtworkDownload()
+    } catch (reason) {
+      setError(String(reason))
+    } finally {
+      // Start stays pending only until the first progress event. Its promise
+      // may settle while the separate pause request is still in flight.
+      setPending((current) => (action === 'start' && current !== 'Starting…' ? current : null))
+    }
+  }
 
   return (
-    <div className="artwork-download-status" aria-live="polite">
+    <div className="artwork-download-status">
       <div className="artwork-download-status__heading">
-        <strong>Data &amp; Storage</strong>
+        <div>
+          <strong>Offline artwork</strong>
+          <small>
+            {storage
+              ? storage.totalFiles.toLocaleString() +
+                ' cached images · ' +
+                (storage.totalBytes >= 1024 ** 3
+                  ? (storage.totalBytes / 1024 ** 3).toFixed(2) + ' GiB'
+                  : (storage.totalBytes / 1024 ** 2).toFixed(1) + ' MiB')
+              : 'Checking cache…'}
+          </small>
+        </div>
+        <div className="artwork-download-actions">
+          <button
+            type="button"
+            className="secondary-button"
+            onClick={() =>
+              void window.desktop
+                .openArtworkStorageFolder()
+                .catch((reason) => setError(String(reason)))
+            }
+          >
+            Open Folder
+          </button>
+          <button
+            type="button"
+            className="danger-button"
+            disabled={downloading || !!pending}
+            onClick={() => void run('clear')}
+          >
+            {pending === 'Clearing…' ? pending : 'Clear Cache'}
+          </button>
+          <button
+            type="button"
+            className={downloading ? 'secondary-button' : 'randomize-button'}
+            disabled={!!pending}
+            onClick={() => void run(downloading ? 'pause' : 'start')}
+          >
+            {pending && pending !== 'Clearing…' ? pending : artworkAction(progress)}
+          </button>
+        </div>
+      </div>
+      <div className="artwork-download-status__heading">
+        <span role="status">{progress.message}</span>
+        {showProgress && (
+          <span>
+            {progress.completed.toLocaleString()} / {progress.total.toLocaleString()} assets ·{' '}
+            {Math.round((100 * progress.completed) / progress.total)}%
+          </span>
+        )}
+      </div>
+      {showProgress && (
+        <progress aria-label="Artwork download" value={progress.completed} max={progress.total} />
+      )}
+      {progress.cached !== undefined && (
         <small>
-          {storage
-            ? `${storage.totalFiles.toLocaleString()} cached images · ${(storage.totalBytes / 1024 ** 3).toFixed(2)} GiB`
-            : 'Checking cache…'}
+          {progress.cached.toLocaleString()} reused · {(progress.downloaded ?? 0).toLocaleString()}{' '}
+          downloaded · {progress.unavailable ?? 0} unavailable · {progress.failed ?? 0} failed
         </small>
-      </div>
-      <div className="bulk-appearance-control">
-        <button
-          type="button"
-          className="secondary-button"
-          disabled={downloading}
-          onClick={() => run(() => window.desktop.startCompleteArtworkDownload())}
-        >
-          Download All / Resume
-        </button>
-        <button
-          type="button"
-          className="secondary-button"
-          onClick={() => run(() => window.desktop.openArtworkStorageFolder())}
-        >
-          Open Folder
-        </button>
-        <button
-          type="button"
-          className="secondary-button"
-          disabled={downloading}
-          onClick={async () => {
-            if (
-              await confirmAction({
-                confirmLabel: 'Delete',
-                title: 'Delete downloaded artwork?',
-                message: 'Bundled assets and personal data will be preserved.',
-              })
-            )
-              run(() => window.desktop.clearDownloadedArtwork(), true)
-          }}
-        >
-          Clear Cache
-        </button>
-      </div>
+      )}
       <details>
         <summary>Storage details</summary>
         <small>Location: {storage?.path ?? 'Loading…'}</small>
@@ -138,45 +217,7 @@ export default function ArtworkDownloadStatus(): React.JSX.Element {
         ))}
       </details>
       {storage?.warning && <p role="alert">{storage.warning}</p>}
-      {error && <p role="alert">{error}</p>}
-      <div className="artwork-download-status__heading">
-        <div>
-          <strong>Offline artwork cache</strong>
-          <p>{progress.message}</p>
-          {progress.cached !== undefined && (
-            <small>
-              {progress.cached} reused · {progress.downloaded ?? 0} downloaded ·{' '}
-              {progress.unavailable ?? 0} unavailable · {progress.failed ?? 0} failed
-            </small>
-          )}
-        </div>
-        {downloading && (
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => void window.desktop.cancelPortraitSync().then(setProgress)}
-          >
-            Cancel
-          </button>
-        )}
-        {canRetry && (
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => run(() => window.desktop.startCompleteArtworkDownload())}
-          >
-            Retry
-          </button>
-        )}
-      </div>
-      {downloading && (
-        <>
-          <progress value={progress.completed} max={Math.max(progress.total, 1)} />
-          <small>
-            {progress.completed} / {progress.total} assets · {percent}%
-          </small>
-        </>
-      )}
+      {error && <ActionError message={error} onDismiss={() => setError(null)} />}
     </div>
   )
 }
