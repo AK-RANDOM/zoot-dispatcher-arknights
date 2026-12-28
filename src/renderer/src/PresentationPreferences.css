@@ -93,16 +93,18 @@
 }
 
 .settings-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: start;
+  align-items: center;
+  gap: clamp(8px, 5vw - 8px, 20px);
+  text-wrap: balance;
   font-size: 0.9rem;
   text-underline-offset: 3px;
 }
 
 .windows-download-notice {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 8px 16px;
@@ -112,6 +114,13 @@
   border-radius: 6px;
   color: #c0f1cc;
   background: var(--theme-inset, #162c1e);
+}
+
+@media (max-width: 520px) {
+  .windows-download-notice {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }
 
 .windows-download-notice p {
@@ -167,11 +176,14 @@
   gap: 7px;
   align-items: end;
 }
-@media (min-width: 640px) {
+@media (width > 760px) {
   .option-setting {
     grid-template-columns: minmax(0, 1fr) minmax(226px, 34%);
     gap: 24px;
     padding-block: 15px;
+  }
+  .option-setting:has(.settings-links) {
+    grid-template-columns: minmax(0, 1fr) minmax(max-content, 34%);
   }
   .option-setting__copy p {
     font-size: 15px;

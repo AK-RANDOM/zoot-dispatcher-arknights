@@ -109,9 +109,16 @@
   grid-row: span 3;
   min-width: 0;
 }
-.is-opening__squad > .field {
-  text-transform: none;
-  letter-spacing: normal;
+.is-opening__squad-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  grid-row: span 2;
+  min-width: 0;
+}
+.is-opening__squad-body .is-opening__squad-details {
+  flex: 1;
+  max-height: none;
 }
 .is-opening__squad-details {
   display: flex;
@@ -131,37 +138,60 @@
   flex-direction: column;
   gap: 12px;
 }
-.is-opening__voucher-toolbar {
+.is-opening__choice {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--theme-muted, #a8a8ad);
+  font-weight: 700;
+  font-size: 13px;
+}
+.is-opening__choice-toolbar {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 8px;
 }
-.is-opening__voucher-picker {
+.is-opening__choice-toolbar .release-date-field {
   flex: 1;
   min-width: 0;
+  text-transform: none;
+  letter-spacing: normal;
 }
-.is-opening__voucher-toolbar .is-opening__choice-actions.draft-operator-actions {
-  flex: 0 0 auto;
-  margin: 0;
-  width: auto;
+.is-opening__choice-toolbar .release-date-dropdown summary {
+  gap: 5px;
+  min-height: 44px;
+  padding: 5px 6px;
+  font-size: 13px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
 }
-.is-opening__voucher-toolbar .release-date-dropdown summary,
+.is-opening__choice-toolbar .release-date-options {
+  right: auto;
+  width: max(100%, min(300px, 100vw - 100px));
+}
+.is-opening__choice-actions {
+  display: grid;
+  grid-template-columns: 44px 72px;
+  gap: 8px;
+}
 .is-opening__choice-actions .draft-operator-action,
 .is-opening__squad-actions > button {
   min-height: 44px;
   font-size: 14px;
 }
-
-/* Query the outer opening panel. Size containment on recruitment disables its row subgrid. */
-@container (max-width: 380px) {
-  .is-opening__voucher-toolbar {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
+.is-opening__choice-actions .draft-operator-action {
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 520px) {
+  .is-opening__choice-toolbar {
+    flex-direction: column;
+    align-items: stretch;
   }
-  .is-opening__voucher-toolbar .is-opening__choice-actions .draft-operator-action {
-    flex: 1;
-    min-width: 0;
-    width: auto;
+  .is-opening__choice-actions {
+    grid-template-columns: 44px minmax(0, 1fr);
   }
 }
 .is-opening__squad-art {
@@ -194,11 +224,6 @@
 }
 .is-opening__squad-description::-webkit-scrollbar {
   display: none;
-}
-.is-opening__voucher-picker .release-date-field {
-  font-size: 13px;
-  text-transform: none;
-  letter-spacing: normal;
 }
 .is-opening__generation-options,
 .is-opening__hope-summary {
@@ -294,21 +319,6 @@
   color: var(--theme-muted, #d7d7dd);
   background: #171719;
   text-align: left;
-}
-.is-opening__choice-actions.draft-operator-actions {
-  flex-direction: row;
-  justify-content: center;
-  gap: 8px;
-  margin-top: 10px;
-  height: auto;
-  padding: 0;
-  background: none;
-  backdrop-filter: none;
-}
-.is-opening__choice-actions .draft-operator-action {
-  flex: 0 0 88px;
-  width: 88px;
-  min-width: 88px;
 }
 .is-opening .is-opening__card-actions {
   display: flex;
@@ -419,6 +429,12 @@
   .is-opening__squad {
     width: 100%;
     justify-self: center;
+  }
+  .is-opening__squad-body {
+    grid-row: auto;
+  }
+  .is-opening__squad-body .is-opening__squad-details {
+    flex: auto;
   }
   .is-opening__squad-details {
     --squad-art-height: 115px;

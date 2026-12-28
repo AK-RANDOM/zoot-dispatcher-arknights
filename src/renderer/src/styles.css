@@ -379,7 +379,6 @@ body {
     grid-template-columns: minmax(0, 1fr);
   }
   .data-summary {
-    container-type: inline-size;
     grid-row: 1;
     margin-left: 0;
     flex-wrap: nowrap;
@@ -398,12 +397,6 @@ body {
   }
   .app-footer .status-error {
     text-align: inherit;
-  }
-}
-
-@container (width < 370px) {
-  .data-summary .footer-prefix {
-    display: none;
   }
 }
 
@@ -457,9 +450,6 @@ body {
   border: none;
   font-size: 22px;
 }
-.action-error + .is-opening__choice-actions {
-  margin-top: 10px;
-}
 .app-error-toast {
   position: fixed;
   z-index: 101;
@@ -491,7 +481,7 @@ body {
       .setup-dialog > footer,
       .is-opening__choice-actions
     )
-    button:enabled:hover:not(.is-selected, .is-today) {
+    button:enabled:hover:not(.is-selected, .is-today, .keep-toggle) {
     border-color: var(--app-accent-text);
   }
 }

@@ -1,8 +1,9 @@
 import { ActionError, useActionError } from './ActionError'
 import DispatchSetupPanel from './DispatchSetupPanel'
+import KeepToggle from './KeepToggle'
 import { GameArt, OpeningOperator, OpeningSquadDetails } from './ISOpeningDisplay'
 import ModalLayer from './ModalLayer'
-import { useId, useRef, useState } from 'react'
+import { useId, useRef, useState, type ReactNode } from 'react'
 import ClearSquadButton from './ClearSquadButton'
 import { ISOpeningSquadHistoryRecorder } from './isOpeningSquadHistory'
 import { saveSquadHistoryEntry } from './rendererPersistence'
@@ -55,6 +56,44 @@ const strategyDescriptions: Record<ISOpeningStrategy, string> = {
     'Picks the highest affordable rarity associated with the squad, then fills the other slots randomly.',
   'prioritize-six': 'Picks a random affordable 6★, then fills the other slots randomly.',
   'exhaust-hope': 'Maximizes total Hope spending.',
+}
+
+function OpeningChoice({
+  label,
+  kept,
+  onToggle,
+  onReroll,
+  ready,
+  children,
+}: {
+  label: 'Squad' | 'Voucher set'
+  kept: boolean
+  onToggle: () => void
+  onReroll: () => void
+  ready: boolean
+  children: ReactNode
+}) {
+  const name = label === 'Squad' ? 'squad' : 'voucher set'
+  return (
+    <div className="is-opening__choice">
+      <span>{label}</span>
+      <div className="is-opening__choice-toolbar">
+        {children}
+        <div className="is-opening__choice-actions">
+          <KeepToggle target={name} kept={kept} onClick={onToggle} />
+          <button
+            className="draft-operator-action draft-operator-action--pick"
+            type="button"
+            aria-label={`Reroll ${name}`}
+            disabled={!ready || kept}
+            onClick={onReroll}
+          >
+            Reroll
+          </button>
+        </div>
+      </div>
+    </div>
+  )
 }
 
 function KeepButton({
@@ -683,115 +722,90 @@ export default function ISOpeningFeature({
       {actionError('opening')}
       <div className="is-opening__columns">
         <div className="is-opening__squad" role="group" aria-label="Squad setup">
-          <EventSelectorDropdown
+          <OpeningChoice
             label="Squad"
-            value={squad.id}
-            groups={['Class Squads', 'Non-Class Squads']}
-            options={[...theme.squads]
-              .sort((a, b) => a.name.localeCompare(b.name))
-              .map((value) => ({
-                id: value.id,
-                name: value.name,
-                representative: null,
-                imageUrl: isSquadArtUrl(value),
-                group: value.classes.length ? 'Class Squads' : 'Non-Class Squads',
-              }))}
-            onChange={(id) => {
-              return chooseSquad(id, true)
+            kept={keptSquad}
+            ready={ready}
+            onToggle={() => {
+              clearError()
+              setKeptSquad((value) => !value)
             }}
-          />
-          <OpeningSquadDetails squad={squad} />
-          <div>
+            onReroll={() => {
+              const candidates = theme.squads.filter(
+                (s) =>
+                  s.id !== squad.id &&
+                  isOpeningSelectionCosts(current, theme, s, voucherSetId, difficultyLevel).reduce(
+                    (sum, cost) => sum + cost,
+                    0,
+                  ) <=
+                    startingHope + s.hopeBonus,
+              )
+              if (candidates.length) chooseSquad(randomChoice(candidates).id)
+              else reportError('squad', 'No other squad fits the kept operators and Hope.')
+            }}
+          >
+            <EventSelectorDropdown
+              showLabel={false}
+              label="Squad"
+              value={squad.id}
+              groups={['Class Squads', 'Non-Class Squads']}
+              options={[...theme.squads]
+                .sort((a, b) => a.name.localeCompare(b.name))
+                .map((value) => ({
+                  id: value.id,
+                  name: value.name,
+                  representative: null,
+                  imageUrl: isSquadArtUrl(value),
+                  group: value.classes.length ? 'Class Squads' : 'Non-Class Squads',
+                }))}
+              onChange={(id) => chooseSquad(id, true)}
+            />
+          </OpeningChoice>
+          <div className="is-opening__squad-body">
             {actionError('squad')}
-            <div className="draft-operator-actions is-opening__choice-actions is-opening__control-box">
-              <KeepButton
-                label="squad"
-                kept={keptSquad}
-                onClick={() => {
-                  clearError()
-                  setKeptSquad((value) => !value)
-                }}
-              />
-              <button
-                className="draft-operator-action draft-operator-action--pick"
-                type="button"
-                aria-label="Reroll squad"
-                disabled={!ready || keptSquad}
-                onClick={() => {
-                  const candidates = theme.squads.filter(
-                    (s) =>
-                      s.id !== squad.id &&
-                      isOpeningSelectionCosts(
-                        current,
-                        theme,
-                        s,
-                        voucherSetId,
-                        difficultyLevel,
-                      ).reduce((sum, cost) => sum + cost, 0) <=
-                        startingHope + s.hopeBonus,
-                  )
-                  if (candidates.length) chooseSquad(randomChoice(candidates).id)
-                  else reportError('squad', 'No other squad fits the kept operators and Hope.')
-                }}
-              >
-                Reroll
-              </button>
-            </div>
+            <OpeningSquadDetails squad={squad} />
           </div>
         </div>
         <div className="is-opening__recruitment">
-          <div className="is-opening__voucher-toolbar">
-            <div className="is-opening__voucher-picker">
-              <EventSelectorDropdown
-                label="Voucher set"
-                value={voucherSetId}
-                options={theme.voucherSets.map((set) => ({
-                  id: set.id,
-                  name: set.name,
-                  representative: null,
-                  imageUrl: isVoucherSetArtUrl(set.id),
-                }))}
-                onChange={chooseVouchers}
-              />
-            </div>
-            <div className="draft-operator-actions is-opening__choice-actions">
-              <KeepButton
-                label="voucher set"
-                kept={keptVouchers}
-                onClick={() => {
-                  clearError()
-                  setKeptVouchers((value) => !value)
-                }}
-              />
-              <button
-                className="draft-operator-action draft-operator-action--pick"
-                type="button"
-                aria-label="Reroll voucher set"
-                disabled={!ready || keptVouchers}
-                onClick={() => {
-                  const candidates = theme.voucherSets.filter(
-                    (set) =>
-                      set.id !== voucherSetId &&
-                      set.id !== IS_RANDOM_VOUCHER_SET_ID &&
-                      current.every(
-                        (op, i) =>
-                          !op ||
-                          !keptSlots[i] ||
-                          matchesISVoucher(op, IS_VOUCHER_CLASSES[set.id][i]),
-                      ),
-                  )
-                  if (candidates.length) chooseVouchers(randomChoice(candidates).id)
-                  else
-                    reportError(
-                      'voucher',
-                      'No other voucher set fits. Release Keep on an operator and try again.',
-                    )
-                }}
-              >
-                Reroll
-              </button>
-            </div>
-          </div>
+          <OpeningChoice
+            label="Voucher set"
+            kept={keptVouchers}
+            ready={ready}
+            onToggle={() => {
+              clearError()
+              setKeptVouchers((value) => !value)
+            }}
+            onReroll={() => {
+              const candidates = theme.voucherSets.filter(
+                (set) =>
+                  set.id !== voucherSetId &&
+                  set.id !== IS_RANDOM_VOUCHER_SET_ID &&
+                  current.every(
+                    (op, i) =>
+                      !op || !keptSlots[i] || matchesISVoucher(op, IS_VOUCHER_CLASSES[set.id][i]),
+                  ),
+              )
+              if (candidates.length) chooseVouchers(randomChoice(candidates).id)
+              else
+                reportError(
+                  'voucher',
+                  'No other voucher set fits. Release Keep on an operator and try again.',
+                )
+            }}
+          >
+            <EventSelectorDropdown
+              showLabel={false}
+              label="Voucher set"
+              value={voucherSetId}
+              options={theme.voucherSets.map((set) => ({
+                id: set.id,
+                name: set.name,
+                representative: null,
+                imageUrl: isVoucherSetArtUrl(set.id),
+              }))}
+              onChange={chooseVouchers}
+            />
+          </OpeningChoice>
           <div className="is-opening__recruitment-details">
             {actionError('voucher')}
             <div

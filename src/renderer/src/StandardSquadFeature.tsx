@@ -1,6 +1,7 @@
 import { ActionError, useActionError } from './ActionError'
 import { useSetupDraft } from './useSetupDraft'
 import DispatchSetupPanel from './DispatchSetupPanel'
+import KeepToggle from './KeepToggle'
 import { useAppDialogs } from './AppDialogs'
 import {
   useCallback,
@@ -775,14 +776,12 @@ export default function StandardSquadFeature({
           }}
           headingAction={
             squad.length > 0 && (
-              <button
-                className="secondary-button dispatch-keep-all"
-                type="button"
+              <KeepToggle
+                target="All"
+                kept={allKept}
                 disabled={rolling || keepableSlots.length === 0}
                 onClick={() => setKeptSlots(allKept ? [] : keepableSlots)}
-              >
-                {allKept ? 'Unkeep All' : 'Keep All'}
-              </button>
+              />
             )
           }
           secondaryActions={

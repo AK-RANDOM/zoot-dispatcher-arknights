@@ -79,13 +79,6 @@
   background: color-mix(in srgb, var(--app-accent) 14%, transparent);
 }
 
-.dispatch-setup .dispatch-keep-all {
-  flex: none;
-  min-height: 44px;
-  padding: 0 8px;
-  font-size: 0.8rem;
-}
-
 .dispatch-setup__submenu {
   min-width: 0;
 }
@@ -166,18 +159,17 @@
     container: dispatch-bar / inline-size;
   }
 
-  .dispatch-setup__heading,
-  .dispatch-setup .dispatch-keep-all {
+  .dispatch-setup__heading {
     min-height: 32px;
   }
 
-  .dispatch-setup .dispatch-keep-all {
+  .dispatch-setup__heading .keep-toggle {
     position: relative;
-    font-size: 12px;
+    height: 32px;
   }
 
   /* Expand into the 8px gutters for a 44px tap target including the border. */
-  .dispatch-setup .dispatch-keep-all::after {
+  .dispatch-setup__heading .keep-toggle::after {
     content: '';
     position: absolute;
     inset: -7px -1px;

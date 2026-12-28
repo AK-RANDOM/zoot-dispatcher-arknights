@@ -189,7 +189,7 @@
   align-items: start;
 }
 
-@media (min-width: 640px) {
+@media (width > 760px) {
   .source-filter-layout {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
@@ -197,7 +197,6 @@
 }
 
 .source-filter-group {
-  container-type: inline-size;
   display: grid;
   padding: 6px 12px 10px;
 }
@@ -278,12 +277,15 @@
   gap: 7px;
 }
 
-@container (min-width: 288px) {
+@media (width > 520px) {
   .source-filter-group:first-child .source-tree-children {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .source-tree-group:first-of-type .source-tree-children label:first-child {
+  .source-filter-group:first-child
+    .source-tree-group:first-of-type
+    .source-tree-children
+    label:first-child {
     grid-column: 1 / -1;
   }
 }
@@ -353,7 +355,7 @@
   }
 }
 
-@media (width < 640px) {
+@media (max-width: 760px) {
   .release-bounds-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 10px;
@@ -400,7 +402,7 @@
   line-height: 36px;
   font-size: 14px;
 }
-@media (max-width: 639px) {
+@media (max-width: 760px) {
   .account-progression-bound + .account-progression-bound .field span {
     position: absolute;
     clip-path: inset(50%);
@@ -409,7 +411,7 @@
     overflow: hidden;
   }
 }
-@media (min-width: 640px) {
+@media (width > 760px) {
   .account-progression-range {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 20px;

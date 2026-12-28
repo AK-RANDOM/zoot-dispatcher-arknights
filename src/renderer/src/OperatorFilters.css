@@ -18,10 +18,6 @@
   font-weight: 700;
 }
 
-.operator-filter-subclass-filter {
-  container-type: inline-size;
-}
-
 .operator-filter-class-selector {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -165,22 +161,19 @@
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
   flex: 0 1 320px;
-  flex-direction: row;
   align-items: center;
-  flex-wrap: wrap;
+  min-width: 0;
   gap: 8px;
   max-width: 320px;
   margin-bottom: 0;
 }
 
-.operator-filter-faction-mode select {
-  flex: 1 1 160px;
+.field.operator-filter-faction-mode select {
   min-width: 0;
-  width: auto;
+  width: 100%;
 }
 
 .operator-filter-faction-filter .operator-filter-global-actions {
-  flex-wrap: wrap;
   gap: 8px;
 }
 .operator-filter-faction-filter .operator-filter-subclass-actions {
@@ -249,27 +242,36 @@
   width: 19px;
   height: 19px;
 }
-@media (min-width: 640px) {
+@media (max-width: 520px) {
+  .operator-filter-faction-filter .operator-filter-global-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .operator-filter-faction-mode {
+    flex: none;
+    max-width: none;
+  }
+}
+
+@media (width > 760px) {
   .faction-tree {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .faction-tree:not(.is-searching) .faction-column {
     display: block;
   }
-}
-@container (min-width: 580px) {
   .operator-filter-subclass-tiles {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-@container (width < 580px) {
+@media (max-width: 760px) {
   .operator-filter-class-selector {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@container (width < 292px) {
+@media (max-width: 520px) {
   .operator-filter-class-selector {
     grid-template-columns: 1fr;
   }
@@ -344,7 +346,7 @@
   overflow-wrap: anywhere;
 }
 
-@media (width < 420px) {
+@media (max-width: 520px) {
   .operator-filter-race .race-long-name {
     font-size: clamp(11.5px, 6.7px + 1.5vw, 13px);
     text-wrap: balance;
@@ -352,13 +354,13 @@
 }
 
 /* Let a lone final label use the remaining row without displacing other races. */
-@media (width < 640px) {
+@media (max-width: 760px) {
   .operator-filter-race .source-tree-children > :last-child:nth-child(odd) {
     grid-column: 1 / -1;
   }
 }
 
-@media (min-width: 640px) {
+@media (width > 760px) {
   .operator-filter-race .source-tree-children > :last-child:nth-child(4n + 1) {
     grid-column: 1 / -1;
   }

@@ -1,0 +1,22 @@
+.keep-toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #5c5c64;
+  border-radius: 4px;
+  background: var(--theme-control, #18181c);
+  color: var(--theme-text, #eee);
+}
+
+.keep-toggle[aria-pressed='true'] {
+  color: #202024;
+  border-color: #e8e8ed;
+  background: #d6d6dc;
+}
+
+.keep-toggle:enabled:hover {
+  filter: brightness(1.12);
+}

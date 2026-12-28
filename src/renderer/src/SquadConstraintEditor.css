@@ -215,7 +215,7 @@
   }
 }
 
-@container squad-filters (max-width: 420px) {
+@media (max-width: 520px) {
   .squad-panel .bound-grid,
   .squad-panel .bound-grid--aggregate {
     grid-template-columns: 1fr;

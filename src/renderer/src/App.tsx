@@ -692,15 +692,9 @@ export default function App(): React.JSX.Element {
           )}
         </div>
         <div className="data-summary">
-          <span>
-            <span className="footer-prefix">App </span>v{__APP_VERSION__}
-          </span>
+          <span>App v{__APP_VERSION__}</span>
           <span>{data.dataInfo?.operatorCount ?? '—'} operators</span>
-          <span>
-            <span className="footer-prefix">Data </span>
-            {displayDate(data.dataInfo?.generatedAt)}
-          </span>
-          <span>{data.dataInfo?.origin === 'downloaded' ? 'Updated data' : 'Bundled data'}</span>
+          <span>Data {displayDate(data.dataInfo?.generatedAt)}</span>
         </div>
       </footer>
     </main>

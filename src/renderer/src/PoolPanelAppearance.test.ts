@@ -40,8 +40,10 @@ describe('Curate operator appearance picker', () => {
 
   it('uses the same responsive square grid for default art and outfits', () => {
     expect(styleSource).toContain('width: min(470px, 100%)')
-    expect(styleSource).toContain('grid-template-columns: repeat(auto-fill, minmax(76px, 1fr))')
-    expect(styleSource).toContain('grid-template-columns: repeat(4, minmax(0, 1fr))')
+    expect(styleSource).toContain(
+      'grid-template-columns: repeat(auto-fill, minmax(max(76px, 25% - 6px), 1fr))',
+    )
+    expect(styleSource).toContain('.pool-appearance-grid {')
     expect(styleSource).toContain('aspect-ratio: 1')
     expect(panelSource).toContain('pool-appearance-scroll')
     expect(styleSource).toContain('.pool-appearance-random')

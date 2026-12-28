@@ -1,7 +1,6 @@
 .arknights-account {
   display: grid;
   gap: 12px;
-  container-type: inline-size;
 }
 
 .arknights-account__compact {
@@ -173,7 +172,7 @@
   padding-inline: 8px;
   font-size: 14px;
 }
-@container (min-width:660px) {
+@media (width > 760px) {
   .arknights-account__fields {
     grid-template-columns: 116px minmax(0, 1fr) auto 134px auto;
   }
@@ -199,7 +198,7 @@
   }
 }
 
-@container (max-width: 549px) {
+@media (max-width: 760px) {
   .arknights-account__account-info,
   .arknights-account__operator-info {
     grid-column: 1 / -1;
