@@ -888,15 +888,10 @@ export default memo(function GarrisonSquadFeature({
               onClick={clearEverySquad}
             />
           }
-          summary={
-            <>
-              <strong>{working.name}</strong>
-              <span>
-                {stageCountLabel} · Duplicates{' '}
-                {working.duplicateOperatorsAllowed ? 'allowed' : 'off'}
-              </span>
-            </>
-          }
+          summary={{
+            heading: working.name,
+            detail: `${stageCountLabel} · Duplicates ${working.duplicateOperatorsAllowed ? 'allowed' : 'off'}`,
+          }}
           actions={
             <div className="mode-primary-actions">
               <button

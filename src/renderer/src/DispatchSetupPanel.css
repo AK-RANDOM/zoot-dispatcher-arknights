@@ -12,14 +12,14 @@
 }
 .dispatch-setup .dispatch-setup__secondary-actions .mode-clear-button {
   display: inline-flex;
-  flex: 0 0 38px;
+  flex: 0 0 44px;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  min-width: 38px;
-  max-width: 38px;
-  height: 38px;
-  min-height: 38px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
+  height: 44px;
+  min-height: 44px;
   padding: 0;
 }
 .dispatch-setup__settings {
@@ -30,7 +30,7 @@
   align-items: center;
   gap: 8px;
   width: fit-content;
-  min-height: 38px;
+  min-height: 44px;
   margin: 0;
   font-weight: 700;
   cursor: pointer;
@@ -81,7 +81,7 @@
 
 .dispatch-setup .dispatch-keep-all {
   flex: none;
-  min-height: 30px;
+  min-height: 44px;
   padding: 0 8px;
   font-size: 0.8rem;
 }
@@ -97,10 +97,11 @@
   width: 112px;
   min-width: 0;
   max-width: 112px;
-  height: 38px;
-  min-height: 38px;
+  height: 44px;
+  min-height: 44px;
   padding: 0 4px;
-  font-size: 0.8rem;
+  white-space: nowrap;
+  font-size: 13px;
   font-weight: 750;
 }
 .dispatch-setup .preset-toolbar,
@@ -130,9 +131,8 @@
 .dispatch-setup__summary {
   min-width: 0;
   color: var(--mode-label-text, #a7a7ad);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  overflow-wrap: anywhere;
+  font-size: 13px;
+  line-height: 20px;
 }
 .dispatch-setup__summary strong {
   display: block;
@@ -142,6 +142,7 @@
   flex: none;
 }
 .dispatch-setup .dispatch-setup__toggle {
+  min-height: 44px;
   padding-inline: 5px;
   gap: 5px;
   white-space: nowrap;
@@ -154,30 +155,40 @@
   min-width: 112px;
   justify-content: center;
   font-size: 0.8rem;
-  min-height: 38px;
 }
 
 @media (max-width: 760px) {
   .dispatch-setup__bar {
     flex-direction: column;
     align-items: stretch;
-    gap: 6px;
+    gap: 8px;
     padding: 8px;
     container: dispatch-bar / inline-size;
   }
 
-  .dispatch-setup__heading {
-    min-height: 30px;
+  .dispatch-setup__heading,
+  .dispatch-setup .dispatch-keep-all {
+    min-height: 32px;
+  }
+
+  .dispatch-setup .dispatch-keep-all {
+    position: relative;
+    font-size: 12px;
+  }
+
+  /* Expand into the 8px gutters for a 44px tap target including the border. */
+  .dispatch-setup .dispatch-keep-all::after {
+    content: '';
+    position: absolute;
+    inset: -7px -1px;
+  }
+
+  .dispatch-setup__summary {
+    padding-inline: 2px;
   }
 
   .dispatch-setup__summary > span {
     display: none;
-  }
-
-  .dispatch-setup__summary strong {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
   }
 
   .dispatch-setup .dispatch-setup__toggle {
@@ -206,9 +217,22 @@
   }
 }
 
-@container dispatch-bar (width < 274px) {
+@media (max-width: 360px) {
+  .dispatch-setup__bar {
+    padding-inline: 4px;
+  }
+}
+
+@container dispatch-bar (width < 286px) {
+  .dispatch-setup__actions,
+  .dispatch-setup .dispatch-setup__actions .mode-primary-actions {
+    gap: 4px;
+  }
+  .dispatch-setup__actions .garrison-save-button small {
+    font-size: 10px;
+  }
   .dispatch-setup .dispatch-setup__toggle {
-    flex: 0 0 38px;
+    flex: 0 0 44px;
     padding: 0;
     gap: 0;
     font-size: 0;
@@ -216,7 +240,7 @@
 
   .dispatch-setup .dispatch-setup__actions .mode-primary-actions > .randomize-button {
     font-size: 12px;
-    white-space: normal;
+    padding-inline: 1px;
   }
 }
 
@@ -254,8 +278,14 @@
 .dispatch-setup[data-mode='standard'] .preset-actions > button {
   width: auto;
 }
-.dispatch-setup[data-mode='standard'] .preset-actions > .mode-icon-button {
-  width: 32px;
+.dispatch-setup .preset-actions > button {
+  min-height: 44px;
+}
+.dispatch-setup[data-mode] .preset-actions > .mode-icon-button {
+  flex-basis: 44px;
+  width: 44px;
+  min-width: 44px;
+  max-width: 44px;
 }
 
 .setup-dialog {
@@ -305,7 +335,7 @@
 }
 .setup-dialog > footer button {
   min-width: 110px;
-  min-height: 40px;
+  min-height: 44px;
 }
 .dispatch-setup__body {
   display: flex;
@@ -347,10 +377,6 @@
   .setup-dialog > footer button {
     flex: 1;
     min-width: 0;
-  }
-  .dispatch-setup[data-mode='standard'] .setup-dialog .preset-actions .mode-icon-button {
-    width: 38px;
-    height: 38px;
   }
   .setup-dialog .squad-simple-rarities,
   .setup-dialog .squad-simple-classes {

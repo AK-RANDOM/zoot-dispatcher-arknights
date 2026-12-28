@@ -7,7 +7,7 @@ describe('Dispatch setup panel', () => {
     const html = renderToStaticMarkup(
       <DispatchSetupPanel
         mode="standard"
-        summary={<strong>No constraint</strong>}
+        summary={{ heading: 'No constraint', detail: 'Chain off' }}
         actions={<button>Randomize</button>}
         secondaryActions={<button>Clear squad</button>}
         submenu={<span>Constraints</span>}
@@ -27,7 +27,9 @@ describe('Dispatch setup panel', () => {
     expect(modal).toContain('>Apply</button>')
     expect(html.indexOf('Clear squad')).toBeLessThan(html.indexOf('>Setup</button>'))
     expect(html.indexOf('>Setup</button>')).toBeLessThan(html.indexOf('Randomize'))
-    expect(html).toContain('No constraint</strong>')
+    expect(html.match(/class="scroll-text-line"/g)).toHaveLength(2)
+    expect(html).toContain('No constraint')
+    expect(html).toContain('Chain off')
     const controlledIds = html.match(/aria-controls="([^"]+)"/)![1].split(' ')
     for (const id of controlledIds) expect(html).toContain(`id="${id}"`)
   })
@@ -36,7 +38,7 @@ describe('Dispatch setup panel', () => {
     const html = renderToStaticMarkup(
       <DispatchSetupPanel
         mode="draft"
-        summary="Draft"
+        summary={{ heading: 'Draft', detail: 'Simple' }}
         actions={<button disabled>Start Draft</button>}
       >
         <span>Rulebook settings</span>

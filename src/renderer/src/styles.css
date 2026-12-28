@@ -484,8 +484,18 @@ body {
 }
 
 @media (hover: hover) {
-  :is(.daily-challenge-calendar, .dispatch-setup__actions, .setup-dialog > footer, .is-opening__choice-actions)
+  :is(
+      .daily-challenge-calendar,
+      .dispatch-setup__actions,
+      .setup-dialog > footer,
+      .is-opening__choice-actions
+    )
     button:enabled:hover:not(.is-selected, .is-today) {
     border-color: var(--app-accent-text);
   }
+}
+
+:is(dialog, [role='dialog']) button[aria-label^='Close'] {
+  min-width: 44px;
+  min-height: 44px;
 }

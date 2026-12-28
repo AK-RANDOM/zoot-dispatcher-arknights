@@ -177,7 +177,7 @@
     font-size: 15px;
   }
 }
-.data-updates .option-setting button,
+.option-setting :is(button, select),
 .artwork-download-actions button {
   min-height: 44px;
 }

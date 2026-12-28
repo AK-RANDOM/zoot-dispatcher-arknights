@@ -769,14 +769,10 @@ export default function StandardSquadFeature({
             onApply: applySetup,
             disabled: rolling,
           }}
-          summary={
-            <>
-              <strong>{presetIsDirty ? 'Custom' : (selectedPreset?.name ?? 'Custom')}</strong>
-              <span>
-                {currentConstraintSummary.length} constraints · Chain {chainMode ? 'on' : 'off'}
-              </span>
-            </>
-          }
+          summary={{
+            heading: presetIsDirty ? 'Custom' : (selectedPreset?.name ?? 'Custom'),
+            detail: `${currentConstraintSummary.length} constraints · Chain ${chainMode ? 'on' : 'off'}`,
+          }}
           headingAction={
             squad.length > 0 && (
               <button

@@ -468,18 +468,10 @@ export default function ISOpeningFeature({
       <DispatchSetupPanel
         mode="is-opening"
         setup={{ onOpen: openSetup, onApply: applySetup, onCancel: openSetup, error: setupError }}
-        summary={
-          <>
-            <strong>
-              IS{theme.number}: {theme.name}
-            </strong>
-            <span>
-              {isOpeningDifficultyLabel(themeId, difficultyLevel)} · {selectedStrategy.name} ·
-              Starting Hope: {startingHope}
-              {upscaleZeroHope ? ' · Upscale on' : ''}
-            </span>
-          </>
-        }
+        summary={{
+          heading: `IS${theme.number}: ${theme.name}`,
+          detail: `${isOpeningDifficultyLabel(themeId, difficultyLevel)} · ${selectedStrategy.name} · Starting Hope: ${startingHope}${upscaleZeroHope ? ' · Upscale on' : ''}`,
+        }}
         actions={
           <div className="mode-primary-actions is-opening__toolbar-actions">
             <button

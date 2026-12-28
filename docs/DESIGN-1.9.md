@@ -97,6 +97,12 @@ Use 12px section labels and 13–14px helper text in setup and pool controls. Sp
 
 In IS Starter, stack the voucher selector above equal Keep and Reroll buttons when recruitment has 380px or less. Give these controls at least 44px of height. Keep the three, five and seven day challenge strips and use 40px month cells. Opening the calendar focuses the selected date. Arrow keys move a day or week within available dates. Choosing a date, jumping to today or closing returns focus to the calendar button.
 
+### Dispatch toolbar and touch targets (5H.2)
+
+Standard, Draft, Garrison and IS Starter share a 102px toolbar through 760px viewport width and a 66px toolbar above it. On compact screens use a 32px heading row with 2px of horizontal padding on each side of the summary text. Keep All and Unkeep All retain a 44px tap area. Scroll overflowing headings and details horizontally on separate lines, as in History. Hide the detail line on compact screens.
+
+Keep the action row on one line with 44px controls. Use 13px primary labels, dropping to 12px below 286px of available toolbar width. Keep Garrison status inside Save. Use 44px targets for setup actions, Settings controls, History sharing and dialog close buttons.
+
 ## Monthly download format
 
 The client reads `index.json` from the main branch of AK-RANDOM/zoot-challenges. Version 1 lists months with positive integer revisions. Each `months/YYYY-MM.json` includes the matching month and revision, ordered `standard` and `is` arrays covering each date, and an optional `artwork` map from filenames to PNG or WebP data URLs. Include any images missing from the bundled app. The schema and checks are in [challengeDownloads.ts](../src/renderer/src/challengeDownloads.ts). Downloads are validated before an IndexedDB transaction replaces the installed months.

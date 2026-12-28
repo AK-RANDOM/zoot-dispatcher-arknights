@@ -1,3 +1,4 @@
+import ScrollText from './ScrollText'
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { slidersIconPath } from './slidersIcon'
 import './DispatchSetupPanel.css'
@@ -31,7 +32,7 @@ export default function DispatchSetupPanel({
 }: {
   mode: DispatchMode
   setup?: SetupActions
-  summary: ReactNode
+  summary: { heading: string; detail: string; hint?: string }
   actions: ReactNode
   secondaryActions?: ReactNode
   headingAction?: ReactNode
@@ -58,7 +59,14 @@ export default function DispatchSetupPanel({
     <div className="dispatch-setup" data-mode={mode}>
       <div className="dispatch-setup__bar">
         <div className="dispatch-setup__heading">
-          <div className="dispatch-setup__summary">{summary}</div>
+          <div className="dispatch-setup__summary">
+            <strong>
+              <ScrollText key={summary.heading} text={summary.heading} />
+            </strong>
+            <span title={summary.hint}>
+              <ScrollText key={summary.detail} text={summary.detail} />
+            </span>
+          </div>
           {headingAction}
         </div>
         <div className="dispatch-setup__actions">

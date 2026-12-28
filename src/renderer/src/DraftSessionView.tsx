@@ -370,14 +370,11 @@ export default function DraftSessionView({
             onClick={() => onClear?.()}
           />
         }
-        summary={
-          <>
-            <strong>{rulebook.identifier.name}</strong>
-            <span title="Base pull rates per candidate, before pity and pool availability adjustments.">
-              {draftSetupSummary(rulebook, operators, configuration)}
-            </span>
-          </>
-        }
+        summary={{
+          heading: rulebook.identifier.name,
+          detail: draftSetupSummary(rulebook, operators, configuration),
+          hint: 'Base pull rates per candidate, before pity and pool availability adjustments.',
+        }}
         actions={
           <div className="mode-primary-actions">
             <button
