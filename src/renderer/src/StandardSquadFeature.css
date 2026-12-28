@@ -97,7 +97,7 @@
 .current-constraint-summary-content .constraint-summary-heading {
   margin: 0;
   color: #a7a7ad;
-  font-size: 0.68rem;
+  font-size: 12px;
   line-height: 1.2;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -128,7 +128,7 @@
 .current-constraint-summary-content p {
   margin: 0;
   color: var(--app-secondary-text);
-  font-size: 0.68rem;
+  font-size: 13px;
   line-height: 1.4;
 }
 
@@ -216,7 +216,7 @@
   display: block;
   margin-top: 6px;
   color: var(--app-secondary-text);
-  font-size: 0.68rem;
+  font-size: 13px;
 }
 
 .squad-bounds-layout {
@@ -559,7 +559,7 @@
 
 .slot-editor-label-row span {
   color: var(--app-secondary-text);
-  font-size: 0.65rem;
+  font-size: 13px;
 }
 
 .criteria-chip-row,

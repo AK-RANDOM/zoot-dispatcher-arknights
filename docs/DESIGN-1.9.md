@@ -91,6 +91,12 @@ Use one Offline artwork panel on Windows with 44px controls, Open Folder, Clear 
 
 Use the theme foreground on filled calendar selections and primary share actions. ZOOT uses white on red. Use the theme text accent for Draft History action labels, chevrons, focus rings, selection outlines and expanded row markers. Preserve the charcoal expanded background, gold Hold labels and rarity colors. In the mobile Garrison editor, use the theme text accent for the section label and display the stage name once. Use the shared secondary text color for footer messages, empty states, slot labels and setup hints.
 
+## Typography and interaction (5H)
+
+Use 12px section labels and 13–14px helper text in setup and pool controls. Space related setup actions 8px apart and sections 16px apart. Preserve compact card badges, prices and navigation. Keep operator actions available on hover and keyboard focus. On touch, the first tap reveals actions, the second activates one and tapping outside dismisses them.
+
+In IS Starter, stack the voucher selector above equal Keep and Reroll buttons when recruitment has 380px or less. Give these controls at least 44px of height. Keep the three, five and seven day challenge strips and use 40px month cells. Opening the calendar focuses the selected date. Arrow keys move a day or week within available dates. Choosing a date, jumping to today or closing returns focus to the calendar button.
+
 ## Monthly download format
 
 The client reads `index.json` from the main branch of AK-RANDOM/zoot-challenges. Version 1 lists months with positive integer revisions. Each `months/YYYY-MM.json` includes the matching month and revision, ordered `standard` and `is` arrays covering each date, and an optional `artwork` map from filenames to PNG or WebP data URLs. Include any images missing from the bundled app. The schema and checks are in [challengeDownloads.ts](../src/renderer/src/challengeDownloads.ts). Downloads are validated before an IndexedDB transaction replaces the installed months.

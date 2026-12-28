@@ -119,7 +119,7 @@
   justify-content: space-between;
   gap: 3px;
   color: var(--app-secondary-text);
-  font-size: 0.62rem;
+  font-size: 12px;
   font-weight: 750;
   text-transform: uppercase;
   letter-spacing: 0.055em;
@@ -127,7 +127,7 @@
 
 .release-preview__meta strong {
   color: #d5d5d8;
-  font-size: 0.69rem;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.025em;
 }
@@ -307,7 +307,7 @@
 
 .toggle-field small {
   color: var(--app-secondary-text);
-  font-size: 0.68rem;
+  font-size: 13px;
   font-weight: 500;
 }
 

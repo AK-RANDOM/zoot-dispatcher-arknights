@@ -126,6 +126,9 @@
   border-radius: 5px;
   background: var(--theme-inset, #111113);
 }
+.is-opening__recruitment {
+  container: recruitment / inline-size;
+}
 .is-opening__recruitment-details {
   display: flex;
   flex-direction: column;
@@ -145,8 +148,23 @@
   margin: 0;
   width: auto;
 }
+.is-opening__voucher-toolbar .release-date-dropdown summary,
+.is-opening__choice-actions .draft-operator-action,
 .is-opening__squad-actions > button {
-  min-height: 40px;
+  min-height: 44px;
+  font-size: 14px;
+}
+
+@container recruitment (max-width: 380px) {
+  .is-opening__voucher-toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .is-opening__voucher-toolbar .is-opening__choice-actions .draft-operator-action {
+    flex: 1;
+    min-width: 0;
+    width: auto;
+  }
 }
 .is-opening__squad-art {
   display: grid;
@@ -180,6 +198,7 @@
   display: none;
 }
 .is-opening__voucher-picker .release-date-field {
+  font-size: 13px;
   text-transform: none;
   letter-spacing: normal;
 }

@@ -333,7 +333,7 @@ body {
 .filter-note {
   margin: 12px 2px 0;
   color: var(--app-secondary-text);
-  font-size: 0.72rem;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -475,5 +475,17 @@ body {
     right: 12px;
     width: auto;
     max-width: none;
+  }
+}
+
+:where(button, a, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--app-accent-text);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  :is(.daily-challenge-calendar, .dispatch-setup__actions, .setup-dialog > footer, .is-opening__choice-actions)
+    button:enabled:hover:not(.is-selected, .is-today) {
+    border-color: var(--app-accent-text);
   }
 }

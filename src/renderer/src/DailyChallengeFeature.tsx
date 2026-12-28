@@ -150,7 +150,7 @@ export default function DailyChallengeFeature({
         ) : (
           <>
             <DailyChallengeCalendar
-              key={String(isMode) + date}
+              key={String(isMode)}
               dates={isMode ? isDailyDates : undefined}
               today={today}
               availableThrough={availableThrough}

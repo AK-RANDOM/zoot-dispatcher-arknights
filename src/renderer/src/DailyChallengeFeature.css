@@ -47,6 +47,7 @@
 }
 
 .daily-challenge-calendar {
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: 8px;
@@ -96,16 +97,16 @@
   outline-offset: -3px;
 }
 .daily-challenge-arrow {
-  width: 32px;
+  width: 44px;
   flex-shrink: 0;
   font-size: 1.5rem;
 }
 .daily-challenge-date-picker {
-  position: relative;
   display: flex;
 }
 .daily-challenge-calendar-button {
-  padding: 8px 12px;
+  width: 44px;
+  padding: 2px;
 }
 .daily-challenge-date-picker input {
   position: absolute;
@@ -140,11 +141,17 @@
   .daily-challenge-week button strong {
     font-size: 0.75rem;
   }
+}
+
+/* Leave room for dates as the strip switches between three, five and seven days. */
+@media (max-width: 365px),
+  (min-width: 431px) and (max-width: 475px),
+  (min-width: 541px) and (max-width: 579px) {
   .daily-challenge-arrow {
-    width: 22px;
+    width: 32px;
   }
   .daily-challenge-calendar-button {
-    padding: 4px;
+    width: 36px;
   }
 }
 
@@ -152,10 +159,13 @@
   position: absolute;
   z-index: 20;
   top: calc(100% + 8px);
-  right: 0;
-  width: 280px;
-  max-width: calc(100vw - 48px);
-  padding: 12px;
+  right: 50%;
+  transform: translateX(50%);
+  width: 340px;
+  max-width: calc(100vw - 54px);
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
+  padding: 8px;
   border: 1px solid var(--theme-line, #2c2c31);
   border-radius: 4px;
   background: var(--theme-inset, #111113);
@@ -168,6 +178,9 @@
   margin-bottom: 10px;
 }
 .daily-challenge-month header button {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
   padding: 2px 8px;
 }
 .daily-challenge-month-grid {
@@ -177,10 +190,7 @@
   text-align: center;
 }
 .daily-challenge-month-grid > span {
-  font-size: 0.7rem;
-}
-.daily-challenge-month-grid button {
-  min-height: 30px;
+  font-size: 12px;
 }
 .daily-challenge-month-grid button.is-selected {
   background: var(--app-accent);
@@ -353,8 +363,9 @@
     inset 0 0 0 2px #171717;
 }
 
-.daily-challenge-calendar button.is-today:focus-visible {
-  outline-offset: 1px;
+.daily-challenge-calendar button.is-selected:focus-visible {
+  outline-color: var(--app-on-accent);
+  outline-offset: -4px;
 }
 
 /* Keep the completion check beside the weekday. */
@@ -396,11 +407,10 @@
 .daily-challenge-month-grid button {
   display: grid;
   place-items: center;
-  height: 34px;
-  min-height: 34px;
+  height: 40px;
   padding: 0;
   box-sizing: border-box;
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
