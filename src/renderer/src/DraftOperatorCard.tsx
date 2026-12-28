@@ -68,7 +68,12 @@ export default function DraftOperatorCard({
                 aria-label={upkeepLabel(currentUpkeep)}
                 title={upkeepLabel(currentUpkeep)}
               >
-                <span aria-hidden="true">↻</span>
+                <svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 16 16" fill="#ffda44">
+                  <path
+                    d="M2 1h12v2h-1v1c0 2-1.5 3-3 4 1.5 1 3 2 3 4v1h1v2H2v-2h1v-1c0-2 1.5-3 3-4-1.5-1-3-2-3-4V3H2zm3 2v1q0 .5.4 1h5.2q.4-.5.4-1V3zm0 10 3-2 3 2v-1c0-1-1.5-2-3-3-1.5 1-3 2-3 3z"
+                    fillRule="evenodd"
+                  />
+                </svg>
                 {currentUpkeep.amount}
               </span>
             )}

@@ -293,6 +293,16 @@
   padding-inline: 2px;
 }
 
+.operator-card--draft-compact:not(.operator-card--mini):has(
+    .operator-card__account-progression.is-unowned
+  )
+  .draft-operator-economy-cluster[data-long-price]
+  .draft-cost-button--modified {
+  font-size: 11px;
+  gap: 1px;
+  padding-inline: 3px;
+}
+
 .operator-card--draft-compact .draft-operator-economy-cluster {
   flex-direction: column;
   align-items: flex-end;
