@@ -76,12 +76,6 @@
     font-size: 0.6rem;
   }
 
-  .operator-card--mini .standard-squad-padlock {
-    width: 100%;
-    height: 100%;
-    filter: brightness(0) invert(1);
-  }
-
   .squad-grid--responsive .disabled-slot > .slot-config-number {
     top: 0;
     left: 0;

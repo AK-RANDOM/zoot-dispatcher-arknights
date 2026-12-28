@@ -20,6 +20,7 @@ import { squadBoundsAreSimple, toSimpleSquadBounds } from './squadConstraintMode
 import ClassIcon from './ClassIcon'
 import LockedSlotCard, { lockedSlotPresentation } from './LockedSlotCard'
 import OperatorCard from './OperatorCard'
+import OperatorPadlock from './OperatorPadlock'
 import RandomOperatorCard from './RandomOperatorCard'
 import UnavailableOperatorCard from './UnavailableOperatorCard'
 import SquadConstraintEditor from './SquadConstraintEditor'
@@ -1225,15 +1226,7 @@ export default function StandardSquadFeature({
                     replayOnRandomize={!kept && !(locked && useBatchReroll)}
                     topRightAdornment={
                       locked || kept ? (
-                        <span className="draft-operator-price draft-operator-price--neutral">
-                          <img
-                            className="standard-squad-padlock"
-                            src={
-                              new URL('./assets/draft/locked-slot-icon.png', import.meta.url).href
-                            }
-                            alt={locked ? 'Locked by slot constraint' : 'Kept'}
-                          />
-                        </span>
+                        <OperatorPadlock constrained={locked} />
                       ) : batchWarning ? (
                         <BatchRerollWarning reason={batchWarning} />
                       ) : undefined

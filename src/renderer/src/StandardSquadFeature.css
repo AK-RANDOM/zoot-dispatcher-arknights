@@ -709,14 +709,6 @@
     padding: 12px;
   }
 }
-.standard-squad-padlock {
-  display: block;
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  pointer-events: none;
-}
-
 .standard-squad-reroll-warning {
   display: grid;
   width: 16px;
