@@ -91,7 +91,7 @@
   border-radius: 5px;
   background: #171717;
 }
-@media (max-width: 759px) {
+@media (max-width: 760px) {
   .squad-history-panel button {
     min-height: 44px;
   }

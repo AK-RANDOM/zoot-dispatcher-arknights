@@ -36,8 +36,8 @@
     grid-row: auto;
   }
 }
-@media (max-width: 540px) {
-  .daily-opening-heading img {
+@media (max-width: 520px) {
+  .daily-challenge-panel .daily-opening-heading img {
     width: 34px;
     height: 34px;
   }

@@ -375,7 +375,6 @@
 }
 
 .draft-history {
-  container-type: inline-size;
   margin: 28px 0 20px;
   border: 1px solid var(--theme-line, #303036);
   border-radius: 6px;
@@ -529,7 +528,7 @@
   margin-left: 6px;
   color: #eec783;
 }
-@container (max-width: 860px) {
+@media (max-width: 960px) {
   .draft-history__round {
     --pad: 14px;
     --indent: 78px;
@@ -546,7 +545,7 @@
     font-size: 12px;
   }
 }
-@container (max-width: 580px) {
+@media (max-width: 760px) {
   .draft-history__heading {
     padding: 12px;
     gap: 10px;

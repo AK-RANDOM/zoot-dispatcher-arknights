@@ -29,7 +29,7 @@
   line-height: 1.2;
   letter-spacing: -0.025em;
 }
-@media (max-width: 600px) {
+@media (max-width: 520px) {
   .daily-challenge-panel .is-opening__theme-heading {
     grid-template-columns: 24px minmax(0, 1fr);
     column-gap: 7px;
@@ -45,12 +45,7 @@
   .daily-challenge-panel .is-opening__theme-heading h3 {
     grid-column: 1 / -1;
     min-height: 22px;
-    font-size: 18px;
-  }
-}
-@container (max-width: 280px) {
-  .daily-challenge-panel .is-opening__theme-heading h3 {
-    font-size: 16px;
+    font-size: clamp(16px, 6cqi, 18px);
   }
 }
 

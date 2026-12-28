@@ -73,7 +73,7 @@
   white-space: normal;
 }
 
-@media (max-width: 540px) {
+@media (max-width: 520px) {
   .confirmation-actions button {
     flex: 1 1 0;
     min-width: 0;
