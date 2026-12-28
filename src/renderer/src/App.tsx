@@ -6,7 +6,8 @@ import DailyChallengeFeature from './DailyChallengeFeature'
 import SquadHistoryFeature from './SquadHistoryFeature'
 import { createHistoryContext } from '../../shared/squadHistory'
 import { useAppDialogs } from './AppDialogs'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { initializeCompactCardViewport } from './useCompactDispatchViewport'
 import DraftPanel from './DraftPanel'
 import DraftConfirmationDialog from './DraftConfirmationDialog'
 import RetainedDispatchPage from './RetainedDispatchPage'
@@ -103,6 +104,8 @@ export default function App(): React.JSX.Element {
   const [squadMode, setSquadMode] = useState<SquadMode>(
     link?.tab === 'squads' ? link.mode : 'standard',
   )
+  const viewingDraft = activeTab === 'squads' && squadMode === 'draft'
+  useLayoutEffect(() => initializeCompactCardViewport(viewingDraft), [viewingDraft])
   const [poolRevision, setPoolRevision] = useState(0)
   const [draftActive, setDraftActive] = useState(false)
   const [garrisonDraftActive, setGarrisonDraftActive] = useState(false)

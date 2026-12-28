@@ -1,11 +1,10 @@
 import { useSyncExternalStore } from 'react'
 
-const query = '(max-width: 760px)'
 const changeEvent = 'compact-card-viewport-change'
 
 /** Keep CSS and React card presentation on the same viewport decision. */
-export function initializeCompactCardViewport(): () => void {
-  const media = window.matchMedia(query)
+export function initializeCompactCardViewport(viewingDraft = false): () => void {
+  const media = window.matchMedia(viewingDraft ? '(max-width: 960px)' : '(max-width: 760px)')
   const update = (): void => {
     document.documentElement.dataset.compactCards = String(media.matches)
     window.dispatchEvent(new Event(changeEvent))

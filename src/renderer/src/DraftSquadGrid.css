@@ -306,6 +306,17 @@
   background: rgba(7, 7, 9, 0.76);
 }
 
+:where(:root[data-compact-cards='true'])
+  .draft-squad-overflow.is-occupied
+  .draft-squad-capacity-label {
+  right: 0;
+  bottom: 3px;
+  font-size: 8px;
+  letter-spacing: 0;
+  padding: 3px;
+  border-radius: 4px 0 0;
+}
+
 .draft-squad-overflow__empty {
   display: grid;
   height: 100%;
