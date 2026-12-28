@@ -84,12 +84,14 @@ function EmptyOverflowFrame(): React.JSX.Element {
 export function DraftRosterAvatar({
   operator,
   overflow = false,
+  mini = false,
 }: {
   operator: Operator
   overflow?: boolean
+  mini?: boolean
 }): React.JSX.Element {
   const { imageUrl } = useOperatorAppearanceAvatar(operator)
-  const compact = useCompactDispatchViewport()
+  const compact = useCompactDispatchViewport() || mini
   const viewportRef = useRef<HTMLSpanElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
   useWrappedOperatorName(viewportRef, textRef, operator.name, !compact)
@@ -266,7 +268,7 @@ export default function DraftSquadGrid({
                   }`}
                 >
                   {operator ? (
-                    <DraftRosterAvatar operator={operator} />
+                    <DraftRosterAvatar operator={operator} mini />
                   ) : (
                     <DraftEmptySlotFrame slotNumber={slot.slotNumber} variant={slot.state} />
                   )}
@@ -290,7 +292,7 @@ export default function DraftSquadGrid({
                   {overflowOperator ? (
                     <>
                       <span className="draft-squad-capacity-label">Overflow</span>
-                      <DraftRosterAvatar operator={overflowOperator} overflow />
+                      <DraftRosterAvatar operator={overflowOperator} mini overflow />
                     </>
                   ) : (
                     <EmptyOverflowFrame />

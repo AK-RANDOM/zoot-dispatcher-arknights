@@ -301,14 +301,7 @@
 }
 
 .draft-squad-overflow.is-occupied .draft-squad-capacity-label {
-  padding: 3px 5px;
-  border-radius: 3px;
   background: rgba(7, 7, 9, 0.76);
-}
-
-:where(:root[data-compact-cards='true'])
-  .draft-squad-overflow.is-occupied
-  .draft-squad-capacity-label {
   right: 0;
   bottom: 3px;
   font-size: 8px;
@@ -436,84 +429,5 @@
   .draft-squad-overflow,
   .draft-squad-expand {
     grid-row: 1;
-  }
-}
-
-:where(:root[data-compact-cards='false']) {
-  .app-shell .draft-panel .draft-squad-avatar::after {
-    top: auto;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: var(--operator-card-rarity-strip, 3px);
-    background: var(--rarity-border-color);
-  }
-
-  .app-shell
-    .draft-panel
-    :is(.draft-squad-slot__frame, .draft-squad-overflow, .draft-squad-expand)::after {
-    position: absolute;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    height: var(--operator-card-rarity-strip, 3px);
-    content: '';
-    background: var(--line, #66666e);
-    pointer-events: none;
-  }
-
-  .app-shell .draft-panel .draft-squad-expand::after {
-    background: var(--app-accent);
-  }
-
-  .app-shell .draft-panel .draft-squad-avatar__faction-logo {
-    opacity: var(--operator-card-faction-opacity, 0.4);
-  }
-
-  .app-shell .draft-panel .draft-squad-avatar__identity {
-    top: 0;
-    left: 0;
-    max-width: calc(100% - 4px);
-    gap: 4px;
-    font-size: var(--operator-card-name-size, 12px);
-  }
-
-  .app-shell .draft-panel .draft-squad-avatar__identity .draft-squad-avatar__class-icon {
-    display: grid;
-    place-items: center;
-    box-sizing: content-box;
-    width: var(--operator-card-icon-size, 28px);
-    height: var(--operator-card-icon-size, 28px);
-    flex: 0 0 var(--operator-card-icon-size, 28px);
-    padding: var(--operator-card-icon-padding, 0);
-    border: 0;
-    border-radius: 0;
-    background: rgba(0, 0, 0, var(--operator-card-badge-opacity, 0.75));
-    box-shadow: none;
-    filter: none;
-  }
-
-  .app-shell .draft-panel .draft-squad-avatar__identity .draft-squad-avatar__class-icon img {
-    width: 100%;
-    height: 100%;
-    filter: brightness(0) invert(1);
-  }
-
-  .app-shell .draft-panel .draft-squad-avatar__name {
-    text-shadow: 0 1px 3px #000;
-  }
-
-  .app-shell .draft-panel .draft-squad-expand__price {
-    top: auto;
-    right: 0;
-    bottom: var(--operator-card-rarity-strip, 3px);
-    width: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
-    height: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: rgba(0, 0, 0, var(--operator-card-badge-opacity, 0.75));
   }
 }
