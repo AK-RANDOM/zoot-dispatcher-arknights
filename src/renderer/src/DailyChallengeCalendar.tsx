@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { dailyLogStatus, type DailyChallengeLogEntry } from './dailyChallengeLog'
 
 import {
@@ -63,6 +63,7 @@ export default function DailyChallengeCalendar({
   onChange: (date: string) => void
 }): React.JSX.Element {
   const lastMonth = monthStart(dates?.at(-1) ?? dailyChallenges[dailyChallenges.length - 1].date)
+  const pickerButton = useRef<HTMLButtonElement>(null)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [month, setMonth] = useState(() => monthStart(viewedDate))
   const available = (key: string) =>
@@ -120,23 +121,6 @@ export default function DailyChallengeCalendar({
                   ✓
                 </span>
               )}
-              {dateKey(entry.date) === today && (
-                <svg
-                  className="daily-challenge-today-icon"
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  role="img"
-                  aria-label="Today"
-                >
-                  <title>Today</title>
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M7 3v4M17 3v4M3 11h18m-13 5 3 3 5-5" />
-                </svg>
-              )}
             </div>
             <strong>{entry.label}</strong>
             {dailyLogStatus(entries, dateKey(entry.date)) === 'Cleared' && (
@@ -154,9 +138,18 @@ export default function DailyChallengeCalendar({
       >
         ›
       </button>
-      <div className="daily-challenge-date-picker">
+      <div
+        className="daily-challenge-date-picker"
+        onKeyDown={(event) => {
+          if (pickerOpen && event.key === 'Escape') {
+            setPickerOpen(false)
+            pickerButton.current?.focus()
+          }
+        }}
+      >
         <button
           type="button"
+          ref={pickerButton}
           className="daily-challenge-calendar-button"
           aria-label="Choose challenge date"
           aria-expanded={pickerOpen}
@@ -183,9 +176,6 @@ export default function DailyChallengeCalendar({
             className="daily-challenge-month"
             role="dialog"
             aria-label={'Choose ' + currentMonth.label + ' challenge'}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') setPickerOpen(false)
-            }}
           >
             <header>
               <button
@@ -258,9 +248,6 @@ export default function DailyChallengeCalendar({
                       <span className="daily-challenge-day-check" aria-hidden="true">
                         ✓
                       </span>
-                    )}
-                    {key === today && (
-                      <span className="daily-challenge-today-dot" aria-hidden="true" />
                     )}
                   </button>
                 )

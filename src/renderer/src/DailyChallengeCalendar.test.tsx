@@ -106,15 +106,14 @@ it('marks today independently from the selected date and never reuses last yearâ
       const html = renderToStaticMarkup(
         <DailyChallengeCalendar date={'2026-12-' + day} onChange={() => {}} />,
       )
-      expect(html).toContain('daily-challenge-today')
-      expect(html).toContain('daily-challenge-today-icon')
+      expect(html.match(/is-today/g)).toHaveLength(1)
       expect(html).not.toContain('<small')
       expect(html.match(/aria-current="date"/g)).toHaveLength(1)
     }
     vi.setSystemTime(new Date(Date.UTC(2027, 11, 18, 11)))
     expect(
       renderToStaticMarkup(<DailyChallengeCalendar date="2026-12-18" onChange={() => {}} />),
-    ).not.toContain('daily-challenge-today')
+    ).not.toContain('is-today')
   } finally {
     vi.useRealTimers()
   }

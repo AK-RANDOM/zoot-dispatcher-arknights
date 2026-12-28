@@ -219,21 +219,8 @@
   gap: 4px;
   min-width: 0;
 }
-.daily-challenge-today-icon {
-  flex-shrink: 0;
-}
 .daily-challenge-month-grid button {
   position: relative;
-}
-.daily-challenge-today-dot {
-  display: block;
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
-  bottom: 2px;
-  left: calc(50% - 2px);
 }
 .daily-challenge-jump-today {
   width: 100%;
@@ -371,6 +358,55 @@
 .daily-challenge-week button strong {
   line-height: 20px;
 }
+
+.daily-challenge-calendar :is(.daily-challenge-week, .daily-challenge-month-grid) button.is-today {
+  --today-border: #d4d4d4;
+  border-color: var(--today-border);
+  box-shadow:
+    inset 0 0 0 1px var(--today-border),
+    inset 0 0 0 2px #171717;
+}
+
+.daily-challenge-calendar button.is-today:focus-visible {
+  outline-offset: 1px;
+}
+
+/* Keep the completion check beside the weekday. */
+@media (max-width: 760px) {
+  .daily-challenge-week button {
+    padding-inline: 0;
+  }
+
+  .daily-challenge-weekday {
+    gap: 2px;
+  }
+
+  .daily-challenge-week button strong {
+    font-size: 13px;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 540px) {
+  .daily-challenge-week {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .daily-challenge-week button:is(:first-child, :last-child) {
+    display: none;
+  }
+}
+
+@media (max-width: 430px) {
+  .daily-challenge-week {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .daily-challenge-week button:is(:nth-child(2), :nth-last-child(2)) {
+    display: none;
+  }
+}
+
 .daily-challenge-month-grid button {
   display: grid;
   place-items: center;
