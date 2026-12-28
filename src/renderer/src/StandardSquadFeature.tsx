@@ -775,22 +775,23 @@ export default function StandardSquadFeature({
               </span>
             </>
           }
+          headingAction={
+            squad.length > 0 && (
+              <button
+                className="secondary-button dispatch-keep-all"
+                type="button"
+                disabled={rolling || keepableSlots.length === 0}
+                onClick={() => setKeptSlots(allKept ? [] : keepableSlots)}
+              >
+                {allKept ? 'Unkeep All' : 'Keep All'}
+              </button>
+            )
+          }
           secondaryActions={
             <ClearSquadButton disabled={rolling || squad.length === 0} onClick={clearSquad} />
           }
           actions={
             <div className="mode-primary-actions">
-              {squad.length > 0 && (
-                <button
-                  className="secondary-button"
-                  type="button"
-                  disabled={rolling || keepableSlots.length === 0}
-                  onClick={() => setKeptSlots(allKept ? [] : keepableSlots)}
-                >
-                  {allKept ? 'Unkeep All' : 'Keep All'}
-                </button>
-              )}
-
               <button
                 className="randomize-button"
                 type="button"

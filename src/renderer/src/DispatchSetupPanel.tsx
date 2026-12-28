@@ -25,6 +25,7 @@ export default function DispatchSetupPanel({
   summary,
   actions,
   secondaryActions,
+  headingAction,
   submenu,
   children,
 }: {
@@ -33,6 +34,7 @@ export default function DispatchSetupPanel({
   summary: ReactNode
   actions: ReactNode
   secondaryActions?: ReactNode
+  headingAction?: ReactNode
   submenu?: ReactNode
   children: ReactNode
 }): React.JSX.Element {
@@ -57,6 +59,7 @@ export default function DispatchSetupPanel({
       <div className="dispatch-setup__bar">
         <div className="dispatch-setup__heading">
           <div className="dispatch-setup__summary">{summary}</div>
+          {headingAction}
         </div>
         <div className="dispatch-setup__actions">
           {secondaryActions && (
@@ -65,6 +68,8 @@ export default function DispatchSetupPanel({
           <button
             type="button"
             className="secondary-button dispatch-setup__toggle"
+            aria-label="Setup"
+            title="Setup"
             aria-haspopup="dialog"
             aria-controls={id}
             disabled={setup?.disabled}

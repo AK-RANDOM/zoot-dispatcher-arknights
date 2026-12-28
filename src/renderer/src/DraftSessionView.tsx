@@ -379,6 +379,7 @@ export default function DraftSessionView({
           <div className="mode-primary-actions">
             <button
               className="randomize-button draft-status-new"
+              data-finalize={draftOngoing || undefined}
               type="button"
               disabled={draftOngoing ? !onFinalize : !canStart}
               onClick={draftOngoing ? requestFinalize : requestStart}
