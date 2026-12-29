@@ -50,6 +50,7 @@ export default function DraftOperatorCard({
   onRelease,
 }: DraftOperatorCardProps): React.JSX.Element {
   const priceAriaLabel = priceLabel(presentation)
+  const amount = presentation.price?.amount ?? 0
 
   return (
     <OperatorCard
@@ -60,7 +61,7 @@ export default function DraftOperatorCard({
         presentation.price || currentUpkeep ? (
           <span
             className="draft-operator-economy-cluster"
-            data-long-price={(presentation.price?.amount ?? 0) >= 100_000 || undefined}
+            data-price-size={amount >= 100_000 ? 'long' : amount >= 1_000 ? 'medium' : undefined}
           >
             {currentUpkeep && (
               <span
