@@ -18,10 +18,7 @@ export default function GarrisonSquadMethodDialog({
     <ModalLayer labelledBy="garrison-squad-method-title" onCancel={onCancel}>
       <div className="confirmation-backdrop" role="presentation" onMouseDown={onCancel}>
         <section
-          className="confirmation-dialog"
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="garrison-squad-method-title"
+          className="confirmation-dialog garrison-squad-method-dialog"
           onMouseDown={(event) => event.stopPropagation()}
         >
           <h3 id="garrison-squad-method-title">

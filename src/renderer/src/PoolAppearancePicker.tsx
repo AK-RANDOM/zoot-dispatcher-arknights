@@ -6,6 +6,7 @@ import { skinDisplayName, skinAvailableInRegion } from '../../shared/skinMetadat
 import { appearanceChoiceForOperator, resolveAccountAppearance } from './operatorAppearance'
 import { mirroredVariantKeys } from './mirroredArtwork'
 import MiniOperatorCard from './MiniOperatorCard'
+import ModalLayer from './ModalLayer'
 
 const AMIYA_CASTER_ID = 'char_002_amiya'
 const AMIYA_E2_DEFAULT_FORM_IDS = new Set(['char_1001_amiya2', 'char_1037_amiya3'])
@@ -207,14 +208,11 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
   const outfits = (operator.skins ?? [])
     .filter((skin) => !skin.isDefault && skinAvailableInRegion(skin, preferences.metadataRegion))
     .sort(compareSkinsByRelease)
-  return (
+  const picker = (
     <div className="pool-appearance-backdrop" role="presentation" onMouseDown={onClose}>
       <div
         className="pool-appearance-dialog"
         data-rarity={operator.rarity}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="pool-appearance-heading"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="pool-appearance-dialog__heading">
@@ -341,6 +339,11 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
         </button>
       </div>
     </div>
+  )
+  return (
+    <ModalLayer labelledBy="pool-appearance-heading" onCancel={onClose}>
+      {picker}
+    </ModalLayer>
   )
 }
 

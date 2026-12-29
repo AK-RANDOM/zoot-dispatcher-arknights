@@ -14,6 +14,10 @@
 
 .confirmation-dialog {
   width: min(480px, 100%);
+  min-width: 0;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overflow-wrap: anywhere;
   padding: 16px;
   border: 1px solid var(--theme-line, #4b4b51);
   border-radius: 8px;
@@ -21,14 +25,14 @@
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
+.confirmation-backdrop > .confirmation-dialog {
+  max-height: 100%;
+}
+
 .confirmation-dialog:is([open], .preset-name-dialog, .draft-confirmation-dialog) {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 14px;
-  min-width: 0;
-  max-height: calc(100dvh - 24px);
-  overflow: auto;
-  overflow-wrap: anywhere;
 }
 
 .confirmation-dialog h3 {

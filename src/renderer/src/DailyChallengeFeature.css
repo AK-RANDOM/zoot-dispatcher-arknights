@@ -121,6 +121,8 @@
   font-style: italic;
 }
 .daily-challenge-month {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   position: absolute;
   z-index: 20;
   top: calc(100% + 8px);
@@ -149,12 +151,23 @@
 }
 .daily-challenge-month-grid {
   display: grid;
+  scroll-padding-top: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
   text-align: center;
 }
-.daily-challenge-month-grid > span {
+.daily-challenge-month-weekdays {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  background: var(--theme-inset, #111113);
   font-size: 12px;
+  line-height: 16px;
 }
 .daily-challenge-month-grid button.is-selected {
   background: var(--app-accent);

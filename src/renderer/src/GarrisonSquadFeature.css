@@ -744,6 +744,18 @@ html:has(.garrison-dispatch-ribbon) {
   }
 }
 
+.garrison-squad-method-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(76px, 1fr) auto;
+}
+
+.garrison-squad-methods {
+  grid-auto-rows: max-content;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
 .garrison-squad-method-name,
 .garrison-squad-methods,
 .garrison-squad-methods button {

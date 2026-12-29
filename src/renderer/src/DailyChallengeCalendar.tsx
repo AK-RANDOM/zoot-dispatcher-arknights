@@ -71,6 +71,7 @@ export default function DailyChallengeCalendar({
 }): React.JSX.Element {
   const lastMonth = monthStart(dates?.at(-1) ?? dailyChallenges[dailyChallenges.length - 1].date)
   const pickerButton = useRef<HTMLButtonElement>(null)
+  const monthPicker = useRef<HTMLDivElement>(null)
   const activeDay = useRef<HTMLButtonElement>(null)
   const [focusedDate, setFocusedDate] = useState(viewedDate)
   const [pickerOpen, setPickerOpen] = useState(false)
@@ -90,7 +91,9 @@ export default function DailyChallengeCalendar({
       : currentMonth.dates.map((date) => dateKey(date)).find(available)
 
   useLayoutEffect(() => {
-    if (pickerOpen) activeDay.current?.focus()
+    if (!pickerOpen) return
+    activeDay.current?.focus()
+    monthPicker.current?.scrollIntoView({ block: 'nearest' })
   }, [pickerOpen, month, focusedDate])
 
   function changeDay(date: string) {
@@ -201,6 +204,7 @@ export default function DailyChallengeCalendar({
         </button>
         {pickerOpen && (
           <div
+            ref={monthPicker}
             className="daily-challenge-month"
             role="dialog"
             aria-label={'Choose ' + currentMonth.label + ' challenge'}
@@ -228,9 +232,11 @@ export default function DailyChallengeCalendar({
               </button>
             </header>
             <div className="daily-challenge-month-grid">
-              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) => (
-                <span key={label}>{label}</span>
-              ))}
+              <div className="daily-challenge-month-weekdays">
+                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) => (
+                  <span key={label}>{label}</span>
+                ))}
+              </div>
               {Array.from({ length: currentMonth.offset }, (_, i) => (
                 <span key={'blank-' + i} />
               ))}
