@@ -1,3 +1,4 @@
+import DispatchModeIcon from './DispatchModeIcon'
 import ModalLayer from './ModalLayer'
 import type { GarrisonStage } from '../../shared/garrison'
 
@@ -35,15 +36,18 @@ export default function GarrisonSquadMethodDialog({
           <div className="garrison-squad-methods">
             {includeManual && (
               <button type="button" className="secondary-button" onClick={() => onSelect('manual')}>
+                <DispatchModeIcon mode="manual" />
                 <strong>Manual Selection</strong>
                 <span>Choose operators in the stage editor.</span>
               </button>
             )}
             <button type="button" className="secondary-button" onClick={() => onSelect('standard')}>
+              <DispatchModeIcon mode="standard" />
               <strong>Standard Dispatch</strong>
               <span>Generate a squad in the Standard tab.</span>
             </button>
             <button type="button" className="secondary-button" onClick={() => onSelect('draft')}>
+              <DispatchModeIcon mode="draft" />
               <strong>Draft</strong>
               <span>Build a squad in the Draft tab.</span>
             </button>

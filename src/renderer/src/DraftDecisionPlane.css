@@ -292,34 +292,14 @@
 .draft-forfeit-surface:disabled .draft-action-artwork {
   opacity: 0.28;
 }
-.draft-decision-economy {
+:is(.draft-forfeit-surface, .draft-squad-expand) .draft-operator-price {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  display: grid;
-  min-width: 34px;
-  min-height: 30px;
-  padding: 2px 8px;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  background: rgba(12, 12, 14, 0.92);
-  font-size: 0.83rem;
-  font-weight: 950;
-  line-height: 1;
+  right: 0;
+  bottom: var(--operator-card-rarity-strip);
+  box-shadow: none;
 }
-.draft-decision-economy--rebate {
-  color: #79d99a;
-}
-.draft-decision-economy--neutral {
-  color: #b7b7bd;
-}
-.draft-decision-economy--cost {
-  color: #ff858b;
-}
-.draft-forfeit-surface:disabled .draft-decision-economy {
+.draft-forfeit-surface:disabled .draft-operator-price {
   color: #707077;
-  border-color: #44444a;
 }
 .draft-operator-economy-cluster {
   display: flex;
@@ -439,20 +419,5 @@
     color: #fff;
     font-size: var(--operator-card-name-size, 12px);
     line-height: 1.1;
-  }
-
-  .app-shell .draft-panel .draft-decision-economy {
-    top: auto;
-    right: 0;
-    bottom: var(--operator-card-rarity-strip, 3px);
-    width: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
-    height: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: rgba(0, 0, 0, var(--operator-card-badge-opacity, 0.75));
-    box-shadow: none;
   }
 }

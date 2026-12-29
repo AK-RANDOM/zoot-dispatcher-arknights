@@ -1,4 +1,5 @@
 import { ActionError } from './ActionError'
+import DraftEconomySummary from './DraftEconomySummary'
 import DraftFeatureSummary from './DraftFeatureSummary'
 import type { SetupActions } from './DispatchSetupPanel'
 import ClearSquadButton from './ClearSquadButton'
@@ -11,6 +12,7 @@ import {
 } from './draftConfirmationPolicy'
 import { useId, useMemo, useState, type ReactNode } from 'react'
 import {
+  resolveDraftConfiguration,
   evaluateDraftActionPreflight,
   type DraftAction,
   type DraftState,
@@ -358,10 +360,19 @@ export default function DraftSessionView({
     </div>
   )
 
+  const preview = previewRulebook ?? rulebook
+  const rules =
+    validationErrors.length === 0 ? resolveDraftConfiguration(preview.generalRules) : null
+  const economy = rules?.economyRules.enabled ? rules : null
   return (
     <section className="panel squad-panel draft-panel" aria-label="Draft mode">
       <DispatchSetupPanel
         mode="draft"
+        extraTab={{
+          label: 'Economy',
+          disabled: !economy,
+          content: economy && <DraftEconomySummary rules={economy} />,
+        }}
         setup={setup}
         secondaryActions={
           <ClearSquadButton

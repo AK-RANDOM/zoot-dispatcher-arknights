@@ -1,6 +1,7 @@
 export const isStarterTabLabel = 'IS Starter'
 
 const modeIcons = {
+  manual: 'M4 4h7m-7 6h4m-4 6h2M9 20l1-4L19 7l3 3-9 9-4 1Zm8-11 3 3',
   standard:
     'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3ZM8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1',
   draft:

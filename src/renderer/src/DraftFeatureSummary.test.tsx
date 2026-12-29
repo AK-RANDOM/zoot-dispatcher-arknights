@@ -1,3 +1,5 @@
+import { resolveDraftConfiguration } from '../../shared/draft'
+import DraftEconomySummary from './DraftEconomySummary'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import { BUILT_IN_DRAFT_RULEBOOKS } from '../../shared/draftRulebook'
@@ -18,6 +20,13 @@ describe('Draft setup feature summary', () => {
     ['Dev Lax', 70, 4],
     ['Arknights Headhunting', 55, 2],
   ] as const)('uses the selected %s rules', (name, points, rerolls) => {
+    const book = BUILT_IN_DRAFT_RULEBOOKS.find((item) => item.identifier.name === name)!
+    const economy = renderToStaticMarkup(
+      <DraftEconomySummary rules={resolveDraftConfiguration(book.generalRules)} />,
+    )
+    expect(economy).toContain('Starting points · ' + points)
+    expect(economy).toContain('0 → -2 → -3 → -5 → -6')
+    expect(economy).toContain('Forfeit</th><td>+4')
     const html = summary(name)
     expect(html).toContain('<table aria-label="Additional Features">')
     expect(html).toContain('<th scope="col">Description</th>')

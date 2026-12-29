@@ -441,38 +441,13 @@ export default function ISOpeningFeature({
     return true
   }
   const chooseVouchers = (id: string): boolean => {
-    const nextClasses = id === IS_RANDOM_VOUCHER_SET_ID ? voucherChoices : IS_VOUCHER_CLASSES[id]
-    if (
-      current.some(
-        (op, index) =>
-          op &&
-          keptSlots[index] &&
-          (!nextClasses[index] || !matchesISVoucher(op, nextClasses[index])),
-      )
-    ) {
-      reportError(
-        'voucher',
-        'This voucher set does not match the kept operators. Release their Keep first.',
-      )
-      return false
-    }
-    const preserved = current.map((op, index) =>
-      op && nextClasses[index] && matchesISVoucher(op, nextClasses[index]) ? op : null,
-    )
-    if (
-      isOpeningSelectionCosts(preserved, theme, squad, id, difficultyLevel).reduce(
-        (sum, cost) => sum + cost,
-        0,
-      ) > budget
-    ) {
-      reportError(
-        'voucher',
-        'Selected operators exceed this voucher set’s Hope. Reroll an operator first.',
-      )
-      return false
-    }
+    if (id === voucherSetId) return true
+    history.current!.clear()
+    setGeneratedAt(null)
+    setSelected([null, null, null])
+    setKeptSlots([false, false, false])
+    setVoucherChoices(['', '', ''])
     setVoucherSetId(id)
-    setSelected(preserved)
     clearError()
     return true
   }
@@ -778,20 +753,10 @@ export default function ISOpeningFeature({
             }}
             onReroll={() => {
               const candidates = theme.voucherSets.filter(
-                (set) =>
-                  set.id !== voucherSetId &&
-                  set.id !== IS_RANDOM_VOUCHER_SET_ID &&
-                  current.every(
-                    (op, i) =>
-                      !op || !keptSlots[i] || matchesISVoucher(op, IS_VOUCHER_CLASSES[set.id][i]),
-                  ),
+                (set) => set.id !== voucherSetId && set.id !== IS_RANDOM_VOUCHER_SET_ID,
               )
               if (candidates.length) chooseVouchers(randomChoice(candidates).id)
-              else
-                reportError(
-                  'voucher',
-                  'No other voucher set fits. Release Keep on an operator and try again.',
-                )
+              else reportError('voucher', 'No other voucher set is available.')
             }}
           >
             <EventSelectorDropdown

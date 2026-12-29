@@ -109,7 +109,7 @@ export const BUILT_IN_SQUAD_PRESETS: SquadPreset[] = [
   },
   {
     id: 'builtin:dev-recommended',
-    name: 'Dev Recommended - Strict',
+    name: 'ZOOT Strict',
     builtIn: true,
     configuration: {
       ...createNoConstraintConfiguration(12),
@@ -127,7 +127,7 @@ export const BUILT_IN_SQUAD_PRESETS: SquadPreset[] = [
   },
   {
     id: 'builtin:dev-recommended-lax',
-    name: 'Dev Recommended - Lax',
+    name: 'ZOOT Lax',
     builtIn: true,
     configuration: {
       ...createNoConstraintConfiguration(12),

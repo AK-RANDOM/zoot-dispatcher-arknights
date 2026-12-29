@@ -244,6 +244,7 @@
   box-shadow: none;
 }
 
+:is(.draft-forfeit-surface, .draft-squad-expand) .draft-operator-price,
 .operator-card--portrait .is-opening__hope-cost,
 .operator-card--portrait:not(.operator-card--mini) .operator-card__account-progression,
 .operator-card--draft-compact
@@ -266,6 +267,9 @@
   font-weight: 800;
 }
 
+:root[data-compact-cards='true']
+  :is(.draft-forfeit-surface, .draft-squad-expand)
+  .draft-operator-price,
 .operator-card--draft-compact.operator-card--mini
   .draft-operator-economy-cluster
   :is(.draft-cost-button, .draft-operator-price) {
@@ -275,11 +279,15 @@
   padding: 0 3px;
 }
 
+:is(.draft-forfeit-surface, .draft-squad-expand) .draft-operator-price,
 .operator-card--portrait .is-opening__hope-cost,
 .operator-card--draft-compact .draft-operator-economy-cluster .draft-operator-price {
   padding-inline: 6px;
 }
 
+:root[data-compact-cards='true']
+  :is(.draft-forfeit-surface, .draft-squad-expand)
+  .draft-operator-price,
 .operator-card--draft-compact.operator-card--mini
   .draft-operator-economy-cluster
   .draft-operator-price {

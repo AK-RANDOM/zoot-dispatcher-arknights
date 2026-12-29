@@ -181,7 +181,7 @@ function ExpandControl({
       onClick={onExpand}
     >
       <span
-        className={`draft-operator-price draft-operator-price--${presentation.economy.tone} draft-squad-expand__price`}
+        className={`draft-operator-price draft-operator-price--${presentation.economy.tone}`}
         aria-label={economyLabel}
         title={economyLabel}
       >

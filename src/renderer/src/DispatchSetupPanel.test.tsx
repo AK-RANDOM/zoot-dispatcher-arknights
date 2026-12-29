@@ -34,6 +34,21 @@ describe('Dispatch setup panel', () => {
     for (const id of controlledIds) expect(html).toContain(`id="${id}"`)
   })
 
+  it('starts on General and keeps an unavailable Economy tab visible', () => {
+    const html = renderToStaticMarkup(
+      <DispatchSetupPanel
+        mode="draft"
+        summary={{ heading: 'Draft', detail: 'Simple' }}
+        actions={null}
+        extraTab={{ label: 'Economy', disabled: true, content: null }}
+      >
+        Preset
+      </DispatchSetupPanel>,
+    )
+    expect(html).toMatch(/role="tab"[^>]+aria-selected="true"[^>]*>General</)
+    expect(html).toMatch(/role="tab"[^>]+disabled=""[^>]*>Economy</)
+    expect(html.match(/role="tabpanel"/g)).toHaveLength(2)
+  })
   it('keeps disabled primary actions visible without adding a duplicate attention notice', () => {
     const html = renderToStaticMarkup(
       <DispatchSetupPanel

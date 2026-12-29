@@ -379,7 +379,7 @@ export default function StandardSquadFeature({
       !(await confirmAction({
         preferenceKey: BOUND_WARNING_KEY,
         title: 'Apply boundary change?',
-        message: `Changing the ${label} squad bound will reset every slot constraint to Any / Any and clear the generated squad.`,
+        message: `Changing the ${label} squad bound will reset every slot constraint and clear the generated squad.`,
         confirmLabel: 'Apply & Reset',
       }))
     )
@@ -764,6 +764,115 @@ export default function StandardSquadFeature({
 
         <DispatchSetupPanel
           mode="standard"
+          extraTab={{
+            label: 'Chain Mode',
+            content: (
+              <section className="standard-setup-section" aria-label="Chain Mode">
+                <div>
+                  <label className="dispatch-setup__checkbox">
+                    <input
+                      type="checkbox"
+                      aria-describedby={modeGroupId + '-chain-description'}
+                      checked={chainMode}
+                      disabled={rolling}
+                      onChange={(event) => setChainMode(event.target.checked)}
+                    />
+                    <span>Chain Mode</span>
+                  </label>
+
+                  <p id={modeGroupId + '-chain-description'}>
+                    Operators you reroll stay out of the pool for the rest of the session.
+                  </p>
+                </div>
+                {showChainHistory && (
+                  <details className="constraint-group chain-history">
+                    <summary>Chain history</summary>
+                    <div className="chain-pool-toolbar">
+                      <div
+                        className="draft-status-main chain-pool-views"
+                        role="group"
+                        aria-label="Operator Pool view"
+                      >
+                        <div className="draft-status-item">
+                          <span>Pool</span>
+                          <strong>{chainPoolSize}</strong>
+                        </div>
+                        <button
+                          type="button"
+                          className="draft-status-item"
+                          aria-pressed={chainPoolView === 'exhausted'}
+                          onClick={() => setChainPoolView('exhausted')}
+                        >
+                          <span>Exhausted</span>
+                          <strong>{chain?.exhausted.length ?? 0}</strong>
+                        </button>
+                        <button
+                          type="button"
+                          className="draft-status-item"
+                          aria-pressed={chainPoolView === 'available'}
+                          onClick={() => setChainPoolView('available')}
+                        >
+                          <span>Available to draw</span>
+                          <strong>{availableChainOperators.length}</strong>
+                        </button>
+                      </div>
+                      <div className="chain-pool-sort">
+                        <PoolSortControls
+                          hasAccount={Boolean(importedAccount)}
+                          operatorSort={chainPoolSort}
+                          groupBy={chainPoolGroup}
+                          onSortChange={setChainPoolSort}
+                          onGroupChange={setChainPoolGroup}
+                        />
+                      </div>
+                    </div>
+
+                    <div className="chain-pool-operators">
+                      {displayedChainOperators.length === 0 ? (
+                        <p>
+                          {showingExhausted
+                            ? 'No exhausted operators yet.'
+                            : 'No operators available to draw.'}
+                        </p>
+                      ) : (
+                        <>
+                          {!showingExhausted && (
+                            <p>Slot requirements and squad composition rules still apply.</p>
+                          )}
+                          {chainOperatorGroups.map(([label, operators]) => (
+                            <section
+                              key={label}
+                              data-rarity={
+                                chainPoolGroup === 'rarity' ? operators[0].rarity : undefined
+                              }
+                            >
+                              {chainPoolGroup !== 'none' && (
+                                <h3>
+                                  {label} ({operators.length})
+                                </h3>
+                              )}
+                              <ul>
+                                {operators.map((operator) => (
+                                  <li key={operator.id}>
+                                    <span className="chain-pool-operator-icons" aria-hidden="true">
+                                      <CompactOperatorAvatar operator={operator} />
+                                    </span>
+                                    <span>
+                                      {operator.name} <small>{operator.class}</small>
+                                    </span>
+                                  </li>
+                                ))}
+                              </ul>
+                            </section>
+                          ))}
+                        </>
+                      )}
+                    </div>
+                  </details>
+                )}
+              </section>
+            ),
+          }}
           setup={{
             onOpen: setup.onOpen,
             onCancel: setup.onCancel,
@@ -775,14 +884,12 @@ export default function StandardSquadFeature({
             detail: `${currentConstraintSummary.length} constraints · Chain ${chainMode ? 'on' : 'off'}`,
           }}
           headingAction={
-            squad.length > 0 && (
-              <KeepToggle
-                target="All"
-                kept={allKept}
-                disabled={rolling || keepableSlots.length === 0}
-                onClick={() => setKeptSlots(allKept ? [] : keepableSlots)}
-              />
-            )
+            <KeepToggle
+              target="All"
+              kept={allKept}
+              disabled={rolling || squad.length === 0 || keepableSlots.length === 0}
+              onClick={() => setKeptSlots(allKept ? [] : keepableSlots)}
+            />
           }
           secondaryActions={
             <ClearSquadButton disabled={rolling || squad.length === 0} onClick={clearSquad} />
@@ -1080,110 +1187,6 @@ export default function StandardSquadFeature({
           {dataset && !validation.valid && validation.errors.length > 0 && (
             <SquadValidationBox errors={validation.errors} />
           )}
-          <section className="standard-setup-section" aria-label="Chain Mode">
-            <div>
-              <label className="dispatch-setup__checkbox">
-                <input
-                  type="checkbox"
-                  aria-describedby={modeGroupId + '-chain-description'}
-                  checked={chainMode}
-                  disabled={rolling}
-                  onChange={(event) => setChainMode(event.target.checked)}
-                />
-                <span>Chain Mode</span>
-              </label>
-
-              <p id={modeGroupId + '-chain-description'}>
-                For each session, operator that are rolled away will not go back into pool
-              </p>
-            </div>
-            {showChainHistory && (
-              <details className="constraint-group chain-history">
-                <summary>Chain history</summary>
-                <div className="chain-pool-toolbar">
-                  <div
-                    className="draft-status-main chain-pool-views"
-                    role="group"
-                    aria-label="Operator Pool view"
-                  >
-                    <div className="draft-status-item">
-                      <span>Pool</span>
-                      <strong>{chainPoolSize}</strong>
-                    </div>
-                    <button
-                      type="button"
-                      className="draft-status-item"
-                      aria-pressed={chainPoolView === 'exhausted'}
-                      onClick={() => setChainPoolView('exhausted')}
-                    >
-                      <span>Exhausted</span>
-                      <strong>{chain?.exhausted.length ?? 0}</strong>
-                    </button>
-                    <button
-                      type="button"
-                      className="draft-status-item"
-                      aria-pressed={chainPoolView === 'available'}
-                      onClick={() => setChainPoolView('available')}
-                    >
-                      <span>Available to draw</span>
-                      <strong>{availableChainOperators.length}</strong>
-                    </button>
-                  </div>
-                  <div className="chain-pool-sort">
-                    <PoolSortControls
-                      hasAccount={Boolean(importedAccount)}
-                      operatorSort={chainPoolSort}
-                      groupBy={chainPoolGroup}
-                      onSortChange={setChainPoolSort}
-                      onGroupChange={setChainPoolGroup}
-                    />
-                  </div>
-                </div>
-
-                <div className="chain-pool-operators">
-                  {displayedChainOperators.length === 0 ? (
-                    <p>
-                      {showingExhausted
-                        ? 'No exhausted operators yet.'
-                        : 'No operators available to draw.'}
-                    </p>
-                  ) : (
-                    <>
-                      {!showingExhausted && (
-                        <p>Slot requirements and squad composition rules still apply.</p>
-                      )}
-                      {chainOperatorGroups.map(([label, operators]) => (
-                        <section
-                          key={label}
-                          data-rarity={
-                            chainPoolGroup === 'rarity' ? operators[0].rarity : undefined
-                          }
-                        >
-                          {chainPoolGroup !== 'none' && (
-                            <h3>
-                              {label} ({operators.length})
-                            </h3>
-                          )}
-                          <ul>
-                            {operators.map((operator) => (
-                              <li key={operator.id}>
-                                <span className="chain-pool-operator-icons" aria-hidden="true">
-                                  <CompactOperatorAvatar operator={operator} />
-                                </span>
-                                <span>
-                                  {operator.name} <small>{operator.class}</small>
-                                </span>
-                              </li>
-                            ))}
-                          </ul>
-                        </section>
-                      ))}
-                    </>
-                  )}
-                </div>
-              </details>
-            )}
-          </section>
         </DispatchSetupPanel>
 
         {dataset && !validation.valid && validation.errors.length > 0 && (

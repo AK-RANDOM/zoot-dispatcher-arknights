@@ -380,13 +380,6 @@
   color: #65747b;
 }
 
-.draft-squad-expand__price {
-  position: absolute;
-  z-index: 2;
-  top: 8px;
-  right: 8px;
-}
-
 .draft-squad-expand__wait {
   color: #d5c5a4;
   font-size: 0.72rem;

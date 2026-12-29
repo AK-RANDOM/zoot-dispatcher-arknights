@@ -57,9 +57,9 @@ Keep the main navigation in a single row with responsive spacing and type. Reser
 - Curate outfit picker (5F.23, Option B) uses matching responsive grids for Default Art and Outfits. Keep Close and Random Outfit visible while the choices scroll. Automatically scroll overflowing names at 24 pixels per second with pauses at both ends. Wrap names when reduced motion is enabled.
 - Settings (5F.24, Option D) groups related rows under icon headings. Keep descriptions brief, with the Account notice in an information popup beside the heading. Place login actions beside their fields. Through 760px stack the login rows and give the account identity and ownership counts separate rows. Above 760px use one login row. Keep the signed-in actions below the summary through 960px. Show the disabled login form in local development when the account service is unavailable.
 - Use the sliders icon for the setup button across all four Dispatch modes. Each opens a dialog with Apply and Cancel.
-- Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Use two Class Limits columns through 520px and four above within the Setup dialog. Give Chain Mode a separate explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
-- Draft follows the same setup style. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.
-- IS Starter Dispatch retains its compact control strip and shares the Daily IS squad artwork, responsive layout and scrolling description. Start with IS7, difficulty 0, 6 Hope, Upscale on and Exhaust Hope. Keep True Random last in the strategy list. Color numbered IS labels consistently across setup, Dispatch, Daily Challenge, History and share images. Use IS2 #C78C4C, IS3 #6998E5, IS4 #9A92BC, IS5 #FF6060, IS6 #F685F8 and IS7 #34A694.
+- Standard uses aligned margins, borderless Preset and Squad Size fields and a single mobile row of preset actions. Squad Composition has Simple and Advanced radio options. Advanced groups Rarity Limits, Combined Rarity Limits and Class Limits. Use two Class Limits columns through 520px and four above within the Setup dialog. Separate General and Chain Mode into tabs. Give Chain Mode an explanation and a boxed Chain history dropdown that starts collapsed. Omit the redundant Squad Filters dropdown.
+- Draft setup has General and Economy tabs. Disable Economy for presets without points. Show the selected preset’s starting points, base rarity changes, action costs and upkeep. Forfeit and Expand use the same price badges as operator cards. Show pull probabilities in a table, including preset-specific odds. Show enabled rules and action costs in a separate Additional Features section when the selected preset uses them.
+- IS Starter Dispatch retains its compact control strip and shares the Daily IS squad artwork, responsive layout and scrolling description. Start with IS7, difficulty 0, 6 Hope, Upscale on and Exhaust Hope. Keep True Random last in the strategy list. Changing or rerolling the voucher set clears all three operator slots and their locks. Color numbered IS labels consistently across setup, Dispatch, Daily Challenge, History and share images. Use IS2 #C78C4C, IS3 #6998E5, IS4 #9A92BC, IS5 #FF6060, IS6 #F685F8 and IS7 #34A694.
 - IS Opening places the Hope icon beside Starting Hope, followed by Upscale 0 Hope options and its explanation. Show Hope Left with its icon at the bottom right of the cards.
 - Garrison keeps participating operators outside setup. Align checkbox descriptions consistently.
 
@@ -67,7 +67,7 @@ Keep the main navigation in a single row with responsive spacing and type. Reser
 
 Use consistent dialogs for Standard slot editing, Garrison operator selection and IS Opening selection. Keep 42px Garrison preview thumbnails and adjust spacing to fit more columns. Use the same Add Event dialog across viewport widths.
 
-On mobile, edit the Garrison stage squad in a full-screen dialog with a stage heading and close control. Scroll only the squad. Keep Clear, Random, Cancel and Confirm pinned in one labelled row. Preserve 100px cards in two columns at 320px and three at 390px. Keep desktop editing inline.
+On mobile, edit the Garrison stage squad in a full-screen dialog with a stage heading and close control. Scroll only the squad. Keep Clear, Random, Cancel and Confirm pinned in one labelled row. Preserve 100px cards in two columns at 320px and three at 390px. Keep desktop editing inline with 100px Curate cards and a single row of actions underneath. Place each icon beside its label. Give Manual Selection, Standard Dispatch and Draft distinct icons in the stage dialog.
 
 During Garrison-linked Standard and Draft attempts, pin the stage name, readiness, Discard and Confirm & Return to the bottom. Keep the navigation confirmation and omit the persistent warning.
 
@@ -93,7 +93,7 @@ Use one Offline artwork panel on Windows with 44px controls, Open Folder, Clear 
 
 ## Theme consistency (5G)
 
-Use the theme foreground on filled calendar selections and primary share actions. ZOOT uses white on red. Use the theme text accent for Draft History action labels, chevrons, focus rings, selection outlines and expanded row markers. Preserve the charcoal expanded background, gold Hold labels and rarity colors. In the mobile Garrison editor, use the theme text accent for the section label and display the stage name once. Use the shared secondary text color for footer messages, empty states, slot labels and setup hints.
+Use the theme foreground on filled calendar selections and primary share actions. ZOOT uses white on red. Use the theme text accent for Draft History action labels, chevrons, focus rings, selection outlines and expanded row markers. Keep the round background unchanged on expansion. Preserve gold Hold labels and rarity colors. In the mobile Garrison editor, use the theme text accent for the section label and display the stage name once. Use the shared secondary text color for footer messages, empty states, slot labels and setup hints.
 
 ## Typography and interaction (5H)
 
@@ -103,7 +103,7 @@ In IS Starter Dispatch, use matching Squad and Voucher set controls. Through 520
 
 ### Dispatch toolbar and touch targets (5H.2)
 
-Standard, Draft, Garrison and IS Starter share a 102px toolbar through 760px viewport width and a 66px toolbar above it. On compact screens use a 32px heading row with 2px of horizontal padding on each side of the summary text. Keep All and Unkeep All retain a 44px tap area. Scroll overflowing headings and details horizontally on separate lines, as in History. Hide the detail line on compact screens.
+Standard, Draft, Garrison and IS Starter always show a two-line summary. Scroll each line independently on overflow. Through 760px put the actions below the summary. Keep the Standard Keep All padlock visible with a 44px tap area and grey it out when unavailable.
 
 Keep the action row on one line with 44px controls. Use 13px primary labels, dropping to 12px below 286px of available toolbar width. Keep Garrison status inside Save. Use 44px targets for setup actions, Settings controls, History sharing and dialog close buttons.
 

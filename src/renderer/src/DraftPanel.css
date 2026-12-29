@@ -421,7 +421,6 @@
   --gap: 22px;
 }
 .draft-history__round:has([aria-expanded='true']) {
-  background: #171717;
   box-shadow: inset 3px 0 var(--app-accent-text);
 }
 .draft-history__summary {

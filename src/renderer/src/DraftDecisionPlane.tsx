@@ -32,10 +32,6 @@ function pointDeltaLabel(value: DraftEconomyValuePresentation): string {
   return `${value.amount} pts`
 }
 
-function economyClass(value: DraftEconomyValuePresentation): string {
-  return `draft-decision-economy draft-decision-economy--${value.tone}`
-}
-
 function DraftActionArtwork({ variant }: { variant: 'hold' | 'forfeit' }): React.JSX.Element {
   return (
     <img
@@ -65,7 +61,7 @@ function ForfeitSurface({
     >
       <DraftActionArtwork variant="forfeit" />
       <span
-        className={economyClass(presentation.economy)}
+        className={`draft-operator-price draft-operator-price--${presentation.economy.tone}`}
         aria-label={pointDeltaLabel(presentation.economy)}
       >
         {presentation.economy.amount}

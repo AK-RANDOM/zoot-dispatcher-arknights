@@ -165,7 +165,7 @@ export default function GarrisonStageEditor({
         }}
       >
         {operator ? (
-          <DraftRosterAvatar operator={operator} />
+          <DraftRosterAvatar operator={operator} mini />
         ) : operatorId ? (
           <div className="draft-squad-slot__frame draft-squad-slot__frame--valid garrison-unresolved-slot">
             <span className="draft-squad-slot__number">{slotNumber}</span>
@@ -274,11 +274,11 @@ export default function GarrisonStageEditor({
             >
               {rosterSlot(PRIMARY_SLOT_COUNT)}
             </div>
-            {!compact && actions}
           </div>
         </div>
       </div>
 
+      {!compact && actions}
       {editingSlotIndex !== null && (
         <ModalLayer
           labelledBy="garrison-operator-picker-title"
