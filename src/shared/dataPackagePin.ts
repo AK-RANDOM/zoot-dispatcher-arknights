@@ -1,9 +1,9 @@
 /** Reviewed build selection. Builds never resolve a channel or live game tables. */
 export const DATA_PACKAGE_PIN = {
-  packageId: 'sha256:c4d4a28d5d3a2ae8a17e579cb9ab11d154aad36da7fb4a184ce70e5f173512b4',
-  artifactSha256: '569d405d74e8e0b4199cb3226099cb3ef8d41c649fa154e3d78e5295aaa7d6c8',
+  packageId: 'sha256:7d4afc897255981c2060ccfd763caa93aa57e1aea7218ab28c3bb4bf4a52e164',
+  artifactSha256: '72e1ceeb7924554ea8f31d750a7a6603e8387afd3cd157807d2f504e23cac565',
   artifactBytes: 2061669,
-  snapshotSha256: 'ddb1d8676ba8a3e04d39aba821b445c2accd80ea7e60e5e24ca8973d22e5357d',
+  snapshotSha256: '687100a5eb3132a09bf57d97562fc7013b82e57b550a52b7d2b3eb6f8d138e32',
   baseUrl:
     'https://raw.githubusercontent.com/AK-RANDOM/zoot-dispatcher-arknights/refs/heads/codex/data-packages/',
   updateChannel: 'production' as const,
