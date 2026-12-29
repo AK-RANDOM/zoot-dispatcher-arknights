@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { Operator } from '../../shared/operator'
-import { formatSquadShareText, squadShareImageSlots, type SquadShareResult } from './squadShare'
+import {
+  formatSquadShareText,
+  squadShareLabel,
+  squadShareImageSlots,
+  type SquadShareResult,
+} from './squadShare'
 
 const silverAsh: Operator = {
   id: 'silverash',
@@ -89,6 +94,10 @@ describe('squad sharing', () => {
         '2. 5* Amiya',
       ].join('\n'),
     )
+    const dated = { ...result, opening: { ...result.opening!, challengeDate: '2026-12-24' } }
+    expect(squadShareLabel(result)).toBe('IS Opening')
+    expect(squadShareLabel(dated)).toBe('Daily IS Run')
+    expect(formatSquadShareText(dated)).toContain('Daily IS Run: 2026-12-24')
     expect(squadShareImageSlots(result).map(({ operator }) => operator)).toEqual([
       silverAsh,
       null,
@@ -104,7 +113,7 @@ describe('squad sharing', () => {
         members: [silverAsh, null, amiya],
       }),
     ).toBe(
-      'ZOOT Squad Dispatcher\nStandard Mode\nGenerated: 13 November 2026\n\nMembers\n1. 6* SilverAsh\n2. 5* Amiya',
+      'ZOOT Squad Dispatcher\nStandard Dispatch\nGenerated: 13 November 2026\n\nMembers\n1. 6* SilverAsh\n2. 5* Amiya',
     )
   })
 
@@ -120,6 +129,7 @@ describe('squad sharing', () => {
     expect(slots[0]).toEqual({ operator: silverAsh, isOverflow: false })
     expect(slots.slice(1, 11)).toEqual(Array(10).fill({ operator: null, isOverflow: false }))
     expect(slots[11]).toEqual({ operator: amiya, isOverflow: true })
+    expect(formatSquadShareText(result)).toContain('\nDraft\n')
     expect(formatSquadShareText(result)).toContain('2. 5* Amiya')
   })
 

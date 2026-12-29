@@ -27,6 +27,13 @@ describe('IS Opening Randomize All availability', () => {
     expect(randomizeAllButton(true)).not.toContain('disabled')
   })
 
+  it('labels the scoped actions and starts with an unlocked voucher set and nothing to clear', () => {
+    const html = renderOpening(true)
+    expect(html).toMatch(/aria-label="Keep voucher set" aria-pressed="false"/)
+    expect(html).toMatch(/aria-label="Clear IS Starter"[^>]*disabled/)
+    expect(html).toContain('aria-label="Randomize operators"')
+  })
+
   it('waits until operator data is ready', () => {
     expect(randomizeAllButton(false)).toContain('disabled')
   })

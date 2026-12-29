@@ -39,8 +39,7 @@ export interface DraftSessionController {
   reset: (message?: string) => void
 }
 
-const RESET_MESSAGE =
-  'Draft reset because the squad size, eligible pool, or Draft Rulebook changed.'
+const RESET_MESSAGE = 'Draft reset because the squad size, eligible pool, or Draft preset changed.'
 
 function actionMessage(action: DraftAction, after: DraftState, pool: readonly Operator[]): string {
   if (after.status === 'complete') return draftCompletionMessage(after)

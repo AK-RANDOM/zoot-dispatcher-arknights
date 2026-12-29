@@ -227,12 +227,12 @@ export default function GarrisonStageEditor({
       <button
         type="button"
         className="secondary-button"
-        aria-label="Random squad"
-        title="Generate squad · Standard / Draft"
+        aria-label="Generate squad"
+        title="Generate squad · Standard Dispatch / Draft"
         onClick={onGenerate}
       >
         <GarrisonActionIcon action="generate" />
-        <span className="garrison-stage-editor-action-label">Random</span>
+        <span className="garrison-stage-editor-action-label">Generate</span>
       </button>
       <button
         type="button"

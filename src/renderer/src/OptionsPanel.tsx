@@ -230,7 +230,7 @@ export default function OptionsPanel({
           <div className="option-setting__copy">
             <strong>Draft action confirmations</strong>
             <p>
-              A run ends when you finalize or abandon it. A session ends when you close or reload
+              A run ends when you finalize or discard it. A session ends when you close or reload
               the app.
             </p>
           </div>

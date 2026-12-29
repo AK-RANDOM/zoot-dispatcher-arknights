@@ -177,7 +177,7 @@ export default function ArknightsAccountPanel({
               <span>
                 {snapshot.accountName ?? 'Imported account'} (UID: {snapshot.uid ?? '—'})
               </span>
-              <small>Last Sync: {new Date(snapshot.fetchedAt).toLocaleString()}</small>
+              <small>Last sync: {new Date(snapshot.fetchedAt).toLocaleString()}</small>
             </div>
           </div>
 
@@ -213,7 +213,7 @@ export default function ArknightsAccountPanel({
               setRefreshOpen(true)
             }}
           >
-            Sync
+            Sync account
           </button>
         </div>
       )}
@@ -233,7 +233,7 @@ export default function ArknightsAccountPanel({
         <div className="arknights-account__auth settings-group option-setting">
           {snapshot && (
             <div className="arknights-account__auth-heading">
-              <strong>Refresh imported account</strong>
+              <strong>Sync account</strong>
               <button
                 type="button"
                 className="secondary-button"
@@ -306,7 +306,7 @@ export default function ArknightsAccountPanel({
               }
               onClick={() => void syncAccount()}
             >
-              {busy === 'sync' ? 'Syncing…' : snapshot ? 'Refresh account' : 'Sync account'}
+              {busy === 'sync' ? 'Syncing…' : 'Sync account'}
             </button>
           </div>
         </div>

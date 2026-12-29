@@ -23,11 +23,11 @@ export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRuleb
       'Capacity',
       'Start with ' +
         capacity.startingActiveSlots +
-        ' active slots' +
+        ' permanent slots' +
         (capacity.overflowSlots
           ? ' and ' +
             capacity.overflowSlots +
-            ' overflow slot' +
+            ' Overflow slot' +
             (capacity.overflowSlots === 1 ? '' : 's')
           : '') +
         '.',
@@ -43,7 +43,9 @@ export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRuleb
   if (actions.forfeit.enabled)
     features.push([
       'Forfeit' + points(economy.forfeitRebate),
-      'End the round and permanently lose one open squad slot.',
+      capacity.enabled
+        ? 'End the round and lose one open squad slot for the rest of this Draft.'
+        : 'End the round without picking an operator.',
     ])
   if (actions.reroll.enabled) {
     const { perDraftLimit, cooldownRounds } = actions.reroll
@@ -57,9 +59,9 @@ export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRuleb
   if (actions.slotExpansion.enabled)
     features.push([
       'Expand' + points(economy.slotExpansionCost),
-      'Unlock an active slot without ending the round. Maximum of ' +
+      'Unlock a permanent slot without ending the round. Maximum of ' +
         capacity.maxActiveSlots +
-        ' active slots.',
+        ' permanent slots.',
     ])
   if (!features.length) return null
   return (

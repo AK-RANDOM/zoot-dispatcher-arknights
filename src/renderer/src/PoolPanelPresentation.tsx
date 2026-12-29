@@ -190,6 +190,7 @@ function OperatorEntry({
 }) {
   const { ref: entryRef, handlers: touchActions } = useTouchCardActions<HTMLDivElement>()
 
+  const actionLabel = included ? 'Exclude' : 'Include'
   const stateLabel = included ? 'Included' : 'Excluded'
   const progression =
     showAccountProgression && importedAccount
@@ -234,10 +235,9 @@ function OperatorEntry({
           type="button"
           className="draft-operator-action draft-operator-action--pick"
           onClick={onToggle}
-          aria-label={`Toggle ${operator.name}`}
-          aria-pressed={included}
+          aria-label={`${actionLabel} ${operator.name}`}
         >
-          Toggle
+          {actionLabel}
         </button>
         <button
           type="button"

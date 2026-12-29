@@ -5,11 +5,12 @@ const source = readFileSync(new URL('./ArknightsAccountPanel.tsx', import.meta.u
 const styleSource = readFileSync(new URL('./ArknightsAccountPanel.css', import.meta.url), 'utf8')
 
 describe('Arknights account management panel', () => {
-  it('keeps verification codes local and supports sync, refresh, and unlinking', () => {
+  it('keeps verification codes local and supports syncing and unlinking', () => {
     expect(source).toContain('requestArknightsLoginCode(server, email)')
     expect(source).toContain('syncArknightsAccount(server, email, code)')
     expect(source).toContain("setCode('')")
-    expect(source).toContain('Refresh account')
+    expect(source.match(/Sync account/g)).toHaveLength(3)
+    expect(source).not.toContain('Refresh account')
     expect(source).toContain('clearImportedArknightsAccount()')
     expect(source).toContain("? 'Unlinking…' : 'Unlink'")
     expect(source).toContain('className="danger-button"')
@@ -21,7 +22,7 @@ describe('Arknights account management panel', () => {
   it('shows the compact account identity and direct owned counts', () => {
     expect(source).toContain('snapshot.accountName')
     expect(source).toContain('snapshot.uid')
-    expect(source).toContain('Last Sync:')
+    expect(source).toContain('Last sync:')
     expect(source).toContain('Operators Owned')
     expect(source).toContain('Outfits Owned')
     expect(source).toContain('snapshot.operators.length')

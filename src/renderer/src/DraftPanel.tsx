@@ -117,6 +117,7 @@ function ConfiguredRulebookDraft({
         state={session.state}
         completedAt={session.completedAt}
         operators={pool}
+        limitedByGarrison={!!execution && pool.length < execution.pool.length}
         targetSize={targetSize}
         ready={ready && dataset !== null}
         rulebook={rulebook}
@@ -179,9 +180,9 @@ export default function DraftPanel({
     if (
       draftActive &&
       !(await confirmAction({
-        confirmLabel: 'Change Rulebook',
-        title: 'Change Draft Rulebook?',
-        message: 'Changing Draft Rulebook will abandon the current Draft.',
+        confirmLabel: 'Change preset',
+        title: 'Change Draft preset?',
+        message: 'Changing the preset will discard your current Draft and all your picks.',
       }))
     )
       return false

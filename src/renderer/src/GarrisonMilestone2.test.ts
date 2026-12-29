@@ -100,8 +100,8 @@ describe('Garrison Squad M2', () => {
     expect(feature).toContain('before confirming this stage')
     expect(feature).not.toContain('before saving this Garrison')
     expect(dialog).toContain('Resolve conflicts')
-    expect(dialog).toContain('Remove All')
-    expect(dialog).toContain('Clear')
+    expect(dialog).toContain('Remove conflicts')
+    expect(dialog).toContain('Clear squad')
     expect(dialog).toContain('Apply Changes')
   })
 

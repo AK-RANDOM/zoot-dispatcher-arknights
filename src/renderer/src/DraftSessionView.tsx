@@ -14,6 +14,7 @@ import { useId, useMemo, useState, type ReactNode } from 'react'
 import {
   resolveDraftConfiguration,
   evaluateDraftActionPreflight,
+  getDraftActionPointDelta,
   type DraftAction,
   type DraftState,
   type ResolvedDraftConfiguration,
@@ -142,7 +143,7 @@ export function DraftHistoryTable({
               </span>
               <span className="draft-history__stats">
                 {rerolls > 0 && `${rerolls} reroll${rerolls === 1 ? '' : 's'} · `}
-                {count} {count === 1 ? 'offer' : 'offers'}
+                {count} {count === 1 ? 'operator' : 'operators'}
                 {last?.sidecarOperatorId && ' + 1 held'}
               </span>
               <span className="draft-history__chevron" aria-hidden="true" />
@@ -151,7 +152,7 @@ export function DraftHistoryTable({
               <div className="draft-history__details">
                 {offers.map((offer, index) => (
                   <div className="draft-history__batch" key={index}>
-                    <strong>{offer.source === 'reroll' ? 'After reroll' : 'Offers'}</strong>
+                    <strong>{offer.source === 'reroll' ? 'After reroll' : 'Initial offer'}</strong>
                     <div className="draft-history__operator-list">
                       {offer.operatorIds.map((id) => avatar(id, chosen(id)))}
                       {offer.sidecarOperatorId &&
@@ -187,6 +188,7 @@ export interface DraftSessionViewProps {
   rulebook: DraftRulebook
   dataset?: OperatorDataset
   configuration?: ResolvedDraftConfiguration
+  limitedByGarrison?: boolean
   validationErrors?: readonly string[]
   statusError?: string | null
   onDismissError: () => void
@@ -208,6 +210,7 @@ export default function DraftSessionView({
   rulebook,
   dataset,
   configuration,
+  limitedByGarrison = false,
   validationErrors = [],
   statusError,
   onDismissError,
@@ -260,7 +263,17 @@ export default function DraftSessionView({
         ? operatorById.get(action.operatorId)?.name
         : undefined
     setPendingConfirmation({
-      intent: { type: 'draft-action', action, operatorName, terminalAfterAction: mandatory },
+      intent: {
+        type: 'draft-action',
+        action,
+        operatorName,
+        terminalAfterAction: mandatory,
+        pointDelta:
+          state && configuration && (action.type === 'forfeit' || action.type === 'slot-expansion')
+            ? getDraftActionPointDelta(operators, action, { configuration }, state)
+            : undefined,
+        capacityEnabled: configuration?.capacityRules.enabled,
+      },
       execute,
       mandatory,
     })
@@ -423,7 +436,7 @@ export default function DraftSessionView({
 
       {validationErrors.length > 0 && (
         <div className="validation-box" role="alert">
-          <strong>This Draft Rulebook cannot be executed.</strong>
+          <strong>This Draft preset is unavailable.</strong>
           <ul>
             {validationErrors.map((error) => (
               <li key={error}>{error}</li>
@@ -437,9 +450,9 @@ export default function DraftSessionView({
         <div className="draft-empty-state">
           <strong>
             {!ready
-              ? 'Loading Draft Rulebook data…'
+              ? 'Loading Draft presets…'
               : validationErrors.length > 0
-                ? 'Rulebook needs attention'
+                ? 'Preset needs attention'
                 : operators.length >= rulebook.generalRules.offerSize
                   ? 'Ready to draft'
                   : 'Not enough eligible operators'}
@@ -448,10 +461,10 @@ export default function DraftSessionView({
             {!ready
               ? 'Draft will be available after the operator dataset finishes loading.'
               : validationErrors.length > 0
-                ? 'Select a valid Rulebook in Setup before starting this draft.'
+                ? 'Choose another preset in Setup before starting this Draft.'
                 : operators.length >= rulebook.generalRules.offerSize
-                  ? 'The selected Draft Rulebook controls the effective pool, economy, actions, and pull distribution.'
-                  : `A Draft offer requires ${rulebook.generalRules.offerSize} distinct eligible operators. Adjust the Rulebook or Global Pool before starting.`}
+                  ? 'The preset determines eligible operators, point costs, available actions and pull rates.'
+                  : `This preset needs at least ${rulebook.generalRules.offerSize} eligible operators. Choose another preset in Setup or review Global Filter and Curate under Operators.${limitedByGarrison ? ' Check assignments on other Garrison stages too.' : ''}`}
           </p>
         </div>
       ) : state.status === 'complete' ? null : configuration && onAction ? (

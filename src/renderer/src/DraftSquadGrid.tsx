@@ -13,6 +13,7 @@ import OperatorEliteLevel, { UnownedOperatorIndicator } from './OperatorEliteLev
 import {
   resolveDraftActionPresentation,
   capacityExpansionWaitLabel,
+  draftPointDeltaLabel,
   resolveDraftSquadPresentation,
   type DraftActionPresentation,
 } from './draftPresentation'
@@ -169,21 +170,20 @@ function ExpandControl({
   waitLabel: string | null
   onExpand: () => void
 }): React.JSX.Element {
-  const economyLabel =
-    presentation.economy.pointDelta === 0 ? 'Free' : `${presentation.economy.amount} pts`
+  const label = `Expand capacity, ${draftPointDeltaLabel(presentation.economy.pointDelta)}${waitLabel ? `, ${waitLabel}` : ''}`
 
   return (
     <button
       type="button"
       className="draft-squad-expand"
       disabled={!presentation.available}
-      aria-label={`Expand capacity, ${economyLabel}${waitLabel ? `, ${waitLabel}` : ''}`}
+      aria-label={label}
+      title={presentation.blockReasonLabel ? `${label}. ${presentation.blockReasonLabel}` : label}
       onClick={onExpand}
     >
       <span
         className={`draft-operator-price draft-operator-price--${presentation.economy.tone}`}
-        aria-label={economyLabel}
-        title={economyLabel}
+        aria-hidden="true"
       >
         {presentation.economy.amount}
       </span>

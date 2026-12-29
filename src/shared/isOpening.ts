@@ -470,7 +470,7 @@ function generateOpeningStrategy({
   }
   if (!selected)
     throw new Error(
-      `No opening matches these vouchers within ${availableHope} Hope and your Setup filters. Try another voucher set or increase Hope.`,
+      `No squad fits these vouchers and ${availableHope} Hope. Try another voucher set, increase Starting Hope in Setup, or check eligibility under Operators.`,
     )
   const resultOperators = (selected as Pick).map((index) => pool[index])
   const hopeCosts = isOpeningSelectionCosts(
@@ -646,7 +646,7 @@ export function generateISOpening({
   }
   if (!findOpening()) {
     throw new Error(
-      `No opening matches these vouchers within ${availableHope} Hope and your Setup filters. Try another voucher set or increase Hope.`,
+      `No squad fits these vouchers and ${availableHope} Hope. Try another voucher set, increase Starting Hope in Setup, or check eligibility under Operators.`,
     )
   }
   const finalCosts = isOpeningSelectionCosts(chosen, theme, squad, voucherSetId, difficultyLevel)

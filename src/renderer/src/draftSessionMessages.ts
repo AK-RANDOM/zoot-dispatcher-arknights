@@ -1,7 +1,7 @@
 import type { DraftState } from '../../shared/draft'
 
 export function draftCompletionMessage(state: DraftState): string {
-  const drafted = `${state.draftedOperatorIds.length} operators drafted.`
+  const drafted = `${state.draftedOperatorIds.length} ${state.draftedOperatorIds.length === 1 ? 'operator' : 'operators'} drafted.`
 
   switch (state.completionReason) {
     case 'squad-size-reached':
@@ -11,7 +11,7 @@ export function draftCompletionMessage(state: DraftState): string {
     case 'round-limit-reached':
       return `Draft ended at the configured round limit. ${drafted}`
     case 'capacity-exhausted':
-      return `Draft ended because no further ownership capacity is available. ${drafted}`
+      return `Draft ended. No open squad slots. ${drafted}`
     case 'no-valid-move':
       return `Draft ended — no valid moves remain. ${drafted}`
     case 'finalized':

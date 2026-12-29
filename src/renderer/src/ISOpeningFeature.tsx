@@ -211,6 +211,7 @@ export default function ISOpeningFeature({
     setKeptSlots([false, false, false])
     setSquadId(leader.id)
     setKeptSquad(false)
+    setKeptVouchers(false)
     setVoucherSetId(IS_RANDOM_VOUCHER_SET_ID)
     setVoucherChoices(['', '', ''])
     clearError()
@@ -227,12 +228,11 @@ export default function ISOpeningFeature({
       setSquadId(
         next.squads.find((value) => value.name === 'Leader Squad')?.id ?? next.squads[0].id,
       )
-      setKeptVouchers(false)
       setPicker(null)
     } else if (changingBudget) {
       if (pendingSpent > pendingHope + squad.hopeBonus) {
         setSetupError(
-          'Kept operators exceed the new Hope budget. Release Keep or clear a slot first.',
+          'Kept operators exceed the new Hope budget. Turn off Keep or clear a slot first.',
         )
         return false
       }
@@ -430,7 +430,7 @@ export default function ISOpeningFeature({
       reportError(
         'squad',
         clearUnkept
-          ? 'Kept operators exceed this squad’s Hope. Release Keep or increase Hope.'
+          ? 'Kept operators exceed this squad’s Hope. Turn off Keep or increase Hope.'
           : 'Selected operators exceed this squad’s Hope. Reroll an operator or increase Hope.',
       )
       return false
@@ -478,7 +478,7 @@ export default function ISOpeningFeature({
       : []
 
   return (
-    <section className="panel squad-panel is-opening" aria-label="IS Opening">
+    <section className="panel squad-panel is-opening" aria-label="IS Starter">
       <DispatchSetupPanel
         mode="is-opening"
         setup={{ onOpen: openSetup, onApply: applySetup, onCancel: openSetup, error: setupError }}
@@ -542,13 +542,14 @@ export default function ISOpeningFeature({
         }
         secondaryActions={
           <ClearSquadButton
-            label="Clear opening"
+            label="Clear IS Starter"
             disabled={
               !current.some(Boolean) &&
               randomVouchers &&
-              !(randomVouchers && voucherChoices.some(Boolean)) &&
+              !voucherChoices.some(Boolean) &&
               squad.id === leader.id &&
-              !keptSquad
+              !keptSquad &&
+              !keptVouchers
             }
             onClick={() => {
               clearOpening()
@@ -664,8 +665,8 @@ export default function ISOpeningFeature({
               <span>Upscale 0 Hope options</span>
             </label>
             <p id={upscaleHelpId}>
-              When 0 hope ops is randomly selected, it will be converted to the highest rarity
-              possible for the particular IS theme
+              When a random pick costs 0 Hope, favor higher-rarity eligible operators who also cost
+              0 Hope.
             </p>
           </div>
         </div>
@@ -900,6 +901,8 @@ export default function ISOpeningFeature({
             <button
               className="randomize-button"
               type="button"
+              aria-label="Randomize operators"
+              title="Randomize operators"
               disabled={!canRandomize}
               onClick={randomizeOperators}
             >

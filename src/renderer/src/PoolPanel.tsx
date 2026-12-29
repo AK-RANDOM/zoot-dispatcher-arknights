@@ -268,7 +268,7 @@ function PoolPanel({
           onClick={() => onPreferencesChange({ ...preferences, excludedOperatorIds: [] })}
         >
           <PoolIcon name="reset" />
-          Reset exclusion
+          Reset exclusions
         </button>
         <div className="pool-toolbar" id="pool-view">
           <label className="field">
@@ -332,8 +332,10 @@ function PoolPanel({
           const collapsed = collapsedGroups.has(label)
           const reversed = reversedGroups.has(label)
           const groupName =
-            groupBy === 'none' && (search.trim() || stateFilter !== 'all')
-              ? 'Filtered operators'
+            search.trim() || stateFilter !== 'all'
+              ? groupBy === 'none'
+                ? 'Matching operators'
+                : `Matching operators in ${label}`
               : label
           const includedCount = operators.filter((operator) => !excludedIds.has(operator.id)).length
           const visibleOperators = reversed ? [...operators].reverse() : operators
@@ -360,8 +362,8 @@ function PoolPanel({
                 {(['add', 'remove'] as const).map((action) => {
                   const remove = action === 'remove'
                   const description = remove
-                    ? `Deactivate all: ${groupName} (${includedCount})`
-                    : `Activate all: ${groupName} (${operators.length - includedCount})`
+                    ? `Exclude all: ${groupName} (${includedCount})`
+                    : `Include all: ${groupName} (${operators.length - includedCount})`
                   return (
                     <button
                       type="button"

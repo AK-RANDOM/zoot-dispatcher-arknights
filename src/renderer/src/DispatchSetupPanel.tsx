@@ -1,3 +1,4 @@
+import { isStarterTabLabel } from './DispatchModeIcon'
 import ScrollText from './ScrollText'
 import { useId, useRef, useState, type ReactNode } from 'react'
 import { slidersIconPath } from './slidersIcon'
@@ -17,7 +18,7 @@ const titles: Record<DispatchMode, string> = {
   standard: 'Standard',
   draft: 'Draft',
   garrison: 'Garrison',
-  'is-opening': 'IS Opening',
+  'is-opening': isStarterTabLabel,
 }
 
 export default function DispatchSetupPanel({

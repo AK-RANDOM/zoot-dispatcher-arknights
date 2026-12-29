@@ -236,6 +236,7 @@ export default function GarrisonConflictDialog({
                     <button
                       type="button"
                       className="secondary-button"
+                      aria-label={`Remove conflicts from ${stage.name}`}
                       title={'Remove all conflicting operators from ' + stage.name}
                       onClick={() =>
                         updateStage(
@@ -244,15 +245,16 @@ export default function GarrisonConflictDialog({
                         )
                       }
                     >
-                      Remove All
+                      Remove conflicts
                     </button>
                     <button
                       type="button"
                       className="danger-button"
+                      aria-label={`Clear squad for ${stage.name}`}
                       title={'Clear every operator from ' + stage.name}
                       onClick={() => updateStage(stage.id, [])}
                     >
-                      Clear
+                      Clear squad
                     </button>
                   </div>
                 </article>

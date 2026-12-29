@@ -98,7 +98,10 @@ describe('Draft execution polish', () => {
     expect(grid).not.toContain('<strong>Empty</strong>')
     expect(grid).not.toContain('Temporary slot')
     expect(grid).not.toContain('<strong>Expand</strong>')
-    expect(grid).toContain('aria-label={`Expand capacity, ${economyLabel}${waitLabel')
+    expect(grid).toContain(
+      'Expand capacity, ${draftPointDeltaLabel(presentation.economy.pointDelta)}',
+    )
+    expect(grid).toContain('aria-label={label}')
     expect(css).toContain('font-size: 2.8rem;')
   })
 

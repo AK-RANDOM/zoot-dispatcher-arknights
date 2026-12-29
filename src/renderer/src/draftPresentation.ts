@@ -79,17 +79,23 @@ export const DRAFT_STANDARD_SLOT_COUNT = 12
 
 const actionReasonLabels: Record<DraftActionBlockReason, string> = {
   'draft-complete': 'Draft is complete.',
-  'action-disabled': 'This action is disabled by the Draft Rulebook.',
+  'action-disabled': 'This action is disabled by this Draft preset.',
   'invalid-offer-selection': 'This operator is not available for that action.',
   'hold-slot-occupied': 'The Hold slot is already occupied.',
   'hold-slot-empty': 'The Hold slot is empty.',
   'per-round-limit': 'The per-round action limit has been reached.',
   'per-draft-limit': 'The per-draft action limit has been reached.',
   cooldown: 'This action is still on cooldown.',
-  'capacity-full': 'Owned capacity is full.',
-  'capacity-maxed': 'Active capacity is already at its maximum.',
-  'capacity-forfeit-unavailable': 'No unused capacity remains to forfeit.',
+  'capacity-full': 'No open squad slots.',
+  'capacity-maxed': 'All permanent slots are unlocked.',
+  'capacity-forfeit-unavailable': 'No open permanent slot to forfeit.',
   'insufficient-points': 'Not enough points.',
+}
+
+export function draftPointDeltaLabel(delta: number): string {
+  if (delta === 0) return 'Free'
+  const amount = Math.abs(delta)
+  return `${delta > 0 ? 'Gain' : 'Spend'} ${amount} ${amount === 1 ? 'point' : 'points'}`
 }
 
 export function draftEconomyValue(pointDelta: number): DraftEconomyValuePresentation {

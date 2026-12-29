@@ -13,6 +13,7 @@ import MirroredImage from './MirroredImage'
 import SquadResultGrid from './SquadResultGrid'
 import {
   formatSquadShareText,
+  squadShareLabel,
   squadShareGeneratedLabel,
   squadShareTitle,
   type SquadShareResult,
@@ -102,13 +103,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
   const openingDate = result.opening?.challengeDate
   const operators = result.members.filter((member) => member !== null)
   const opening = result.opening?.display
-  const imageLabel = openingDate
-    ? 'Daily IS Run'
-    : result.mode === 'Standard Mode'
-      ? 'Standard Dispatch'
-      : result.mode === 'Draft Mode'
-        ? 'Draft'
-        : result.mode
+  const imageLabel = squadShareLabel(result)
   const enlarged = useRef<HTMLDialogElement>(null)
   const image = useRef<HTMLElement>(null)
   const [preview, setPreview] = useState<{ png: Blob; url: string } | null>(null)

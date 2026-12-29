@@ -10,7 +10,7 @@ import {
   resolveDraftHoldPresentation,
   resolveDraftOperatorPresentation,
   type DraftActionPresentation,
-  type DraftEconomyValuePresentation,
+  draftPointDeltaLabel,
 } from './draftPresentation'
 import './DraftDecisionPlane.css'
 
@@ -25,11 +25,6 @@ interface DraftDecisionPlaneProps {
   dataset?: OperatorDataset
   onPick: (operatorId: string) => void
   onAction: (action: DraftAction) => void
-}
-
-function pointDeltaLabel(value: DraftEconomyValuePresentation): string {
-  if (value.pointDelta === 0) return 'Free'
-  return `${value.amount} pts`
 }
 
 function DraftActionArtwork({ variant }: { variant: 'hold' | 'forfeit' }): React.JSX.Element {
@@ -51,18 +46,20 @@ function ForfeitSurface({
   presentation: DraftActionPresentation
   onForfeit: () => void
 }): React.JSX.Element {
+  const label = `Forfeit, ${draftPointDeltaLabel(presentation.economy.pointDelta)}`
   return (
     <button
       type="button"
       className="draft-forfeit-surface"
+      aria-label={label}
       disabled={!presentation.available}
-      title={presentation.blockReasonLabel ?? undefined}
+      title={presentation.blockReasonLabel ? `${label}. ${presentation.blockReasonLabel}` : label}
       onClick={onForfeit}
     >
       <DraftActionArtwork variant="forfeit" />
       <span
         className={`draft-operator-price draft-operator-price--${presentation.economy.tone}`}
-        aria-label={pointDeltaLabel(presentation.economy)}
+        aria-hidden="true"
       >
         {presentation.economy.amount}
       </span>
@@ -112,7 +109,7 @@ export default function DraftDecisionPlane({
     <div className="draft-decision-plane" style={planeStyle} aria-label="Current Draft decision">
       <section
         className="draft-decision-group draft-decision-group--offers"
-        aria-label="Current offers"
+        aria-label="Current offer"
         style={offersGroupStyle}
       >
         <div className="draft-decision-offer-grid">

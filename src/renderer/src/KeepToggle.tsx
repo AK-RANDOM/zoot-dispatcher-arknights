@@ -17,7 +17,7 @@ export default function KeepToggle({
       className="keep-toggle"
       aria-label={`Keep ${target}`}
       aria-pressed={kept}
-      title={`${kept ? 'Unkeep' : 'Keep'} ${target}`}
+      title={`${kept ? 'Turn off Keep' : 'Keep'} ${target}`}
       disabled={disabled}
       onClick={onClick}
     >

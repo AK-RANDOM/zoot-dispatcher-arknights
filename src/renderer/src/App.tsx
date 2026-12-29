@@ -266,7 +266,7 @@ export default function App(): React.JSX.Element {
   const setBulkAppearance = (choice: 'e1' | 'e2' | 'random' | 'account'): void => {
     if (!data.dataset) return
     if (choice === 'account' && !importedAccount) {
-      setMessage('Import an Arknights account before syncing equipped outfits.')
+      setMessage('Sync an Arknights account before syncing equipped outfits.')
       return
     }
     const ownedForAppearance = importedAccount
@@ -667,13 +667,13 @@ export default function App(): React.JSX.Element {
               ? 'Discard this Garrison squad attempt?'
               : leavingManualGarrison
                 ? 'Discard Garrison squad edits?'
-                : 'Abandon this Draft?',
+                : 'Discard this Draft?',
             body: leavingGarrisonAttempt
               ? `Leaving this page will discard the unconfirmed squad for “${garrisonDispatch?.request.stageName}”. The Garrison stage will stay unchanged.`
               : leavingManualGarrison
                 ? 'Leaving this page will discard the unconfirmed manual squad edits. The working Garrison will stay unchanged.'
                 : 'Leaving now will discard this Draft and all your picks.',
-            confirmLabel: leavingActiveDraft && !leavingGarrisonAttempt ? 'Abandon' : 'Discard',
+            confirmLabel: 'Discard',
             suppressionLabel: '',
           }}
           allowSuppression={false}

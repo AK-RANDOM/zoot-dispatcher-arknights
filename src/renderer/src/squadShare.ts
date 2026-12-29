@@ -58,10 +58,19 @@ export function squadShareGeneratedLabel(generatedAt: Date): string {
   return `Generated: ${generatedDateFormat.format(generatedAt)}`
 }
 
+const dailyISShareLabel = 'Daily IS Run'
+
+export function squadShareLabel({ mode, opening }: SquadShareResult): string {
+  if (opening?.challengeDate) return dailyISShareLabel
+  if (mode === 'Standard Mode') return 'Standard Dispatch'
+  if (mode === 'Draft Mode') return 'Draft'
+  return mode
+}
+
 export function squadShareDetails({ opening }: SquadShareResult): string[] {
   return opening
     ? [
-        ...(opening.challengeDate ? ['IS Daily Challenge: ' + opening.challengeDate] : []),
+        ...(opening.challengeDate ? [dailyISShareLabel + ': ' + opening.challengeDate] : []),
         opening.theme,
         opening.squad,
         opening.voucherSet,
@@ -89,7 +98,7 @@ export function formatSquadShareText(result: SquadShareResult): string {
       ]),
     ].join('\n')
   }
-  const { mode, generatedAt, members, opening } = result
+  const { generatedAt, members, opening } = result
   const memberLines = members
     .filter((operator): operator is Operator => operator !== null)
     .map((operator, index) => `${index + 1}. ${operator.rarity}* ${operator.name}`)
@@ -106,7 +115,9 @@ export function formatSquadShareText(result: SquadShareResult): string {
       shareLink(result),
     ].join('\n')
   return [
-    ...(opening ? [] : [squadShareTitle, mode, squadShareGeneratedLabel(generatedAt)]),
+    ...(opening
+      ? []
+      : [squadShareTitle, squadShareLabel(result), squadShareGeneratedLabel(generatedAt)]),
     ...squadShareDetails(result),
     '',
     'Members',

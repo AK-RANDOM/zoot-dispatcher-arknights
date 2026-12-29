@@ -353,7 +353,7 @@ export default function StandardSquadFeature({
     onMessage(
       selectedPreset
         ? `Constraints reset to preset “${selectedPreset.name}”.`
-        : 'Custom constraints reset to a blank slate. Global Pool filters were preserved.',
+        : 'Custom constraints reset to a blank slate. Global Filter settings were preserved.',
     )
   }
   const clearSquad = async (): Promise<void> => {
@@ -378,7 +378,7 @@ export default function StandardSquadFeature({
       constraints.slots.some((slot) => !slotConstraintIsEmpty(slot)) &&
       !(await confirmAction({
         preferenceKey: BOUND_WARNING_KEY,
-        title: 'Apply boundary change?',
+        title: 'Apply bound change?',
         message: `Changing the ${label} squad bound will reset every slot constraint and clear the generated squad.`,
         confirmLabel: 'Apply & Reset',
       }))
@@ -881,7 +881,7 @@ export default function StandardSquadFeature({
           }}
           summary={{
             heading: presetIsDirty ? 'Custom' : (selectedPreset?.name ?? 'Custom'),
-            detail: `${currentConstraintSummary.length} constraints · Chain ${chainMode ? 'on' : 'off'}`,
+            detail: `${currentConstraintSummary.length} constraints · Chain Mode ${chainMode ? 'on' : 'off'}`,
           }}
           headingAction={
             <KeepToggle

@@ -321,7 +321,7 @@ export default function GlobalPoolFeature({
       accountProgressionMax: preferenceDefaults.accountProgressionMax,
       accountIncludeCappedLowRarity: preferenceDefaults.accountIncludeCappedLowRarity,
     })
-    onMessage('Operator eligibility filters reset. Individual Pool exclusions were preserved.')
+    onMessage('Global Filter reset. Curate exclusions were preserved.')
   }
   const updatePoolPreferences = (next: OperatorPreferences): void => {
     const exclusionsChanged =
@@ -337,7 +337,11 @@ export default function GlobalPoolFeature({
     onPreferencesChange(next)
     if (exclusionsChanged || accountFilterChanged) {
       onPoolChanged()
-      onMessage(accountFilterChanged ? 'Account Global Filter updated.' : 'Operator pool updated.')
+      onMessage(
+        accountFilterChanged
+          ? 'Account filter updated in Global Filter.'
+          : 'Curate exclusions updated.',
+      )
     }
   }
   const setAccountProgressionBound = (
@@ -524,7 +528,7 @@ export default function GlobalPoolFeature({
     <>
       <nav
         className="squad-mode-tabs dispatch-mode-tabs operator-mode-tabs"
-        aria-label="Global Pool section"
+        aria-label="Operators section"
       >
         {(
           [
