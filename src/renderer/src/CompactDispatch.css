@@ -55,24 +55,13 @@
     background: var(--rarity-border-color);
   }
 
-  .operator-card--mini .operator-card__account-progression {
-    position: absolute;
-    top: 65px;
-    left: -18px;
-    padding: 1px 3px;
-    background: rgba(0, 0, 0, 0.6);
-    transform: scale(0.8);
-    transform-origin: left bottom;
-  }
-
   .operator-card--mini .operator-card__top-right-adornment {
     top: auto;
     right: 0;
     bottom: 3px;
   }
 
-  .operator-card--mini .draft-operator-price,
-  .operator-card--mini .draft-hold-upkeep {
+  .operator-card--mini .draft-operator-price {
     display: grid;
     place-items: center;
     width: 18px;
@@ -85,23 +74,6 @@
     background: rgba(0, 0, 0, 0.6);
     box-shadow: none;
     font-size: 0.6rem;
-  }
-
-  .operator-card--mini .standard-squad-padlock {
-    width: 100%;
-    height: 100%;
-    filter: brightness(0) invert(1);
-  }
-
-  .operator-card.operator-card--mini .operator-card__interaction-control {
-    top: 22px;
-    right: 2px;
-  }
-
-  .operator-card--mini .operator-card__interaction-indicator {
-    width: 20px;
-    height: 20px;
-    font-size: 0.65rem;
   }
 
   .squad-grid--responsive .disabled-slot > .slot-config-number {
@@ -234,41 +206,30 @@
     align-content: center;
   }
 
-  .draft-panel .draft-decision-economy {
-    top: auto;
-    right: 0;
-    bottom: 3px;
-    width: 18px;
-    height: 18px;
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: rgba(0, 0, 0, 0.6);
-    font-size: 0.6rem;
-  }
-
   .draft-decision-plane .draft-forfeit-surface__body strong,
   .draft-decision-plane .draft-hold-surface strong {
     font-size: 0.6rem;
   }
+}
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-layout {
+/* Current Draft uses the same square roster at every width. */
+.draft-panel,
+.garrison-stage-editor {
+  --compact-squad-card-size: 100px;
+  .draft-squad-layout {
     width: 100%;
     grid-template-columns: minmax(0, 1fr);
     gap: 6px;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-layout--with-capacity {
-    --compact-squad-card-size: 100px;
+  .draft-squad-layout--with-capacity {
     width: max-content;
     max-width: 100%;
     grid-template-columns: max-content var(--compact-squad-card-size);
     align-items: start;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-grid {
+  .draft-squad-grid {
     width: 100%;
     grid-template-columns: repeat(var(--compact-squad-columns, 6), var(--compact-squad-card-size));
     grid-template-rows: repeat(var(--compact-squad-rows, 2), var(--compact-squad-card-size));
@@ -276,7 +237,7 @@
     gap: 6px;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-capacity-column {
+  .draft-squad-capacity-column {
     width: var(--compact-squad-card-size);
     grid-template-columns: var(--compact-squad-card-size);
     grid-template-rows: repeat(2, var(--compact-squad-card-size));
@@ -285,23 +246,21 @@
     align-self: start;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-overflow {
+  .draft-squad-overflow {
     grid-row: 1;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-expand {
+  .draft-squad-expand {
     grid-row: 2;
   }
 
-  :is(.draft-panel, .garrison-stage-editor)
-    :is(.draft-squad-overflow, .draft-squad-expand, .draft-squad-slot__frame) {
+  :is(.draft-squad-overflow, .draft-squad-expand, .draft-squad-slot__frame) {
     border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
     border-radius: var(--operator-card-radius, 4px);
     box-shadow: none;
   }
 
-  :is(.draft-panel, .garrison-stage-editor)
-    :is(.draft-squad-overflow, .draft-squad-expand, .draft-squad-slot__frame)::after {
+  :is(.draft-squad-overflow, .draft-squad-expand, .draft-squad-slot__frame)::after {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -312,40 +271,31 @@
     pointer-events: none;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-expand::after {
+  /* The occupied avatar supplies its own frame and rarity stripe. */
+  .draft-squad-overflow.is-occupied {
+    border: 0;
+  }
+
+  .draft-squad-overflow.is-occupied::after {
+    content: none;
+  }
+
+  .draft-squad-expand::after {
     background: var(--app-accent);
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-expand__price {
-    top: auto;
-    right: 0;
-    bottom: 3px;
-    display: grid;
-    place-items: center;
-    width: 18px;
-    height: 18px;
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: rgba(0, 0, 0, 0.6);
-    box-shadow: none;
-    font-size: 0.6rem;
-  }
-
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-overflow__empty strong {
+  .draft-squad-overflow__empty strong {
     position: absolute;
     top: 3px;
     left: 3px;
     font-size: 0.6rem;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-overflow__empty {
+  .draft-squad-overflow__empty {
     padding: 4px;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-slot__number {
+  .draft-squad-slot__number {
     display: grid;
     place-items: center;
     text-align: center;
@@ -359,7 +309,7 @@
     background: rgba(0, 0, 0, 0.6);
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-slot__frame strong {
+  .draft-squad-slot__frame strong {
     position: absolute;
     top: 0;
     right: 2px;
@@ -370,7 +320,7 @@
     font-size: 0.6rem;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-avatar__identity {
+  .draft-squad-avatar__identity {
     top: 0;
     left: 0;
     max-width: calc(100% - 3px);
@@ -378,31 +328,29 @@
     font-size: 0.6rem;
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-slot__frame {
+  .draft-squad-slot__frame {
     padding: 4px;
     border-radius: var(--operator-card-radius, 4px);
   }
 
-  :is(.draft-panel, .garrison-stage-editor) .draft-squad-slot__icon {
+  .draft-squad-slot__icon {
     max-height: 40px;
   }
+}
 
-  .garrison-stage-editor {
-    container: garrison-stage / inline-size;
+.garrison-stage-editor {
+  container: garrison-stage / inline-size;
+}
+/* Use the nearest container: the inline editor can be narrower than the panel. */
+
+@container (width < 736px) {
+  .draft-squad-layout--with-capacity {
+    --compact-squad-columns: 4;
+    --compact-squad-rows: 3;
   }
+}
 
-  .garrison-stage-editor .garrison-stage-editor-actions {
-    grid-row: 2;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    grid-template-rows: repeat(2, minmax(0, 1fr));
-  }
-
-  .garrison-stage-editor .garrison-stage-editor-actions button {
-    min-height: 0;
-    font-size: 0.65rem;
-  }
-
-  .squad-mode-tabs,
+:where(:root[data-compact-cards='true']) {
   .draft-status-main {
     flex-wrap: wrap;
   }
@@ -443,25 +391,42 @@
 
   /* Preserve the 100px cards; reduce column counts instead of scaling cards. */
   @container dispatch-squad (width < 312px) {
-    .squad-grid--responsive {
+    .squad-grid--responsive,
+    .draft-squad-layout {
       --compact-squad-columns: 2;
       --compact-squad-rows: 6;
     }
   }
 
   @container dispatch-squad (width < 206px) {
-    .squad-grid--responsive {
+    .squad-grid--responsive,
+    .draft-squad-layout {
       --compact-squad-columns: 1;
       --compact-squad-rows: 12;
     }
   }
 
-  /* Use the nearest container: the inline editor can be narrower than the panel. */
+  /* Make room for three full-size Standard cards on 360px phones. */
+  /* Grow the gutters only after three 100px cards and their gaps fit. */
+  .standard-squad-panel {
+    --squad-gutter: clamp(12px, 50vw - 177px, 20px);
+    padding-inline: var(--squad-gutter);
+  }
 
-  @container (width < 736px) {
-    .draft-squad-layout--with-capacity {
+  /* Tighten only the horizontal gutters when the usual 6px gaps won't fit. */
+  @container dispatch-squad (308px <= width < 312px) {
+    .standard-squad-panel > .squad-grid--responsive {
+      --compact-squad-columns: 3;
+      --compact-squad-rows: 4;
+      column-gap: 4px;
+    }
+  }
+
+  @container dispatch-squad (412px <= width < 418px) {
+    .standard-squad-panel > .squad-grid--responsive {
       --compact-squad-columns: 4;
       --compact-squad-rows: 3;
+      column-gap: 4px;
     }
   }
 

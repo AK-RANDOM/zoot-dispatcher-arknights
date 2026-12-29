@@ -1,16 +1,6 @@
 .garrison-panel {
   margin: 0;
 }
-.garrison-repeat-toggle input {
-  box-sizing: border-box;
-  width: 16px;
-  height: 16px;
-  min-width: 16px;
-  min-height: 16px;
-  padding: 0;
-  margin: 0;
-  accent-color: var(--app-accent);
-}
 .garrison-stage-name input {
   width: 100%;
   min-height: 38px;
@@ -20,31 +10,19 @@
   color: var(--theme-text, #f2f2f2);
   background: var(--theme-control, #0f0f11);
 }
-.garrison-participants {
-  margin-bottom: 14px;
-  padding: 12px;
-  border: 1px solid var(--theme-line, #2c2c31);
-  border-radius: 5px;
-  background: var(--theme-inset, #111113);
-}
-.garrison-participants strong {
-  color: #d7d7da;
-  font-size: 0.76rem;
-}
 .garrison-participant-list {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 7px;
-  padding: 9px 2px 3px;
+  padding: 4px 0 0;
 }
 .garrison-participant-list > * {
   flex: 0 0 auto;
 }
-.garrison-participants p,
 .garrison-empty-stages {
   margin: 5px 0 0;
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.7rem;
 }
 .garrison-stage-table {
@@ -181,12 +159,52 @@
   transform: translateY(-2px);
   box-shadow: 0 11px 27px rgba(0, 0, 0, 0.38);
 }
-.garrison-operator-picker {
-  width: min(620px, 100%);
-}
 .garrison-operator-picker-search {
-  padding-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px var(--slot-gutter);
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
 }
+
+.garrison-operator-picker-search .operator-selector {
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+.garrison-operator-picker .operator-selector-results {
+  max-height: min(52dvh, 480px);
+  align-content: start;
+  overscroll-behavior: contain;
+}
+
+.garrison-operator-picker .slot-editor-actions {
+  justify-content: flex-end;
+}
+
+@media (max-width: 760px) {
+  .garrison-operator-picker-search,
+  .garrison-operator-picker-search .operator-selector {
+    flex: 1;
+  }
+
+  .garrison-operator-picker .operator-selector-results {
+    max-height: none;
+  }
+
+  .garrison-operator-picker .slot-editor-actions {
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .garrison-operator-picker .slot-editor-actions button {
+    flex: 1;
+  }
+}
+
 .garrison-stage-squad-preview {
   min-width: 0;
   overflow: hidden;
@@ -207,47 +225,159 @@
   font-weight: 900;
 }
 .garrison-conflict-dialog {
-  width: min(900px, 96vw);
-}
-.garrison-conflict-table {
-  overflow: hidden;
-  border: 1px solid var(--theme-line, #34343a);
-  border-radius: 5px;
+  --conflict-gutter: max(14px, (100% - 900px) / 2);
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
   background: var(--theme-inset, #111113);
+  font-size: 0.875rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
 }
+body:has(.garrison-conflict-dialog) {
+  overflow: hidden;
+}
+.garrison-conflict-dialog .slot-editor-heading,
+.garrison-conflict-tabs,
+.garrison-conflict-footer {
+  display: flex;
+  gap: 10px;
+  margin: 0;
+  padding: 12px var(--conflict-gutter);
+  background: var(--theme-panel, #19191c);
+  align-items: center;
+}
+.garrison-conflict-dialog .slot-editor-heading h3 {
+  font-size: 1.1875rem;
+}
+.garrison-conflict-dialog .eyebrow {
+  margin: 0 0 3px;
+}
+.garrison-conflict-dialog button {
+  min-height: 44px;
+}
+.garrison-conflict-dialog .icon-button {
+  width: 44px;
+}
+.garrison-conflict-tabs {
+  padding-block: 0;
+  border-bottom: 1px solid var(--theme-line, #36363e);
+}
+.garrison-conflict-tabs button {
+  flex: 1;
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  color: var(--theme-muted, #aaaab2);
+  font-weight: 700;
+}
+.garrison-conflict-tabs button[aria-pressed='true'] {
+  color: var(--app-accent-light);
+  border-color: var(--app-accent);
+}
+.garrison-conflict-body {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 12px var(--conflict-gutter);
+}
+.garrison-conflict-intro {
+  margin-bottom: 12px;
+  color: var(--theme-muted, #c7c7cf);
+}
+.garrison-conflict-intro strong {
+  display: block;
+  margin-bottom: 3px;
+  color: var(--app-accent-light);
+}
+.garrison-conflict-summary,
+.garrison-conflict-table {
+  display: grid;
+  gap: 10px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  align-items: start;
+}
+.garrison-conflict-summary-row,
 .garrison-conflict-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--theme-panel, #19191c);
+  border: 1px solid var(--theme-line, #37373f);
+  border-radius: 6px;
+}
+.garrison-conflict-summary-operator {
+  display: flex;
   align-items: center;
-  gap: 16px;
-  padding: 12px;
-  border-top: 1px solid #2b2b30;
+  gap: 10px;
 }
-.garrison-conflict-row:first-child {
-  border-top: 0;
+.garrison-conflict-summary-operator span,
+.garrison-conflict-summary-row small {
+  font-size: 0.8125rem;
+  color: var(--theme-muted, #b8b8c2);
 }
-.garrison-conflict-row--header {
-  min-height: 36px;
-  color: var(--theme-muted, #8f8f96);
-  background: var(--theme-control, #161618);
-  font-size: 0.68rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
+.garrison-conflict-summary-operator span:last-child {
+  margin-left: auto;
+  flex: none;
+}
+.garrison-conflict-summary-operator .garrison-conflict-resolved {
+  color: #77d8b2;
+}
+.garrison-conflict-summary-row select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 6px 10px;
+  color: inherit;
+  background: var(--theme-control, #101012);
+  border: 1px solid var(--theme-line, #494950);
+  border-radius: 5px;
+  text-overflow: ellipsis;
+}
+.garrison-conflict-summary-row :is(option, optgroup) {
+  color: var(--theme-text, #f1f1f4);
+  background: var(--theme-control, #101012);
+}
+.garrison-conflict-summary-row select[data-remove='true'],
+.garrison-conflict-summary-row option[value='remove'] {
+  color: #ff929b;
 }
 .garrison-conflict-stage {
   display: grid;
-  min-width: 0;
-  gap: 8px;
-}
-.garrison-conflict-stage > strong {
-  color: #ececef;
-  font-size: 0.78rem;
+  gap: 10px;
 }
 .garrison-conflict-operators {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 10px;
+}
+.garrison-conflict-operator {
+  position: relative;
+}
+.garrison-conflict-operator::after {
+  content: '×';
+  position: absolute;
+  right: -5px;
+  top: -5px;
+  border-radius: 50%;
+  background: #4e2125;
+  color: #ffc4c4;
+  line-height: 16px;
+  width: 16px;
+  border: 1px solid #974349;
+}
+.garrison-conflict-actions {
+  display: flex;
+  gap: 8px;
+}
+.garrison-conflict-actions button,
+.garrison-conflict-footer button {
+  flex: 1;
+}
+.garrison-conflict-footer {
+  border-top: 1px solid var(--theme-line, #36363e);
+  padding-bottom: calc(12px + env(safe-area-inset-bottom));
 }
 .garrison-conflict-operator {
   display: grid;
@@ -279,19 +409,6 @@
   object-fit: contain;
   border-radius: 3px;
 }
-.garrison-conflict-actions button {
-  font-size: 0.78rem;
-}
-
-.garrison-conflict-actions,
-.garrison-conflict-footer {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
-.garrison-conflict-footer {
-  margin-top: 14px;
-}
 @media (max-width: 960px) {
   .garrison-stage-row {
     grid-template-columns: minmax(0, 1fr) auto;
@@ -317,64 +434,11 @@
     grid-template-rows: repeat(2, minmax(0, 1fr));
   }
 }
-@media (max-width: 760px) {
-  .garrison-conflict-row {
-    grid-template-columns: 1fr;
-  }
-  .garrison-conflict-actions {
-    justify-content: flex-start;
-    flex-wrap: wrap;
-  }
-}
-
 .garrison-operator-picker-note {
   display: block;
-  margin-top: 8px;
-  color: #8f8f96;
-  font-size: 0.66rem;
+  color: var(--theme-muted, #aaaab1);
+  font-size: 0.875rem;
   line-height: 1.4;
-}
-
-.garrison-conflict-intro {
-  margin: 0 0 12px;
-  color: #aaaab0;
-  font-size: 0.72rem;
-  line-height: 1.5;
-}
-
-.garrison-conflict-summary {
-  display: grid;
-  gap: 6px;
-  margin-bottom: 12px;
-}
-
-.garrison-conflict-summary-row {
-  display: grid;
-  grid-template-columns: minmax(150px, 0.45fr) minmax(0, 1fr);
-  gap: 10px;
-  align-items: center;
-  padding: 7px 9px;
-  border: 1px solid var(--theme-line, #34343a);
-  border-radius: 4px;
-  background: var(--theme-inset, #171719);
-}
-
-.garrison-conflict-summary-row strong,
-.garrison-conflict-summary-row span {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.garrison-conflict-summary-row strong {
-  color: #ececef;
-  font-size: 0.72rem;
-}
-
-.garrison-conflict-summary-row span {
-  color: #9b9ba2;
-  font-size: 0.68rem;
 }
 
 .garrison-stage-name,
@@ -386,57 +450,68 @@
   text-overflow: ellipsis;
 }
 
-@media (max-width: 760px) {
-  .garrison-conflict-summary-row {
-    grid-template-columns: 1fr;
-  }
-}
-
-.garrison-conflict-summary-operator {
-  display: flex;
-  align-items: center;
-  min-width: 0;
-  gap: 8px;
-}
-.garrison-conflict-summary-operator strong {
-  min-width: 0;
-}
-.garrison-conflict-summary .garrison-conflict-resolved {
-  color: #a5c1a5;
-  font-size: 0.78rem;
-}
-
-/* Event quick-add lives between the participation overview and the stage list. */
 .garrison-stage-quickadd {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 10px;
 }
-.garrison-stage-quickadd select {
-  box-sizing: border-box;
-  height: 36px;
-  max-width: 100%;
-  padding: 0 30px 0 10px;
+
+.garrison-stage-quickadd button,
+.garrison-panel .garrison-add-stage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 40px;
+  padding: 0 8px;
+}
+
+.setup-dialog.garrison-event-dialog {
+  width: min(460px, calc(100vw - 32px));
+}
+
+.garrison-event-picker,
+.garrison-type-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 7px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.garrison-event-picker .release-date-field,
+.garrison-event-dialog select {
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.garrison-event-dialog select {
+  min-height: 40px;
+  padding: 0 10px;
   border: 1px solid var(--theme-line, #36363c);
   border-radius: 4px;
   color: var(--theme-text, #dedee1);
   background: var(--theme-control, #171719);
-  font: inherit;
-  font-size: 0.78rem;
 }
-.garrison-stage-quickadd select:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
+
+.garrison-event-dialog .release-date-options {
+  position: static;
+  margin-top: 4px;
+  max-height: min(35dvh, 320px);
+  overscroll-behavior: contain;
 }
-.garrison-event-picker {
-  display: flex;
-  flex: 0 1 348px;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
+
+.garrison-event-dialog .release-date-dropdown summary {
+  min-height: 40px;
 }
+
+.garrison-event-dialog .release-date-options button {
+  text-transform: none;
+}
+
 .garrison-event-helper-avatar {
   box-sizing: border-box;
   display: grid;
@@ -458,29 +533,11 @@
   height: 100%;
   object-fit: cover;
 }
-.garrison-stage-quickadd .garrison-type-selector {
-  flex: 0 0 auto;
-}
-.garrison-stage-quickadd-spacer {
-  flex: 1 1 auto;
-}
-.garrison-history-toggle {
-  white-space: nowrap;
-}
 .garrison-event-error {
   margin: -4px 0 10px;
   color: #d9a052;
   font-size: 0.73rem;
 }
-@media (max-width: 760px) {
-  .garrison-stage-quickadd .garrison-event-picker {
-    flex: 1 1 100%;
-  }
-  .garrison-stage-quickadd-spacer {
-    flex-basis: 1px;
-  }
-}
-
 /* Reorder only from the grab handle, leaving stage names and actions interactive. */
 .garrison-stage-name-cell {
   display: flex;
@@ -534,24 +591,66 @@
 }
 
 .garrison-participation-summary {
-  align-items: flex-start;
+  display: grid;
+  gap: 10px;
+  margin-bottom: 16px;
+  padding: 12px;
+  border: 1px solid var(--theme-line, #2c2c31);
+  border-radius: 5px;
+  background: var(--theme-inset, #111113);
+  font-size: 0.875rem;
 }
-.garrison-participation-summary .garrison-participant-list {
-  padding: 4px 0 0;
+
+.garrison-duplicate-policy {
+  border-top: 1px solid var(--theme-line, #2c2c31);
+  padding-top: 14px;
+  font-size: 0.875rem;
 }
+
+.garrison-participation-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.garrison-participation-heading h3 {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.garrison-participation-heading span,
+.garrison-participation-summary p {
+  margin: 0;
+  color: var(--theme-muted, #aaaab1);
+  line-height: 1.5;
+}
+
 .preset-toolbar .garrison-library-action {
   display: inline-flex;
   box-sizing: border-box;
-  flex: 0 0 32px;
+  flex: 0 0 38px;
   justify-content: center;
   align-items: center;
-  width: 32px;
-  min-width: 32px;
-  max-width: 32px;
-  height: 32px;
-  min-height: 32px;
+  width: 38px;
+  min-width: 38px;
+  height: 38px;
   padding: 0;
 }
+
+@media (max-width: 760px) {
+  .dispatch-setup[data-mode='garrison'] .garrison-toolbar > .preset-select {
+    flex-basis: 100px;
+  }
+
+  .dispatch-setup .setup-dialog .garrison-toolbar,
+  .dispatch-setup .setup-dialog .garrison-toolbar > .preset-actions {
+    gap: 4px;
+  }
+}
+
 .preset-toolbar .garrison-library-action.garrison-library-action--delete {
   color: #ff9ca4;
   border-color: #803e47;
@@ -571,7 +670,7 @@
   line-height: 1.05;
 }
 .garrison-save-button small {
-  font-size: 0.58rem;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.05;
   opacity: 0.85;
@@ -584,31 +683,77 @@
   font-weight: 700;
   text-transform: none;
 }
+html:has(.garrison-dispatch-ribbon) {
+  scroll-padding-bottom: var(--garrison-panel-height);
+}
+.app-shell:has(.garrison-dispatch-ribbon) .app-footer {
+  margin-bottom: var(--garrison-panel-height);
+}
 .garrison-dispatch-ribbon {
-  position: sticky;
-  top: 12px;
-  z-index: 10;
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 60;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 16px;
-  padding: 16px 20px;
-  border: 1px solid var(--theme-line, var(--app-accent));
-  border-radius: 12px;
-  background: var(--theme-inset, #171719);
-  box-shadow: 0 6px 20px #0004;
+  padding: 10px max(20px, (100% - 1416px) / 2) calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--app-accent-hold-border);
+  background: var(--theme-inset, #171c21);
+  box-shadow: 0 -4px 12px #0006;
 }
-
-.garrison-dispatch-ribbon p {
-  margin: 6px 0 0;
-  font-size: 13px;
-}
-
-.garrison-dispatch-ribbon-actions {
+.garrison-dispatch-info {
   display: flex;
+  align-items: center;
+  gap: 8px 16px;
+  min-width: 0;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.garrison-dispatch-info span {
+  color: var(--app-accent-light);
+  font-size: 13px;
+  font-weight: 650;
+  text-align: right;
+  flex-shrink: 0;
+}
+.garrison-dispatch-ribbon-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.65fr;
   gap: 8px;
   flex-shrink: 0;
+  width: 320px;
+}
+.garrison-dispatch-ribbon-actions button {
+  min-height: 44px;
+  padding: 6px 4px;
+  font-size: 14px;
+}
+@media (max-width: 760px) {
+  .garrison-dispatch-ribbon {
+    flex-direction: column;
+    align-items: stretch;
+    padding-inline: 12px;
+    gap: 9px;
+  }
+  .garrison-dispatch-info {
+    justify-content: space-between;
+  }
+  .garrison-dispatch-ribbon-actions {
+    width: 100%;
+  }
+}
+
+.garrison-squad-method-dialog {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto minmax(76px, 1fr) auto;
+}
+
+.garrison-squad-methods {
+  grid-auto-rows: max-content;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .garrison-squad-method-name,
@@ -631,7 +776,16 @@
   background: var(--theme-control, #0f0f11);
 }
 
+.garrison-squad-methods button > svg {
+  grid-row: 1/3;
+  align-self: center;
+  width: 22px;
+  height: 22px;
+  color: var(--app-accent-text);
+}
 .garrison-squad-methods button {
+  grid-template-columns: auto minmax(0, 1fr);
+  row-gap: 4px;
   padding: 14px;
   text-align: left;
 }
@@ -645,7 +799,7 @@
   margin-top: 16px;
 }
 
-@media (min-width: 761px) and (max-width: 960px) {
+@media (760px < width <= 960px) {
   .garrison-stage-editor .draft-squad-grid,
   .garrison-stage-editor .draft-squad-capacity-column {
     /* Four 147px cards plus three 9px gaps match the desktop card limit. */
@@ -662,8 +816,166 @@
   }
 }
 
-@media (max-width: 960px) {
-  .garrison-dispatch-ribbon {
-    flex-wrap: wrap;
+.garrison-stage-more {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+}
+.garrison-stage-more:has(+ :popover-open) {
+  color: var(--app-accent-text);
+  border-color: var(--app-accent);
+}
+
+.garrison-action-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  width: min(188px, calc(100vw - 16px));
+  padding: 5px;
+  color: var(--theme-text, #f1f1f2);
+  background: var(--theme-panel, #202025);
+  border: 1px solid var(--theme-line, #47474e);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px #000a;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.garrison-stage-actions .garrison-action-menu .garrison-stage-icon-button {
+  display: flex;
+  justify-content: flex-start;
+  width: 100%;
+  gap: 10px;
+  height: 44px;
+  padding: 0 12px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.garrison-stage-actions .garrison-action-menu .danger-button {
+  color: var(--theme-danger, #ff9ca4);
+  border-top: 1px solid var(--theme-line, #414147);
+}
+
+.garrison-stage-actions .garrison-action-menu button:is(:hover, :focus-visible):enabled {
+  background: var(--theme-selected, #263b44);
+}
+
+@media (max-width: 760px) {
+  .garrison-stage-row {
+    gap: 10px 6px;
+    padding-block: 12px;
   }
+  .garrison-stage-name-cell {
+    gap: 6px;
+  }
+  .garrison-stage-name input,
+  .garrison-stage-drag-handle {
+    height: 40px;
+  }
+  .garrison-stage-squad-preview {
+    container-type: inline-size;
+  }
+  /* For n thumbnails, 4px gaps need 46n - 4 pixels, 5px gaps need 47n - 5. */
+  @container (226px <= width < 230px) or (272px <= width < 277px) or (318px <= width < 324px) or (364px <= width < 371px) or (410px <= width < 418px) or (456px <= width < 465px) or (502px <= width < 512px) or (548px <= width < 559px) or (594px <= width < 606px) {
+    .garrison-stage-squad-icons {
+      column-gap: 4px;
+    }
+  }
+}
+
+body:has(.stage-mobile) {
+  overflow: hidden;
+}
+.stage-mobile {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: var(--theme-inset, #131315);
+}
+.stage-mobile > header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--theme-line, #393940);
+}
+.stage-mobile > header div {
+  min-width: 0;
+}
+.stage-mobile h3 {
+  margin: 0;
+  font-size: 19px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.stage-mobile small {
+  color: var(--app-accent-text);
+  font-weight: bold;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+.stage-mobile > header button {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  border: none;
+  color: inherit;
+  font-size: 24px;
+}
+.stage-mobile-scroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  flex: 1;
+  min-height: 0;
+  padding: 16px;
+}
+.stage-mobile .draft-squad-capacity-column {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.stage-mobile .garrison-stage-editor-thirteenth {
+  width: 100px;
+  height: 100px;
+  flex: none;
+}
+.stage-mobile > .garrison-stage-editor-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 56px;
+  gap: 6px;
+  padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
+  border-top: 1px solid var(--theme-line, #393940);
+  flex: none;
+}
+.stage-mobile > .garrison-stage-editor-actions button {
+  height: 56px;
+}
+.stage-mobile .garrison-stage-editor-actions .garrison-stage-editor-action-label {
+  display: block;
+  font-size: 12px;
+}
+
+.garrison-stage-editor > .garrison-stage-editor-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-rows: 44px;
+  width: min(100%, 736px);
+  margin: 12px auto 0;
+}
+.garrison-stage-editor > .garrison-stage-editor-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+.garrison-stage-editor > .garrison-stage-editor-actions .garrison-stage-editor-action-label {
+  font-size: 14px;
 }

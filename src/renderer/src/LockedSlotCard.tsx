@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import OperatorCard from './OperatorCard'
+import OperatorPadlock from './OperatorPadlock'
 import SlotClassConstraintIndicator from './SlotClassConstraintIndicator'
 import { slotConstraintGradient } from './SlotConstraintFrame'
 import type { CSSProperties } from 'react'
@@ -115,16 +116,7 @@ export default function LockedSlotCard({
         operator={presentation.operator}
         animationKey={animationKey}
         topRightAdornment={
-          <span
-            className="draft-operator-price draft-operator-price--neutral"
-            title="Locked by slot constraint"
-          >
-            <img
-              className="standard-squad-padlock"
-              src={new URL('./assets/draft/locked-slot-icon.png', import.meta.url).href}
-              alt="Locked by slot constraint"
-            />
-          </span>
+          <OperatorPadlock constrained />
         }
         overlay={
           <div

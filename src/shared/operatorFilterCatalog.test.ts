@@ -68,6 +68,56 @@ describe('collaboration source display order', () => {
   })
 })
 
+describe('faction operator counts', () => {
+  const operators = [
+    {
+      main: 'Team',
+      primary: ['Parent', 'Team'],
+      affiliations: ['Parent', 'Team', 'Hidden', 'Hidden'],
+    },
+    { main: 'Team', affiliations: ['Team'] },
+    { main: 'Parent', affiliations: ['Parent'] },
+    { main: 'Solo', affiliations: ['Solo', 'Hidden'] },
+    { main: 'Solo', affiliations: ['Solo'] },
+    { main: null, affiliations: ['Hidden'] },
+  ].map((faction, index) => ({ ...operator(String(index), 'lord', 'Lord', null), faction }))
+  const dataset = { operators, factionLabels: {} } as OperatorDataset
+  const active = new Set(['0', '1', '3', '5'])
+  it('keeps Any affiliation ordering across mode changes and exclusions', () => {
+    const any = buildFactionTree(dataset, { matchMode: 'any', excludedIds: [] })
+    const main = buildFactionTree(dataset, { matchMode: 'main', excludedIds: ['Hidden'] }, active)
+    expect(main.map((n) => n.id)).toEqual(any.map((n) => n.id))
+  })
+  it('counts only direct main matches, keeping team members separate from the parent', () => {
+    const tree = buildFactionTree(dataset, { matchMode: 'main', excludedIds: [] }, active)
+    expect(tree.map((n) => [n.id, n.activeCount, n.operatorCount])).toEqual([
+      ['Hidden', 0, 0],
+      ['Parent', 0, 1],
+      ['Solo', 1, 2],
+    ])
+    expect(tree[1].children[0]).toMatchObject({ id: 'Team', activeCount: 2, operatorCount: 2 })
+  })
+  it('includes hidden affiliations once without inferring additional ancestors', () => {
+    const tree = buildFactionTree(dataset, { matchMode: 'any', excludedIds: [] }, active)
+    expect(tree.map((n) => [n.id, n.activeCount, n.operatorCount])).toEqual([
+      ['Hidden', 3, 3],
+      ['Parent', 1, 2],
+      ['Solo', 1, 2],
+    ])
+  })
+  it.each(['main', 'any'] as const)(
+    'zeros unchecked rows even when members remain active in %s mode',
+    (matchMode) => {
+      const tree = buildFactionTree(dataset, { matchMode, excludedIds: ['Solo', 'Team'] }, active)
+      expect(tree.find((n) => n.id === 'Solo')).toMatchObject({ activeCount: 0, operatorCount: 2 })
+      expect(tree.find((n) => n.id === 'Parent')?.children[0]).toMatchObject({
+        activeCount: 0,
+        operatorCount: 2,
+      })
+    },
+  )
+})
+
 describe('subclass display order', () => {
   it('hides CN-only subclasses, races and factions from Global without mutating the source', () => {
     const shared = {

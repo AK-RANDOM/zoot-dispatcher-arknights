@@ -75,7 +75,7 @@
   padding: 0;
   gap: 0;
   overflow: hidden;
-  border-color: var(--rarity-border-color, #8d6728);
+  border-color: var(--rarity-border-color, var(--app-accent));
 }
 
 .operator-selector-unresolved {
@@ -112,7 +112,7 @@
 
 .operator-selector-option:hover:not(:disabled),
 .operator-selector-option.is-selected {
-  border-color: var(--rarity-border-color, #8d6728);
+  border-color: var(--rarity-border-color, var(--app-accent));
   background: #202024;
 }
 
@@ -266,7 +266,7 @@
 }
 
 .operator-selector-option.is-selected .operator-selector-selection-state {
-  border-color: var(--rarity-border-color, #8d6728);
+  border-color: var(--rarity-border-color, var(--app-accent));
   color: #f5f5f7;
 }
 
@@ -274,7 +274,7 @@
   grid-column: 1 / -1;
   margin: 0;
   padding: 12px;
-  color: #77777e;
+  color: var(--app-secondary-text);
   font-size: 0.7rem;
   text-align: center;
 }

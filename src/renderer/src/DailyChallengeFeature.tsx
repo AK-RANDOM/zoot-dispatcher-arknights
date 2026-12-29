@@ -1,5 +1,6 @@
+import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import DailyChallengeCalendar from './DailyChallengeCalendar'
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import type { Operator } from '../../shared/operator'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
@@ -24,11 +25,22 @@ import './DailyChallengeFeature.css'
 
 export default function DailyChallengeFeature({
   operators,
+  link,
 }: {
+  link?: { date: string; isMode: boolean } | null
   operators: readonly Operator[]
 }): React.JSX.Element {
-  const [isMode, setISMode] = useState(false)
-  const [selected, setDate] = useState(initialChallengeDate)
+  const [isMode, setISMode] = useState(link?.isMode ?? false)
+  const [selected, setDate] = useState(() => link?.date ?? initialChallengeDate())
+  const handled = useRef(link)
+  useEffect(() => {
+    if (link && link !== handled.current) {
+      handled.current = link
+      setISMode(link.isMode)
+      setDate(link.date)
+    }
+  }, [link])
+  const [lastSeen, setLastSeen] = useState(challengeToday)
   const [today, setToday] = useState(challengeToday)
   useEffect(() => {
     let timer: number
@@ -52,6 +64,7 @@ export default function DailyChallengeFeature({
   const localPreview =
     import.meta.env.DEV &&
     typeof window !== 'undefined' &&
+    new URLSearchParams(window.location.search).has('preview') &&
     ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
   const availableThrough = localPreview ? lastChallengeDate : today
   const standardDate =
@@ -68,7 +81,7 @@ export default function DailyChallengeFeature({
   const challenge = challengeByDate.get(standardDate)!
   const byId = new Map(operators.map((operator) => [operator.id, operator]))
   const completed = !!date && dailyLogStatus(entries, date) === 'Cleared'
-  const opening = isMode && date ? dailyOpening(date, operators, completed) : null
+  const opening = isMode && date ? dailyOpening(date, operators) : null
   const members = challenge.squad.map((member) => byId.get(member.id) ?? null)
   const shareResult: SquadShareResult | null = members.every((member) => member !== null)
     ? {
@@ -85,25 +98,49 @@ export default function DailyChallengeFeature({
           modifiers: challenge.modifiers,
           mapUrl: dailyChallengeMapUrl(challenge.map),
           bosses: challenge.bosses.map((boss) => boss.name),
-          completed,
         },
       }
     : null
   return (
     <>
-      <nav className="squad-mode-tabs" aria-label="Daily Challenge mode">
-        {['Standard', 'IS Opening'].map((label, i) => (
+      {lastSeen < today &&
+        date !== today &&
+        (isMode ? isDailyDates.includes(today) : challengeAvailable(today, today)) && (
+          <div role="status" className="validation-box">
+            A new challenge is available.{' '}
+            <button
+              className="secondary-button"
+              onClick={() => {
+                setDate(today)
+                setLastSeen(today)
+              }}
+            >
+              View today
+            </button>
+            <button className="secondary-button" onClick={() => setLastSeen(today)}>
+              Dismiss
+            </button>
+          </div>
+        )}
+      {link && selected === link.date && date !== selected && (
+        <p role="status">
+          This challenge is locked or unavailable. Showing an available challenge instead.
+        </p>
+      )}
+      <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label="Daily Challenge mode">
+        {(['standard', 'is-opening'] as const).map((mode) => (
           <button
             type="button"
-            key={label}
-            className={isMode === Boolean(i) ? 'is-active' : ''}
-            aria-pressed={isMode === Boolean(i)}
+            key={mode}
+            className={isMode === (mode === 'is-opening') ? 'is-active' : ''}
+            aria-pressed={isMode === (mode === 'is-opening')}
             onClick={() => {
-              setISMode(Boolean(i))
+              setISMode(mode === 'is-opening')
               setSaveError('')
             }}
           >
-            {label}
+            <DispatchModeIcon mode={mode} />
+            {mode === 'standard' ? 'Standard' : isStarterTabLabel}
           </button>
         ))}
       </nav>
@@ -122,7 +159,6 @@ export default function DailyChallengeFeature({
               entries={entries}
             />
             <div className="daily-challenge-actions">
-              <DailyChallengeEvidence completed={completed} opening={isMode} />
               <label className="daily-challenge-complete" title="Mark day completed">
                 <input
                   type="checkbox"
@@ -138,6 +174,7 @@ export default function DailyChallengeFeature({
                 />
                 <span aria-hidden="true">✓</span>
               </label>
+              <DailyChallengeEvidence completed={completed} opening={isMode} />
               <SquadShareButton
                 result={isMode ? (opening?.share ?? null) : shareResult}
                 label="Share Daily Challenge"
@@ -151,7 +188,7 @@ export default function DailyChallengeFeature({
                 <p>Opening unavailable.</p>
               )
             ) : (
-              <DailyChallengeStage challenge={challenge}>
+              <DailyChallengeStage key={challenge.date} challenge={challenge}>
                 <DailyChallengeSquad challenge={challenge} operators={operators} />
               </DailyChallengeStage>
             )}

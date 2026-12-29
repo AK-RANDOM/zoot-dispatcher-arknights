@@ -1,7 +1,19 @@
 export default function GarrisonActionIcon({
   action,
 }: {
-  action: 'new' | 'duplicate' | 'rename' | 'delete' | 'generate' | 'clear' | 'cancel' | 'confirm'
+  action:
+    | 'event'
+    | 'undo'
+    | 'redo'
+    | 'add'
+    | 'new'
+    | 'duplicate'
+    | 'rename'
+    | 'delete'
+    | 'generate'
+    | 'clear'
+    | 'cancel'
+    | 'confirm'
 }): React.JSX.Element {
   return (
     <svg
@@ -15,6 +27,10 @@ export default function GarrisonActionIcon({
       strokeLinejoin="round"
       aria-hidden="true"
     >
+      {action === 'event' && <path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4M9 15h6M12 12v6" />}
+      {action === 'add' && <path d="M12 4v16M4 12h16" />}
+      {action === 'undo' && <path d="M9 5L3 11l6 6M3 11h11q7 0 7 8" />}
+      {action === 'redo' && <path d="M15 5l6 6-6 6M21 11h-11q-7 0-7 8" />}
       {action === 'new' && (
         <>
           <rect x="4" y="4" width="16" height="16" rx="2" />

@@ -1,0 +1,22 @@
+.operator-padlock {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 20px;
+  border-radius: 5px 0 0;
+  background: var(--progression-background);
+}
+.operator-padlock img {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+}
+.operator-card--mini .operator-padlock {
+  width: 18px;
+  height: 16px;
+}
+.operator-card--mini .operator-padlock img {
+  width: 14px;
+  height: 14px;
+}

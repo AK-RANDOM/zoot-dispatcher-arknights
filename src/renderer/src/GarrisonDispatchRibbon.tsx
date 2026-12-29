@@ -1,3 +1,4 @@
+import { useLayoutEffect, useRef } from 'react'
 import type { GarrisonDispatchControls } from './garrisonDispatch'
 
 export default function GarrisonDispatchRibbon({
@@ -11,18 +12,39 @@ export default function GarrisonDispatchRibbon({
   ready: boolean
   hint: string
 }): React.JSX.Element {
+  const panel = useRef<HTMLElement>(null)
+  // Reserve the actual panel height, including wrapped stage names and mobile safe areas.
+  useLayoutEffect(() => {
+    const element = panel.current!
+    const root = document.documentElement
+    const sync = () =>
+      root.style.setProperty('--garrison-panel-height', element.offsetHeight + 'px')
+    const observer = new ResizeObserver(sync)
+    observer.observe(element)
+    sync()
+    return () => {
+      observer.disconnect()
+      root.style.removeProperty('--garrison-panel-height')
+    }
+  }, [])
   return (
-    <aside className="garrison-dispatch-ribbon" aria-label="Garrison squad confirmation">
-      <div>
+    <aside
+      ref={panel}
+      className="garrison-dispatch-ribbon"
+      aria-label="Garrison squad confirmation"
+    >
+      <div className="garrison-dispatch-info">
         <strong>Garrison · {controls.stageName}</strong>
-        <p>
-          {ready ? `${operatorIds.length} operators ready to assign.` : hint} Leaving this page
-          requires discarding the attempt.
-        </p>
+        <span role="status">
+          {ready
+            ? operatorIds.length +
+              (operatorIds.length === 1 ? ' operator ready' : ' operators ready')
+            : hint}
+        </span>
       </div>
       <div className="garrison-dispatch-ribbon-actions">
         <button type="button" className="secondary-button" onClick={controls.onCancel}>
-          Discard attempt
+          Discard
         </button>
         <button
           type="button"
@@ -30,7 +52,7 @@ export default function GarrisonDispatchRibbon({
           disabled={!ready}
           onClick={() => controls.onConfirm(operatorIds)}
         >
-          Confirm Squad & Return
+          Confirm &amp; Return
         </button>
       </div>
     </aside>

@@ -2,6 +2,12 @@ import type { Operator, OperatorGender } from './operator.ts'
 import type { LocalizedHandbookInfoTables, RawHandbookInfoRecord } from './raceMetadata.ts'
 import { bundledOperatorGenders } from './bundledOperatorGenders.ts'
 
+export const genderLabels: Record<OperatorGender, string> = {
+  male: 'Male',
+  female: 'Female',
+  other: 'Others',
+}
+
 const genderFields = {
   cn: /^【(?:性别|设定性别)】[^\S\r\n]*(.+)$/m,
   en: /^\[(?:Gender|Gender Assignment)\][^\S\r\n]*(.+)$/im,

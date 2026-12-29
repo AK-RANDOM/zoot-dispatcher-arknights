@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 import type { Operator } from '../../shared/operator'
-import { formatSquadShareText, squadShareImageSlots, type SquadShareResult } from './squadShare'
+import {
+  formatSquadShareText,
+  squadShareLabel,
+  squadShareImageSlots,
+  type SquadShareResult,
+} from './squadShare'
 
 const silverAsh: Operator = {
   id: 'silverash',
@@ -79,16 +84,24 @@ describe('squad sharing', () => {
     }
     expect(formatSquadShareText(result)).toBe(
       [
+        'ZOOT Squad Dispatcher',
+        'IS Starter',
+        'Generated on 13 November 2026',
         'IS3: Mizuki & Caerula Arbor',
         'Tactical Assault Squad',
         'As Your Heart Desires',
-        '8 starting Hope',
+        'Starting Hope: 8',
         '',
         'Members',
         '1. 6* SilverAsh',
         '2. 5* Amiya',
       ].join('\n'),
     )
+    const dated = { ...result, opening: { ...result.opening!, challengeDate: '2026-12-24' } }
+    expect(squadShareLabel(result)).toBe('IS Starter')
+    expect(formatSquadShareText(dated)).not.toContain('Generated on')
+    expect(squadShareLabel(dated)).toBe('Daily IS Run')
+    expect(formatSquadShareText(dated)).toContain('Daily IS Run: 2026-12-24')
     expect(squadShareImageSlots(result).map(({ operator }) => operator)).toEqual([
       silverAsh,
       null,
@@ -104,7 +117,7 @@ describe('squad sharing', () => {
         members: [silverAsh, null, amiya],
       }),
     ).toBe(
-      'ZOOT Squad Dispatcher\nStandard Mode\nGenerated: 13 November 2026\n\nMembers\n1. 6* SilverAsh\n2. 5* Amiya',
+      'ZOOT Squad Dispatcher\nStandard Dispatch\nGenerated on 13 November 2026\n\nMembers\n1. 6* SilverAsh\n2. 5* Amiya',
     )
   })
 
@@ -120,6 +133,7 @@ describe('squad sharing', () => {
     expect(slots[0]).toEqual({ operator: silverAsh, isOverflow: false })
     expect(slots.slice(1, 11)).toEqual(Array(10).fill({ operator: null, isOverflow: false }))
     expect(slots[11]).toEqual({ operator: amiya, isOverflow: true })
+    expect(formatSquadShareText(result)).toContain('\nDraft\n')
     expect(formatSquadShareText(result)).toContain('2. 5* Amiya')
   })
 
@@ -143,7 +157,7 @@ describe('squad sharing', () => {
   })
 })
 
-it('shares the selected Daily Challenge date, encounter, modifiers, completion and members', () => {
+it('shares the selected Daily Challenge date, encounter, modifiers and members without completion status', () => {
   const text = formatSquadShareText({
     mode: 'Daily Challenge',
     generatedAt,
@@ -158,7 +172,6 @@ it('shares the selected Daily Challenge date, encounter, modifiers, completion a
       modifiers: [{ id: '1a', label: 'Level 1 A', text: 'Guard Operators cannot be deployed' }],
       mapUrl: 'map.png',
       bosses: ['Boss name'],
-      completed: true,
     },
   })
   expect(text).toContain('Daily Challenge: 2027-01-13')
@@ -166,8 +179,8 @@ it('shares the selected Daily Challenge date, encounter, modifiers, completion a
   expect(text).toContain('Mode: Adverse')
   expect(text).toContain('Level 1 A: Guard Operators cannot be deployed')
   expect(text).toContain('Boss: Boss name')
-  expect(text).toContain('Completed: Yes')
+  expect(text).not.toContain('Completed')
   expect(text).toContain('1. 6* SilverAsh')
   expect(text).toContain('2. 5* Amiya')
-  expect(text).not.toContain('Generated:')
+  expect(text).not.toContain('Generated on')
 })

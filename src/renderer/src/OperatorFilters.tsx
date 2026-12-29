@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { genderLabels } from '../../shared/genderMetadata'
 import type { RandomizerConstraints } from '../../shared/constraints'
 import {
   operatorGenders,
+  type Operator,
   type OperatorClass,
   type OperatorDataset,
-  type OperatorGender,
 } from '../../shared/operator'
 import {
   buildFactionTree,
@@ -16,8 +17,10 @@ import {
   regionalFilterDataset,
   type FactionNode,
 } from '../../shared/operatorFilterCatalog'
+import { resolveSlotClassClick } from './ClassSelector'
 import ClassPickerOption from './ClassPickerOption'
 import { FactionIcon, SubclassIcon } from './FilterAssetIcon'
+import { TreeGroup, TriStateCheckbox } from './FilterTreeGroup'
 import './OperatorFilters.css'
 
 function withExclusion<Id extends string>(current: readonly Id[], id: Id, enabled: boolean): Id[] {
@@ -25,83 +28,68 @@ function withExclusion<Id extends string>(current: readonly Id[], id: Id, enable
   return current.includes(id) ? [...current] : [...current, id]
 }
 
-const genderLabels: Record<OperatorGender, string> = {
-  male: 'Male',
-  female: 'Female',
-  other: 'Others',
-}
-
-function MixedFactionMark(): React.JSX.Element {
-  return (
-    <span className="operator-filter-faction-state" aria-hidden="true">
-      −
-    </span>
-  )
-}
-
-function FactionChip({
-  node,
-  excluded,
-  onToggle,
-  standalone = false,
+function FilterSearch({
+  label,
+  value,
+  onChange,
 }: {
-  node: FactionNode
-  excluded: Set<string>
-  onToggle: (node: FactionNode, enabled: boolean) => void
-  standalone?: boolean
+  label: string
+  value: string
+  onChange: (value: string) => void
 }): React.JSX.Element {
-  const { allEnabled, mixed } = factionNodeState(node, excluded)
   return (
-    <button
-      type="button"
-      className={`operator-filter-faction-chip${standalone ? ' is-standalone' : ''}${allEnabled ? ' is-enabled' : ''}${mixed ? ' is-mixed' : ''}`}
-      aria-pressed={allEnabled}
-      onClick={() => onToggle(node, !allEnabled)}
-    >
-      <FactionIcon id={node.id} className="operator-filter-faction-chip-icon" />
-      <span>{node.name}</span>
-      {mixed && <MixedFactionMark />}
-    </button>
-  )
-}
-
-function FactionGroup({
-  node,
-  excluded,
-  onToggle,
-}: {
-  node: FactionNode
-  excluded: Set<string>
-  onToggle: (node: FactionNode, enabled: boolean) => void
-}): React.JSX.Element {
-  const { allEnabled, mixed } = factionNodeState(node, excluded)
-  return (
-    <div className="operator-filter-faction-group">
-      <button
-        type="button"
-        className={`operator-filter-faction-parent${allEnabled ? ' is-enabled' : ''}${mixed ? ' is-mixed' : ''}`}
-        aria-pressed={allEnabled}
-        onClick={() => onToggle(node, !allEnabled)}
-      >
-        <FactionIcon id={node.id} className="operator-filter-faction-icon" />
-        <span className="operator-filter-faction-label">{node.name}</span>
-        {mixed && <MixedFactionMark />}
-      </button>
-      <div className="operator-filter-faction-child-chips">
-        {node.children.map((child) => (
-          <FactionChip key={child.id} node={child} excluded={excluded} onToggle={onToggle} />
-        ))}
-      </div>
+    <div className="filter-search">
+      <input
+        type="search"
+        aria-label={label}
+        placeholder={label}
+        value={value}
+        onChange={(event) => onChange(event.currentTarget.value)}
+      />
+      {!value && (
+        <svg
+          aria-hidden="true"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          fill="none"
+          strokeWidth="2"
+        >
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
+      )}
     </div>
+  )
+}
+
+function searchKey(value: string): string {
+  return value.trim().toLowerCase().replaceAll('æ', 'ae').normalize('NFD').replace(/\p{M}/gu, '')
+}
+
+function FactionLabel({ node }: { node: FactionNode }): React.JSX.Element {
+  return (
+    <>
+      <FactionIcon id={node.id} className="operator-filter-faction-icon" />
+      <span>
+        {node.name}{' '}
+        <span className="faction-count" title="Active operators / total operators">
+          ({node.activeCount}/{node.operatorCount})
+        </span>
+      </span>
+    </>
   )
 }
 
 export default function OperatorFilters({
   dataset: fullDataset,
+  activeOperators,
   constraints,
   onChange,
   sourceFilters,
 }: {
+  activeOperators: readonly Operator[]
   dataset: OperatorDataset
   constraints: RandomizerConstraints
   onChange: (update: (current: RandomizerConstraints) => RandomizerConstraints) => void
@@ -116,17 +104,33 @@ export default function OperatorFilters({
     [dataset, fullDataset],
   )
   const raceGroups = useMemo(() => buildRaceFilterGroups(dataset), [dataset])
+  const [raceSearch, setRaceSearch] = useState('')
+  const query = searchKey(raceSearch)
+  const raceSections = raceGroups.map((group) => ({
+    ...group,
+    matches: group.races.filter((race) => searchKey(race.name).includes(query)),
+  }))
   const [selectedClass, setSelectedClass] = useState<OperatorClass | null>(null)
   const subclassFilterRef = useRef<HTMLFieldSetElement>(null)
-  const factionTree = useMemo(() => buildFactionTree(dataset), [dataset])
-  const factionGroups = useMemo(
-    () => factionTree.filter((node) => node.children.length > 0),
-    [factionTree],
+  const factionTree = useMemo(
+    () =>
+      buildFactionTree(dataset, constraints.faction, new Set(activeOperators.map((op) => op.id))),
+    [dataset, constraints.faction, activeOperators],
   )
-  const standaloneFactions = useMemo(
-    () => factionTree.filter((node) => node.children.length === 0),
-    [factionTree],
-  )
+  const [factionSearch, setFactionSearch] = useState('')
+  const factionQuery = searchKey(factionSearch)
+  const factionSections = factionTree.map((parent) => {
+    const match = searchKey(parent.name).includes(factionQuery)
+    const matches = match
+      ? parent.children
+      : parent.children.filter((node) => searchKey(node.name).includes(factionQuery))
+    return { parent, matches, hidden: !match && !matches.length }
+  })
+  // Keep each group mounted across searches and viewport changes.
+  const factionColumns = [
+    factionSections.filter((_, i) => i % 2 === 0),
+    factionSections.filter((_, i) => i % 2 === 1),
+  ]
   const excludedSubclasses = new Set(constraints.subclass.excludedIds)
   const excludedFactions = new Set(constraints.faction.excludedIds)
   const excludedRaces = new Set(constraints.race?.excludedIds ?? [])
@@ -138,6 +142,11 @@ export default function OperatorFilters({
     () => subclassesByClass.flatMap(({ subclasses }) => subclasses.map(({ id }) => id)),
     [subclassesByClass],
   )
+  const classes = subclassesByClass
+    .filter((group) => group.subclasses.some(({ id }) => !excludedSubclasses.has(id)))
+    .map((group) => group.operatorClass)
+  // Global filters store only subclass exclusions. Remember partial selections while a class is off.
+  const previousSelections = useRef(new Map<OperatorClass, string[]>())
   const allFactionIds = useMemo(
     () => [...new Set(factionTree.flatMap(descendantFactionIds))],
     [factionTree],
@@ -160,6 +169,8 @@ export default function OperatorFilters({
   }, [])
 
   const setAllSubclassState = (enabled: boolean): void => {
+    previousSelections.current.clear()
+    if (!enabled) setSelectedClass(null)
     onChange((current) => ({
       ...current,
       subclass: {
@@ -180,13 +191,13 @@ export default function OperatorFilters({
       },
     }))
   }
-  const setAllRaceState = (enabled: boolean): void => {
+  const setRaceState = (ids: string[], enabled: boolean): void => {
     onChange((current) => ({
       ...current,
       race: {
         excludedIds: enabled
-          ? (current.race?.excludedIds ?? []).filter((id) => !allRaceIds.includes(id))
-          : [...new Set([...(current.race?.excludedIds ?? []), ...allRaceIds])],
+          ? (current.race?.excludedIds ?? []).filter((id) => !ids.includes(id))
+          : [...new Set([...(current.race?.excludedIds ?? []), ...ids])],
       },
     }))
   }
@@ -199,6 +210,31 @@ export default function OperatorFilters({
       }
       return { ...current, subclass: { excludedIds: [...next] } }
     })
+  }
+  const handleClassClick = (operatorClass: OperatorClass): void => {
+    const next = resolveSlotClassClick(classes, selectedClass, operatorClass)
+    setSelectedClass(next.openClass)
+    const enable = next.classes.includes(operatorClass)
+    if (enable === classes.includes(operatorClass)) return
+
+    const ids = subclassesByClass
+      .find((group) => group.operatorClass === operatorClass)!
+      .subclasses.map(({ id }) => id)
+    if (!enable)
+      previousSelections.current.set(
+        operatorClass,
+        ids.filter((id) => !excludedSubclasses.has(id)),
+      )
+    const restore = previousSelections.current.get(operatorClass) ?? ids
+    if (enable) previousSelections.current.delete(operatorClass)
+    onChange((current) => ({
+      ...current,
+      subclass: {
+        excludedIds: enable
+          ? current.subclass.excludedIds.filter((id) => !restore.includes(id))
+          : [...new Set([...current.subclass.excludedIds, ...ids])],
+      },
+    }))
   }
   const toggleFaction = (node: FactionNode, enabled: boolean): void => {
     onChange((current) => {
@@ -251,7 +287,7 @@ export default function OperatorFilters({
         </div>
         <div
           className="operator-filter-class-selector"
-          role="tablist"
+          role="group"
           aria-label="Subclass parent class"
         >
           {subclassesByClass.map(({ operatorClass, subclasses }) => {
@@ -264,8 +300,17 @@ export default function OperatorFilters({
                 label={classLabel}
                 type="button"
                 className={`operator-filter-class-tab${selectedClass === operatorClass ? ' is-active' : ''}`}
-                aria-selected={selectedClass === operatorClass}
-                onClick={() => setSelectedClass(operatorClass)}
+                aria-expanded={selectedClass === operatorClass}
+                aria-pressed={enabledCount > 0}
+                disabled={subclasses.length === 0}
+                title={
+                  enabledCount === 0
+                    ? `Enable ${classLabel} and show subclasses`
+                    : selectedClass === operatorClass
+                      ? `Disable ${classLabel}`
+                      : `Show ${classLabel} subclasses`
+                }
+                onClick={() => handleClassClick(operatorClass)}
               >
                 <small>
                   {enabledCount}/{subclasses.length}
@@ -328,107 +373,89 @@ export default function OperatorFilters({
         )}
       </fieldset>
 
-      <fieldset className="constraint-group detail-group operator-filter-faction-filter">
+      <fieldset className="constraint-group detail-group operator-filter-gender">
         <legend>Gender</legend>
-        <div className="operator-filter-global-actions">
-          <span>All genders</span>
-          <div className="operator-filter-subclass-actions">
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => onChange((current) => ({ ...current, gender: { excludedIds: [] } }))}
-            >
-              All
-            </button>
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() =>
-                onChange((current) => ({
-                  ...current,
-                  gender: { excludedIds: [...operatorGenders] },
-                }))
-              }
-            >
-              None
-            </button>
-          </div>
-        </div>
-        <div className="operator-filter-faction-standalone-chips">
-          {operatorGenders.map((id) => {
-            const enabled = !constraints.gender?.excludedIds.includes(id)
-            return (
-              <button
-                key={id}
-                type="button"
-                className={`operator-filter-faction-chip operator-filter-race-chip is-standalone${enabled ? ' is-enabled' : ''}`}
-                aria-pressed={enabled}
-                onClick={() =>
+        <div className="operator-filter-gender-options">
+          {operatorGenders.map((id) => (
+            <label key={id}>
+              <input
+                type="checkbox"
+                checked={!constraints.gender?.excludedIds.includes(id)}
+                onChange={(event) => {
+                  const enabled = event.currentTarget.checked
                   onChange((current) => ({
                     ...current,
                     gender: {
-                      excludedIds: withExclusion(current.gender?.excludedIds ?? [], id, !enabled),
+                      excludedIds: withExclusion(current.gender?.excludedIds ?? [], id, enabled),
                     },
                   }))
-                }
-              >
-                <span>{genderLabels[id]}</span>
-              </button>
-            )
-          })}
+                }}
+              />
+              {genderLabels[id]}
+            </label>
+          ))}
         </div>
       </fieldset>
 
-      <fieldset className="constraint-group detail-group operator-filter-faction-filter">
+      <fieldset className="constraint-group detail-group operator-filter-race">
         <legend>Race</legend>
         <div className="operator-filter-global-actions">
-          <span>All races</span>
+          <span aria-live="polite">
+            {allRaceIds.filter((id) => !excludedRaces.has(id)).length} / {allRaceIds.length} races
+          </span>
           <div className="operator-filter-subclass-actions">
             <button
               type="button"
               className="secondary-button"
-              onClick={() => setAllRaceState(true)}
+              onClick={() => setRaceState(allRaceIds, true)}
             >
               All
             </button>
             <button
               type="button"
               className="secondary-button"
-              onClick={() => setAllRaceState(false)}
+              onClick={() => setRaceState(allRaceIds, false)}
             >
               None
             </button>
           </div>
         </div>
-        {raceGroups.map(
-          (group) =>
-            group.races.length > 0 && (
-              <div className="operator-filter-faction-standalone" key={group.key}>
-                <span className="operator-filter-faction-standalone-label">{group.label}</span>
-                <div className="operator-filter-faction-standalone-chips">
-                  {group.races.map((race) => {
-                    const enabled = !excludedRaces.has(race.id)
-                    return (
-                      <button
-                        key={race.id}
-                        type="button"
-                        className={`operator-filter-faction-chip operator-filter-race-chip is-standalone${enabled ? ' is-enabled' : ''}`}
-                        aria-pressed={enabled}
-                        title={`${race.operatorCount} operator${race.operatorCount === 1 ? '' : 's'}`}
-                        onClick={() => toggleRace(race.id, !enabled)}
-                      >
-                        <span>{race.name}</span>
-                      </button>
-                    )
-                  })}
-                </div>
-              </div>
-            ),
+        <FilterSearch label="Search races" value={raceSearch} onChange={setRaceSearch} />
+        {raceSections.every((group) => !group.matches.length) && (
+          <p role="status">No matching races.</p>
         )}
-        <p className="filter-note">
-          Common races have 5+ operators, Rare races have 2–4, and One-off races have 1 in the
-          currently loaded dataset. Stable Race IDs remain the filter identity.
-        </p>
+        {raceSections.map(({ key, label, races, matches }) => (
+          <TreeGroup
+            key={key}
+            label={label}
+            hidden={!matches.length}
+            search={query}
+            selections={races.map((race) => !excludedRaces.has(race.id))}
+            onChange={(enabled) =>
+              setRaceState(
+                races.map((race) => race.id),
+                enabled,
+              )
+            }
+          >
+            {matches.map((race) => (
+              <label
+                className="source-check"
+                key={race.id}
+                title={`${race.operatorCount} operator${race.operatorCount === 1 ? '' : 's'}`}
+              >
+                <input
+                  type="checkbox"
+                  checked={!excludedRaces.has(race.id)}
+                  onChange={(event) => toggleRace(race.id, event.currentTarget.checked)}
+                />
+                <span className={race.name.length > 14 ? 'race-long-name' : undefined}>
+                  {race.name}
+                </span>
+              </label>
+            ))}
+          </TreeGroup>
+        ))}
       </fieldset>
 
       <fieldset className="constraint-group detail-group operator-filter-faction-filter">
@@ -470,36 +497,58 @@ export default function OperatorFilters({
           </div>
         </div>
 
-        <div className="operator-filter-faction-matrix">
-          {factionGroups.map((node) => (
-            <FactionGroup
-              key={node.id}
-              node={node}
-              excluded={excludedFactions}
-              onToggle={toggleFaction}
-            />
-          ))}
-        </div>
-        {standaloneFactions.length > 0 && (
-          <div className="operator-filter-faction-standalone">
-            <span className="operator-filter-faction-standalone-label">Standalone</span>
-            <div className="operator-filter-faction-standalone-chips">
-              {standaloneFactions.map((node) => (
-                <FactionChip
-                  key={node.id}
-                  node={node}
-                  excluded={excludedFactions}
-                  onToggle={toggleFaction}
-                  standalone
-                />
+        <FilterSearch label="Search factions" value={factionSearch} onChange={setFactionSearch} />
+        {factionSections.every((section) => section.hidden) && (
+          <p role="status">No matching factions.</p>
+        )}
+        <div className={factionQuery ? 'faction-tree is-searching' : 'faction-tree'}>
+          {factionColumns.map((column, columnIndex) => (
+            <div className="faction-column" key={columnIndex}>
+              {column.map(({ parent, matches, hidden }, rowIndex) => (
+                <div
+                  className="faction-entry"
+                  key={parent.id}
+                  hidden={hidden}
+                  style={{ order: rowIndex * 2 + columnIndex }}
+                >
+                  {parent.children.length === 0 ? (
+                    <div className="source-standalone">
+                      <TriStateCheckbox
+                        label={
+                          <strong>
+                            <FactionLabel node={parent} />
+                          </strong>
+                        }
+                        checked={!excludedFactions.has(parent.id)}
+                        onChange={(enabled) => toggleFaction(parent, enabled)}
+                      />
+                    </div>
+                  ) : (
+                    <TreeGroup
+                      label={parent.name}
+                      customHeading={<FactionLabel node={parent} />}
+                      parentEnabled={!excludedFactions.has(parent.id)}
+                      selections={parent.children.map(
+                        (node) => factionNodeState(node, excludedFactions).allEnabled,
+                      )}
+                      search={factionQuery}
+                      onChange={(enabled) => toggleFaction(parent, enabled)}
+                    >
+                      {matches.map((node) => (
+                        <TriStateCheckbox
+                          key={node.id}
+                          label={<FactionLabel node={node} />}
+                          checked={!excludedFactions.has(node.id)}
+                          onChange={(enabled) => toggleFaction(node, enabled)}
+                        />
+                      ))}
+                    </TreeGroup>
+                  )}
+                </div>
               ))}
             </div>
-          </div>
-        )}
-        <p className="filter-note">
-          Parent controls apply only to explicitly encoded descendants. Re-enabling a child leaves
-          its parent in a mixed state while keeping that child selectable.
-        </p>
+          ))}
+        </div>
       </fieldset>
     </div>
   )

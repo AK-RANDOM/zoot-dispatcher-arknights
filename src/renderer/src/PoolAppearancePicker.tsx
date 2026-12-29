@@ -6,9 +6,13 @@ import { skinDisplayName, skinAvailableInRegion } from '../../shared/skinMetadat
 import { appearanceChoiceForOperator, resolveAccountAppearance } from './operatorAppearance'
 import { mirroredVariantKeys } from './mirroredArtwork'
 import MiniOperatorCard from './MiniOperatorCard'
+import ModalLayer from './ModalLayer'
 
 const AMIYA_CASTER_ID = 'char_002_amiya'
 const AMIYA_E2_DEFAULT_FORM_IDS = new Set(['char_1001_amiya2', 'char_1037_amiya3'])
+
+const SCROLL_PIXELS_PER_SECOND = 24
+const END_PAUSE_SECONDS = 0.6
 
 export function ScrollingOutfitName({ text }: { text: string }): React.JSX.Element {
   const viewportRef = useRef<HTMLSpanElement | null>(null)
@@ -31,11 +35,18 @@ export function ScrollingOutfitName({ text }: { text: string }): React.JSX.Eleme
     return () => observer.disconnect()
   }, [text])
 
+  const duration = overflow / SCROLL_PIXELS_PER_SECOND + 2 * END_PAUSE_SECONDS
   return (
     <span
       ref={viewportRef}
       className={`pool-appearance-outfit-name${overflow > 0 ? ' is-overflowing' : ''}`}
-      style={{ '--pool-appearance-text-overflow': `${overflow}px` } as CSSProperties}
+      style={
+        {
+          '--pool-appearance-text-overflow': `${overflow}px`,
+          '--scroll-duration': `${duration}s`,
+          '--scroll-pause': `${(END_PAUSE_SECONDS / duration) * 100}%`,
+        } as CSSProperties
+      }
     >
       <strong ref={textRef}>{text}</strong>
     </span>
@@ -197,14 +208,11 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
   const outfits = (operator.skins ?? [])
     .filter((skin) => !skin.isDefault && skinAvailableInRegion(skin, preferences.metadataRegion))
     .sort(compareSkinsByRelease)
-  return (
+  const picker = (
     <div className="pool-appearance-backdrop" role="presentation" onMouseDown={onClose}>
       <div
         className="pool-appearance-dialog"
         data-rarity={operator.rarity}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="pool-appearance-heading"
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className="pool-appearance-dialog__heading">
@@ -216,108 +224,110 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
             Close
           </button>
         </div>
-        <section className="pool-appearance-section" aria-labelledby="pool-default-art-heading">
-          <h4 id="pool-default-art-heading">Default Art</h4>
-          <div className="pool-appearance-grid pool-appearance-grid--default">
-            {defaultArts.length > 0
-              ? defaultArts.map((art, index) => {
-                  const choice = defaultArtChoice(art, index, defaultArts.length, operator.id)
-                  const displayLabel = defaultArtDisplayLabel(operator.id, art, choice, art.label)
-                  return (
-                    <button
-                      key={art.id}
-                      type="button"
-                      className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
-                      aria-pressed={selected === choice}
-                      onClick={() => onChoose(choice)}
-                    >
-                      <AppearanceArt operator={operator} selected={selected === choice}>
-                        <AppearanceAvatar avatarId={art.avatarId} fallbackLabel={displayLabel} />
-                      </AppearanceArt>
-                      <span className="pool-appearance-tile__copy">
-                        <strong>{displayLabel}</strong>
-                      </span>
-                    </button>
-                  )
-                })
-              : (AMIYA_E2_DEFAULT_FORM_IDS.has(operator.id) ? ['e2'] : ['e1', 'e2']).map(
-                  (choice) => (
-                    <button
-                      key={choice}
-                      type="button"
-                      className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
-                      aria-pressed={selected === choice}
-                      onClick={() => onChoose(choice)}
-                    >
-                      <AppearanceArt operator={operator} selected={selected === choice}>
-                        <PromotionChoiceAvatar operatorId={operator.id} promotionArt={choice} />
-                      </AppearanceArt>
-                      <span className="pool-appearance-tile__copy">
-                        <strong>{choice === 'e1' ? 'Elite 1' : 'Elite 2'}</strong>
-                      </span>
-                    </button>
-                  ),
-                )}
-          </div>
-        </section>
-        {outfits.length > 0 && (
-          <section className="pool-appearance-section" aria-labelledby="pool-outfits-heading">
-            <h4 id="pool-outfits-heading">Outfits</h4>
-            <div className="pool-appearance-grid pool-appearance-grid--skins">
-              {outfits
-                .flatMap((skin) =>
-                  secondArt.has(skin.id)
-                    ? [
-                        { skin, artVariant: 1 },
-                        { skin, artVariant: 2 },
-                      ]
-                    : [{ skin, artVariant: 1 }],
-                )
-                .map(({ skin, artVariant }) => {
-                  const choice = `skin:${skin.id}${artVariant === 2 ? '::art:2' : ''}`
-                  return (
-                    <button
-                      key={choice}
-                      type="button"
-                      className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
-                      aria-pressed={selected === choice}
-                      onClick={() => onChoose(choice)}
-                    >
-                      <AppearanceArt operator={operator} selected={selected === choice}>
-                        <OutfitChoiceAvatar
-                          operatorId={operator.id}
-                          skinId={skin.id}
-                          artVariant={artVariant}
-                          fallbackLabel="?"
-                        />
-                      </AppearanceArt>
-                      <span className="pool-appearance-tile__copy">
-                        <ScrollingOutfitName
-                          text={
-                            skinDisplayName(skin, preferences.gameLocale) +
-                            (artVariant === 2 ? ' #2' : '')
-                          }
-                        />
-                        {importedAccount && (
-                          <small
-                            className={
-                              importedAccountOwnsSkin(importedAccount, skin.id)
-                                ? 'pool-appearance-account-state'
-                                : 'pool-appearance-account-state is-unowned'
-                            }
-                          >
-                            {importedAccountOwnsSkin(importedAccount, skin.id)
-                              ? 'Owned'
-                              : 'Not Owned'}
-                          </small>
-                        )}
-                      </span>
-                    </button>
-                  )
-                })}
+        <div className="pool-appearance-scroll">
+          <section className="pool-appearance-section" aria-labelledby="pool-default-art-heading">
+            <h4 id="pool-default-art-heading">Default Art</h4>
+            <div className="pool-appearance-grid pool-appearance-grid--default">
+              {defaultArts.length > 0
+                ? defaultArts.map((art, index) => {
+                    const choice = defaultArtChoice(art, index, defaultArts.length, operator.id)
+                    const displayLabel = defaultArtDisplayLabel(operator.id, art, choice, art.label)
+                    return (
+                      <button
+                        key={art.id}
+                        type="button"
+                        className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
+                        aria-pressed={selected === choice}
+                        onClick={() => onChoose(choice)}
+                      >
+                        <AppearanceArt operator={operator} selected={selected === choice}>
+                          <AppearanceAvatar avatarId={art.avatarId} fallbackLabel={displayLabel} />
+                        </AppearanceArt>
+                        <span className="pool-appearance-tile__copy">
+                          <strong>{displayLabel}</strong>
+                        </span>
+                      </button>
+                    )
+                  })
+                : (AMIYA_E2_DEFAULT_FORM_IDS.has(operator.id) ? ['e2'] : ['e1', 'e2']).map(
+                    (choice) => (
+                      <button
+                        key={choice}
+                        type="button"
+                        className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
+                        aria-pressed={selected === choice}
+                        onClick={() => onChoose(choice)}
+                      >
+                        <AppearanceArt operator={operator} selected={selected === choice}>
+                          <PromotionChoiceAvatar operatorId={operator.id} promotionArt={choice} />
+                        </AppearanceArt>
+                        <span className="pool-appearance-tile__copy">
+                          <strong>{choice === 'e1' ? 'Elite 1' : 'Elite 2'}</strong>
+                        </span>
+                      </button>
+                    ),
+                  )}
             </div>
           </section>
-        )}
+          {outfits.length > 0 && (
+            <section className="pool-appearance-section" aria-labelledby="pool-outfits-heading">
+              <h4 id="pool-outfits-heading">Outfits</h4>
+              <div className="pool-appearance-grid pool-appearance-grid--skins">
+                {outfits
+                  .flatMap((skin) =>
+                    secondArt.has(skin.id)
+                      ? [
+                          { skin, artVariant: 1 },
+                          { skin, artVariant: 2 },
+                        ]
+                      : [{ skin, artVariant: 1 }],
+                  )
+                  .map(({ skin, artVariant }) => {
+                    const choice = `skin:${skin.id}${artVariant === 2 ? '::art:2' : ''}`
+                    return (
+                      <button
+                        key={choice}
+                        type="button"
+                        className={`pool-appearance-tile${selected === choice ? ' is-selected' : ''}`}
+                        aria-pressed={selected === choice}
+                        onClick={() => onChoose(choice)}
+                      >
+                        <AppearanceArt operator={operator} selected={selected === choice}>
+                          <OutfitChoiceAvatar
+                            operatorId={operator.id}
+                            skinId={skin.id}
+                            artVariant={artVariant}
+                            fallbackLabel="?"
+                          />
+                        </AppearanceArt>
+                        <span className="pool-appearance-tile__copy">
+                          <ScrollingOutfitName
+                            text={
+                              skinDisplayName(skin, preferences.gameLocale) +
+                              (artVariant === 2 ? ' #2' : '')
+                            }
+                          />
+                          {importedAccount && (
+                            <small
+                              className={
+                                importedAccountOwnsSkin(importedAccount, skin.id)
+                                  ? 'pool-appearance-account-state'
+                                  : 'pool-appearance-account-state is-unowned'
+                              }
+                            >
+                              {importedAccountOwnsSkin(importedAccount, skin.id)
+                                ? 'Owned'
+                                : 'Not Owned'}
+                            </small>
+                          )}
+                        </span>
+                      </button>
+                    )
+                  })}
+              </div>
+            </section>
+          )}
+        </div>
         <button
           type="button"
           className="pool-appearance-random"
@@ -329,6 +339,11 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
         </button>
       </div>
     </div>
+  )
+  return (
+    <ModalLayer labelledBy="pool-appearance-heading" onCancel={onClose}>
+      {picker}
+    </ModalLayer>
   )
 }
 

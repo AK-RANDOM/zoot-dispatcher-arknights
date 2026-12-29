@@ -1,40 +1,12 @@
-.daily-challenge-warning {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-.daily-challenge-warning-icon {
-  display: grid;
-  place-items: center;
-  flex: 0 0 24px;
-  height: 24px;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  font-size: 1rem;
-  font-weight: 800;
-}
 .daily-challenge-stage {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  align-items: start;
-  gap: 24px;
+  container-type: inline-size;
   margin-top: 24px;
-  padding: 16px;
-  border: 1px solid var(--theme-line, #2c2c31);
-  border-radius: 4px;
-  background: var(--theme-inset, #111113);
 }
 .daily-challenge-stage-info {
   min-width: 0;
 }
 .daily-challenge-stage-info > h3 {
   margin: 0;
-}
-@media (max-width: 760px) {
-  .daily-challenge-stage {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 16px;
-  }
 }
 .daily-challenge-map {
   display: block;
@@ -62,6 +34,7 @@
 }
 
 .daily-challenge-calendar {
+  position: relative;
   display: flex;
   align-items: stretch;
   gap: 8px;
@@ -100,7 +73,7 @@
 .daily-challenge-week button.is-selected {
   background: var(--app-accent);
   border-color: var(--app-accent);
-  color: var(--app-accent-contrast, #071016);
+  color: var(--app-on-accent);
 }
 .daily-challenge-calendar button:disabled {
   opacity: 0.3;
@@ -111,16 +84,16 @@
   outline-offset: -3px;
 }
 .daily-challenge-arrow {
-  width: 32px;
+  width: 44px;
   flex-shrink: 0;
   font-size: 1.5rem;
 }
 .daily-challenge-date-picker {
-  position: relative;
   display: flex;
 }
 .daily-challenge-calendar-button {
-  padding: 8px 12px;
+  width: 44px;
+  padding: 2px;
 }
 .daily-challenge-date-picker input {
   position: absolute;
@@ -132,15 +105,6 @@
   border: 0;
   opacity: 0;
   pointer-events: none;
-}
-.daily-challenge-stage-title {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.daily-challenge-stage-title h3 {
-  margin: 0;
 }
 .daily-challenge-mode-pill {
   padding: 3px 8px;
@@ -156,30 +120,18 @@
   font-size: 0.85rem;
   font-style: italic;
 }
-@media (max-width: 600px) {
-  .daily-challenge-calendar,
-  .daily-challenge-week {
-    gap: 3px;
-  }
-  .daily-challenge-week button strong {
-    font-size: 0.75rem;
-  }
-  .daily-challenge-arrow {
-    width: 22px;
-  }
-  .daily-challenge-calendar-button {
-    padding: 4px;
-  }
-}
-
 .daily-challenge-month {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
   position: absolute;
   z-index: 20;
   top: calc(100% + 8px);
-  right: 0;
-  width: 280px;
-  max-width: calc(100vw - 48px);
-  padding: 12px;
+  right: 50%;
+  transform: translateX(50%);
+  width: min(340px, 100%);
+  max-height: calc(100dvh - 70px);
+  overflow-y: auto;
+  padding: 8px;
   border: 1px solid var(--theme-line, #2c2c31);
   border-radius: 4px;
   background: var(--theme-inset, #111113);
@@ -192,24 +144,35 @@
   margin-bottom: 10px;
 }
 .daily-challenge-month header button {
+  width: 44px;
+  height: 44px;
+  font-size: 22px;
   padding: 2px 8px;
 }
 .daily-challenge-month-grid {
   display: grid;
+  scroll-padding-top: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
   text-align: center;
 }
-.daily-challenge-month-grid > span {
-  font-size: 0.7rem;
-}
-.daily-challenge-month-grid button {
-  min-height: 30px;
+.daily-challenge-month-weekdays {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  background: var(--theme-inset, #111113);
+  font-size: 12px;
+  line-height: 16px;
 }
 .daily-challenge-month-grid button.is-selected {
   background: var(--app-accent);
   border-color: var(--app-accent);
-  color: var(--app-accent-contrast, #071016);
+  color: var(--app-on-accent);
 }
 
 .daily-challenge-weekday {
@@ -219,21 +182,8 @@
   gap: 4px;
   min-width: 0;
 }
-.daily-challenge-today-icon {
-  flex-shrink: 0;
-}
 .daily-challenge-month-grid button {
   position: relative;
-}
-.daily-challenge-today-dot {
-  display: block;
-  position: absolute;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: currentColor;
-  bottom: 2px;
-  left: calc(50% - 2px);
 }
 .daily-challenge-jump-today {
   width: 100%;
@@ -305,12 +255,17 @@
 }
 
 .daily-challenge-actions {
+  --action-size: 44px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   margin-bottom: 16px;
 }
 .daily-challenge-actions .daily-challenge-warning {
+  display: flex;
+  align-items: center;
+  min-height: var(--action-size);
+  padding: 6px 8px;
   flex: 1;
   margin: 0;
   min-width: 0;
@@ -330,11 +285,16 @@
   margin: 0;
   cursor: pointer;
 }
+.daily-challenge-actions .squad-share-trigger {
+  flex-basis: var(--action-size);
+  max-width: var(--action-size);
+  height: var(--action-size);
+}
 .daily-challenge-complete span {
+  width: var(--action-size);
+  height: var(--action-size);
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
   border: 1px solid var(--theme-line, #39393e);
   border-radius: 4px;
   color: var(--theme-muted, #999);
@@ -371,14 +331,79 @@
 .daily-challenge-week button strong {
   line-height: 20px;
 }
+
+.daily-challenge-calendar :is(.daily-challenge-week, .daily-challenge-month-grid) button.is-today {
+  --today-border: #d4d4d4;
+  border-color: var(--today-border);
+  box-shadow:
+    inset 0 0 0 1px var(--today-border),
+    inset 0 0 0 2px #171717;
+}
+
+.daily-challenge-calendar button.is-selected:focus-visible {
+  outline-color: var(--app-on-accent);
+  outline-offset: -4px;
+}
+
+/* Keep the completion check beside the weekday. */
+@media (max-width: 760px) {
+  .daily-challenge-calendar,
+  .daily-challenge-week {
+    gap: clamp(3px, 2vw - 6px, 8px);
+  }
+
+  .daily-challenge-week button {
+    padding-inline: 0;
+  }
+
+  .daily-challenge-weekday {
+    gap: 2px;
+  }
+
+  .daily-challenge-week button strong {
+    font-size: clamp(12px, 2.5vw + 4px, 13px);
+    white-space: nowrap;
+  }
+
+  .daily-challenge-week {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .daily-challenge-week button:is(:first-child, :last-child) {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Use the panel gutters when three dates need extra room for labels like 28 Sept. */
+  .daily-challenge-calendar {
+    margin-inline: clamp(-12px, 20vw - 76px, 0px);
+  }
+
+  .daily-challenge-arrow {
+    width: clamp(32px, 20vw - 32px, 44px);
+  }
+
+  .daily-challenge-calendar-button {
+    width: clamp(36px, 20vw - 28px, 44px);
+  }
+
+  .daily-challenge-week {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .daily-challenge-week button:is(:nth-child(2), :nth-last-child(2)) {
+    display: none;
+  }
+}
+
 .daily-challenge-month-grid button {
   display: grid;
   place-items: center;
-  height: 34px;
-  min-height: 34px;
+  height: 40px;
   padding: 0;
   box-sizing: border-box;
-  font-size: 0.85rem;
+  font-size: 14px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -401,26 +426,11 @@
   background: #11291c;
 }
 
-/* Curator detail presentation: encounter header, map/brief and squad side by side. */
-.daily-challenge-stage {
-  display: block;
-  padding: 20px;
-  border-radius: 8px;
-  background: var(--theme-panel, rgba(21, 21, 23, 0.95));
-}
 .daily-challenge-detail-heading {
-  padding-bottom: 18px;
   margin-bottom: 18px;
-  border-bottom: 1px solid var(--theme-line, #2b2b30);
 }
 .daily-challenge-detail-heading .daily-challenge-stage-subtitle {
   margin-bottom: 0;
-}
-.daily-challenge-detail-body {
-  display: grid;
-  grid-template-columns: minmax(200px, 1fr) minmax(0, 640px);
-  gap: 24px;
-  align-items: start;
 }
 .daily-challenge-detail-body .daily-challenge-map {
   object-fit: contain;
@@ -431,11 +441,6 @@
   margin: 0;
   width: 100%;
   min-width: 0;
-}
-@media (max-width: 1100px) {
-  .daily-challenge-detail-body {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* The daily viewer always uses Curate's square avatar cards. */
@@ -490,7 +495,7 @@
   line-height: 1.2;
 }
 .daily-challenge-detail-label h3 small {
-  margin-left: 8px;
+  min-width: 0;
   font-size: 0.85rem;
   font-weight: 400;
   color: var(--theme-muted, #b8b8bd);
@@ -527,22 +532,6 @@
   border: 0;
   margin: 0;
 }
-@media (max-width: 600px) {
-  .daily-challenge-detail-label h3 small {
-    display: block;
-    margin: 5px 0 0;
-  }
-}
-
-/* 208px squad height × 16/9 = 370px minimum map width.
-   370px map + 640px squad + 24px gap requires 1034px of content. */
-.daily-challenge-stage {
-  container-type: inline-size;
-}
-.daily-challenge-detail-body {
-  grid-template-columns: minmax(0, 1fr);
-  gap: 16px;
-}
 .daily-challenge-detail-body > .daily-challenge-stage-info {
   display: contents;
 }
@@ -565,42 +554,11 @@
   margin: 0;
   width: 100%;
 }
-@container (min-width:1034px) {
-  .daily-challenge-detail-body {
-    grid-template-columns: minmax(370px, 1fr) 640px;
-    gap: 24px;
-  }
-}
 
-.daily-challenge-detail-heading {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
 .daily-challenge-detail-label .eyebrow {
   display: flex;
   align-items: center;
   gap: 7px;
-}
-.daily-challenge-detail-body .daily-challenge-map-frame {
-  width: min(100%, 640px);
-  justify-self: center;
-}
-.daily-challenge-panel .daily-challenge-detail-body > .squad-grid {
-  justify-content: safe center;
-}
-@container (min-width:1034px) {
-  .daily-challenge-detail-body .daily-challenge-map-frame {
-    width: 100%;
-    max-width: none;
-  }
-}
-
-.daily-challenge-stage {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-  padding: 0;
-  box-shadow: none;
 }
 .daily-challenge-detail-heading {
   align-items: stretch;
@@ -632,7 +590,7 @@
   margin-bottom: 0;
 }
 
-/* A centered media group keeps map and two-row squad at the same height. */
+/* Keep the map and its encounter details together before the squad. */
 .daily-challenge-detail-body {
   display: flex;
   flex-direction: column;
@@ -652,6 +610,13 @@
   aspect-ratio: 370/208;
   margin: 0;
 }
+.daily-challenge-media-row > .daily-challenge-stage-info {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
 .daily-challenge-media-row > .squad-grid {
   order: 1;
   width: 100%;
@@ -659,11 +624,20 @@
   padding-bottom: 0;
   justify-content: safe center;
 }
-@container (min-width:1034px) {
-  .daily-challenge-media-row {
-    grid-template-columns: 370px 640px;
+/* A 370px map, 24px gap and 640px squad need 1034px of content width. */
+@container (min-width: 1034px) {
+  /* The map and six-column squad share the first row. Each notice fills its own row. */
+  .daily-challenge-panel .daily-challenge-media-row {
+    display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: start;
+  }
+  .daily-challenge-panel .daily-challenge-media-row > .squad-grid {
+    flex: 0 0 640px;
+  }
+  .daily-challenge-panel .daily-challenge-media-row > .daily-challenge-stage-info {
+    display: contents;
   }
   .daily-challenge-detail-body .daily-challenge-map-frame {
     width: 370px;
@@ -678,26 +652,15 @@
   pointer-events: none;
   transition: opacity 120ms ease;
 }
-.daily-challenge-map-frame:hover .daily-challenge-map-actions,
-.daily-challenge-map-frame:focus-within .daily-challenge-map-actions {
+.daily-challenge-map-frame[data-touch-actions-open] .daily-challenge-map-actions,
+.daily-challenge-map-actions:has(:focus-visible) {
   opacity: 1;
   pointer-events: auto;
 }
-.daily-challenge-map-actions .draft-operator-action {
-  width: 64px;
-  min-width: 64px;
-  height: 35px;
-  min-height: 35px;
-  padding: 3px 8px;
-  font-size: 12px;
-  line-height: normal;
-}
-@media (hover: none) {
-  .daily-challenge-map-actions {
+@media (hover: hover) {
+  .daily-challenge-map-frame:hover .daily-challenge-map-actions {
     opacity: 1;
     pointer-events: auto;
-    background: transparent;
-    backdrop-filter: none;
   }
 }
 .daily-challenge-map-dialog {
@@ -733,14 +696,57 @@
 .daily-challenge-detail-label .eyebrow {
   margin: 0;
 }
-.daily-challenge-detail-label .daily-challenge-stage-title {
+/* Reserve the same story row in both modes, even while the artwork loads. */
+.daily-challenge-panel .daily-challenge-detail-label .eyebrow {
+  min-height: 24px;
+}
+.daily-challenge-detail-label .daily-challenge-stage-title h3,
+.daily-challenge-stage-id {
+  display: flex;
   align-items: center;
   gap: 8px;
-}
-.daily-challenge-detail-label .daily-challenge-stage-title h3 {
   margin: 0;
-  line-height: 1.2;
 }
-.daily-challenge-stage-title .daily-challenge-mode-pill {
-  align-self: center;
+.daily-challenge-stage-id {
+  flex: none;
+  white-space: nowrap;
+}
+.daily-challenge-stage-id .daily-challenge-mode-pill {
+  letter-spacing: normal;
+}
+@media (max-width: 520px) {
+  .daily-challenge-panel .daily-challenge-detail-date {
+    min-width: 62px;
+    padding: 6px 4px;
+  }
+  .daily-challenge-panel .daily-challenge-detail-label {
+    padding: 8px clamp(5px, 10cqi - 20px, 8px);
+  }
+  .daily-challenge-panel .daily-challenge-stage-id {
+    gap: clamp(4px, 10cqi - 20px, 8px);
+  }
+  .daily-challenge-panel .daily-challenge-stage-id .daily-challenge-mode-pill {
+    padding-inline: clamp(4px, 10cqi - 20px, 8px);
+  }
+  .daily-challenge-panel .daily-challenge-detail-label h3 {
+    font-size: clamp(16px, 6cqi, 18px);
+    min-height: 22px;
+  }
+  .daily-challenge-panel .daily-challenge-detail-label .eyebrow {
+    letter-spacing: 0.04em;
+  }
+}
+
+/* Three 100px cards and two 4px gaps also leave room for the stage name. */
+@container (width < 308px) {
+  .daily-challenge-panel .daily-challenge-stage-title small {
+    display: none;
+  }
+}
+@container (308px <= width < 418px) {
+  .daily-challenge-panel .daily-challenge-media-row .squad-grid.squad-grid--responsive {
+    grid-template-columns: repeat(3, 100px);
+    grid-template-rows: repeat(4, 100px);
+    gap: 4px;
+  }
 }

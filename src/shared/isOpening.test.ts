@@ -516,7 +516,9 @@ describe('IS opening selection', () => {
     expect(
       isOpeningSelectionCosts([pool[1], null, null], theme, leader, 'recruit_group_3', 13),
     ).toEqual([8, 0, 0])
-    expect(() => generateISOpening({ ...options, startingHope: 6 })).toThrow('No opening')
+    expect(() => generateISOpening({ ...options, startingHope: 6 })).toThrow(
+      'No squad fits these vouchers',
+    )
     expect(generateISOpening({ ...options, startingHope: 8 }).totalHopeCost).toBe(8)
   })
 
@@ -677,7 +679,7 @@ describe('IS opening selection', () => {
             operators: [elite],
             fixedOperatorIds: [id],
           }),
-        ).toThrow('No opening matches')
+        ).toThrow('No squad fits these vouchers')
       }
     },
   )
@@ -720,7 +722,7 @@ describe('IS opening selection', () => {
         startingHope: 4,
         fixedOperatorIds: ['guard6'],
       }),
-    ).toThrow('within 4 Hope')
+    ).toThrow('these vouchers and 4 Hope')
   })
 
   it('rerolls one slot while preserving the other operators', () => {
@@ -849,7 +851,7 @@ describe('IS opening selection', () => {
     expect(result.totalHopeCost).toBe(0)
     expect(() =>
       generateISOpening({ ...base, operators: [], fixedOperatorIds: ['missing'] }),
-    ).toThrow('No opening matches')
+    ).toThrow('No squad fits these vouchers')
   })
 
   it('allows one class across three random vouchers without repeating an operator', () => {
@@ -910,7 +912,7 @@ describe('IS opening selection', () => {
     expect(result.totalHopeCost).toBe(8)
     expect(() =>
       generateISOpening({ ...base, operators, fixedOperatorIds: operators.map((op) => op.id) }),
-    ).toThrow('within 6 Hope')
+    ).toThrow('these vouchers and 6 Hope')
   })
 
   it('falls back from a prioritized six star when it exceeds the Hope budget', () => {
@@ -940,7 +942,7 @@ describe('IS opening selection', () => {
         operators,
         fixedOperatorIds: operators.map((op) => op.id),
       }),
-    ).toThrow('within 6 Hope')
+    ).toThrow('these vouchers and 6 Hope')
   })
 
   it.each([4, 6, 8, 12])('keeps all generated openings within %i starting Hope', (startingHope) => {
@@ -1060,7 +1062,7 @@ describe('IS opening selection', () => {
         difficultyLevel: 13,
         fixedOperatorIds: operators.map((op) => op.id),
       }),
-    ).toThrow('within 6 Hope')
+    ).toThrow('these vouchers and 6 Hope')
   })
 
   it('requires all three explicit voucher classes for As Your Heart Desires', () => {

@@ -13,6 +13,7 @@ import OperatorEliteLevel, { UnownedOperatorIndicator } from './OperatorEliteLev
 import {
   resolveDraftActionPresentation,
   capacityExpansionWaitLabel,
+  draftPointDeltaLabel,
   resolveDraftSquadPresentation,
   type DraftActionPresentation,
 } from './draftPresentation'
@@ -84,12 +85,14 @@ function EmptyOverflowFrame(): React.JSX.Element {
 export function DraftRosterAvatar({
   operator,
   overflow = false,
+  mini = false,
 }: {
   operator: Operator
   overflow?: boolean
+  mini?: boolean
 }): React.JSX.Element {
   const { imageUrl } = useOperatorAppearanceAvatar(operator)
-  const compact = useCompactDispatchViewport()
+  const compact = useCompactDispatchViewport() || mini
   const viewportRef = useRef<HTMLSpanElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
   useWrappedOperatorName(viewportRef, textRef, operator.name, !compact)
@@ -167,21 +170,20 @@ function ExpandControl({
   waitLabel: string | null
   onExpand: () => void
 }): React.JSX.Element {
-  const economyLabel =
-    presentation.economy.pointDelta === 0 ? 'Free' : `${presentation.economy.amount} pts`
+  const label = `Expand capacity, ${draftPointDeltaLabel(presentation.economy.pointDelta)}${waitLabel ? `, ${waitLabel}` : ''}`
 
   return (
     <button
       type="button"
       className="draft-squad-expand"
       disabled={!presentation.available}
-      aria-label={`Expand capacity, ${economyLabel}${waitLabel ? `, ${waitLabel}` : ''}`}
+      aria-label={label}
+      title={presentation.blockReasonLabel ? `${label}. ${presentation.blockReasonLabel}` : label}
       onClick={onExpand}
     >
       <span
-        className={`draft-operator-price draft-operator-price--${presentation.economy.tone} draft-squad-expand__price`}
-        aria-label={economyLabel}
-        title={economyLabel}
+        className={`draft-operator-price draft-operator-price--${presentation.economy.tone}`}
+        aria-hidden="true"
       >
         {presentation.economy.amount}
       </span>
@@ -231,12 +233,7 @@ export default function DraftSquadGrid({
     >
       {!finalized && (
         <div className="draft-roster-heading">
-          <div>
-            <strong id="draft-selected-squad-heading">Current Draft</strong>
-            <span className="draft-roster-heading__capacity">
-              {squad.permanentCapacity} permanent / {squad.maximum} max
-            </span>
-          </div>
+          <strong id="draft-selected-squad-heading">Current Draft</strong>
         </div>
       )}
 
@@ -266,7 +263,7 @@ export default function DraftSquadGrid({
                   }`}
                 >
                   {operator ? (
-                    <DraftRosterAvatar operator={operator} />
+                    <DraftRosterAvatar operator={operator} mini />
                   ) : (
                     <DraftEmptySlotFrame slotNumber={slot.slotNumber} variant={slot.state} />
                   )}
@@ -290,7 +287,7 @@ export default function DraftSquadGrid({
                   {overflowOperator ? (
                     <>
                       <span className="draft-squad-capacity-label">Overflow</span>
-                      <DraftRosterAvatar operator={overflowOperator} overflow />
+                      <DraftRosterAvatar operator={overflowOperator} mini overflow />
                     </>
                   ) : (
                     <EmptyOverflowFrame />

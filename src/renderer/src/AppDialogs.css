@@ -1,7 +1,6 @@
 .app-dialog {
   color: #f3f3f3;
-  max-height: calc(100dvh - 48px);
-  overflow: auto;
+  max-width: calc(100% - 24px);
 }
 
 .app-dialog::backdrop {
@@ -15,16 +14,36 @@
 
 .confirmation-dialog {
   width: min(480px, 100%);
-  padding: 18px;
+  min-width: 0;
+  max-height: calc(100dvh - 24px);
+  overflow: auto;
+  overflow-wrap: anywhere;
+  padding: 16px;
   border: 1px solid var(--theme-line, #4b4b51);
   border-radius: 8px;
   background: var(--theme-panel, #171719);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
+.confirmation-backdrop > .confirmation-dialog {
+  max-height: 100%;
+}
+
+.confirmation-dialog:is([open], .preset-name-dialog, .draft-confirmation-dialog) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 14px;
+}
+
+.confirmation-dialog h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
 .confirmation-dialog p {
+  margin: 0;
   color: #b8b8bd;
-  font-size: 0.8rem;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -32,7 +51,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  margin: 14px 0;
+  min-height: 44px;
   color: #9e9ea4;
   font-size: 0.73rem;
 }
@@ -47,14 +66,33 @@
   justify-content: flex-end;
 }
 
-.preset-name-dialog {
-  display: grid;
-  gap: 14px;
+.confirmation-dialog .confirmation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.confirmation-actions button {
+  min-height: 44px;
+  white-space: normal;
+}
+
+@media (max-width: 520px) {
+  .confirmation-actions button {
+    flex: 1 1 0;
+    min-width: 0;
+    padding-inline: 6px;
+  }
+
+  .confirmation-actions:has(> :nth-child(3)) button {
+    flex-basis: 100%;
+  }
 }
 
 .preset-name-dialog-input {
   width: 100%;
-  min-height: 38px;
+  min-height: 44px;
+  min-width: 0;
   padding: 0 10px;
   border: 1px solid var(--theme-line, #3d3d43);
   border-radius: 4px;

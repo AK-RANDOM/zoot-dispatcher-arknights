@@ -14,9 +14,9 @@ describe('squad presets', () => {
   it('defines the required built-in presets with visible slot mappings', () => {
     expect(BUILT_IN_SQUAD_PRESETS.map((preset) => preset.name)).toEqual([
       'No constraint',
-      'Dev Recommended - Strict',
-      'Dev Recommended - Lax',
       'Operation 6-7',
+      'ZOOT Lax',
+      'ZOOT Strict',
     ])
 
     const operation = BUILT_IN_SQUAD_PRESETS.find(

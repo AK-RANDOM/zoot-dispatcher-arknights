@@ -1,3 +1,5 @@
+import { isStarterTabLabel } from './DispatchModeIcon'
+import { shareLink } from './shareLinks'
 import type { ISOpeningSquad, ISOpeningTheme } from '../../shared/isOpening'
 import type { Operator } from '../../shared/operator'
 
@@ -25,7 +27,6 @@ export interface SquadShareResult {
     modifiers: readonly { id: string; label: string; text: string }[]
     mapUrl: string
     bosses: readonly string[]
-    completed: boolean
   }
   overflowStart?: number
   garrison?: {
@@ -42,36 +43,46 @@ export interface SquadShareResult {
     voucherSetIconUrl: string
     startingHope?: number
     challengeDate?: string
-    completed?: boolean
   }
 }
 
 const slotCount = 12
 export const squadShareTitle = 'ZOOT Squad Dispatcher'
 
-const generatedDateFormat = new Intl.DateTimeFormat('en-GB', {
+export const generatedDateFormat = new Intl.DateTimeFormat('en-GB', {
   day: 'numeric',
   month: 'long',
   year: 'numeric',
 })
 
+export const generatedOn = 'Generated on'
+
 export function squadShareGeneratedLabel(generatedAt: Date): string {
-  return `Generated: ${generatedDateFormat.format(generatedAt)}`
+  return `${generatedOn} ${generatedDateFormat.format(generatedAt)}`
+}
+
+const dailyISShareLabel = 'Daily IS Run'
+
+export function squadShareLabel({ mode, opening }: SquadShareResult): string {
+  if (opening?.challengeDate) return dailyISShareLabel
+  if (mode === 'Standard Mode') return 'Standard Dispatch'
+  if (mode === 'IS Opening') return isStarterTabLabel
+  if (mode === 'Draft Mode') return 'Draft'
+  return mode
+}
+
+export function startingHopeLabel(hope: number): string {
+  return `Starting Hope: ${hope}`
 }
 
 export function squadShareDetails({ opening }: SquadShareResult): string[] {
   return opening
     ? [
-        ...(opening.challengeDate
-          ? [
-              'IS Daily Challenge: ' + opening.challengeDate,
-              ...(opening.completed ? ['Completed'] : []),
-            ]
-          : []),
+        ...(opening.challengeDate ? [dailyISShareLabel + ': ' + opening.challengeDate] : []),
         opening.theme,
         opening.squad,
         opening.voucherSet,
-        ...(opening.startingHope == null ? [] : [String(opening.startingHope) + ' starting Hope']),
+        ...(opening.startingHope == null ? [] : [startingHopeLabel(opening.startingHope)]),
       ]
     : []
 }
@@ -95,7 +106,7 @@ export function formatSquadShareText(result: SquadShareResult): string {
       ]),
     ].join('\n')
   }
-  const { mode, generatedAt, members, opening } = result
+  const { generatedAt, members, opening } = result
   const memberLines = members
     .filter((operator): operator is Operator => operator !== null)
     .map((operator, index) => `${index + 1}. ${operator.rarity}* ${operator.name}`)
@@ -109,14 +120,18 @@ export function formatSquadShareText(result: SquadShareResult): string {
       'Members',
       ...memberLines,
       '',
-      'https://zoot-dispatcher.github.io/',
+      shareLink(result),
     ].join('\n')
   return [
-    ...(opening ? [] : [squadShareTitle, mode, squadShareGeneratedLabel(generatedAt)]),
+    squadShareTitle,
+    ...(!opening?.challengeDate
+      ? [squadShareLabel(result), squadShareGeneratedLabel(generatedAt)]
+      : []),
     ...squadShareDetails(result),
     '',
     'Members',
     ...memberLines,
+    ...(opening?.challengeDate ? ['', shareLink(result)] : []),
   ].join('\n')
 }
 
@@ -149,6 +164,5 @@ export function dailyChallengeShareDetails(
     ...(daily.condition ? ['Condition: ' + daily.condition] : []),
     ...daily.modifiers.map((modifier) => modifier.label + ': ' + modifier.text),
     ...(daily.bosses.length ? ['Boss: ' + daily.bosses.join(', ')] : []),
-    'Completed: ' + (daily.completed ? 'Yes' : 'No'),
   ]
 }

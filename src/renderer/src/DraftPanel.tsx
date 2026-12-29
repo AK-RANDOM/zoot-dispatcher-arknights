@@ -1,5 +1,7 @@
+import { useActionError } from './ActionError'
+import type { SetupActions } from './DispatchSetupPanel'
 import { useAppDialogs } from './AppDialogs'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { DraftConfigurationInput } from '../../shared/draft'
 import type { Operator, OperatorDataset } from '../../shared/operator'
 import {
@@ -22,6 +24,7 @@ import type { OperatorPreferences } from '../../shared/operatorPool'
 import type { DraftHistorySetup } from './draftSquadHistory'
 
 interface DraftPanelProps {
+  onMessage: (message: string) => void
   dataset: OperatorDataset | null
   operators: readonly Operator[]
   targetSize: number
@@ -41,10 +44,13 @@ function ConfiguredRulebookDraft({
   ready,
   pricingProfiles,
   rulebookControl,
+  setup,
+  previewRulebook,
   onActiveDraftChange,
   garrisonDispatch,
   allowedOperatorIds,
   historySetup,
+  onMessage,
 }: {
   rulebook: DraftRulebook
   dataset: OperatorDataset | null
@@ -53,29 +59,40 @@ function ConfiguredRulebookDraft({
   ready: boolean
   pricingProfiles: readonly DraftPricingProfile[]
   rulebookControl?: React.ReactNode
+  setup: SetupActions
+  previewRulebook: DraftRulebook
   onActiveDraftChange?: (active: boolean) => void
   garrisonDispatch?: GarrisonDispatchControls
   allowedOperatorIds?: ReadonlySet<string>
+  onMessage: (message: string) => void
   historySetup?: DraftHistorySetup
 }): React.JSX.Element {
-  const [, setMessage] = useState<string | null>(null)
-  const [error, setError] = useState<string | null>(null)
+  const [error, setError] = useActionError()
 
-  const execution = useMemo(
-    () =>
-      dataset
-        ? resolveDraftRulebookExecution(rulebook, dataset.operators, globalPool, pricingProfiles)
-        : null,
-    [dataset, globalPool, pricingProfiles, rulebook],
+  const resolvePreset = useCallback(
+    (preset: DraftRulebook) => {
+      if (!dataset) return null
+      const resolved = resolveDraftRulebookExecution(
+        preset,
+        dataset.operators,
+        globalPool,
+        pricingProfiles,
+      )
+      // Apply the Garrison restriction after resolving every Rulebook pool source.
+      const pool = allowedOperatorIds
+        ? resolved.pool.filter((operator) => allowedOperatorIds.has(operator.id))
+        : resolved.pool
+      return { ...resolved, pool, limitedByGarrison: pool.length < resolved.pool.length }
+    },
+    [dataset, globalPool, pricingProfiles, allowedOperatorIds],
+  )
+  const execution = useMemo(() => resolvePreset(rulebook), [rulebook, resolvePreset])
+  const previewExecution = useMemo(
+    () => (previewRulebook === rulebook ? execution : resolvePreset(previewRulebook)),
+    [previewRulebook, rulebook, execution, resolvePreset],
   )
   const configuration = execution?.configuration ?? undefined
-  // Apply the Garrison restriction after resolving every Rulebook pool source.
-  const pool = useMemo(() => {
-    const resolved = execution?.pool ?? []
-    return allowedOperatorIds
-      ? resolved.filter((operator) => allowedOperatorIds.has(operator.id))
-      : resolved
-  }, [allowedOperatorIds, execution])
+  const pool = execution?.pool ?? []
   const { confirmAction } = useAppDialogs()
   const session = useDraftSession({
     pool,
@@ -84,7 +101,7 @@ function ConfiguredRulebookDraft({
     configuration: configuration as DraftConfigurationInput | undefined,
     sessionKey: execution?.identityKey ?? `${rulebook.identifier.id}:loading`,
     historySetup,
-    onMessage: setMessage,
+    onMessage,
     onError: setError,
   })
 
@@ -102,13 +119,15 @@ function ConfiguredRulebookDraft({
           ready={
             session.state?.status === 'complete' && session.state.draftedOperatorIds.length > 0
           }
-          hint="Finish or finalize the Draft, then confirm it here."
+          hint="Finish or finalize the Draft"
         />
       )}
       <DraftSessionView
         state={session.state}
         completedAt={session.completedAt}
         operators={pool}
+        limitedByGarrison={execution?.limitedByGarrison}
+        previewExecution={previewExecution}
         targetSize={targetSize}
         ready={ready && dataset !== null}
         rulebook={rulebook}
@@ -116,15 +135,19 @@ function ConfiguredRulebookDraft({
         configuration={configuration}
         validationErrors={execution?.validation.errors ?? []}
         statusError={error}
+        onDismissError={() => setError(null)}
         onStart={session.start}
         onPick={session.pick}
         onAction={session.act}
         onFinalize={session.finalize}
+        setup={setup}
+        previewRulebook={previewRulebook}
         rulebookControl={rulebookControl}
         onClear={async () => {
           if (
             session.state?.status === 'active' &&
             !(await confirmAction({
+              confirmLabel: 'Discard',
               title: 'Discard this Draft?',
               message: 'This clears the unfinished Draft. Completed squads in History are kept.',
             }))
@@ -132,7 +155,7 @@ function ConfiguredRulebookDraft({
             return
           session.reset()
           setError(null)
-          setMessage('Draft cleared.')
+          onMessage('Draft cleared.')
         }}
       />
     </>
@@ -140,6 +163,7 @@ function ConfiguredRulebookDraft({
 }
 
 export default function DraftPanel({
+  onMessage,
   dataset,
   operators,
   targetSize,
@@ -157,18 +181,25 @@ export default function DraftPanel({
     BUILT_IN_DRAFT_RULEBOOKS.find((rulebook) => rulebook.identifier.id === selectedId) ??
     STANDARD_DRAFT_RULEBOOK
 
-  const selectRulebook = async (rulebookId: string): Promise<void> => {
-    if (rulebookId === selected.identifier.id) return
+  const [pendingId, setPendingId] = useState<string | null>(null)
+  const previewRulebook =
+    BUILT_IN_DRAFT_RULEBOOKS.find((r) => r.identifier.id === pendingId) ?? selected
+  const selectRulebook = async (): Promise<boolean> => {
+    const rulebookId = previewRulebook.identifier.id
+    if (rulebookId === selected.identifier.id) return true
     if (
       draftActive &&
       !(await confirmAction({
-        title: 'Change Draft Rulebook?',
-        message: 'Changing Draft Rulebook will abandon the current Draft.',
+        confirmLabel: 'Change preset',
+        title: 'Change Draft preset?',
+        message: 'Changing the preset will discard your current Draft and all your picks.',
       }))
     )
-      return
+      return false
     setSelectedId(rulebookId)
     saveSelectedDraftRulebookId(rulebookId)
+    setPendingId(null)
+    return true
   }
 
   const builtInOptions = BUILT_IN_DRAFT_RULEBOOKS.map((rulebook) => (
@@ -179,9 +210,9 @@ export default function DraftPanel({
   const rulebookControl = (
     <select
       className="draft-rulebook-select"
-      value={selected.identifier.id}
+      value={previewRulebook.identifier.id}
       aria-label="Draft preset"
-      onChange={(event) => selectRulebook(event.target.value)}
+      onChange={(event) => setPendingId(event.target.value)}
     >
       {builtInOptions}
     </select>
@@ -195,6 +226,7 @@ export default function DraftPanel({
   return (
     <>
       <ConfiguredRulebookDraft
+        onMessage={onMessage}
         key={selected.identifier.id}
         rulebook={selected}
         dataset={dataset}
@@ -202,6 +234,12 @@ export default function DraftPanel({
         targetSize={targetSize}
         ready={ready}
         pricingProfiles={BUILT_IN_DRAFT_PRICING_PROFILES}
+        setup={{
+          onOpen: () => setPendingId(null),
+          onCancel: () => setPendingId(null),
+          onApply: selectRulebook,
+        }}
+        previewRulebook={previewRulebook}
         rulebookControl={rulebookControl}
         onActiveDraftChange={handleActiveDraftChange}
         garrisonDispatch={garrisonDispatch}

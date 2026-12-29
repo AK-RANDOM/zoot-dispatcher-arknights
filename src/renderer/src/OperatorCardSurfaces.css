@@ -176,7 +176,7 @@
   }
 }
 
-:where(:root[data-compact-cards='true']) {
+:where(:root[data-compact-cards='true'], .draft-selected-squad) {
   .draft-squad-slot__frame[data-card-style='framed'] {
     --roster-icon-size: 18px;
     border-width: 1px;

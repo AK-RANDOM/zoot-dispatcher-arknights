@@ -351,7 +351,7 @@ async function checkpointMain() {
         )
         report.standardDraftAndSavedGarrison = true
       }
-      await click('Options')
+      await click('Settings')
       await waitFor(
         `[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Check data updates'&&!b.disabled)`,
       )

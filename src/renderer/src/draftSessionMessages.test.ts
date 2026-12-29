@@ -47,7 +47,7 @@ describe('draftCompletionMessage', () => {
       'Draft ended because fewer than 3 eligible undrafted operators remain. 2 operators drafted.',
     )
     expect(draftCompletionMessage(state('capacity-exhausted'))).toBe(
-      'Draft ended because no further ownership capacity is available. 2 operators drafted.',
+      'Draft ended. No open squad slots. 2 operators drafted.',
     )
     expect(draftCompletionMessage(state('round-limit-reached'))).toBe(
       'Draft ended at the configured round limit. 2 operators drafted.',

@@ -116,10 +116,17 @@ async function startPortraitSync(): Promise<PortraitSyncProgress> {
 
   const controller = new AbortController()
   portraitSyncController = controller
+  publishPortraitProgress({
+    status: 'downloading',
+    completed: 0,
+    total: 0,
+    message: 'Preparing artwork…',
+  })
   portraitSyncPromise = (async () => {
     try {
       await mkdir(artworkRoot(), { recursive: true })
       const dataset = await getOperatorDataset()
+      controller.signal.throwIfAborted()
       const assets = enumerateArtwork(dataset)
       const result = await operatorArtworkCache().download(assets, {
         signal: controller.signal,
@@ -127,7 +134,7 @@ async function startPortraitSync(): Promise<PortraitSyncProgress> {
           publishPortraitProgress({
             ...counts,
             status: 'downloading',
-            message: 'Downloading artwork… ' + counts.completed + '/' + counts.total,
+            message: 'Downloading artwork',
           }),
       })
       const { warnings, ...counts } = result
@@ -136,7 +143,7 @@ async function startPortraitSync(): Promise<PortraitSyncProgress> {
         ...counts,
         message:
           warnings.length > 0
-            ? `Artwork download finished. ${counts.unavailable} unavailable; ${counts.failed} could not be saved. Retry to resume.`
+            ? 'Some artwork could not be saved. Retry to check missing files.'
             : 'Operator artwork is ready for offline use.',
       })
     } catch {
@@ -144,8 +151,7 @@ async function startPortraitSync(): Promise<PortraitSyncProgress> {
         return publishPortraitProgress({
           ...portraitSyncProgress,
           status: 'cancelled',
-          message:
-            'Artwork download paused. Completed files have been kept; choose Resume to continue.',
+          message: 'Paused. Completed files have been kept.',
         })
       }
       return publishPortraitProgress({
@@ -162,14 +168,10 @@ async function startPortraitSync(): Promise<PortraitSyncProgress> {
   return portraitSyncPromise
 }
 
-function cancelPortraitSync(): PortraitSyncProgress {
+async function cancelPortraitSync(): Promise<PortraitSyncProgress> {
+  // Publish the paused state only once the workers have settled and Resume can start a new run.
   portraitSyncController?.abort()
-  if (portraitSyncProgress.status !== 'downloading') return portraitSyncProgress
-  return publishPortraitProgress({
-    ...portraitSyncProgress,
-    status: 'cancelled',
-    message: 'Artwork download paused. Completed files have been kept.',
-  })
+  return portraitSyncPromise ?? portraitSyncProgress
 }
 
 function registerIpc(): void {
@@ -247,6 +249,12 @@ function registerIpc(): void {
     try {
       const result = await clearDownloadedArtwork()
       operatorArtworkCache().clearMemory()
+      publishPortraitProgress({
+        status: 'idle',
+        completed: 0,
+        total: 0,
+        message: 'Artwork cache cleared.',
+      })
       return result
     } finally {
       clearingArtwork = false

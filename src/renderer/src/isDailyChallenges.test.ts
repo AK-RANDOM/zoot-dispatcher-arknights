@@ -11,9 +11,9 @@ it('uses the IS7 launch dates and the locked January lineup, with fixed vouchers
     ...Array.from({ length: 31 }, (_, i) => shiftChallengeDate('2027-01-01', i)),
   ])
   expect(calendar[0].operators).toContain('char_4229_aphris')
-  expect(dailyOpening('2026-12-31', [], false)?.squad.name).toBe('Geological Investigation Squad')
+  expect(dailyOpening('2026-12-31', [])?.squad.name).toBe('Geological Investigation Squad')
   for (const d of calendar) {
-    const opening = dailyOpening(d.date, [], false)!
+    const opening = dailyOpening(d.date, [])!
     expect(opening.classes).toHaveLength(3)
     expect(d.operators).toHaveLength(3)
     if (d.date.startsWith('2026')) expect(opening.theme.number).toBe(7)
@@ -29,11 +29,12 @@ it('resolves the reserve in the reshuffled opening and shares the date without s
     .map(
       (id) => ({ id, name: id, rarity: 4, class: 'Medic', subclass: { id: 'test' } }) as Operator,
     )
-  const opening = dailyOpening(date, operators, true)!
+  const opening = dailyOpening(date, operators)!
   expect(opening.members[0]?.name).toBe('Reserve Operator - Melee')
   expect(opening.costs[0]).toBe(0)
   const text = formatSquadShareText(opening.share!)
   expect(text).toContain(date)
-  expect(text).toContain('Completed')
+  expect(text).not.toContain('Completed')
+  expect(opening.share?.opening).not.toHaveProperty('completed')
   expect(text).not.toContain('starting Hope')
 })

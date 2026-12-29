@@ -12,17 +12,14 @@ export default function DailyChallengeEvidence({
       }
       role="note"
     >
-      <span className="daily-challenge-warning-icon" aria-hidden="true">
-        {completed ? '✓' : '!'}
-      </span>
       <strong>
         {opening
           ? completed
             ? 'Run completed'
-            : 'Run completion not verified'
+            : 'Run not completed'
           : completed
             ? 'Stage cleared'
-            : 'Stage clear not verified'}
+            : 'Stage not cleared'}
       </strong>
     </div>
   )

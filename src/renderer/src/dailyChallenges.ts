@@ -1,7 +1,15 @@
 import december from './decemberDailyChallenges.json'
 import january from './januaryDailyChallenges.json'
 
-export const dailyChallenges = [
+type ChallengeDay = Omit<
+  (typeof january.calendar)[number],
+  'bosses' | 'modifiers' | 'condition'
+> & {
+  condition: string | null
+  bosses: { id: string; name: string; artwork: string }[]
+  modifiers: { id: string; label: string; text: string }[]
+}
+export const dailyChallenges: ChallengeDay[] = [
   ...december.calendar.map((entry) => ({
     ...entry,
     modifiers: [] as { id: string; label: string; text: string }[],
@@ -11,7 +19,17 @@ export const dailyChallenges = [
 
 export const challengeByDate = new Map(dailyChallenges.map((entry) => [entry.date, entry]))
 export const firstChallengeDate = dailyChallenges[0].date
-export const lastChallengeDate = dailyChallenges[dailyChallenges.length - 1].date
+export let lastChallengeDate = dailyChallenges[dailyChallenges.length - 1].date
+
+export function mergeChallengeDays(days: typeof dailyChallenges) {
+  for (const day of days) challengeByDate.set(day.date, day)
+  dailyChallenges.splice(
+    0,
+    dailyChallenges.length,
+    ...Array.from(challengeByDate.values()).sort((a, b) => a.date.localeCompare(b.date)),
+  )
+  lastChallengeDate = dailyChallenges[dailyChallenges.length - 1].date
+}
 
 export function dateKey(date: Date): string {
   return [
@@ -50,5 +68,5 @@ export function challengeAvailable(date: string, today: string): boolean {
 
 export function initialChallengeDate(now = new Date()): string | null {
   const today = challengeToday(now)
-  return challengeByDate.has(today) ? today : today < firstChallengeDate ? null : firstChallengeDate
+  return dailyChallenges.filter((day) => day.date <= today).at(-1)?.date ?? null
 }

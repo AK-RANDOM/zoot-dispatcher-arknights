@@ -38,13 +38,14 @@ describe('Curate operator appearance picker', () => {
     expect(panelSource).toContain('.sort(compareSkinsByRelease)')
   })
 
-  it('uses the same fixed tile size for default art and outfits with a three-column dialog cap', () => {
-    expect(styleSource).toContain('width: min(400px, 100%)')
-    expect(styleSource).toContain('--appearance-tile-size: 100px')
+  it('uses the same responsive square grid for default art and outfits', () => {
+    expect(styleSource).toContain('width: min(470px, 100%)')
     expect(styleSource).toContain(
-      'grid-template-columns: repeat(auto-fill, var(--appearance-tile-size))',
+      'grid-template-columns: repeat(auto-fill, minmax(max(76px, 25% - 6px), 1fr))',
     )
-    expect(styleSource).toContain('width: var(--appearance-tile-size)')
+    expect(styleSource).toContain('.pool-appearance-grid {')
+    expect(styleSource).toContain('aspect-ratio: 1')
+    expect(panelSource).toContain('pool-appearance-scroll')
     expect(styleSource).toContain('.pool-appearance-random')
   })
 
@@ -61,9 +62,9 @@ describe('Account-aware Global Filter', () => {
   it('moves active account ownership filtering into Global Filter', () => {
     expect(globalFilterSource).toContain('curateDataset')
     expect(globalFilterSource).toContain('applyAccountFilter')
-    expect(globalFilterSource).toContain('Ignore account ownership')
-    expect(globalFilterSource).toContain('Only shows owned operators')
-    expect(globalFilterSource).toContain('Filter by operator progression')
+    expect(globalFilterSource).toContain('All operators')
+    expect(globalFilterSource).toContain('Owned operators only')
+    expect(globalFilterSource).toContain('Owned operators by progression')
     expect(globalFilterSource).toContain('accountProgressionMin')
     expect(globalFilterSource).toContain('accountProgressionMax')
   })

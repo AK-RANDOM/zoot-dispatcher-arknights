@@ -4,7 +4,8 @@
   --operator-card-rarity-strip: 3px;
   --operator-card-icon-size: 28px;
   --operator-card-icon-padding: 0px;
-  --operator-card-badge-opacity: 0.75;
+  --operator-card-badge-opacity: 0.6;
+  --progression-background: rgba(0, 0, 0, var(--operator-card-badge-opacity));
   --operator-card-name-size: 12px;
   --operator-card-faction-opacity: 0.4;
 }
@@ -96,121 +97,6 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.operator-card__interaction-control {
-  position: absolute;
-  z-index: 8;
-  top: 7px;
-  right: 7px;
-}
-
-.operator-card__interaction-indicator {
-  display: grid;
-  width: 30px;
-  height: 30px;
-  padding: 0;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--app-accent) 85%, transparent);
-  border-radius: 50%;
-  color: #111113;
-  background: color-mix(in srgb, var(--app-accent) 96%, transparent);
-  box-shadow: 0 2px 9px rgba(0, 0, 0, 0.45);
-  font: inherit;
-  font-size: 0.88rem;
-  font-weight: 950;
-  line-height: 1;
-  cursor: help;
-  appearance: none;
-}
-
-.operator-card__interaction-indicator:focus-visible {
-  outline: 2px solid #ffffff;
-  outline-offset: 2px;
-}
-
-.operator-card__interaction-tooltip {
-  position: fixed;
-  z-index: 1000;
-  display: block;
-  width: min(360px, calc(100vw - 32px));
-  max-height: min(430px, calc(100vh - 32px));
-  overflow: auto;
-  padding: 12px;
-  border: 1px solid var(--theme-line, #55555e);
-  border-radius: 6px;
-  color: var(--theme-text, #e9e9ec);
-  background: var(--theme-panel, rgba(15, 15, 17, 0.98));
-  box-shadow: 0 14px 38px rgba(0, 0, 0, 0.6);
-  font-size: 0.72rem;
-  line-height: 1.4;
-  pointer-events: none;
-}
-
-.operator-card__interaction-tooltip > strong {
-  display: block;
-  margin-bottom: 8px;
-  color: #ffffff;
-  font-size: 0.86rem;
-}
-
-.operator-card__interaction-tooltip dl {
-  display: grid;
-  gap: 4px;
-  margin: 0 0 10px;
-}
-
-.operator-card__interaction-tooltip dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.operator-card__interaction-tooltip dt {
-  color: #9a9aa2;
-}
-
-.operator-card__interaction-tooltip dd {
-  margin: 0;
-  color: #ffffff;
-  font-weight: 800;
-}
-
-.operator-card__interaction-list {
-  display: grid;
-  gap: 6px;
-  padding-top: 9px;
-  border-top: 1px solid #34343a;
-}
-
-.operator-card__interaction-list > span {
-  color: #b8b8be;
-  font-weight: 750;
-}
-
-.operator-card__interaction-list ul {
-  display: grid;
-  gap: 6px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.operator-card__interaction-list li {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  gap: 10px;
-  align-items: start;
-}
-
-.operator-card__interaction-list li span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.operator-card__interaction-list li strong {
-  color: var(--app-accent-text);
-  white-space: nowrap;
-}
-
 .operator-card__top-right-adornment {
   position: absolute;
   z-index: 9;
@@ -238,10 +124,6 @@
     opacity: 1;
     pointer-events: auto;
   }
-}
-
-.operator-card--draft-compact .operator-card__interaction-control {
-  top: 45px;
 }
 
 .operator-card--portrait .operator-card__name-viewport,
@@ -348,24 +230,7 @@
   text-shadow: 0 1px 3px #000;
 }
 
-.operator-card--portrait .operator-card__account-progression {
-  position: absolute;
-  top: auto;
-  bottom: 7px;
-  left: calc(
-    -1 * (var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px))
-  );
-  padding: 2px 4px;
-  background: rgba(0, 0, 0, 0.6);
-}
-
-.operator-card--portrait .operator-card__interaction-control {
-  top: 34px;
-  right: 4px;
-}
-
-.operator-card--portrait .draft-operator-price,
-.operator-card--portrait .draft-hold-upkeep {
+.operator-card--portrait .draft-operator-price {
   display: grid;
   place-items: center;
   width: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
@@ -379,16 +244,115 @@
   box-shadow: none;
 }
 
+:is(.draft-forfeit-surface, .draft-squad-expand) .draft-operator-price,
+.operator-card--portrait .is-opening__hope-cost,
+.operator-card--portrait:not(.operator-card--mini) .operator-card__account-progression,
+.operator-card--draft-compact
+  .draft-operator-economy-cluster
+  :is(.draft-cost-button, .draft-operator-price) {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  width: max-content;
+  min-width: 0;
+  min-height: 0;
+  height: 20px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 5px 0 0;
+  background: var(--progression-background);
+  text-shadow: 0 1px 2px #000;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+:root[data-compact-cards='true']
+  :is(.draft-forfeit-surface, .draft-squad-expand)
+  .draft-operator-price,
+.operator-card--draft-compact.operator-card--mini
+  .draft-operator-economy-cluster
+  :is(.draft-cost-button, .draft-operator-price) {
+  height: 16px;
+  font-size: 12px;
+  gap: 3px;
+  padding: 0 3px;
+}
+
+:is(.draft-forfeit-surface, .draft-squad-expand) .draft-operator-price,
+.operator-card--portrait .is-opening__hope-cost,
+.operator-card--draft-compact .draft-operator-economy-cluster .draft-operator-price {
+  padding-inline: 6px;
+}
+
+:root[data-compact-cards='true']
+  :is(.draft-forfeit-surface, .draft-squad-expand)
+  .draft-operator-price,
+.operator-card--draft-compact.operator-card--mini
+  .draft-operator-economy-cluster
+  .draft-operator-price {
+  padding-inline: 5px;
+}
+
+/* Leave room for the level while keeping the exact price and the full touch target. */
+.operator-card--draft-compact.operator-card--mini
+  .draft-operator-economy-cluster[data-price-size='long']
+  .draft-cost-button--modified {
+  font-size: 10px;
+  gap: 1px;
+  padding-inline: 2px;
+}
+
+/* A 140px portrait must fit Not Owned and up to seven digits plus the change arrow. */
+.operator-card--draft-compact:not(.operator-card--mini):has(
+    .operator-card__account-progression.is-unowned
+  ):has(.draft-operator-economy-cluster[data-price-size]) {
+  .operator-elite-level.is-unowned {
+    font-stretch: 72%;
+    letter-spacing: normal;
+    gap: 2px;
+  }
+
+  .draft-operator-economy-cluster :is(.draft-cost-button, .draft-operator-price) {
+    font-stretch: 72%;
+    font-size: 11px;
+    gap: 1px;
+    padding-inline: 3px;
+  }
+}
+
+.operator-card--draft-compact .draft-operator-economy-cluster {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+.operator-card--portrait:not(.operator-card--mini) .operator-card__account-progression {
+  justify-content: flex-start;
+  padding: 0 5px 0 3px;
+  position: absolute;
+  z-index: 3;
+  pointer-events: none;
+  bottom: var(--operator-card-rarity-strip);
+  left: 0;
+  margin: 0;
+  border-radius: 0 5px 0 0;
+  white-space: nowrap;
+}
+
+.operator-card--portrait:not(.operator-card--mini)
+  .operator-card__account-progression
+  .operator-elite-level:not(.is-unowned) {
+  font-size: inherit;
+  font-weight: inherit;
+  text-shadow: inherit;
+  gap: inherit;
+}
+
 .operator-card--portrait .operator-card__top-right-adornment {
   top: auto;
   right: 0;
   bottom: var(--operator-card-rarity-strip, 3px);
-}
-
-.operator-card--portrait .standard-squad-padlock {
-  width: 100%;
-  height: 100%;
-  filter: brightness(0) invert(1);
 }
 
 .operator-card--portrait .operator-card__caption {

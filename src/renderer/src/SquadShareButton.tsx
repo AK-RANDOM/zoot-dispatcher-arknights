@@ -1,3 +1,7 @@
+import ISThemeLabel from './ISThemeLabel'
+import QRCode from 'qrcode'
+import zootIcon from './assets/zoot.png'
+import { shareLink } from './shareLinks'
 import ISOpeningSummary from './ISOpeningSummary'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import DailyChallengeStage from './DailyChallengeStage'
@@ -8,6 +12,10 @@ import MirroredImage from './MirroredImage'
 import SquadResultGrid from './SquadResultGrid'
 import {
   formatSquadShareText,
+  generatedDateFormat,
+  generatedOn,
+  startingHopeLabel,
+  squadShareLabel,
   squadShareGeneratedLabel,
   squadShareTitle,
   type SquadShareResult,
@@ -70,12 +78,35 @@ async function captureSquadImage(node: HTMLElement): Promise<Blob> {
   return png
 }
 
+function ShareCode({ url }: { url: string }) {
+  const matrix = QRCode.create(url, { errorCorrectionLevel: 'M' }).modules
+  const width = matrix.size + 8
+  let path = ''
+  matrix.data.forEach((bit, i) => {
+    if (bit)
+      path += 'M' + (4 + (i % matrix.size)) + ' ' + (4 + Math.floor(i / matrix.size)) + 'h1v1h-1z'
+  })
+  return (
+    <svg
+      aria-label={url}
+      width={width * 1.5}
+      height={width * 1.5}
+      viewBox={'0 0 ' + width + ' ' + width}
+      shapeRendering="crispEdges"
+    >
+      <rect width={width} height={width} fill="white" />
+      <path fill="#101621" d={path} />
+    </svg>
+  )
+}
+
 function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element {
   const dailyStage = result.daily ? challengeByDate.get(result.daily.date) : undefined
   const openingDate = result.opening?.challengeDate
   const operators = result.members.filter((member) => member !== null)
   const opening = result.opening?.display
-  const imageLabel = openingDate ? 'Daily IS Opening' : result.mode
+  const imageLabel = squadShareLabel(result)
+  const enlarged = useRef<HTMLDialogElement>(null)
   const image = useRef<HTMLElement>(null)
   const [preview, setPreview] = useState<{ png: Blob; url: string } | null>(null)
   const [failed, setFailed] = useState(false)
@@ -134,9 +165,30 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
     <>
       {preview ? (
         <>
-          <div className="squad-share-preview">
+          <button
+            type="button"
+            className="squad-share-preview"
+            aria-haspopup="dialog"
+            aria-label="Enlarge image"
+            onClick={() => enlarged.current?.showModal()}
+          >
             <img src={preview.url} alt={`${squadShareTitle}. ${imageLabel}. ${generatedLabel}.`} />
-          </div>
+            <span>Enlarge image</span>
+          </button>
+          <dialog ref={enlarged} className="squad-share-enlarged" aria-label="Enlarged image">
+            <form method="dialog" className="squad-share-heading">
+              <strong>{imageLabel}</strong>
+              <button className="secondary-button" aria-label="Close enlarged image">
+                ×
+              </button>
+            </form>
+            <div tabIndex={0} className="squad-share-pan">
+              <img
+                src={preview.url}
+                alt={`${squadShareTitle}. ${imageLabel}. ${generatedLabel}.`}
+              />
+            </div>
+          </dialog>
           <div className="squad-share-actions">
             <span role="status">{message}</span>
             {canCopy && (
@@ -188,23 +240,37 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
             ref={image}
             className={`squad-share-image${opening ? ' squad-share-image--opening-summary' : result.mode === 'IS Opening' ? ' squad-share-image--is-opening' : ''}${result.daily ? ' squad-share-image--daily daily-challenge-panel' : ''}`}
           >
-            <header className="squad-share-image-header">
-              <h2>{squadShareTitle}</h2>
+            <header className="share-banner">
+              <img src={zootIcon} width="54" height="54" alt="" />
               <div>
-                <strong>{imageLabel}</strong>
-                <span>{generatedLabel}</span>
+                <strong>{squadShareTitle}</strong>
+                <div>zoot-dispatcher.github.io</div>
               </div>
+              <div>
+                <b>{imageLabel}</b>
+                {!openingDate && !result.daily && (
+                  <>
+                    {' · '}
+                    {generatedOn}
+                    <strong>{generatedDateFormat.format(result.generatedAt)}</strong>
+                  </>
+                )}
+              </div>
+              <ShareCode url={shareLink(result)} />
             </header>
             {opening && (
               <ISOpeningSummary
                 date={openingDate}
+                startingHope={result.opening?.startingHope}
                 opening={{ ...opening, members: result.members }}
                 forImage
               />
             )}
             {result.opening && !opening && (
               <div className="squad-share-opening-details">
-                <strong className="squad-share-opening-theme">{result.opening.theme}</strong>
+                <strong className="squad-share-opening-theme">
+                  <ISThemeLabel text={result.opening.theme} />
+                </strong>
                 <div>
                   <MirroredImage src={result.opening.squadIconUrl} alt="" />
                   <span>{result.opening.squad}</span>
@@ -216,7 +282,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
                 {result.opening.startingHope != null && (
                   <div className="squad-share-opening-hope">
                     <img src={hopeIcon} alt="" />
-                    <span>{result.opening.startingHope} starting Hope</span>
+                    <span>{startingHopeLabel(result.opening.startingHope)}</span>
                   </div>
                 )}
               </div>
@@ -290,13 +356,15 @@ export default function SquadShareButton({
             ref={dialog}
             className={`squad-share-dialog squad-share-dialog--${format}`}
             aria-labelledby={titleId}
-            onClose={() => setSnapshot(null)}
+            onClose={(event) => {
+              if (event.target === event.currentTarget) setSnapshot(null)
+            }}
           >
             {snapshot && (
               <>
                 <div className="squad-share-heading">
                   <h2 id={titleId}>
-                    {snapshot.daily
+                    {snapshot.daily || snapshot.opening?.challengeDate
                       ? 'Share Daily Challenge'
                       : snapshot.mode === 'Garrison'
                         ? 'Share Garrison'
@@ -305,9 +373,10 @@ export default function SquadShareButton({
                   <button
                     className="secondary-button"
                     type="button"
+                    aria-label="Close"
                     onClick={() => dialog.current?.close()}
                   >
-                    Close
+                    ×
                   </button>
                 </div>
                 <div

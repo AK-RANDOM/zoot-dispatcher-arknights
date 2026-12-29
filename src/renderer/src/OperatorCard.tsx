@@ -1,6 +1,5 @@
 import useTouchCardActions from './useTouchCardActions'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { createPortal } from 'react-dom'
 import type { Operator } from '../../shared/operator'
 import ClassIcon from './ClassIcon'
 import { FactionIcon } from './FilterAssetIcon'
@@ -14,25 +13,10 @@ import useWrappedOperatorName from './useWrappedOperatorName'
 import OperatorEliteLevel, { UnownedOperatorIndicator } from './OperatorEliteLevel'
 import './OperatorCard.css'
 
-export interface OperatorCardInteractionLine {
-  id: string
-  label: string
-  modifier: string
-}
-
-export interface OperatorCardInteractionDetails {
-  baselineCost: number
-  minimumCost: number
-  maximumCost: number
-  currentCost?: number
-  interactions: readonly OperatorCardInteractionLine[]
-}
-
 interface OperatorCardProps {
   forceCompact?: boolean
   responsiveCompact?: boolean
   operator: Operator
-  interactionDetails?: OperatorCardInteractionDetails
   variant?: 'standard' | 'draft-compact'
   topRightAdornment?: ReactNode
   overlay?: ReactNode
@@ -71,7 +55,6 @@ function OperatorCardBody({
   artwork,
   compact = false,
   operator,
-  interactionDetails,
   variant = 'standard',
   topRightAdornment,
   overlay,
@@ -100,18 +83,11 @@ function OperatorCardBody({
   const [randomizeReplayKey, setRandomizeReplayKey] = useState(0)
   const { ref: cardRef, handlers: touchActions } = useTouchCardActions<HTMLElement>(
     !!overlay,
-    '.operator-card__interaction-control',
+    '.draft-cost-button, .draft-cost-popover',
   )
-  const interactionIndicatorRef = useRef<HTMLButtonElement | null>(null)
   const nameViewportRef = useRef<HTMLDivElement>(null)
   const nameTextRef = useRef<HTMLSpanElement>(null)
   useWrappedOperatorName(nameViewportRef, nameTextRef, operator.name, !compact)
-  const [tooltipPosition, setTooltipPosition] = useState<{
-    top?: number
-    bottom?: number
-    right: number
-  } | null>(null)
-
   useEffect(() => {
     if (!replayOnRandomize) return
     const replayAnimation = (event: MouseEvent): void => {
@@ -125,21 +101,6 @@ function OperatorCardBody({
     document.addEventListener('click', replayAnimation)
     return () => document.removeEventListener('click', replayAnimation)
   }, [replayOnRandomize])
-
-  const hasInteractions = (interactionDetails?.interactions.length ?? 0) > 0
-  const showInteractionTooltip = (): void => {
-    const indicator = interactionIndicatorRef.current
-    if (!indicator) return
-    const rect = indicator.getBoundingClientRect()
-    const tooltipWidth = Math.min(360, Math.max(0, window.innerWidth - 32))
-    const maximumRight = Math.max(16, window.innerWidth - tooltipWidth - 16)
-    const right = Math.min(Math.max(16, window.innerWidth - rect.right), maximumRight)
-    if (rect.top > window.innerHeight / 2) {
-      setTooltipPosition({ bottom: Math.max(16, window.innerHeight - rect.top + 6), right })
-    } else {
-      setTooltipPosition({ top: Math.max(16, rect.bottom + 6), right })
-    }
-  }
 
   const artworkImage =
     imageUrl && imageUrl !== failedImageUrl ? (
@@ -161,7 +122,7 @@ function OperatorCardBody({
       {progression ? (
         <OperatorEliteLevel elite={progression.elite} level={progression.level} />
       ) : (
-        <UnownedOperatorIndicator />
+        <UnownedOperatorIndicator iconOnly={compact} />
       )}
     </span>
   )
@@ -198,78 +159,11 @@ function OperatorCardBody({
         <div className="operator-card__top-right-adornment">{topRightAdornment}</div>
       )}
 
-      {hasInteractions && interactionDetails && (
-        <>
-          <div className="operator-card__interaction-control">
-            <button
-              ref={interactionIndicatorRef}
-              type="button"
-              className="operator-card__interaction-indicator"
-              aria-label={`Interactions affecting ${operator.name}`}
-              onMouseEnter={showInteractionTooltip}
-              onMouseLeave={() => setTooltipPosition(null)}
-              onFocus={showInteractionTooltip}
-              onBlur={() => setTooltipPosition(null)}
-            >
-              ↔
-            </button>
-          </div>
-          {tooltipPosition &&
-            createPortal(
-              <div
-                className="operator-card__interaction-tooltip"
-                role="tooltip"
-                style={{
-                  top: tooltipPosition.top,
-                  bottom: tooltipPosition.bottom,
-                  right: tooltipPosition.right,
-                }}
-              >
-                <strong>{operator.name}</strong>
-                <dl>
-                  <div>
-                    <dt>Baseline Cost</dt>
-                    <dd>{interactionDetails.baselineCost}</dd>
-                  </div>
-                  <div>
-                    <dt>Minimum Possible Cost</dt>
-                    <dd>{interactionDetails.minimumCost}</dd>
-                  </div>
-                  <div>
-                    <dt>Maximum Possible Cost</dt>
-                    <dd>{interactionDetails.maximumCost}</dd>
-                  </div>
-                  {interactionDetails.currentCost !== undefined && (
-                    <div>
-                      <dt>Current Cost</dt>
-                      <dd>{interactionDetails.currentCost}</dd>
-                    </div>
-                  )}
-                </dl>
-                <div className="operator-card__interaction-list">
-                  <span>Interactions affecting this operator:</span>
-                  <ul>
-                    {interactionDetails.interactions.map((interaction) => (
-                      <li key={interaction.id}>
-                        <span>{interaction.label}</span>
-                        <strong>{interaction.modifier}</strong>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>,
-              document.body,
-            )}
-        </>
-      )}
-
       {overlay && <div className="operator-card__overlay">{overlay}</div>}
 
-      {compact ? (
-        progressionBadge
-      ) : (
+      {progressionBadge}
+      {!compact && (
         <div className="operator-card__caption">
-          {progressionBadge}
           <span className="operator-card__rarity" aria-label={`${operator.rarity} star`}>
             {'★'.repeat(operator.rarity)}
           </span>

@@ -20,7 +20,7 @@ export function draftSetupSummary(
   const economy = config.economyRules.enabled
     ? `${config.economyRules.startingPoints} starting ${config.economyRules.startingPoints === 1 ? 'point' : 'points'}`
     : 'No Economy'
-  const prefix = `${economy}, ${config.offerSize} ${config.offerSize === 1 ? 'offer' : 'offers'}`
+  const prefix = `${economy}, Pick 1 of ${config.offerSize}`
   if (distribution.type === 'equal') return `${prefix}, uniform rate`
   let sixStarRate: number
   if (distribution.type === 'arknights') {

@@ -1,5 +1,6 @@
 import { useAppDialogs } from './AppDialogs'
-import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { TreeGroup, TriStateCheckbox } from './FilterTreeGroup'
 import SquadValidationBox from './SquadValidationBox'
 import { createDefaultConstraints, type RandomizerConstraints } from '../../shared/constraints'
 import {
@@ -69,76 +70,6 @@ const welfareLabels: Record<WelfareAcquisitionGroup, string> = {
   creditShop: 'Credit Shop',
 }
 
-function allAndSome(values: boolean[]): { all: boolean; some: boolean } {
-  return { all: values.length > 0 && values.every(Boolean), some: values.some(Boolean) }
-}
-
-function TriStateCheckbox({
-  label,
-  checked,
-  indeterminate = false,
-  onChange,
-}: {
-  label: ReactNode
-  checked: boolean
-  indeterminate?: boolean
-  onChange: (checked: boolean) => void
-}): React.JSX.Element {
-  const inputRef = useRef<HTMLInputElement>(null)
-  useEffect(() => {
-    if (inputRef.current) inputRef.current.indeterminate = indeterminate
-  }, [indeterminate])
-  return (
-    <label className="source-check">
-      <input
-        ref={inputRef}
-        type="checkbox"
-        checked={checked}
-        onChange={(event) => onChange(event.target.checked)}
-      />
-      <span>{label}</span>
-    </label>
-  )
-}
-
-function TreeGroup({
-  label,
-  checked,
-  indeterminate,
-  onChange,
-  children,
-}: {
-  label: string
-  checked: boolean
-  indeterminate: boolean
-  onChange: (checked: boolean) => void
-  children: ReactNode
-}): React.JSX.Element {
-  const [open, setOpen] = useState(true)
-  return (
-    <div className="source-tree-group">
-      <div className="source-tree-heading">
-        <button
-          type="button"
-          className="tree-toggle"
-          aria-label={`${open ? 'Collapse' : 'Expand'} ${label}`}
-          aria-expanded={open}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? '▾' : '▸'}
-        </button>
-        <TriStateCheckbox
-          label={<strong>{label}</strong>}
-          checked={checked}
-          indeterminate={indeterminate}
-          onChange={onChange}
-        />
-      </div>
-      {open && <div className="source-tree-children">{children}</div>}
-    </div>
-  )
-}
-
 function RepresentativePortrait({ operator }: { operator: Operator }): React.JSX.Element {
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   useEffect(() => {
@@ -206,7 +137,6 @@ export default function GlobalPoolFeature({
   onPreferencesChange,
   onPoolChanged,
   onMessage,
-  onError,
 }: {
   curatePresentation: CuratePresentation
   dataset: OperatorDataset | null
@@ -217,7 +147,6 @@ export default function GlobalPoolFeature({
   onPreferencesChange: (preferences: OperatorPreferences) => void
   onPoolChanged: () => void
   onMessage: (message: string) => void
-  onError: (message: string | null) => void
 }): React.JSX.Element {
   const { showNotice } = useAppDialogs()
   const [activeSection, setActiveSection] = useState<GlobalPoolSection>('filter')
@@ -339,17 +268,6 @@ export default function GlobalPoolFeature({
         operator.acquisition.family === 'welfare' && operator.acquisition.group === group,
     ),
   )
-  const limitedState = allAndSome(
-    visibleLimitedGroups.map((group) => constraints.acquisition.limited[group]),
-  )
-  const standardState = allAndSome(Object.values(constraints.acquisition.standard))
-  const welfareState = allAndSome(
-    visibleWelfareGroups.map((group) => constraints.acquisition.welfare[group]),
-  )
-  const collaborationState = allAndSome(
-    collaborationSources.map((source) => constraints.collaboration.sources[source] ?? true),
-  )
-
   useEffect(() => {
     saveRaceExclusions(constraints.race?.excludedIds ?? [])
   }, [constraints.race?.excludedIds])
@@ -362,7 +280,6 @@ export default function GlobalPoolFeature({
   ): void => {
     onConstraintsChange(update)
     onPoolChanged()
-    onError(null)
   }
   const commitReleaseChange = (nextRelease: RandomizerConstraints['release']): boolean => {
     if (!releaseRangeIsValid(nextRelease)) {
@@ -404,7 +321,7 @@ export default function GlobalPoolFeature({
       accountProgressionMax: preferenceDefaults.accountProgressionMax,
       accountIncludeCappedLowRarity: preferenceDefaults.accountIncludeCappedLowRarity,
     })
-    onMessage('Operator eligibility filters reset. Individual Pool exclusions were preserved.')
+    onMessage('Global Filter reset. Curate exclusions were preserved.')
   }
   const updatePoolPreferences = (next: OperatorPreferences): void => {
     const exclusionsChanged =
@@ -420,8 +337,11 @@ export default function GlobalPoolFeature({
     onPreferencesChange(next)
     if (exclusionsChanged || accountFilterChanged) {
       onPoolChanged()
-      onError(null)
-      onMessage(accountFilterChanged ? 'Account Global Filter updated.' : 'Operator pool updated.')
+      onMessage(
+        accountFilterChanged
+          ? 'Account filter updated in Global Filter.'
+          : 'Curate exclusions updated.',
+      )
     }
   }
   const setAccountProgressionBound = (
@@ -491,8 +411,9 @@ export default function GlobalPoolFeature({
         <legend>Acquisition</legend>
         <TreeGroup
           label="Standard"
-          checked={standardState.all}
-          indeterminate={!standardState.all && standardState.some}
+          selections={standardAcquisitionGroups.map(
+            (group) => constraints.acquisition.standard[group],
+          )}
           onChange={setStandardAll}
         >
           {standardAcquisitionGroups.map((group) => (
@@ -514,8 +435,7 @@ export default function GlobalPoolFeature({
         </TreeGroup>
         <TreeGroup
           label="Limited"
-          checked={limitedState.all}
-          indeterminate={!limitedState.all && limitedState.some}
+          selections={visibleLimitedGroups.map((group) => constraints.acquisition.limited[group])}
           onChange={setLimitedAll}
         >
           {visibleLimitedGroups.map((group) => (
@@ -537,8 +457,7 @@ export default function GlobalPoolFeature({
         </TreeGroup>
         <TreeGroup
           label="Welfare"
-          checked={welfareState.all}
-          indeterminate={!welfareState.all && welfareState.some}
+          selections={visibleWelfareGroups.map((group) => constraints.acquisition.welfare[group])}
           onChange={setWelfareAll}
         >
           {visibleWelfareGroups.map((group) => (
@@ -575,8 +494,9 @@ export default function GlobalPoolFeature({
         </div>
         <TreeGroup
           label="Collaboration pool"
-          checked={collaborationState.all}
-          indeterminate={!collaborationState.all && collaborationState.some}
+          selections={collaborationSources.map(
+            (source) => constraints.collaboration.sources[source] ?? true,
+          )}
           onChange={setCollaborationAll}
         >
           {collaborationSources.map((source) => (
@@ -606,13 +526,20 @@ export default function GlobalPoolFeature({
 
   return (
     <>
-      <nav className="squad-mode-tabs" aria-label="Global Pool section">
+      <nav
+        className="squad-mode-tabs dispatch-mode-tabs operator-mode-tabs"
+        aria-label="Operators section"
+      >
         {(
           [
-            ['filter', 'Global Filter'],
-            ['curate', 'Curate'],
+            ['filter', 'Global Filter', 'M3 4h18l-7 8v6l-4 2v-8Z'],
+            [
+              'curate',
+              'Curate',
+              'M15 21v-2a5 5 0 0 0-5-5H7a5 5 0 0 0-5 5v2M12.5 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM16 10l2 2 4-5',
+            ],
           ] as const
-        ).map(([section, label]) => (
+        ).map(([section, label, icon]) => (
           <button
             key={section}
             type="button"
@@ -620,60 +547,78 @@ export default function GlobalPoolFeature({
             aria-selected={activeSection === section}
             onClick={() => setActiveSection(section)}
           >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={icon} />
+            </svg>
             {label}
           </button>
         ))}
       </nav>
 
       {activeSection === 'filter' && (
-        <section className="panel operators-panel" aria-labelledby="operators-heading">
-          <div className="section-heading">
-            <div>
-              <p className="eyebrow">SETUP • GLOBAL FILTER</p>
-              <h2 id="operators-heading">Global Filter</h2>
+        <section className="panel operators-panel" aria-label="Global Filter">
+          <div className="global-filter-header">
+            <div
+              className="global-filter-count"
+              role="status"
+              aria-atomic="true"
+              aria-label="Eligible operators in the selected region"
+            >
+              {regionalDataset && (
+                <>
+                  <strong>{finalOperatorPool.length}</strong> / {regionalDataset.operators.length}{' '}
+                  operators
+                </>
+              )}
             </div>
-            <div className="section-actions">
-              <button className="secondary-button" type="button" onClick={resetFilters}>
-                Reset operator filters
-              </button>
-            </div>
+            <button className="secondary-button" type="button" onClick={resetFilters}>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                fill="none"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d="M3 11a9 9 0 1 1 2 7M3 5v6h6" />
+              </svg>
+              Reset filters
+            </button>
           </div>
 
           {importedAccount && (
             <fieldset className="constraint-group detail-group account-global-filter">
               <legend>Account</legend>
-              <div className="account-global-filter__controls">
-                <label className="field">
-                  <span>Account filter</span>
-                  <select
-                    value={preferences.accountFilterMode}
-                    onChange={(event) =>
-                      updatePoolPreferences({
-                        ...preferences,
-                        accountFilterMode: event.target
-                          .value as OperatorPreferences['accountFilterMode'],
-                      })
-                    }
-                  >
-                    <option value="ignore">Ignore account ownership</option>
-                    <option value="owned">Only shows owned operators</option>
-                    <option value="progression">Filter by operator progression</option>
-                  </select>
-                </label>
-                <label className="option-toggle account-global-filter__progression-toggle">
-                  <input
-                    type="checkbox"
-                    checked={preferences.showAccountProgression}
-                    onChange={(event) =>
-                      updatePoolPreferences({
-                        ...preferences,
-                        showAccountProgression: event.target.checked,
-                      })
-                    }
-                  />
-                  <span>Show synced operator progression on operator cards</span>
-                </label>
-              </div>
+              <label className="field">
+                <span className="sr-only">Account filter</span>
+                <select
+                  value={preferences.accountFilterMode}
+                  onChange={(event) =>
+                    updatePoolPreferences({
+                      ...preferences,
+                      accountFilterMode: event.target
+                        .value as OperatorPreferences['accountFilterMode'],
+                    })
+                  }
+                >
+                  <option value="ignore">All operators</option>
+                  <option value="owned">Owned operators only</option>
+                  <option value="progression">Owned operators by progression</option>
+                </select>
+              </label>
               {preferences.accountFilterMode === 'progression' && (
                 <div className="account-progression-range">
                   {(['min', 'max'] as const).map((side) => {
@@ -682,7 +627,12 @@ export default function GlobalPoolFeature({
                         ? preferences.accountProgressionMin
                         : preferences.accountProgressionMax
                     return (
-                      <div className="account-progression-bound" key={side}>
+                      <div
+                        className="account-progression-bound"
+                        key={side}
+                        role="group"
+                        aria-label={side === 'min' ? 'Start' : 'End'}
+                      >
                         <strong>{side === 'min' ? 'Start' : 'End'}</strong>
                         <label className="field">
                           <span>Elite</span>
@@ -721,25 +671,36 @@ export default function GlobalPoolFeature({
                   })}
                 </div>
               )}
-              {preferences.accountFilterMode === 'progression' && (
+              <div className="account-global-filter__controls">
                 <label className="option-toggle">
                   <input
                     type="checkbox"
-                    checked={preferences.accountIncludeCappedLowRarity}
+                    checked={preferences.showAccountProgression}
                     onChange={(event) =>
                       updatePoolPreferences({
                         ...preferences,
-                        accountIncludeCappedLowRarity: event.target.checked,
+                        showAccountProgression: event.target.checked,
                       })
                     }
                   />
-                  <span>Include 3★ and below when they can’t reach the minimum</span>
+                  <span>Show synced progression on cards</span>
                 </label>
-              )}
-              <p className="filter-note">
-                Progression filtering includes only operators present on the synced account and
-                compares their synced elite/level from E0 L1 through E2 L90.
-              </p>
+                {preferences.accountFilterMode === 'progression' && (
+                  <label className="option-toggle">
+                    <input
+                      type="checkbox"
+                      checked={preferences.accountIncludeCappedLowRarity}
+                      onChange={(event) =>
+                        updatePoolPreferences({
+                          ...preferences,
+                          accountIncludeCappedLowRarity: event.target.checked,
+                        })
+                      }
+                    />
+                    <span>Include 3★ and below if they cannot reach the minimum</span>
+                  </label>
+                )}
+              </div>
             </fieldset>
           )}
 
@@ -749,7 +710,7 @@ export default function GlobalPoolFeature({
               <div className="release-bound-card">
                 <h3>Minimum bound</h3>
                 <label className="field">
-                  <span>Release group</span>
+                  <span className="sr-only">Minimum release group</span>
                   <select
                     value={releaseGroupSelectValue(
                       constraints.release.minYear,
@@ -784,7 +745,7 @@ export default function GlobalPoolFeature({
               <div className="release-bound-card">
                 <h3>Maximum bound</h3>
                 <label className="field">
-                  <span>Release group</span>
+                  <span className="sr-only">Maximum release group</span>
                   <select
                     value={releaseGroupSelectValue(
                       constraints.release.maxYear,
@@ -852,6 +813,7 @@ export default function GlobalPoolFeature({
 
           {dataset && (
             <OperatorFilters
+              activeOperators={finalOperatorPool}
               dataset={dataset}
               constraints={constraints}
               onChange={mutateFilters}

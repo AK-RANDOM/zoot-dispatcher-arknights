@@ -138,7 +138,7 @@ export const DEV_STRICT_DRAFT_RULEBOOK: DraftRulebook = {
   schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
   identifier: {
     id: DEV_STRICT_DRAFT_RULEBOOK_ID,
-    name: 'Dev Strict',
+    name: 'ZOOT Strict',
     description: '#58 scarcity-oriented balance preset.',
     createdAt: '2026-10-10T00:00:00.000Z',
     revision: BALANCE_PRESET_REVISION,
@@ -197,7 +197,7 @@ export const DEV_LAX_DRAFT_RULEBOOK: DraftRulebook = {
   schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
   identifier: {
     id: DEV_LAX_DRAFT_RULEBOOK_ID,
-    name: 'Dev Lax',
+    name: 'ZOOT Lax',
     description: '#58 high-steering balance preset.',
     createdAt: '2026-10-10T00:00:00.000Z',
     revision: BALANCE_PRESET_REVISION,

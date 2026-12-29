@@ -28,7 +28,8 @@ export default function PoolSortControls({
           <option value="class">Class</option>
           <option value="rarity">Rarity</option>
           <option value="releaseYear">Release</option>
-          <option value="mainFaction">Main Faction</option>
+          <option value="mainFaction">Faction</option>
+          <option value="gender">Gender</option>
           <option value="acquisition">Acquisition</option>
           {hasAccount && <option value="accountState">Account State</option>}
         </select>

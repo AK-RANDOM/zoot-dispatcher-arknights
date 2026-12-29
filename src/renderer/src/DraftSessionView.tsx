@@ -1,3 +1,9 @@
+import { ActionError } from './ActionError'
+import DraftEconomySummary from './DraftEconomySummary'
+import DraftOperatorPrices from './DraftOperatorPrices'
+import type { DraftRulebookExecutionResolution } from '../../shared/draftRulebookExecution'
+import DraftFeatureSummary from './DraftFeatureSummary'
+import type { SetupActions } from './DispatchSetupPanel'
 import ClearSquadButton from './ClearSquadButton'
 import DispatchSetupPanel from './DispatchSetupPanel'
 import { draftSetupSummary } from './draftSetupSummary'
@@ -8,7 +14,9 @@ import {
 } from './draftConfirmationPolicy'
 import { useId, useMemo, useState, type ReactNode } from 'react'
 import {
+  resolveDraftConfiguration,
   evaluateDraftActionPreflight,
+  getDraftActionPointDelta,
   type DraftAction,
   type DraftState,
   type ResolvedDraftConfiguration,
@@ -40,6 +48,17 @@ export function DraftHistoryTable({
   const rounds = buildDraftHistoryRounds(state.history)
   const headingId = useId()
 
+  const [expanded, setExpanded] = useState<number[]>([])
+
+  function avatar(id: string, chosen: boolean) {
+    const operator = operatorById.get(id)
+    return (
+      <span className={chosen ? 'draft-history__chosen' : undefined} key={id}>
+        {operator ? <CompactOperatorAvatar operator={operator} /> : id}
+      </span>
+    )
+  }
+
   return (
     <section className="draft-history" aria-labelledby={headingId}>
       <div className="draft-history__heading">
@@ -47,129 +66,111 @@ export function DraftHistoryTable({
           <span className="eyebrow">Completed Run</span>
           <strong id={headingId}>Draft History</strong>
         </div>
-        <span>{rounds.length} rounds</span>
+        <span>
+          {rounds.length} {rounds.length === 1 ? 'round' : 'rounds'}
+        </span>
+        {rounds.length > 0 && (
+          <div className="draft-history__tools">
+            <button
+              type="button"
+              className="secondary-button"
+              onClick={() => setExpanded(rounds.map((round) => round.roundNumber))}
+            >
+              Expand All
+            </button>
+            <button type="button" className="secondary-button" onClick={() => setExpanded([])}>
+              Collapse All
+            </button>
+          </div>
+        )}
       </div>
-      <div className="draft-history__table-shell">
-        <table className="draft-history__table">
-          <thead>
-            <tr>
-              <th scope="col">Round</th>
-              <th scope="col">Offers</th>
-              <th scope="col">Actions</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rounds.length === 0 ? (
-              <tr>
-                <td colSpan={3} className="draft-history__empty">
-                  No draft events were recorded.
-                </td>
-              </tr>
-            ) : (
-              rounds.map((round) => (
-                <tr key={round.roundNumber}>
-                  <th scope="row">{round.roundNumber}</th>
-                  <td>
-                    <div className="draft-history__stack">
-                      {round.offers.map((offer, offerIndex) => (
-                        <div
-                          className="draft-history__entry draft-history__entry--offer"
-                          key={`${round.roundNumber}-offer-${offerIndex}`}
+      {rounds.length === 0 && (
+        <p className="draft-history__empty">No draft events were recorded.</p>
+      )}
+      {rounds.map(({ roundNumber, actions, offers }) => {
+        const open = expanded.includes(roundNumber)
+        const results = actions.filter((action) => action.action !== 'reroll')
+        const last = offers.at(-1)
+        const count = last?.operatorIds.length ?? 0
+        const rerolls = offers.filter((offer) => offer.source === 'reroll').length
+        const chosen = (id: string) =>
+          results.some(
+            (action) =>
+              action.operatorId === id && (action.action === 'pick' || action.action === 'hold'),
+          )
+        return (
+          <div className="draft-history__round" key={roundNumber}>
+            <button
+              type="button"
+              className="draft-history__summary"
+              aria-expanded={open}
+              onClick={() =>
+                setExpanded((current) =>
+                  current.includes(roundNumber)
+                    ? current.filter((number) => number !== roundNumber)
+                    : [...current, roundNumber],
+                )
+              }
+            >
+              <span className="draft-history__number">
+                <span>Round </span>
+                {roundNumber}
+              </span>
+              <span className="draft-history__results">
+                {results.length === 0 && (
+                  <span className="draft-history__muted">Finalized without a round action</span>
+                )}
+                {results.map(({ action, operatorId }, index) => {
+                  const operator = operatorId ? operatorById.get(operatorId) : undefined
+                  return (
+                    <span
+                      className="draft-history__entry draft-history__entry--action"
+                      key={index}
+                      data-action={action}
+                    >
+                      {operator && <CompactOperatorAvatar operator={operator} />}
+                      {(action === 'forfeit' || action === 'slot-expansion') && (
+                        <span
+                          className={`draft-history__action-box draft-history__action-box--${action}`}
+                          aria-hidden="true"
                         >
-                          <div className="draft-history__operator-list">
-                            {offer.operatorIds.map((operatorId) => {
-                              const operator = operatorById.get(operatorId)
-                              return operator ? (
-                                <CompactOperatorAvatar key={operatorId} operator={operator} />
-                              ) : (
-                                <span className="draft-history__missing-operator" key={operatorId}>
-                                  {operatorId}
-                                </span>
-                              )
-                            })}
-                          </div>
-                          {offer.sidecarOperatorId &&
-                            offer.sidecarOperatorId !==
-                              round.offers[offerIndex - 1]?.sidecarOperatorId &&
-                            operatorById.get(offer.sidecarOperatorId) && (
-                              <span className="draft-history__sidecar" title="Sidecar">
-                                <CompactOperatorAvatar
-                                  operator={operatorById.get(offer.sidecarOperatorId)!}
-                                />
-                              </span>
-                            )}
-                          {round.offers[offerIndex + 1]?.source === 'reroll' && (
-                            <span className="draft-history__muted">Reroll</span>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </td>
-                  <td>
-                    <div className="draft-history__stack">
-                      {round.actions.length === 0 ? (
-                        <span className="draft-history__muted">
-                          Finalized without a round action
+                          {action === 'forfeit' ? <img src={historyForfeitIconUrl} alt="" /> : '+'}
                         </span>
-                      ) : (
-                        round.actions
-                          .filter((action) => action.action !== 'reroll')
-                          .map((action, actionIndex) => {
-                            const operator = action.operatorId
-                              ? (operatorById.get(action.operatorId) ?? null)
-                              : null
-                            return (
-                              <div
-                                className="draft-history__entry draft-history__entry--action"
-                                key={`${round.roundNumber}-action-${actionIndex}`}
-                              >
-                                <strong>{draftHistoryActionLabel(action.action)}</strong>
-                                {(action.action === 'forfeit' ||
-                                  action.action === 'slot-expansion') && (
-                                  <span
-                                    className={`draft-history__action-box draft-history__action-box--${action.action}`}
-                                    aria-label={draftHistoryActionLabel(action.action)}
-                                  >
-                                    {action.action === 'forfeit' ? (
-                                      <img src={historyForfeitIconUrl} alt="" />
-                                    ) : (
-                                      <svg
-                                        width="22"
-                                        height="22"
-                                        viewBox="0 0 24 24"
-                                        aria-hidden="true"
-                                      >
-                                        <path
-                                          d="M12 4v16M4 12h16"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          strokeWidth="3"
-                                        />
-                                      </svg>
-                                    )}
-                                  </span>
-                                )}
-                                {operator ? (
-                                  <CompactOperatorAvatar operator={operator} />
-                                ) : (
-                                  action.operatorId && (
-                                    <span className="draft-history__missing-operator">
-                                      {action.operatorId}
-                                    </span>
-                                  )
-                                )}
-                              </div>
-                            )
-                          })
                       )}
+                      <b>{draftHistoryActionLabel(action)}</b>
+                      {operatorId && <strong>{operator?.name ?? operatorId}</strong>}
+                    </span>
+                  )
+                })}
+              </span>
+              <span className="draft-history__stats">
+                {rerolls > 0 && `${rerolls} reroll${rerolls === 1 ? '' : 's'} · `}
+                {count} {count === 1 ? 'operator' : 'operators'}
+                {last?.sidecarOperatorId && ' + 1 held'}
+              </span>
+              <span className="draft-history__chevron" aria-hidden="true" />
+            </button>
+            {open && (
+              <div className="draft-history__details">
+                {offers.map((offer, index) => (
+                  <div className="draft-history__batch" key={index}>
+                    <strong>{offer.source === 'reroll' ? 'After reroll' : 'Initial offer'}</strong>
+                    <div className="draft-history__operator-list">
+                      {offer.operatorIds.map((id) => avatar(id, chosen(id)))}
+                      {offer.sidecarOperatorId &&
+                        offer.sidecarOperatorId !== offers[index - 1]?.sidecarOperatorId && (
+                          <span className="draft-history__sidecar">
+                            {avatar(offer.sidecarOperatorId, chosen(offer.sidecarOperatorId))} Held
+                          </span>
+                        )}
                     </div>
-                  </td>
-                </tr>
-              ))
+                  </div>
+                ))}
+              </div>
             )}
-          </tbody>
-        </table>
-      </div>
+          </div>
+        )
+      })}
     </section>
   )
 }
@@ -189,13 +190,18 @@ export interface DraftSessionViewProps {
   rulebook: DraftRulebook
   dataset?: OperatorDataset
   configuration?: ResolvedDraftConfiguration
+  limitedByGarrison?: boolean
   validationErrors?: readonly string[]
   statusError?: string | null
+  onDismissError: () => void
   onStart: () => void
   onPick: (operatorId: string) => void
   onAction?: (action: DraftAction) => void
   onFinalize?: () => void
   rulebookControl?: ReactNode
+  previewExecution?: Pick<DraftRulebookExecutionResolution, 'configuration' | 'pool'> | null
+  previewRulebook?: DraftRulebook
+  setup?: SetupActions
   onClear?: () => void
 }
 export default function DraftSessionView({
@@ -207,13 +213,18 @@ export default function DraftSessionView({
   rulebook,
   dataset,
   configuration,
+  limitedByGarrison = false,
   validationErrors = [],
   statusError,
+  onDismissError,
   onStart,
   onPick,
   onAction,
   onFinalize,
   rulebookControl,
+  previewExecution,
+  previewRulebook,
+  setup,
   onClear,
 }: DraftSessionViewProps): React.JSX.Element {
   const operatorById = useMemo(
@@ -256,7 +267,17 @@ export default function DraftSessionView({
         ? operatorById.get(action.operatorId)?.name
         : undefined
     setPendingConfirmation({
-      intent: { type: 'draft-action', action, operatorName, terminalAfterAction: mandatory },
+      intent: {
+        type: 'draft-action',
+        action,
+        operatorName,
+        terminalAfterAction: mandatory,
+        pointDelta:
+          state && configuration && (action.type === 'forfeit' || action.type === 'slot-expansion')
+            ? getDraftActionPointDelta(operators, action, { configuration }, state)
+            : undefined,
+        capacityEnabled: configuration?.capacityRules.enabled,
+      },
       execute,
       mandatory,
     })
@@ -311,11 +332,17 @@ export default function DraftSessionView({
     execute()
   }
 
+  const roundLimit = configuration?.maxRounds
+  const { effectivePermanent, maximum, overflow } = status.capacity
+  const overflowUsed = Math.max(0, status.selectedCount - effectivePermanent)
   const draftProgress = (
     <div className="draft-play-status" role="status" aria-label="Current draft progress">
       <div className="draft-status-item">
         <span>Round</span>
-        <strong>{status.roundNumber ?? '—'}</strong>
+        <strong>
+          {status.roundNumber ?? '—'}
+          {roundLimit != null && ` / ${roundLimit}`}
+        </strong>
       </div>
       <div className="draft-status-item">
         <span>Selected</span>
@@ -324,37 +351,79 @@ export default function DraftSessionView({
         </strong>
       </div>
       {status.points !== null && (
-        <div className="draft-status-item">
+        <div className="draft-status-item draft-status-points">
           <span>Points</span>
           <strong>{status.points}</strong>
         </div>
       )}
-      <div className="draft-status-item">
-        <span>Capacity</span>
-        <strong>{status.capacity.label}</strong>
-      </div>
+      {state?.capacityRulesEnabled && (
+        <div className="draft-status-capacity">
+          <div className="draft-status-item">
+            <span>Permanent</span>
+            <strong>
+              {effectivePermanent} / {maximum}
+            </strong>
+          </div>
+          {overflow > 0 && (
+            <div className="draft-status-item">
+              <span>Overflow</span>
+              <strong>
+                {overflowUsed} / {overflow}
+              </strong>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   )
 
+  const preview = previewRulebook ?? rulebook
+  const rules =
+    previewExecution !== undefined
+      ? previewExecution?.configuration
+      : validationErrors.length === 0
+        ? (configuration ?? resolveDraftConfiguration(preview.generalRules))
+        : null
+  const economy = rules?.economyRules.enabled ? rules : null
   return (
     <section className="panel squad-panel draft-panel" aria-label="Draft mode">
       <DispatchSetupPanel
         mode="draft"
+        extraTabs={[
+          {
+            label: 'Economy',
+            disabled: !economy,
+            content: economy && <DraftEconomySummary rules={economy} />,
+          },
+          {
+            label: 'Operator Price',
+            disabled: !economy,
+            content: economy && (
+              <DraftOperatorPrices
+                operators={previewExecution?.pool ?? operators}
+                rules={economy}
+              />
+            ),
+          },
+        ]}
+        setup={setup}
         secondaryActions={
-          <ClearSquadButton disabled={!state || !onClear} onClick={() => onClear?.()} />
+          <ClearSquadButton
+            label="Clear draft"
+            disabled={!state || !onClear}
+            onClick={() => onClear?.()}
+          />
         }
-        summary={
-          <>
-            <strong>{rulebook.identifier.name}</strong>
-            <span title="Base pull rates per candidate, before pity and pool availability adjustments.">
-              {draftSetupSummary(rulebook, operators, configuration)}
-            </span>
-          </>
-        }
+        summary={{
+          heading: rulebook.identifier.name,
+          detail: draftSetupSummary(rulebook, operators, configuration),
+          hint: 'Base pull rates per candidate, before pity and pool availability adjustments.',
+        }}
         actions={
           <div className="mode-primary-actions">
             <button
               className="randomize-button draft-status-new"
+              data-finalize={draftOngoing || undefined}
               type="button"
               disabled={draftOngoing ? !onFinalize : !canStart}
               onClick={draftOngoing ? requestFinalize : requestStart}
@@ -364,33 +433,30 @@ export default function DraftSessionView({
             <SquadShareButton result={shareResult} />
           </div>
         }
-        submenu={
-          <>
-            {validationErrors.length === 0 && (
-              <DraftProbabilitySummary
-                distribution={
-                  configuration?.pullDistribution ?? rulebook.generalRules.pullDistribution
-                }
-              />
-            )}
-          </>
-        }
       >
-        <div className="preset-toolbar draft-status-shell">
-          <span className="preset-toolbar-label">Preset</span>
+        <div className="preset-toolbar">
           <label className="preset-select">
-            <span className="sr-only">Draft preset</span>
+            <span>Preset</span>
             {rulebookControl ?? <strong>{rulebook.identifier.name}</strong>}
           </label>
-          <div className="preset-actions draft-status-actions">
-            <span className="preset-actions-spacer" aria-hidden="true" />
-          </div>
         </div>
+        {validationErrors.length === 0 && (
+          <DraftProbabilitySummary
+            distribution={
+              previewRulebook?.generalRules.pullDistribution ??
+              configuration?.pullDistribution ??
+              rulebook.generalRules.pullDistribution
+            }
+          />
+        )}
+        {validationErrors.length === 0 && (
+          <DraftFeatureSummary rulebook={previewRulebook ?? rulebook} />
+        )}
       </DispatchSetupPanel>
 
       {validationErrors.length > 0 && (
         <div className="validation-box" role="alert">
-          <strong>This Draft Rulebook cannot be executed.</strong>
+          <strong>This Draft preset is unavailable.</strong>
           <ul>
             {validationErrors.map((error) => (
               <li key={error}>{error}</li>
@@ -398,18 +464,15 @@ export default function DraftSessionView({
           </ul>
         </div>
       )}
-      {statusError && (
-        <div className="validation-box" role="alert">
-          <strong>{statusError}</strong>
-        </div>
-      )}
+      {statusError && <ActionError message={statusError} onDismiss={onDismissError} />}
+      {draftOngoing && draftProgress}
       {!state ? (
         <div className="draft-empty-state">
           <strong>
             {!ready
-              ? 'Loading Draft Rulebook data…'
+              ? 'Loading Draft presets…'
               : validationErrors.length > 0
-                ? 'Rulebook needs attention'
+                ? 'Preset needs attention'
                 : operators.length >= rulebook.generalRules.offerSize
                   ? 'Ready to draft'
                   : 'Not enough eligible operators'}
@@ -418,15 +481,14 @@ export default function DraftSessionView({
             {!ready
               ? 'Draft will be available after the operator dataset finishes loading.'
               : validationErrors.length > 0
-                ? 'Fix the Rulebook in Setup → Draft Rulebooks before starting this draft.'
+                ? 'Choose another preset in Setup before starting this Draft.'
                 : operators.length >= rulebook.generalRules.offerSize
-                  ? 'The selected Draft Rulebook controls the effective pool, economy, actions, and pull distribution.'
-                  : `A Draft offer requires ${rulebook.generalRules.offerSize} distinct eligible operators. Adjust the Rulebook or Global Pool before starting.`}
+                  ? 'The preset determines eligible operators, point costs, available actions and pull rates.'
+                  : `This preset needs at least ${rulebook.generalRules.offerSize} eligible operators. Choose another preset in Setup or review Global Filter and Curate under Operators.${limitedByGarrison ? ' Check assignments on other Garrison stages too.' : ''}`}
           </p>
         </div>
       ) : state.status === 'complete' ? null : configuration && onAction ? (
         <DraftDecisionPlane
-          progress={draftProgress}
           state={state}
           operators={operators}
           rulebook={rulebook}
@@ -437,7 +499,6 @@ export default function DraftSessionView({
         />
       ) : (
         <>
-          {draftProgress}
           <div className="draft-offer-grid">
             {state.currentOfferIds.map((operatorId) => {
               const operator = operatorById.get(operatorId)

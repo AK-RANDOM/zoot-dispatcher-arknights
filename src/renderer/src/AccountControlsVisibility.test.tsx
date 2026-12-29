@@ -57,6 +57,7 @@ const noop = () => undefined
 function renderOptions() {
   return renderToStaticMarkup(
     <OptionsPanel
+      version="1.9.0"
       operatorData={{ dataset, busy: false, updateCheck: null } as OperatorDatasetController}
       preferences={preferences}
       theme="rhodes"
@@ -102,14 +103,54 @@ function renderPicker() {
   )
 }
 
-afterEach(() => vi.unstubAllGlobals())
+afterEach(() => {
+  vi.unstubAllGlobals()
+  vi.unstubAllEnvs()
+})
+
+it.each([
+  [true, '', 'preview'],
+  [false, '', 'hidden'],
+  [true, 'https://example.test', 'enabled'],
+  [false, 'https://example.test', 'enabled'],
+] as const)(
+  'shows browser account controls in dev=%s with origin "%s" as %s',
+  (dev, origin, mode) => {
+    vi.stubGlobal('window', { desktop: { platform: 'browser' } })
+    vi.stubEnv('DEV', dev)
+    vi.stubEnv('VITE_WEB_ACCOUNT_API_ORIGIN', origin)
+    account.snapshot = null
+    const html = renderOptions()
+    expect(html).not.toContain('Import account')
+    expect(html.includes('popoverTarget="account-info"')).toBe(mode !== 'hidden')
+    expect(html.includes('popover="auto"')).toBe(mode !== 'hidden')
+    expect(html.includes('Preview only')).toBe(mode === 'preview')
+    expect(/<input[^>]*type="email"[^>]*disabled/.test(html)).toBe(mode === 'preview')
+  },
+)
+
+it('groups desktop settings on one page with account first and About last', () => {
+  vi.stubGlobal('window', { desktop: { platform: 'win32' } })
+  account.snapshot = null
+  const html = renderOptions()
+  const headings = Array.from(html.matchAll(/<h2 class="settings-heading">.*?<\/svg>(.*?)<\/h2>/g))
+  expect(headings.map((match) => match[1])).toEqual([
+    'Account',
+    'Region &amp; Language',
+    'Appearance',
+    'Gameplay',
+    'Data &amp; Updates',
+    'About',
+  ])
+  expect(html).toContain('Version 1.9.0')
+})
 
 describe('account-dependent controls', () => {
   it.each([undefined, null])('hides account controls while the snapshot is %s', (state) => {
     vi.stubGlobal('window', { desktop: { platform: 'win32' } })
     account.snapshot = state
     const options = renderOptions()
-    expect(options).toContain('Import account')
+    expect(options).toContain('YoStar email')
     expect(options).not.toContain('Sync account outfits')
     expect(options).toContain('<option value="e2" selected="">')
     const curate = renderCurate()

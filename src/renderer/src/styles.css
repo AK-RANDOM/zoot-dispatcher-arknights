@@ -8,6 +8,7 @@
 }
 
 :root {
+  scrollbar-gutter: stable;
   font-family:
     Archivo,
     ui-sans-serif,
@@ -44,29 +45,42 @@ button:disabled {
 
 body {
   margin: 0;
-  min-width: 320px;
+  min-width: min(320px, 100%);
   min-height: 100vh;
-  background:
-    radial-gradient(
-      circle at 92% 0%,
-      color-mix(in srgb, var(--app-accent) 12%, transparent),
-      transparent 30rem
-    ),
-    linear-gradient(180deg, #111113, #09090a);
 }
 
 .app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
   width: min(1416px, calc(100% - 40px));
   margin: 0 auto;
   padding: 38px 0 28px;
 }
 
 .hero {
+  container-type: inline-size;
+  margin-bottom: 16px;
+}
+
+.hero-brand {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 32px;
-  margin-bottom: 22px;
+  align-items: center;
+  gap: 0.342em;
+  /* The icon, gap and single-line Archivo title span about 11.44em. */
+  font-size: min(42.2625px, 8.72cqi);
+  white-space: nowrap;
+}
+
+.hero-brand img {
+  width: 1.756em;
+  height: 1.756em;
+  border-radius: 21%;
+}
+
+.hero-brand .eyebrow {
+  margin-bottom: 0.368em;
+  font-size: 0.324em;
 }
 
 .hero h1,
@@ -76,7 +90,7 @@ body {
 }
 
 .hero h1 {
-  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  font-size: 1em;
   line-height: 0.98;
 }
 
@@ -88,7 +102,17 @@ body {
   letter-spacing: 0.17em;
 }
 
+.app-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-top: auto;
+  padding-top: 14px;
+}
+
 .data-summary {
+  margin-left: auto;
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
@@ -97,7 +121,7 @@ body {
   font-size: 0.72rem;
 }
 
-.data-summary span {
+.data-summary > span {
   padding: 6px 9px;
   border: 1px solid var(--theme-line, #2d2d31);
   background: var(--theme-inset, #141416);
@@ -308,8 +332,8 @@ body {
 
 .filter-note {
   margin: 12px 2px 0;
-  color: #77777e;
-  font-size: 0.72rem;
+  color: var(--app-secondary-text);
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -335,12 +359,8 @@ body {
   .app-shell {
     width: min(100% - 24px, 1180px);
   }
-  .hero {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-  .data-summary {
-    justify-content: flex-start;
+  .hero-brand .eyebrow {
+    font-size: max(0.324em, 0.6rem);
   }
   .squad-panel {
     overflow-x: auto;
@@ -354,4 +374,119 @@ body {
   .section-actions {
     justify-content: flex-start;
   }
+  .app-footer {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .data-summary {
+    grid-row: 1;
+    margin-left: 0;
+    flex-wrap: nowrap;
+    gap: clamp(3px, 1vw, 7px);
+    font-size: clamp(10.5px, 3vw, 0.72rem);
+    text-align: center;
+  }
+  .data-summary > span {
+    flex: 1 0 auto;
+    padding-inline: clamp(2px, 2vw - 4.4px, 9px);
+    white-space: nowrap;
+  }
+  .app-footer .status-line {
+    flex-direction: column;
+    text-align: center;
+  }
+  .app-footer .status-error {
+    text-align: inherit;
+  }
+}
+
+.status-panel {
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  padding-block: 16px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.status-panel strong {
+  font-size: 17px;
+}
+.status-panel [role='alert'] strong {
+  color: #ffb5bc;
+}
+.status-panel p {
+  margin: 10px 0 0;
+  color: #bcbcc4;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.status-panel button {
+  min-height: 44px;
+}
+.action-error {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 8px 7px 12px;
+  text-align: left;
+  background: #35191f;
+  color: #ffb5bc;
+  border: 1px solid #803e47;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.action-error > button[aria-label] {
+  flex: none;
+  margin-left: auto;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  background: transparent;
+  border: none;
+  font-size: 22px;
+}
+.app-error-toast {
+  position: fixed;
+  z-index: 101;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  right: 16px;
+  width: max-content;
+  max-width: min(420px, calc(100% - 32px));
+  max-height: 50dvh;
+  overflow: auto;
+}
+@media (max-width: 520px) {
+  .app-error-toast {
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+:where(button, a, summary, input, select, textarea):focus-visible {
+  outline: 2px solid var(--app-accent-text);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  :is(
+      .daily-challenge-calendar,
+      .dispatch-setup__actions,
+      .setup-dialog > footer,
+      .is-opening__choice-actions
+    )
+    button:enabled:hover:not(.is-selected, .is-today, .keep-toggle) {
+    border-color: var(--app-accent-text);
+  }
+}
+
+:is(dialog, [role='dialog']) button[aria-label^='Close'] {
+  min-width: 44px;
+  min-height: 44px;
 }

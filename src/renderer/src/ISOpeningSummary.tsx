@@ -1,6 +1,11 @@
-import { isThemeAvatarUrl, isVoucherSetArtUrl } from '../../shared/isOpening'
-import { GameArt, OpeningOperator, OpeningSquadDetails } from './ISOpeningDisplay'
-import type { OpeningDisplay, SquadShareResult } from './squadShare'
+import { isVoucherSetArtUrl } from '../../shared/isOpening'
+import {
+  GameArt,
+  OpeningOperator,
+  OpeningSquadDetails,
+  OpeningThemeHeading,
+} from './ISOpeningDisplay'
+import { startingHopeLabel, type OpeningDisplay, type SquadShareResult } from './squadShare'
 import { parseChallengeDate } from './dailyChallenges'
 import './ISDailyOpening.css'
 
@@ -8,8 +13,10 @@ export default function ISOpeningSummary({
   date,
   opening,
   forImage = false,
+  startingHope,
 }: {
   forImage?: boolean
+  startingHope?: number
   date?: string
   opening: OpeningDisplay & Pick<SquadShareResult, 'members'>
 }) {
@@ -28,13 +35,7 @@ export default function ISOpeningSummary({
           </time>
         )}
         <div className="daily-challenge-detail-label">
-          <div className="daily-opening-heading">
-            <GameArt key={theme.id} src={isThemeAvatarUrl(theme)} alt="" />
-            <div className="daily-opening-title">
-              <p className="eyebrow">Integrated Strategies {theme.number}</p>
-              <h3>{theme.name}</h3>
-            </div>
-          </div>
+          <OpeningThemeHeading theme={theme} forImage={forImage} />
         </div>
       </header>
       <div className="is-opening__columns">
@@ -51,6 +52,7 @@ export default function ISOpeningSummary({
             <div className="daily-opening-title">
               <span className="eyebrow">Voucher set</span>
               <strong>{voucher.name}</strong>
+              {startingHope != null && <span>{startingHopeLabel(startingHope)}</span>}
             </div>
           </div>
           <div className="is-opening__recruitment-details">

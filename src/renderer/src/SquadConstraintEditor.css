@@ -158,10 +158,6 @@
   container: squad-filters / inline-size;
 }
 
-.squad-panel .squad-filter-disclosure[open] {
-  overflow: visible;
-}
-
 .squad-panel .squad-bounds-layout {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   align-items: start;
@@ -219,7 +215,7 @@
   }
 }
 
-@container squad-filters (max-width: 420px) {
+@media (max-width: 520px) {
   .squad-panel .bound-grid,
   .squad-panel .bound-grid--aggregate {
     grid-template-columns: 1fr;
@@ -253,4 +249,170 @@
 .slot-editor-actions .danger-button:hover:not(:disabled) {
   border-color: #e36c76;
   background: #552027;
+}
+
+.standard-slot-backdrop,
+.slot-editor-backdrop:has(> .garrison-operator-picker) {
+  grid-template-columns: minmax(0, 1fr);
+  overscroll-behavior: contain;
+}
+
+.slot-editor:is(.standard-slot-editor, .garrison-operator-picker) {
+  --slot-gutter: 20px;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 48px);
+  min-width: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+:is(.standard-slot-editor, .garrison-operator-picker)
+  :is(.slot-editor-heading, .slot-editor-actions) {
+  flex: none;
+  align-items: center;
+  margin: 0;
+  padding: 14px var(--slot-gutter);
+}
+
+:is(.standard-slot-editor, .garrison-operator-picker) .slot-editor-heading {
+  border-bottom: 1px solid var(--theme-line, #35353a);
+}
+
+:is(.standard-slot-editor, .garrison-operator-picker) .slot-editor-actions {
+  border-top: 1px solid var(--theme-line, #35353a);
+}
+
+:is(.standard-slot-editor, .garrison-operator-picker) .slot-editor-actions button {
+  min-height: 40px;
+  min-width: 100px;
+}
+
+.standard-slot-editor__body {
+  padding: 0 var(--slot-gutter) 16px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.standard-slot-editor__body > :first-child {
+  border-top: 0;
+}
+
+.standard-slot-editor .slot-editor-section {
+  grid-template-columns: minmax(0, 1fr);
+  padding-block: 16px;
+  gap: 12px;
+}
+
+.standard-slot-editor .slot-editor-label-row {
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.standard-slot-editor .slot-editor-label-row strong {
+  font-size: 0.95rem;
+}
+
+.standard-slot-editor .slot-editor-label-row span,
+.standard-slot-editor .quick-select-row > span {
+  color: var(--theme-muted, #aaaab1);
+  font-size: 0.8rem;
+}
+
+.standard-slot-editor :is(.criteria-chip, .quick-select) {
+  font-size: 0.85rem;
+  min-height: 38px;
+}
+
+.standard-slot-editor .slot-feasibility {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 760px) {
+  .slot-editor-backdrop.standard-slot-backdrop,
+  .slot-editor-backdrop:has(> .garrison-operator-picker) {
+    padding: 0;
+  }
+
+  .slot-editor:is(.standard-slot-editor, .garrison-operator-picker) {
+    --slot-gutter: 16px;
+    width: 100%;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .standard-slot-editor__body {
+    flex: 1;
+  }
+
+  :is(.standard-slot-editor, .garrison-operator-picker)
+    :is(.slot-editor-heading, .slot-editor-actions) {
+    padding-block: 12px;
+  }
+
+  .standard-slot-editor .slot-editor-actions {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    gap: 6px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+  }
+
+  .standard-slot-editor .slot-editor-spacer {
+    display: none;
+  }
+
+  :is(.standard-slot-editor, .garrison-operator-picker) .slot-editor-actions button {
+    min-width: 0;
+    padding-inline: 10px;
+    font-size: 0.875rem;
+  }
+
+  .standard-slot-editor .criteria-chip-row,
+  .standard-slot-editor .quick-select-row {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .standard-slot-editor .criteria-chip {
+    min-width: 0;
+    padding-inline: 0;
+  }
+
+  .standard-slot-editor .quick-select-row {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+
+  .standard-slot-editor .quick-select-row > span {
+    grid-column: 1 / -1;
+  }
+
+  .standard-slot-editor :is(.slot-constraint-class-selector, .slot-constraint-subclass-selector),
+  :is(.standard-slot-editor, .garrison-operator-picker) .operator-selector-search-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+  }
+
+  .standard-slot-editor .slot-constraint-class-selector .slot-constraint-selector-icons {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .standard-slot-editor .slot-constraint-class-icon-button {
+    width: 100%;
+  }
+
+  .standard-slot-editor .slot-constraint-selector-actions button {
+    flex: 1;
+  }
+
+  :is(.standard-slot-editor, .garrison-operator-picker) .operator-selector-search input {
+    font-size: 16px;
+    min-height: 40px;
+  }
 }

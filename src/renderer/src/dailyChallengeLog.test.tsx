@@ -111,8 +111,10 @@ describe('Daily Challenge personal logging', () => {
 describe('Daily Challenge notification', () => {
   it('shows only the requested label', () => {
     const html = renderToStaticMarkup(<DailyChallengeEvidence />)
-    expect(html).toContain('Stage clear not verified')
+    expect(html).toContain('Stage not cleared')
     expect(html).not.toContain('<p>')
     expect(html).not.toContain('<details>')
+    expect(html).not.toContain('<span')
+    expect(renderToStaticMarkup(<DailyChallengeEvidence completed opening />)).not.toContain('✓')
   })
 })

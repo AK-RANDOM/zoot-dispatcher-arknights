@@ -14,8 +14,8 @@ const operators = [
 ] as Operator[]
 
 describe('Bundled Draft #58 pricing', () => {
-  it('includes the current 137 specified 6★ operators with the locked tier populations', () => {
-    expect(Object.keys(SHARED_BALANCE_SIX_STAR_COSTS)).toHaveLength(137)
+  it('includes the current 138 specified 6★ operators with the locked tier populations', () => {
+    expect(Object.keys(SHARED_BALANCE_SIX_STAR_COSTS)).toHaveLength(138)
     expect(SHARED_BALANCE_PRICING_PROFILE.operatorCosts).toEqual(SHARED_BALANCE_SIX_STAR_COSTS)
     expect(
       Object.values(SHARED_BALANCE_PRICING_PROFILE.operatorCosts).reduce<Record<number, number>>(
@@ -23,7 +23,7 @@ describe('Bundled Draft #58 pricing', () => {
         {},
       ),
     ).toEqual({
-      '-14': 15,
+      '-14': 16,
       '-16': 15,
       '-18': 15,
       '-21': 15,
@@ -44,6 +44,11 @@ describe('Bundled Draft #58 pricing', () => {
     expect(SHARED_BALANCE_SIX_STAR_COSTS.char_4064_mlynar).toBe(-40)
     expect(SHARED_BALANCE_SIX_STAR_COSTS.char_222_bpipe).toBe(-30)
     expect(SHARED_BALANCE_SIX_STAR_COSTS.char_225_haak).toBe(-14)
+    expect(SHARED_BALANCE_SIX_STAR_COSTS.char_4246_dminon).toBe(-18)
+    expect(SHARED_BALANCE_SIX_STAR_COSTS.char_4027_heyak).toBe(-16)
+    expect(SHARED_BALANCE_SIX_STAR_COSTS.char_010_chen).toBe(-14)
+    expect(SHARED_BALANCE_SIX_STAR_COSTS.char_1013_chen2).toBe(-27)
+    expect(SHARED_BALANCE_SIX_STAR_COSTS.char_1050_chen3).toBe(-60)
   })
 })
 

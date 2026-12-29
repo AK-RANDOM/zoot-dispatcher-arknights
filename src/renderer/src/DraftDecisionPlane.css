@@ -20,21 +20,26 @@
 }
 
 .draft-play-status {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  grid-column: 1 / -1;
-  flex: 0 0 100%;
+  display: flex;
+  margin-bottom: 12px;
   width: 100%;
-  padding: 8px 0;
+  padding: 10px 0;
   border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
   border-radius: 4px;
   background: var(--stronghold-inset, #111113);
 }
 
+.draft-status-capacity {
+  display: contents;
+}
+
 .draft-play-status .draft-status-item {
+  flex: 1 1 0;
   min-width: 0;
-  padding: 0 12px;
+  min-height: 0;
+  text-align: center;
+  padding: 0 3px;
+  gap: 5px;
   border: 0;
   border-right: 1px solid var(--line, rgba(255, 255, 255, 0.12));
 }
@@ -43,11 +48,61 @@
   border-right: 0;
 }
 
+.draft-play-status .draft-status-item span {
+  color: #b8bbc3;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.draft-play-status .draft-status-item strong {
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+}
+
+.draft-play-status .draft-status-points strong {
+  color: var(--app-accent-text);
+}
+
 @media (max-width: 520px) {
+  .draft-play-status {
+    flex-wrap: wrap;
+    padding: 8px 0;
+    row-gap: 8px;
+  }
+
   .draft-play-status .draft-status-item {
-    padding: 0 6px;
+    gap: 2px;
+  }
+
+  .draft-play-status .draft-status-item span {
+    font-size: 10px;
+  }
+
+  .draft-play-status .draft-status-item strong {
+    font-size: 16px;
+  }
+
+  .draft-play-status > .draft-status-item:has(+ .draft-status-capacity) {
+    border-right: 0;
+  }
+
+  .draft-status-capacity {
+    display: flex;
+    flex-basis: 100%;
+  }
+
+  .draft-status-capacity .draft-status-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+
+  .draft-status-capacity .draft-status-item strong {
+    font-size: 14px;
   }
 }
+
 .draft-decision-group--offers,
 .draft-decision-side-rail {
   /* The groups wrap as a unit when the cards would become too narrow. */
@@ -133,27 +188,36 @@
   color: #d8d8dc;
   font-size: 0.92rem;
 }
-.draft-decision-action {
+.draft-decision-control .draft-decision-action {
   display: flex;
+  flex-direction: column;
   width: 100%;
-  min-height: 38px;
+  min-height: 48px;
   align-items: center;
   justify-content: center;
-  gap: 5px;
+  gap: 3px;
+  padding: 5px 6px;
+  line-height: 1.15;
   text-align: center;
-  white-space: nowrap;
+  white-space: normal;
 }
 .draft-decision-action strong {
   color: inherit;
-  font-size: 0.74rem;
+  font-size: 14px;
 }
 .draft-decision-action span {
-  color: #8f8f96;
-  font-size: 0.58rem;
+  color: #c1c1ca;
+  font-size: 12px;
   font-weight: 700;
 }
+.draft-decision-action:disabled {
+  opacity: 1;
+  color: #aaaab4;
+  background: #1b1b1f;
+  border-color: #34343a;
+}
 .draft-decision-action:disabled span {
-  color: #66666c;
+  color: #a6a6b0;
 }
 .draft-forfeit-surface {
   position: relative;
@@ -228,34 +292,14 @@
 .draft-forfeit-surface:disabled .draft-action-artwork {
   opacity: 0.28;
 }
-.draft-decision-economy {
+:is(.draft-forfeit-surface, .draft-squad-expand) .draft-operator-price {
   position: absolute;
-  top: 8px;
-  right: 8px;
-  display: grid;
-  min-width: 34px;
-  min-height: 30px;
-  padding: 2px 8px;
-  place-items: center;
-  border: 1px solid currentColor;
-  border-radius: 4px;
-  background: rgba(12, 12, 14, 0.92);
-  font-size: 0.83rem;
-  font-weight: 950;
-  line-height: 1;
+  right: 0;
+  bottom: var(--operator-card-rarity-strip);
+  box-shadow: none;
 }
-.draft-decision-economy--rebate {
-  color: #79d99a;
-}
-.draft-decision-economy--neutral {
-  color: #b7b7bd;
-}
-.draft-decision-economy--cost {
-  color: #ff858b;
-}
-.draft-forfeit-surface:disabled .draft-decision-economy {
+.draft-forfeit-surface:disabled .draft-operator-price {
   color: #707077;
-  border-color: #44444a;
 }
 .draft-operator-economy-cluster {
   display: flex;
@@ -263,26 +307,27 @@
   gap: 5px;
 }
 .draft-hold-upkeep {
-  display: inline-flex;
-  min-height: 30px;
+  display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 2px 7px;
-  border: 1px solid #5b4b30;
-  border-radius: 4px;
+  gap: 3px;
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 5px 0 0 5px;
   color: #e2bd74;
-  background: rgba(12, 12, 14, 0.92);
-  font-size: 0.72rem;
+  background: var(--progression-background);
+  font-size: 13px;
   font-weight: 900;
   line-height: 1;
 }
+.operator-card--mini .draft-hold-upkeep {
+  height: 16px;
+  font-size: 12px;
+}
 .draft-hold-upkeep--neutral {
   color: #b7b7bd;
-  border-color: #55555c;
 }
 .draft-hold-upkeep--rebate {
   color: #79d99a;
-  border-color: #4a765b;
 }
 
 .draft-hold-surface--empty {
@@ -374,20 +419,5 @@
     color: #fff;
     font-size: var(--operator-card-name-size, 12px);
     line-height: 1.1;
-  }
-
-  .app-shell .draft-panel .draft-decision-economy {
-    top: auto;
-    right: 0;
-    bottom: var(--operator-card-rarity-strip, 3px);
-    width: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
-    height: calc(var(--operator-card-icon-size, 28px) + 2 * var(--operator-card-icon-padding, 0px));
-    min-width: 0;
-    min-height: 0;
-    padding: 0;
-    border: 0;
-    border-radius: 0;
-    background: rgba(0, 0, 0, var(--operator-card-badge-opacity, 0.75));
-    box-shadow: none;
   }
 }

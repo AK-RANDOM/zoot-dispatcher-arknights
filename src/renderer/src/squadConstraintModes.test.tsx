@@ -55,6 +55,6 @@ describe('Simple squad constraints', () => {
     expect(html).not.toMatch(/aria-label="6★ operators"[^>]*checked/)
     expect(html).not.toMatch(/aria-label="Guard"[^>]*checked/)
     expect(html).toMatch(/aria-label="5★ operators"[^>]*checked/)
-    expect(html).not.toContain('Aggregate rarity group')
+    expect(html).not.toContain('Combined Rarity Limits')
   })
 })

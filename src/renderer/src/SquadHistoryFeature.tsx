@@ -1,4 +1,6 @@
+import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import { useEffect, useState } from 'react'
+import ScrollText from './ScrollText'
 import MirroredImage from './MirroredImage'
 import type { Operator } from '../../shared/operator'
 import type { SquadHistoryEntry, SquadHistoryMode } from '../../shared/squadHistory'
@@ -14,21 +16,33 @@ const dateLabel = (date: string): string =>
     timeStyle: 'short',
   })
 
+const historyLabels = { standard: 'Standard', draft: 'Draft', 'is-opening': isStarterTabLabel }
+const emptyHistory = {
+  standard: ['No Standard squads yet', 'Generate a squad to save it here.'],
+  draft: ['No Drafts yet', 'Finish or finalize a Draft to save it here.'],
+  'is-opening': [
+    'No IS Starter runs yet',
+    'Randomize a starting squad to save your first run here.',
+  ],
+}
+
 export function SquadHistoryBrowser({
   entries,
   mode,
   onModeChange,
+  onOpen,
   operators,
 }: {
   entries: readonly SquadHistoryEntry[]
   mode: SquadHistoryMode
   onModeChange: (mode: SquadHistoryMode) => void
+  onOpen: (mode: SquadHistoryMode) => void
   operators: readonly Operator[]
 }): React.JSX.Element {
   const filtered = entries.filter((entry) => entry.mode === mode)
   return (
     <>
-      <nav className="squad-mode-tabs" aria-label="History mode">
+      <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label="History mode">
         {(['standard', 'draft', 'is-opening'] as const).map((item) => (
           <button
             type="button"
@@ -37,72 +51,90 @@ export function SquadHistoryBrowser({
             aria-pressed={mode === item}
             onClick={() => onModeChange(item)}
           >
-            {{ standard: 'Standard', draft: 'Draft', 'is-opening': 'IS Opening' }[item]} (
-            {entries.filter((entry) => entry.mode === item).length})
+            <DispatchModeIcon mode={item} />
+            <span>
+              {historyLabels[item]} ({entries.filter((entry) => entry.mode === item).length})
+            </span>
           </button>
         ))}
       </nav>
       <section className="panel squad-history-panel" aria-label="Squad history">
         {!filtered.length ? (
-          <p role="status">
-            {mode === 'standard'
-              ? 'Generate a Standard squad to start your history.'
-              : mode === 'draft'
-                ? 'Finish or finalize a Draft to start your history.'
-                : 'Generate an IS Opening to start your history.'}
-          </p>
+          <div className="status-panel">
+            <div role="status">
+              <strong>{emptyHistory[mode][0]}</strong>
+              <p>{emptyHistory[mode][1]}</p>
+            </div>
+            <button type="button" className="secondary-button" onClick={() => onOpen(mode)}>
+              Open {historyLabels[mode]}
+            </button>
+          </div>
         ) : (
           <ol className="squad-history-list" aria-label="Saved squads">
             {filtered.map((entry) => {
               const result = historyShareResult(entry, operators)
+              const date = dateLabel(entry.updatedAt)
+              const opening = entry.mode === 'is-opening' ? entry.opening : undefined
+              const difficulty = opening?.difficultyLabel?.split(':')[0]
               return (
                 <li key={entry.id} data-mode={entry.mode}>
                   <article
                     className={`squad-history-entry${entry.mode !== 'is-opening' ? ' squad-history-entry--squad' : ''}`}
-                    aria-label={`Squad generated ${dateLabel(entry.updatedAt)}`}
+                    aria-label={`Squad generated ${date}`}
                   >
                     <header className="squad-history-entry-heading">
                       <div>
-                        <h3>{entry.setupName}</h3>
-                        <time dateTime={entry.updatedAt}>{dateLabel(entry.updatedAt)}</time>
+                        <time dateTime={entry.updatedAt}>
+                          <ScrollText text={date} />
+                        </time>
+                        <h3>
+                          <ScrollText isTheme={!!opening} text={entry.setupName} />
+                        </h3>
                       </div>
                       <SquadShareButton result={result} label="Share saved squad" />
                     </header>
-                    {entry.mode === 'is-opening' && (
-                      <div className="squad-history-opening-info">
-                        {entry.opening.startingHope} starting hope
-                      </div>
+                    {opening && (
+                      <>
+                        <div className="squad-history-opening-info">
+                          {difficulty && `${difficulty} · `}
+                          {opening.startingHope} starting Hope
+                        </div>
+                        <div className="squad-history-setup">
+                          <div>
+                            <MirroredImage
+                              src={opening.squadIconUrl}
+                              alt=""
+                              aria-hidden="true"
+                              draggable={false}
+                            />
+                            <span>{opening.squad}</span>
+                          </div>
+                          <div>
+                            <MirroredImage
+                              src={opening.voucherSetIconUrl}
+                              alt=""
+                              aria-hidden="true"
+                              draggable={false}
+                            />
+                            <span>{opening.voucherSet}</span>
+                          </div>
+                        </div>
+                      </>
                     )}
                     <div className="squad-history-thumbnails" aria-label="Squad members">
-                      {entry.mode === 'is-opening' && (
-                        <>
-                          <span
-                            className="release-representative squad-history-setup-icon"
-                            title={entry.opening.squad}
-                          >
-                            <MirroredImage
-                              src={entry.opening.squadIconUrl}
-                              alt={entry.opening.squad}
-                              draggable={false}
-                            />
-                          </span>
-                          <span
-                            className="release-representative squad-history-setup-icon"
-                            title={entry.opening.voucherSet}
-                          >
-                            <MirroredImage
-                              src={entry.opening.voucherSetIconUrl}
-                              alt={entry.opening.voucherSet}
-                              draggable={false}
-                            />
-                          </span>
-                        </>
-                      )}
                       {result.members.map(
                         (op) => op && <CompactOperatorAvatar key={op.id} operator={op} />,
                       )}
-                      {!entry.members.length && <span>No operators selected</span>}
+                      {entry.mode !== 'is-opening' &&
+                        Array.from({ length: 12 - result.members.length }, (_, index) => (
+                          <span
+                            className="squad-history-empty-slot"
+                            aria-hidden="true"
+                            key={`empty-${index}`}
+                          />
+                        ))}
                     </div>
+                    {!entry.members.length && <span>No operators selected</span>}
                   </article>
                 </li>
               )
@@ -115,9 +147,11 @@ export function SquadHistoryBrowser({
 }
 
 export default function SquadHistoryFeature({
+  onOpen,
   operators,
   active = true,
 }: {
+  onOpen: (mode: SquadHistoryMode) => void
   operators: readonly Operator[]
   active?: boolean
 }): React.JSX.Element {
@@ -131,6 +165,7 @@ export default function SquadHistoryFeature({
       entries={entries}
       mode={mode}
       onModeChange={setMode}
+      onOpen={onOpen}
       operators={operators}
     />
   )

@@ -24,10 +24,12 @@ describe('Issue #78 M5 account appearance UI', () => {
     expect(poolPanelSource).toContain('importedAccountOwnsSkin(importedAccount, skin.id)')
   })
 
-  it('scrolls outfit names only when the popup label overflows', () => {
+  it('automatically scrolls overflowing outfit names at a fixed speed', () => {
     expect(poolPanelSource).toContain('ScrollingOutfitName')
     expect(poolPanelSource).toContain('label.scrollWidth - viewport.clientWidth')
-    expect(poolPanelCss).toContain('.pool-appearance-outfit-name.is-overflowing')
+    expect(poolPanelSource).toContain('overflow / SCROLL_PIXELS_PER_SECOND')
+    expect(poolPanelCss).toContain('.pool-appearance-outfit-name.is-overflowing strong {')
+    expect(poolPanelCss).toContain('animation-timing-function: linear(')
     expect(poolPanelCss).toContain('animation: pool-appearance-text-scroll')
   })
 
@@ -56,7 +58,9 @@ const operatorCardSource = readFileSync(new URL('./OperatorCard.tsx', import.met
 
 describe('Issue #78 follow-up account UX', () => {
   it('places compact account management at the top of Options without an Account subtab', () => {
-    expect(optionsSource).toContain('<ArknightsAccountPanel dataset={dataset} />')
+    expect(optionsSource).toContain(
+      '<ArknightsAccountPanel dataset={dataset} previewOnly={!accountSyncAvailable} />',
+    )
     expect(optionsSource).not.toContain("['preferences', 'Preferences']")
     expect(optionsSource).not.toContain("['account', 'Account']")
     expect(optionsSource).not.toContain("activeSection === 'account'")
@@ -81,10 +85,10 @@ describe('Issue #78 follow-up account UX', () => {
   })
 
   it('moves the synced progression toggle into the Account row of Global Filter', () => {
-    expect(globalFilterSource).toContain('Show synced operator progression on operator cards')
+    expect(globalFilterSource).toContain('Show synced progression on cards')
     expect(globalFilterSource).toContain('preferences.showAccountProgression')
     expect(globalFilterSource).toContain('account-global-filter__controls')
-    expect(optionsSource).not.toContain('Show synced operator progression on operator cards')
+    expect(optionsSource).not.toContain('Show synced progression on cards')
     expect(operatorCardSource).not.toContain(
       "variant === 'standard' && preferences.showAccountProgression",
     )
@@ -94,14 +98,11 @@ describe('Issue #78 follow-up account UX', () => {
     expect(operatorCardSource).toContain('operator-card__account-progression')
     expect(operatorCardSource).toContain('E${progression.elite} L${progression.level}')
     expect(operatorCardSource).toContain(": 'Not Owned'")
-    expect(globalFilterCss).toContain('.account-global-filter__progression-toggle {')
-    const presentationCss = readFileSync(
-      new URL('./PresentationPreferences.css', import.meta.url),
-      'utf8',
+    expect(globalFilterSource).not.toContain('Progression filtering includes only')
+    expect(globalFilterCss).toMatch(
+      /\.release-group > \.option-toggle,\s*\.account-global-filter__controls > \.option-toggle \{/,
     )
-    expect(presentationCss).toContain('.option-toggle.account-global-filter__progression-toggle {')
-    expect(presentationCss).toContain('font-weight: 400')
-    expect(presentationCss).toContain('border: 0')
-    expect(presentationCss).toContain('background: transparent')
+    expect(globalFilterCss).toContain('border: 0')
+    expect(globalFilterCss).toContain('background: transparent')
   })
 })

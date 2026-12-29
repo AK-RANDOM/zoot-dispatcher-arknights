@@ -10,10 +10,10 @@ import { resolveDraftEngineConfiguration } from '../../shared/draft'
 import { draftSetupSummary } from './draftSetupSummary'
 
 it.each([
-  [SIMPLE_WEIGHTED_DRAFT_RULEBOOK, 'No Economy, 4 offers, 6% 6★ rate'],
-  [ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, '55 starting points, 5 offers, 2% 6★ rate'],
-  [DEV_LAX_DRAFT_RULEBOOK, '70 starting points, 4 offers, 15% 6★ rate'],
-  [DEV_STRICT_DRAFT_RULEBOOK, '45 starting points, 3 offers, 10% 6★ rate'],
+  [SIMPLE_WEIGHTED_DRAFT_RULEBOOK, 'No Economy, Pick 1 of 4, 6% 6★ rate'],
+  [ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, '55 starting points, Pick 1 of 5, 2% 6★ rate'],
+  [DEV_LAX_DRAFT_RULEBOOK, '70 starting points, Pick 1 of 4, 15% 6★ rate'],
+  [DEV_STRICT_DRAFT_RULEBOOK, '45 starting points, Pick 1 of 3, 10% 6★ rate'],
 ] as const)('summarizes %s from the actual preset rules', (rulebook, expected) => {
   expect(draftSetupSummary(rulebook, [])).toBe(expected)
 })
@@ -27,13 +27,15 @@ it('uses resolved configuration values instead of stale preset defaults', () => 
     },
   })
   expect(draftSetupSummary(STANDARD_DRAFT_RULEBOOK, [], configuration)).toBe(
-    '1 starting point, 1 offer, 2% 6★ rate',
+    '1 starting point, Pick 1 of 1, 2% 6★ rate',
   )
 })
 
 it('labels equal-probability drafts as uniform regardless of pool composition', () => {
   expect(draftSetupSummary(STANDARD_DRAFT_RULEBOOK, [{ rarity: 6 }, { rarity: 5 }])).toBe(
-    'No Economy, 3 offers, uniform rate',
+    'No Economy, Pick 1 of 3, uniform rate',
   )
-  expect(draftSetupSummary(STANDARD_DRAFT_RULEBOOK, [])).toBe('No Economy, 3 offers, uniform rate')
+  expect(draftSetupSummary(STANDARD_DRAFT_RULEBOOK, [])).toBe(
+    'No Economy, Pick 1 of 3, uniform rate',
+  )
 })

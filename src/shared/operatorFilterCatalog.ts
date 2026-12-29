@@ -1,3 +1,4 @@
+import type { RandomizerConstraints } from './constraints'
 import {
   operatorClasses,
   type Operator,
@@ -79,6 +80,8 @@ export interface RaceFilterGroup {
 export interface FactionNode {
   id: string
   name: string
+  activeCount: number
+  operatorCount: number
   children: FactionNode[]
 }
 
@@ -200,13 +203,16 @@ export function buildRaceFilterGroups(dataset: OperatorDataset): RaceFilterGroup
   ]
 }
 
-export function buildFactionTree(dataset: OperatorDataset): FactionNode[] {
+export function buildFactionTree(
+  dataset: OperatorDataset,
+  filter: RandomizerConstraints['faction'] = { matchMode: 'main', excludedIds: [] },
+  activeIds?: ReadonlySet<string>,
+): FactionNode[] {
   const parents = new Map<string, Set<string>>()
   const children = new Map<string, Set<string>>()
   const displayedIds = new Set<string>()
 
   for (const operator of dataset.operators) {
-    for (const factionId of operator.faction.affiliations) displayedIds.add(factionId)
     const chain = operator.faction.primary ?? (operator.faction.main ? [operator.faction.main] : [])
     for (let index = 0; index < chain.length - 1; index += 1) {
       const parent = chain[index]
@@ -229,25 +235,50 @@ export function buildFactionTree(dataset: OperatorDataset): FactionNode[] {
     if (candidates.size === 1) parentByChild.set(child, [...candidates][0])
   }
 
+  // The hierarchy controls bulk toggles. Only actual matches contribute to a row.
+  const excluded = new Set(filter.excludedIds)
+  const affiliationTotals = new Map<string, number>()
+  const counts = new Map<string, number>()
+  const activeCounts = new Map<string, number>()
+  for (const { faction, id: operatorId } of dataset.operators) {
+    const main = faction.primary?.at(-1) ?? faction.main
+    if (main !== null) displayedIds.add(main)
+    const affiliations = new Set(faction.affiliations)
+    for (const id of affiliations) {
+      displayedIds.add(id)
+      affiliationTotals.set(id, (affiliationTotals.get(id) ?? 0) + 1)
+    }
+    const memberships = filter.matchMode === 'main' ? (main === null ? [] : [main]) : affiliations
+    for (const id of memberships) {
+      counts.set(id, (counts.get(id) ?? 0) + 1)
+      if (!excluded.has(id) && (!activeIds || activeIds.has(operatorId)))
+        activeCounts.set(id, (activeCounts.get(id) ?? 0) + 1)
+    }
+  }
+  const byPopulation = (left: string, right: string): number =>
+    (affiliationTotals.get(right) ?? 0) - (affiliationTotals.get(left) ?? 0) ||
+    (dataset.factionLabels[left] ?? left).localeCompare(dataset.factionLabels[right] ?? right)
+
   const nodeFor = (id: string, seen = new Set<string>()): FactionNode => {
-    if (seen.has(id)) return { id, name: dataset.factionLabels[id] ?? id, children: [] }
+    const info = {
+      id,
+      name: dataset.factionLabels[id] ?? id,
+      operatorCount: counts.get(id) ?? 0,
+      activeCount: activeCounts.get(id) ?? 0,
+    }
+    if (seen.has(id)) return { ...info, children: [] }
     const nextSeen = new Set(seen).add(id)
     const childIds = [...(children.get(id) ?? [])]
       .filter((child) => displayedIds.has(child) && parentByChild.get(child) === id)
-      .sort((left, right) =>
-        (dataset.factionLabels[left] ?? left).localeCompare(dataset.factionLabels[right] ?? right),
-      )
+      .sort(byPopulation)
     return {
-      id,
-      name: dataset.factionLabels[id] ?? id,
+      ...info,
       children: childIds.map((child) => nodeFor(child, nextSeen)),
     }
   }
 
   return [...displayedIds]
     .filter((id) => !parentByChild.has(id))
-    .sort((left, right) =>
-      (dataset.factionLabels[left] ?? left).localeCompare(dataset.factionLabels[right] ?? right),
-    )
+    .sort(byPopulation)
     .map((id) => nodeFor(id))
 }

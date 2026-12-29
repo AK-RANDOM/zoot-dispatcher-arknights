@@ -42,8 +42,8 @@ describe('Garrison review refinements', () => {
   it('offers individual red-hover icon removals and clear/remove-all stage actions', () => {
     const dialog = read('./GarrisonConflictDialog.tsx')
     const style = read('./GarrisonSquadFeature.css')
-    expect(dialog).toContain('Remove All')
-    expect(dialog).toContain('Clear')
+    expect(dialog).toContain('Remove conflicts')
+    expect(dialog).toContain('Clear squad')
     expect(dialog).toContain('garrison-conflict-summary-operator')
     expect(dialog).toContain(
       'aria-label={`Remove ${operator?.name ?? operatorId} from ${stage.name}`}',

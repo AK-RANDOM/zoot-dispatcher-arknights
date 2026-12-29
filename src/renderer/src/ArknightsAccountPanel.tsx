@@ -1,3 +1,4 @@
+import { accountEmailFor, forgetAccountEmail, rememberAccountEmail } from './accountEmail'
 import { useEffect, useState } from 'react'
 import type {
   ArknightsAccountServer,
@@ -54,13 +55,16 @@ async function resolveAvatarImage(
 
 export default function ArknightsAccountPanel({
   dataset,
+  previewOnly = false,
 }: {
+  previewOnly?: boolean
   dataset: OperatorDataset | null
 }): React.JSX.Element {
   const [server, setServer] = useState<ArknightsAccountServer>('en')
   const [email, setEmail] = useState('')
   const [code, setCode] = useState('')
-  const snapshot = useImportedArknightsAccount() ?? null
+  const importedAccount = useImportedArknightsAccount()
+  const snapshot = previewOnly ? null : (importedAccount ?? null)
   const [avatarImageUrl, setAvatarImageUrl] = useState<string | null>(null)
   const [warnings, setWarnings] = useState<string[]>([])
   const [busy, setBusy] = useState<'code' | 'sync' | 'clear' | null>(null)
@@ -68,6 +72,7 @@ export default function ArknightsAccountPanel({
   const [refreshOpen, setRefreshOpen] = useState(false)
 
   useEffect(() => {
+    if (previewOnly) return
     let active = true
     void loadImportedArknightsAccount().catch((nextError) => {
       if (!active) return
@@ -76,10 +81,13 @@ export default function ArknightsAccountPanel({
     return () => {
       active = false
     }
-  }, [])
+  }, [previewOnly])
 
   useEffect(() => {
     if (snapshot) setServer(snapshot.server)
+    setRefreshOpen(false)
+    setEmail('')
+    setCode('')
   }, [snapshot])
 
   useEffect(() => {
@@ -116,6 +124,7 @@ export default function ArknightsAccountPanel({
     setError(null)
     try {
       const result = await window.desktop.syncArknightsAccount(server, email, code)
+      rememberAccountEmail(result.snapshot, email)
       notifyImportedArknightsAccountChanged(result.snapshot)
       setServer(result.snapshot.server)
       setWarnings(result.warnings)
@@ -133,6 +142,7 @@ export default function ArknightsAccountPanel({
     setError(null)
     try {
       await window.desktop.clearImportedArknightsAccount()
+      forgetAccountEmail()
       notifyImportedArknightsAccountChanged(null)
       setWarnings([])
       setEmail('')
@@ -167,17 +177,17 @@ export default function ArknightsAccountPanel({
               <span>
                 {snapshot.accountName ?? 'Imported account'} (UID: {snapshot.uid ?? '—'})
               </span>
-              <small>Last Sync: {new Date(snapshot.fetchedAt).toLocaleString()}</small>
+              <small>Last sync: {new Date(snapshot.fetchedAt).toLocaleString()}</small>
             </div>
           </div>
 
           <div className="arknights-account__operator-info">
             <span>
-              <small>Operator Owned</small>
+              <small>Operators Owned</small>
               <strong>{snapshot.operators.length}</strong>
             </span>
             <span>
-              <small>Outfit Owned</small>
+              <small>Outfits Owned</small>
               <strong>{snapshot.ownedSkinIds.length}</strong>
             </span>
           </div>
@@ -194,39 +204,57 @@ export default function ArknightsAccountPanel({
           <button
             type="button"
             className="secondary-button"
-            disabled={busy !== null}
-            onClick={() => setRefreshOpen(true)}
+            disabled={busy !== null || refreshOpen}
+            onClick={() => {
+              setServer(snapshot.server)
+              setEmail(accountEmailFor(snapshot))
+              setCode('')
+              setError(null)
+              setRefreshOpen(true)
+            }}
           >
-            Sync
+            Sync account
           </button>
         </div>
       )}
 
+      <div
+        id="account-info"
+        className="account-info-popup"
+        popover="auto"
+        role="note"
+        aria-label="Account information"
+      >
+        Unofficial read-only integration. Signing in may disconnect an active Arknights game
+        session. After a successful sync, your email is saved on this device for the next sync.
+        Unlink removes it. Verification codes and login tokens are not saved.
+      </div>
       {authOpen && (
-        <div className="arknights-account__auth">
-          <div className="arknights-account__auth-heading">
-            <strong>{snapshot ? 'Refresh imported account' : 'Import account'}</strong>
-            {snapshot && (
+        <div className="arknights-account__auth settings-group option-setting">
+          {snapshot && (
+            <div className="arknights-account__auth-heading">
+              <strong>Sync account</strong>
               <button
                 type="button"
                 className="secondary-button"
                 disabled={busy !== null}
-                onClick={() => setRefreshOpen(false)}
+                onClick={() => {
+                  setEmail('')
+                  setCode('')
+                  setError(null)
+                  setRefreshOpen(false)
+                }}
               >
                 Cancel
               </button>
-            )}
-          </div>
-          <p>
-            Unofficial read-only integration. Signing in may disconnect an active Arknights game
-            session. Email, verification codes, and reusable authentication secrets are not saved.
-          </p>
+            </div>
+          )}
           <div className="arknights-account__fields">
             <label className="field">
               <span>Server</span>
               <select
                 value={server}
-                disabled={busy !== null}
+                disabled={previewOnly || busy !== null}
                 onChange={(event) => setServer(event.target.value as ArknightsAccountServer)}
               >
                 {(Object.entries(SERVER_LABELS) as Array<[ArknightsAccountServer, string]>).map(
@@ -244,15 +272,15 @@ export default function ArknightsAccountPanel({
                 type="email"
                 value={email}
                 autoComplete="email"
-                disabled={busy !== null}
-                placeholder="doctor@example.com"
+                disabled={previewOnly || busy !== null}
+                placeholder="dr@example.com"
                 onChange={(event) => setEmail(event.target.value)}
               />
             </label>
             <button
               type="button"
               className="secondary-button"
-              disabled={busy !== null || email.trim().length === 0}
+              disabled={previewOnly || busy !== null || email.trim().length === 0}
               onClick={() => void requestCode()}
             >
               {busy === 'code' ? 'Sending…' : 'Send code'}
@@ -265,7 +293,7 @@ export default function ArknightsAccountPanel({
                 autoComplete="one-time-code"
                 value={code}
                 maxLength={6}
-                disabled={busy !== null}
+                disabled={previewOnly || busy !== null}
                 placeholder="123456"
                 onChange={(event) => setCode(event.target.value.replace(/\D/g, '').slice(0, 6))}
               />
@@ -273,10 +301,12 @@ export default function ArknightsAccountPanel({
             <button
               type="button"
               className="secondary-button"
-              disabled={busy !== null || email.trim().length === 0 || code.length !== 6}
+              disabled={
+                previewOnly || busy !== null || email.trim().length === 0 || code.length !== 6
+              }
               onClick={() => void syncAccount()}
             >
-              {busy === 'sync' ? 'Syncing…' : snapshot ? 'Refresh account' : 'Sync account'}
+              {busy === 'sync' ? 'Syncing…' : 'Sync account'}
             </button>
           </div>
         </div>

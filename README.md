@@ -1,32 +1,34 @@
-# Arknights Randomizer
+# ZOOT Squad Dispatcher
 
 Build randomized Arknights squads, play pick-by-pick drafts, or plan separate squads for an entire event. Use the full operator pool, set your own eligibility rules, or sync your roster in the Windows app.
 
 [Play in your browser](https://zoot-dispatcher.github.io/) · [Download for Windows (x64)](https://github.com/AK-RANDOM/zoot-dispatcher-arknights/releases/latest)
 
+[1.9.x design guide](docs/DESIGN-1.9.md)
+
 ## Squad modes
 
-Switching Dispatch modes or opening Setup/Options keeps working state for the current app session, including Keep selections, Chain Mode progress, completed Drafts, IS Opening setup, and the selected History category. Inactive pages pause their UI effects, listeners, and workers until you return. Leaving an ongoing Draft prompts you to abandon it: Cancel keeps the run open, while Abandon & Leave discards it and opens the selected page. Use the page's Clear/Reset controls to start over. Changes to the eligible pool or configuration can still invalidate a squad or Draft.
+Switching Dispatch modes or opening Operators or Settings keeps working state for the current app session, including Keep selections, Chain Mode progress, completed Drafts, IS Starter setup, and the selected History category. Inactive pages pause their UI effects, listeners, and workers until you return. When leaving an ongoing Draft, choose **Cancel** to keep the run open or **Discard** to drop your picks and open the selected page. Use the page's Clear/Reset controls to start over. Changes to the eligible pool or configuration can still invalidate a squad or Draft.
 
-Leaving a manual Garrison squad edit or a Garrison-linked Standard/Draft attempt prompts you to discard it. Cancel keeps the edit open; Discard & Leave drops the unconfirmed changes and opens the selected page. Confirm the squad to apply it to the working Garrison, then use Save Garrison to keep it across restarts. Unconfirmed Garrison attempts are not recorded in History. Garrison navigation without an open manual edit does not require confirmation.
+Leaving a manual Garrison squad edit or a Garrison-linked Standard/Draft attempt prompts you to discard it. **Cancel** keeps the edit open. **Discard** drops the unconfirmed changes and opens the selected page. Confirm the squad to apply it to the working Garrison, then use Save Garrison to keep it across restarts. Unconfirmed Garrison attempts are not recorded in History. Garrison navigation without an open manual edit does not require confirmation.
 
 Closing the application or reloading the browser ends these temporary sessions. Saved presets, saved Garrisons, and recorded History survive restart. Unfinished Garrison work is not stored in a recovery copy. In the Windows app, the close dialog can save working Garrison changes, but open squad edits must be confirmed or canceled first.
 
-### Standard
+### Standard Dispatch
 
 Generate a squad in one roll. Set the squad size, limit how many operators of each class or rarity can appear, and constrain individual slots. Use a built-in preset or save your own setup for repeat runs.
 
-Use **Keep** to protect individual operators while rerolling other slots, or **Keep All** to mark the entire squad. In **Chain Mode**, operators you reroll out are exhausted for the rest of the chain. Open **Exhausted operators** to see who is out and how many are still available.
+Use **Keep** to protect individual operators while rerolling other slots, or **Keep All** to mark the entire squad. In **Chain Mode**, operators you reroll out are exhausted for the rest of the chain. Open **Setup → Chain Mode** and select **Exhausted** or **Available** to see the operators in each group.
 
 ![Standard squad results showing the rolled operators](docs/screenshots/standard.gif)
 
 ### Draft
 
-Build a squad one pick at a time. Start with **Simple Draft** for a pick of one from three offers or **Simple Weighted** for four offers with weighted rarity odds. Other built-in rulebooks can change the operator pool, offer distribution, point costs, capacity, and available actions such as rerolling or holding an offer. Review finished runs in Draft history.
+Build a squad one pick at a time. In **Simple Draft**, pick one of three operators. **Simple Weighted** offers four operators with weighted rarity odds. Other presets can change eligibility, pull rates, point costs, slots and actions. **Reroll** replaces the offer. **Hold** ends the round and saves one operator for later. Review finished runs in Draft History.
 
 ![Draft session showing the current offers and picked operators](docs/screenshots/draft.gif)
 
-Open **Dispatch → History** for the latest 20 squads from each of Standard, Draft, and IS Opening, with operator thumbnails and a text/PNG share button on each card. Standard and IS Opening rerolls update their original run. Drafts are saved when finished or manually finalized, including partial squads; abandoned Drafts are not saved. History survives restart on the same browser or Windows installation. Each Dispatch mode has a toolbar Clear button: Draft discards its current session, Garrison clears stage assignments with Undo support, and IS Opening clears the opening. Saved history is retained.
+Open **History** for the latest 20 squads from each of Standard, Draft, and IS Starter, with operator thumbnails and a text/PNG share button on each card. Standard and IS Starter rerolls update their original run. Drafts are saved when finished or manually finalized, including partial squads. Discarded Drafts are not saved. History survives restart on the same browser or Windows installation. Each Dispatch mode has a toolbar **Clear** button. Draft discards the current run, Garrison clears stage assignments with Undo support, and IS Starter clears the opening and all Keep selections. Saved history is retained.
 
 ### Garrison
 
@@ -34,16 +36,28 @@ Plan and save squads across multiple stages. Add custom stages or load stages fr
 
 ![Garrison showing multiple event stages and their assigned operators](docs/screenshots/garrison.png)
 
+### IS Starter
+
+Choose a theme, squad, vouchers and starting Hope. Randomize the opening or adjust individual slots.
+
+![IS Starter with three selected operators](docs/screenshots/is-opening.png)
+
+## Daily challenges
+
+Choose Standard or IS Starter and mark your own completion. New days unlock at 11:00 UTC. Use **Settings → Data & Updates** to check operator data before downloading published challenge months.
+
+![Standard daily challenge shared image](docs/screenshots/daily.png)
+
 ## Customize your operator pool
 
-Use **Setup → Global Pool** to define which operators can appear in Standard and in drafts that use the Global Pool.
+Use **Operators → Global Filter** and **Operators → Curate** to choose eligible operators for Standard and Draft presets that use your filters.
 
 - **Global Filter** narrows eligibility by server and release window, acquisition source, collaboration, class or subclass, race, faction, and more. You can also enforce Alter exclusivity.
 - **Curate** lets you include or exclude individual operators. Search and group operators to find the ones you want.
 
 Choose EN / Global or CN metadata for availability and release order. Game-data localization controls operator names and terminology separately. The app interface is in English.
 
-![Global Pool filters](docs/screenshots/global_filter.gif)
+![Global Filter](docs/screenshots/global_filter.gif)
 ![Further operator curation](docs/screenshots/curate.gif)
 
 ## Windows features
@@ -52,7 +66,7 @@ The portable Windows app can run offline with bundled operator data and cached a
 
 Sync your Arknights account to filter the pool by operator ownership and progression, and use your equipped outfits for operator cards.
 
-In **Options → Data & Storage**, download or resume the full offline artwork cache, open its folder, or clear downloaded artwork.
+In **Settings → Data & Updates**, download or resume the full offline artwork cache, open its folder, or clear downloaded artwork.
 
 ## Stack
 

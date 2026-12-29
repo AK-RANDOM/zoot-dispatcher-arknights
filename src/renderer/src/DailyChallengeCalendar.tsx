@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import { dailyLogStatus, type DailyChallengeLogEntry } from './dailyChallengeLog'
 
 import {
@@ -10,14 +10,20 @@ import {
   shiftChallengeDate,
 } from './dailyChallenges'
 
+const dayOffsets = new Map([
+  ['ArrowLeft', -1],
+  ['ArrowRight', 1],
+  ['ArrowUp', -7],
+  ['ArrowDown', 7],
+])
+
 const firstDate = dailyChallenges[0].date
-const lastDate = dailyChallenges[dailyChallenges.length - 1].date
+
 function monthStart(value: string): number {
   const date = parseChallengeDate(value)
   return new Date(date.getFullYear(), date.getMonth(), 1).getTime()
 }
 const firstMonth = monthStart(firstDate)
-const lastMonth = monthStart(lastDate)
 
 export function calendarMonth(month: number) {
   const date = new Date(month)
@@ -63,6 +69,11 @@ export default function DailyChallengeCalendar({
   entries?: readonly DailyChallengeLogEntry[]
   onChange: (date: string) => void
 }): React.JSX.Element {
+  const lastMonth = monthStart(dates?.at(-1) ?? dailyChallenges[dailyChallenges.length - 1].date)
+  const pickerButton = useRef<HTMLButtonElement>(null)
+  const monthPicker = useRef<HTMLDivElement>(null)
+  const activeDay = useRef<HTMLButtonElement>(null)
+  const [focusedDate, setFocusedDate] = useState(viewedDate)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [month, setMonth] = useState(() => monthStart(viewedDate))
   const available = (key: string) =>
@@ -74,6 +85,27 @@ export default function DailyChallengeCalendar({
   const previous = adjacent(-1),
     next = adjacent(1)
   const currentMonth = calendarMonth(month)
+  const tabDate =
+    monthStart(focusedDate) === month && available(focusedDate)
+      ? focusedDate
+      : currentMonth.dates.map((date) => dateKey(date)).find(available)
+
+  useLayoutEffect(() => {
+    if (!pickerOpen) return
+    activeDay.current?.focus()
+    monthPicker.current?.scrollIntoView({ block: 'nearest' })
+  }, [pickerOpen, month, focusedDate])
+
+  function changeDay(date: string) {
+    setPickerOpen(false)
+    onChange(date)
+  }
+
+  function closePicker() {
+    setPickerOpen(false)
+    pickerButton.current?.focus()
+  }
+
   return (
     <div className="daily-challenge-calendar">
       <button
@@ -81,7 +113,7 @@ export default function DailyChallengeCalendar({
         className="daily-challenge-arrow"
         aria-label="Previous day"
         disabled={!previous || !available(previous)}
-        onClick={() => previous && onChange(previous)}
+        onClick={() => previous && changeDay(previous)}
       >
         ‹
       </button>
@@ -111,7 +143,7 @@ export default function DailyChallengeCalendar({
                 year: 'numeric',
               }) + (dailyLogStatus(entries, dateKey(entry.date)) === 'Cleared' ? ', Completed' : '')
             }
-            onClick={() => onChange(dateKey(entry.date))}
+            onClick={() => changeDay(dateKey(entry.date))}
           >
             <div className="daily-challenge-weekday">
               <span className="daily-weekday-short">{entry.weekday.slice(0, 3)}</span>
@@ -119,23 +151,6 @@ export default function DailyChallengeCalendar({
                 <span className="daily-challenge-day-check" aria-hidden="true">
                   ✓
                 </span>
-              )}
-              {dateKey(entry.date) === today && (
-                <svg
-                  className="daily-challenge-today-icon"
-                  width="13"
-                  height="13"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  role="img"
-                  aria-label="Today"
-                >
-                  <title>Today</title>
-                  <rect x="3" y="5" width="18" height="16" rx="2" />
-                  <path d="M7 3v4M17 3v4M3 11h18m-13 5 3 3 5-5" />
-                </svg>
               )}
             </div>
             <strong>{entry.label}</strong>
@@ -150,17 +165,26 @@ export default function DailyChallengeCalendar({
         className="daily-challenge-arrow"
         aria-label="Next day"
         disabled={!next || !available(next)}
-        onClick={() => next && onChange(next)}
+        onClick={() => next && changeDay(next)}
       >
         ›
       </button>
-      <div className="daily-challenge-date-picker">
+      <div
+        className="daily-challenge-date-picker"
+        onKeyDown={(event) => {
+          if (pickerOpen && event.key === 'Escape') {
+            closePicker()
+          }
+        }}
+      >
         <button
           type="button"
+          ref={pickerButton}
           className="daily-challenge-calendar-button"
           aria-label="Choose challenge date"
           aria-expanded={pickerOpen}
           onClick={() => {
+            setFocusedDate(viewedDate)
             setMonth(monthStart(viewedDate))
             setPickerOpen((open) => !open)
           }}
@@ -180,12 +204,10 @@ export default function DailyChallengeCalendar({
         </button>
         {pickerOpen && (
           <div
+            ref={monthPicker}
             className="daily-challenge-month"
             role="dialog"
             aria-label={'Choose ' + currentMonth.label + ' challenge'}
-            onKeyDown={(event) => {
-              if (event.key === 'Escape') setPickerOpen(false)
-            }}
           >
             <header>
               <button
@@ -205,18 +227,16 @@ export default function DailyChallengeCalendar({
               >
                 ›
               </button>
-              <button
-                type="button"
-                aria-label="Close calendar"
-                onClick={() => setPickerOpen(false)}
-              >
+              <button type="button" aria-label="Close calendar" onClick={closePicker}>
                 ×
               </button>
             </header>
             <div className="daily-challenge-month-grid">
-              {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) => (
-                <span key={label}>{label}</span>
-              ))}
+              <div className="daily-challenge-month-weekdays">
+                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((label) => (
+                  <span key={label}>{label}</span>
+                ))}
+              </div>
               {Array.from({ length: currentMonth.offset }, (_, i) => (
                 <span key={'blank-' + i} />
               ))}
@@ -226,6 +246,17 @@ export default function DailyChallengeCalendar({
                   <button
                     type="button"
                     key={key}
+                    ref={key === tabDate ? activeDay : undefined}
+                    tabIndex={key === tabDate ? 0 : -1}
+                    onKeyDown={(event) => {
+                      const offset = dayOffsets.get(event.key)
+                      if (!offset) return
+                      event.preventDefault()
+                      const target = shiftChallengeDate(key, offset)
+                      if (!available(target)) return
+                      setMonth(monthStart(target))
+                      setFocusedDate(target)
+                    }}
                     aria-label={
                       date.toLocaleDateString('en-GB', {
                         day: 'numeric',
@@ -250,7 +281,7 @@ export default function DailyChallengeCalendar({
                     ].join(' ')}
                     onClick={() => {
                       onChange(key)
-                      setPickerOpen(false)
+                      closePicker()
                     }}
                   >
                     {date.getDate()}
@@ -258,9 +289,6 @@ export default function DailyChallengeCalendar({
                       <span className="daily-challenge-day-check" aria-hidden="true">
                         ✓
                       </span>
-                    )}
-                    {key === today && (
-                      <span className="daily-challenge-today-dot" aria-hidden="true" />
                     )}
                   </button>
                 )
@@ -272,7 +300,7 @@ export default function DailyChallengeCalendar({
               disabled={!available(today)}
               onClick={() => {
                 onChange(today)
-                setPickerOpen(false)
+                closePicker()
               }}
             >
               Jump to today

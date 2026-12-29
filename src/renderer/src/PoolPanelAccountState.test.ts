@@ -40,14 +40,13 @@ describe('Curate account-state grouping', () => {
     expect(entries.map(([label]) => label)).toEqual(['E0', 'E1', 'E2', 'Not Owned'])
   })
 
-  it('keeps the ungrouped sort control in the summary and group actions below it', () => {
+  it('keeps the ungrouped summary sort and individual group controls', () => {
     const source = readFileSync(new URL('./PoolPanel.tsx', import.meta.url), 'utf8')
     const controls = readFileSync(new URL('./PoolSortControls.tsx', import.meta.url), 'utf8')
     expect(source).toContain('<PoolSortControls')
     expect(controls).toContain('<option value="accountState">Account State</option>')
     expect(source).toContain("onClick={() => toggleOneGroupDirection('All operators')}")
-    expect(source.indexOf('<div className="pool-information" role="status">')).toBeLessThan(
-      source.indexOf('<div className="pool-group-actions">'),
-    )
+    expect(source).toContain('className="pool-group-collapse"')
+    expect(source).not.toContain('pool-group-actions')
   })
 })

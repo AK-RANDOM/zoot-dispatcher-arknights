@@ -1,8 +1,14 @@
+import { ActionError } from './ActionError'
+import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
+import { parseShareLink, type ShareRoute } from './shareLinks'
+import zootIcon from './assets/zoot.png'
+import { slidersIconPath } from './slidersIcon'
 import DailyChallengeFeature from './DailyChallengeFeature'
 import SquadHistoryFeature from './SquadHistoryFeature'
 import { createHistoryContext } from '../../shared/squadHistory'
 import { useAppDialogs } from './AppDialogs'
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
+import { initializeCompactCardViewport } from './useCompactDispatchViewport'
 import DraftPanel from './DraftPanel'
 import DraftConfirmationDialog from './DraftConfirmationDialog'
 import RetainedDispatchPage from './RetainedDispatchPage'
@@ -53,7 +59,17 @@ const WINDOWS_DOWNLOAD_NOTICE = 'web-windows-download-banner'
 
 type AppTab = 'daily' | 'history' | 'squads' | 'setup' | 'options'
 type SquadMode = 'standard' | 'garrison' | 'draft' | 'is-opening'
-type PendingNavigation = { tab: AppTab } | { mode: SquadMode }
+const tabIcons: Record<AppTab, string> = {
+  squads: 'M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3',
+  daily:
+    'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M9 15l2 2 4-4',
+  history: 'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2',
+  setup:
+    'M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM2 21v-2a5 5 0 0 1 5-5h6a5 5 0 0 1 5 5v2M17 4a4 4 0 0 1 0 8m2 3a5 5 0 0 1 3 4.6V21',
+  options: slidersIconPath,
+}
+
+type PendingNavigation = { route: ShareRoute } | { tab: AppTab } | { mode: SquadMode }
 interface GarrisonDispatchSession {
   request: GarrisonDispatchRequest
   constraints: RandomizerConstraints
@@ -81,9 +97,15 @@ export default function App(): React.JSX.Element {
     return next
   })
   const [message, setMessage] = useState('Loading operator data…')
-  const [error, setError] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<AppTab>('daily')
-  const [squadMode, setSquadMode] = useState<SquadMode>('standard')
+  const [link, setLink] = useState(() =>
+    parseShareLink(typeof window === 'undefined' ? '' : window.location.hash),
+  )
+  const [activeTab, setActiveTab] = useState<AppTab>(link?.tab ?? 'squads')
+  const [squadMode, setSquadMode] = useState<SquadMode>(
+    link?.tab === 'squads' ? link.mode : 'standard',
+  )
+  const viewingDraft = activeTab === 'squads' && squadMode === 'draft'
+  useLayoutEffect(() => initializeCompactCardViewport(viewingDraft), [viewingDraft])
   const [poolRevision, setPoolRevision] = useState(0)
   const [draftActive, setDraftActive] = useState(false)
   const [garrisonDraftActive, setGarrisonDraftActive] = useState(false)
@@ -122,7 +144,6 @@ export default function App(): React.JSX.Element {
     gameLocale: operatorPreferences.gameLocale,
     onOperatorsLoaded,
     onMessage: setMessage,
-    onError: setError,
   })
 
   const importedAccount = useImportedArknightsAccount()
@@ -186,7 +207,6 @@ export default function App(): React.JSX.Element {
         constraints: structuredClone(constraints),
         pool: garrisonDispatchPool(finalOperatorPool, request.excludedOperatorIds),
       })
-      setError(null)
       setSquadMode(request.mode)
     },
     [constraints, finalOperatorPool],
@@ -196,6 +216,7 @@ export default function App(): React.JSX.Element {
     if (
       !(await confirmAction({
         title: 'Discard this Garrison squad attempt?',
+        confirmLabel: 'Discard',
         message: `Discard the unconfirmed squad for “${garrisonDispatch.request.stageName}”? The Garrison stage will stay unchanged.`,
       }))
     )
@@ -203,7 +224,6 @@ export default function App(): React.JSX.Element {
     garrisonDispatch.request.onCancel?.()
     setGarrisonDispatch(null)
     setSquadMode('garrison')
-    setError(null)
     setMessage('Squad generation discarded; the Garrison stage was not changed.')
   }
   const dispatchControls: GarrisonDispatchControls | undefined = garrisonDispatch
@@ -214,7 +234,6 @@ export default function App(): React.JSX.Element {
           if (!garrisonDispatch.request.onConfirm(operatorIds)) return
           setGarrisonDispatch(null)
           setSquadMode('garrison')
-          setError(null)
         },
       }
     : undefined
@@ -247,7 +266,7 @@ export default function App(): React.JSX.Element {
   const setBulkAppearance = (choice: 'e1' | 'e2' | 'random' | 'account'): void => {
     if (!data.dataset) return
     if (choice === 'account' && !importedAccount) {
-      setMessage('Import an Arknights account before syncing equipped outfits.')
+      setMessage('Sync an Arknights account before syncing equipped outfits.')
       return
     }
     const ownedForAppearance = importedAccount
@@ -301,6 +320,21 @@ export default function App(): React.JSX.Element {
     activeTab === 'squads' && squadMode === 'garrison' && garrisonManualEditing
   const needsDiscardConfirmation =
     leavingActiveDraft || leavingGarrisonAttempt || leavingManualGarrison
+  const openLink = useCallback((route: ShareRoute) => {
+    setLink(route)
+    setActiveTab(route.tab)
+    if (route.tab === 'squads') setSquadMode(route.mode)
+  }, [])
+  useEffect(() => {
+    function navigate() {
+      const route = parseShareLink(window.location.hash)
+      if (!route) return
+      if (needsDiscardConfirmation) setPendingNavigation({ route })
+      else openLink(route)
+    }
+    window.addEventListener('hashchange', navigate)
+    return () => window.removeEventListener('hashchange', navigate)
+  }, [needsDiscardConfirmation, openLink])
   const confirmInterimExit = (): void => {
     if (!pendingNavigation) return
     if (leavingGarrisonAttempt) {
@@ -314,8 +348,8 @@ export default function App(): React.JSX.Element {
       setDraftRevision((current) => current + 1)
       setDraftActive(false)
     }
-    setError(null)
-    if ('tab' in pendingNavigation) setActiveTab(pendingNavigation.tab)
+    if ('route' in pendingNavigation) openLink(pendingNavigation.route)
+    else if ('tab' in pendingNavigation) setActiveTab(pendingNavigation.tab)
     else setSquadMode(pendingNavigation.mode)
     setPendingNavigation(null)
   }
@@ -325,7 +359,6 @@ export default function App(): React.JSX.Element {
       setPendingNavigation({ tab })
       return
     }
-    setError(null)
     setActiveTab(tab)
   }
   const selectSquadMode = (mode: SquadMode): void => {
@@ -334,29 +367,55 @@ export default function App(): React.JSX.Element {
       setPendingNavigation({ mode })
       return
     }
-    setError(null)
     setSquadMode(mode)
   }
 
-  return (
-    <main className="app-shell">
-      <header className="hero">
+  const header = (
+    <header className="hero">
+      <div className="hero-brand">
+        <img src={zootIcon} alt="" />
         <div>
           <p className="eyebrow">Arknights</p>
           <h1>ZOOT Squad Dispatcher</h1>
         </div>
-        <div className="data-summary">
-          <span>App v{__APP_VERSION__}</span>
-          <span>{data.dataInfo?.operatorCount ?? '—'} operators</span>
-          <span>Data {displayDate(data.dataInfo?.generatedAt)}</span>
-          <span>{data.dataInfo?.origin === 'downloaded' ? 'Updated data' : 'Bundled data'}</span>
-        </div>
-      </header>
+      </div>
+    </header>
+  )
+  if (!data.dataset) {
+    return (
+      <main className="app-shell">
+        {header}
+        <section className="panel status-panel">
+          {data.loadError ? (
+            <>
+              <div role="alert">
+                <strong>Operator data unavailable</strong>
+                <p>
+                  {window.desktop.platform === 'browser'
+                    ? 'Check your connection and try loading the operator data again.'
+                    : data.loadError}
+                </p>
+              </div>
+              <button type="button" className="randomize-button" onClick={data.retry}>
+                Retry
+              </button>
+            </>
+          ) : (
+            <strong role="status">Loading operator data…</strong>
+          )}
+        </section>
+      </main>
+    )
+  }
+
+  return (
+    <main className="app-shell">
+      {header}
 
       {showWindowsDownloadNotice && (
         <aside className="windows-download-notice" aria-label="Windows app available">
           <p>
-            <strong>Windows app available.</strong> Download the standalone app from Options.
+            <strong>Windows app available.</strong> Download the standalone app from Settings.
           </p>
           <button
             className="secondary-button"
@@ -371,14 +430,14 @@ export default function App(): React.JSX.Element {
         </aside>
       )}
 
-      <nav className="main-tabs" aria-label="Randomizer configuration">
+      <nav className="main-tabs" aria-label="Main navigation">
         {(
           [
             ['squads', 'Dispatch'],
             ['daily', 'Daily Challenge'],
             ['history', 'History'],
-            ['setup', 'Setup'],
-            ['options', 'Options'],
+            ['setup', 'Operators'],
+            ['options', 'Settings'],
           ] as const
         ).map(([tab, label]) => (
           <button
@@ -388,23 +447,39 @@ export default function App(): React.JSX.Element {
             aria-selected={activeTab === tab}
             onClick={() => selectMainTab(tab)}
           >
+            <svg
+              aria-hidden="true"
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d={tabIcons[tab]} />
+            </svg>
             {label}
           </button>
         ))}
       </nav>
 
       <RetainedDispatchPage active={activeTab === 'daily'}>
-        <DailyChallengeFeature operators={data.dataset?.operators ?? []} />
+        <DailyChallengeFeature
+          link={link?.tab === 'daily' ? link : null}
+          operators={data.dataset?.operators ?? []}
+        />
       </RetainedDispatchPage>
 
       {activeTab === 'squads' && (
-        <nav className="squad-mode-tabs" aria-label="Squad construction mode">
+        <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label="Squad construction mode">
           {(
             [
               ['standard', 'Standard'],
               ['draft', 'Draft'],
+              ['is-opening', isStarterTabLabel],
               ['garrison', 'Garrison'],
-              ['is-opening', 'IS Opening'],
             ] as const
           ).map(([mode, label]) => (
             <button
@@ -414,6 +489,7 @@ export default function App(): React.JSX.Element {
               aria-selected={squadMode === mode}
               onClick={() => selectSquadMode(mode)}
             >
+              <DispatchModeIcon mode={mode} />
               {label}
             </button>
           ))}
@@ -438,7 +514,6 @@ export default function App(): React.JSX.Element {
           resetRevision={poolRevision + data.updateRevision}
           onConstraintsChange={updateConstraints}
           onMessage={setMessage}
-          onError={setError}
         />
       </RetainedDispatchPage>
 
@@ -462,6 +537,10 @@ export default function App(): React.JSX.Element {
 
       <RetainedDispatchPage active={activeTab === 'history'}>
         <SquadHistoryFeature
+          onOpen={(mode) => {
+            setSquadMode(mode)
+            setActiveTab('squads')
+          }}
           active={activeTab === 'history'}
           operators={data.dataset?.operators ?? []}
         />
@@ -485,7 +564,6 @@ export default function App(): React.JSX.Element {
           alterExclusivity={constraints.alterExclusivity}
           ready={data.dataset !== null}
           onMessage={setMessage}
-          onError={setError}
         />
       </RetainedDispatchPage>
 
@@ -497,6 +575,7 @@ export default function App(): React.JSX.Element {
         }
       >
         <DraftPanel
+          onMessage={setMessage}
           key={draftRevision}
           onActiveDraftChange={setDraftActive}
           dataset={data.dataset}
@@ -523,10 +602,10 @@ export default function App(): React.JSX.Element {
               onConstraintsChange={updateDispatchConstraints}
               garrisonDispatch={dispatchControls}
               onMessage={setMessage}
-              onError={setError}
             />
           ) : (
             <DraftPanel
+              onMessage={setMessage}
               onActiveDraftChange={setGarrisonDraftActive}
               dataset={data.dataset}
               operators={garrisonDispatch.pool}
@@ -564,13 +643,13 @@ export default function App(): React.JSX.Element {
             }}
             onPoolChanged={markPoolChanged}
             onMessage={setMessage}
-            onError={setError}
           />
         </>
       )}
 
       {activeTab === 'options' && (
         <OptionsPanel
+          version={__APP_VERSION__}
           operatorData={data}
           preferences={operatorPreferences}
           theme={theme}
@@ -588,14 +667,13 @@ export default function App(): React.JSX.Element {
               ? 'Discard this Garrison squad attempt?'
               : leavingManualGarrison
                 ? 'Discard Garrison squad edits?'
-                : 'Abandon this Draft?',
+                : 'Discard this Draft?',
             body: leavingGarrisonAttempt
-              ? `Leaving this page will discard the unconfirmed squad for “${garrisonDispatch?.request.stageName}”. The Garrison stage will stay unchanged. Continue?`
+              ? `Leaving this page will discard the unconfirmed squad for “${garrisonDispatch?.request.stageName}”. The Garrison stage will stay unchanged.`
               : leavingManualGarrison
-                ? 'Leaving this page will discard the unconfirmed manual squad edits. The working Garrison will stay unchanged. Continue?'
-                : 'A Draft round is currently in progress. Leaving this page will abandon the Draft. Continue?',
-            confirmLabel:
-              leavingActiveDraft && !leavingGarrisonAttempt ? 'Abandon & Leave' : 'Discard & Leave',
+                ? 'Leaving this page will discard the unconfirmed manual squad edits. The working Garrison will stay unchanged.'
+                : 'Leaving now will discard this Draft and all your picks.',
+            confirmLabel: 'Discard',
             suppressionLabel: '',
           }}
           allowSuppression={false}
@@ -606,9 +684,18 @@ export default function App(): React.JSX.Element {
         />
       )}
 
-      <footer className="status-line">
-        <span>{message}</span>
-        {error && <span className="status-error">{error}</span>}
+      <footer className="app-footer">
+        <div className="status-line">
+          <span role="status">{message}</span>
+          {data.loadError && (
+            <ActionError floating message={data.loadError} onDismiss={data.dismissError} />
+          )}
+        </div>
+        <div className="data-summary">
+          <span>App v{__APP_VERSION__}</span>
+          <span>{data.dataInfo?.operatorCount ?? '—'} operators</span>
+          <span>Data {displayDate(data.dataInfo?.generatedAt)}</span>
+        </div>
       </footer>
     </main>
   )

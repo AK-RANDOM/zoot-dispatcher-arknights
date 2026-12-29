@@ -11,6 +11,9 @@ import {
 } from '../../shared/draft'
 import type { Operator } from '../../shared/operator'
 
+// Display reference only. A pick always uses its resolved operator cost.
+export const sixStarStartingPrice = -14
+
 export type DraftEconomyTone = 'rebate' | 'neutral' | 'cost'
 
 export interface DraftEconomyValuePresentation {
@@ -79,17 +82,23 @@ export const DRAFT_STANDARD_SLOT_COUNT = 12
 
 const actionReasonLabels: Record<DraftActionBlockReason, string> = {
   'draft-complete': 'Draft is complete.',
-  'action-disabled': 'This action is disabled by the Draft Rulebook.',
+  'action-disabled': 'This action is disabled by this Draft preset.',
   'invalid-offer-selection': 'This operator is not available for that action.',
   'hold-slot-occupied': 'The Hold slot is already occupied.',
   'hold-slot-empty': 'The Hold slot is empty.',
   'per-round-limit': 'The per-round action limit has been reached.',
   'per-draft-limit': 'The per-draft action limit has been reached.',
   cooldown: 'This action is still on cooldown.',
-  'capacity-full': 'Owned capacity is full.',
-  'capacity-maxed': 'Active capacity is already at its maximum.',
-  'capacity-forfeit-unavailable': 'No unused capacity remains to forfeit.',
+  'capacity-full': 'No open squad slots.',
+  'capacity-maxed': 'All permanent slots are unlocked.',
+  'capacity-forfeit-unavailable': 'No open permanent slot to forfeit.',
   'insufficient-points': 'Not enough points.',
+}
+
+export function draftPointDeltaLabel(delta: number): string {
+  if (delta === 0) return 'Free'
+  const amount = Math.abs(delta)
+  return `${delta > 0 ? 'Gain' : 'Spend'} ${amount} ${amount === 1 ? 'point' : 'points'}`
 }
 
 export function draftEconomyValue(pointDelta: number): DraftEconomyValuePresentation {
@@ -118,6 +127,54 @@ export function resolveDraftActionPresentation(
   }
 }
 
+function roundsUntilReuse(
+  round: number,
+  lastUsedRound: number | null,
+  cooldownRounds: number,
+): number {
+  return lastUsedRound === null ? 1 : Math.max(1, lastUsedRound + cooldownRounds + 1 - round)
+}
+
+export function draftRerollLabel(
+  state: DraftState,
+  configuration: ResolvedDraftConfiguration,
+  presentation: DraftActionPresentation,
+): { title: string; detail: string } {
+  const rule = configuration.actionRules.reroll
+  const usage = state.actionUsage.reroll
+  const remaining = rule.perDraftLimit === null ? null : rule.perDraftLimit - usage.total
+  const exhausted = { title: 'No rerolls left', detail: '' }
+  if (remaining !== null && remaining <= 0) return exhausted
+
+  const draft = remaining === null ? '' : remaining + ' left this draft'
+  if (presentation.blockReason === 'per-round-limit' || presentation.blockReason === 'cooldown') {
+    const wait = roundsUntilReuse(state.roundNumber, usage.lastUsedRound, rule.cooldownRounds)
+    if (
+      rule.perRoundLimit === 0 ||
+      (configuration.maxRounds !== null && state.roundNumber + wait > configuration.maxRounds)
+    )
+      return exhausted
+    return {
+      title: wait === 1 ? 'Reroll next round' : 'Reroll in ' + wait + ' rounds',
+      detail: draft,
+    }
+  }
+
+  const { amount, tone } = presentation.economy
+  const cost =
+    tone === 'neutral'
+      ? ''
+      : ' · ' + amount + (amount === 1 ? ' pt' : ' pts') + (tone === 'rebate' ? ' rebate' : '')
+  const round =
+    rule.perRoundLimit === null
+      ? ''
+      : Math.max(0, rule.perRoundLimit - usage.round) + ' left this round'
+  return {
+    title: 'Reroll' + cost,
+    detail: presentation.blockReasonLabel ?? [round, draft].filter(Boolean).join(' · '),
+  }
+}
+
 export function capacityExpansionWaitLabel(
   state: DraftState,
   configuration: ResolvedDraftConfiguration,
@@ -135,12 +192,7 @@ export function capacityExpansionWaitLabel(
     return null
   }
   if (presentation.blockReason === 'per-round-limit' || presentation.blockReason === 'cooldown') {
-    const rounds = Math.max(
-      1,
-      usage.lastUsedRound === null
-        ? 1
-        : usage.lastUsedRound + rule.cooldownRounds + 1 - state.roundNumber,
-    )
+    const rounds = roundsUntilReuse(state.roundNumber, usage.lastUsedRound, rule.cooldownRounds)
     if (configuration.maxRounds !== null && state.roundNumber + rounds > configuration.maxRounds) {
       return null
     }

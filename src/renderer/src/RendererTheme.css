@@ -1,5 +1,7 @@
 :root {
   --app-accent: #4099c2;
+  --app-on-accent: #071016;
+  --app-secondary-text: var(--theme-muted, #9999a1);
   --app-accent-hover: #65b5d8;
   --app-accent-light: #78c4e5;
   --app-accent-text: var(--app-accent);
@@ -66,7 +68,6 @@
     .criteria-chip.is-selected,
     .draft-operator-action--pick,
     .draft-candidate__action,
-    .operator-card__interaction-indicator,
     .slot-class-constraint-subcount,
     .slot-constraint-class-subcount
   ) {
