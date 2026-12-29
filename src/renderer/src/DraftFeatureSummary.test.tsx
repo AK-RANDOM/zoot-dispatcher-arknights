@@ -16,8 +16,8 @@ describe('Draft setup feature summary', () => {
     expect(summary(name)).toBe('')
   })
   it.each([
-    ['Dev Strict', 45, 3],
-    ['Dev Lax', 70, 4],
+    ['ZOOT Strict', 45, 3],
+    ['ZOOT Lax', 70, 4],
     ['Arknights Headhunting', 55, 2],
   ] as const)('uses the selected %s rules', (name, points, rerolls) => {
     const book = BUILT_IN_DRAFT_RULEBOOKS.find((item) => item.identifier.name === name)!
