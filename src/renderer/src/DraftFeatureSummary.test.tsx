@@ -25,6 +25,7 @@ describe('Draft setup feature summary', () => {
       <DraftEconomySummary rules={resolveDraftConfiguration(book.generalRules)} />,
     )
     expect(economy).toContain('Starting points · ' + points)
+    expect(economy).not.toContain('★ pick')
     expect(economy).toContain('0 → -2 → -3 → -5 → -6')
     expect(economy).toContain('Forfeit</th><td>+4')
     const html = summary(name)

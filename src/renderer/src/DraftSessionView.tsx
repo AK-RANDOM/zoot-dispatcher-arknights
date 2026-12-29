@@ -1,5 +1,7 @@
 import { ActionError } from './ActionError'
 import DraftEconomySummary from './DraftEconomySummary'
+import DraftOperatorPrices from './DraftOperatorPrices'
+import type { DraftRulebookExecutionResolution } from '../../shared/draftRulebookExecution'
 import DraftFeatureSummary from './DraftFeatureSummary'
 import type { SetupActions } from './DispatchSetupPanel'
 import ClearSquadButton from './ClearSquadButton'
@@ -197,6 +199,7 @@ export interface DraftSessionViewProps {
   onAction?: (action: DraftAction) => void
   onFinalize?: () => void
   rulebookControl?: ReactNode
+  previewExecution?: Pick<DraftRulebookExecutionResolution, 'configuration' | 'pool'> | null
   previewRulebook?: DraftRulebook
   setup?: SetupActions
   onClear?: () => void
@@ -219,6 +222,7 @@ export default function DraftSessionView({
   onAction,
   onFinalize,
   rulebookControl,
+  previewExecution,
   previewRulebook,
   setup,
   onClear,
@@ -375,17 +379,33 @@ export default function DraftSessionView({
 
   const preview = previewRulebook ?? rulebook
   const rules =
-    validationErrors.length === 0 ? resolveDraftConfiguration(preview.generalRules) : null
+    previewExecution !== undefined
+      ? previewExecution?.configuration
+      : validationErrors.length === 0
+        ? (configuration ?? resolveDraftConfiguration(preview.generalRules))
+        : null
   const economy = rules?.economyRules.enabled ? rules : null
   return (
     <section className="panel squad-panel draft-panel" aria-label="Draft mode">
       <DispatchSetupPanel
         mode="draft"
-        extraTab={{
-          label: 'Economy',
-          disabled: !economy,
-          content: economy && <DraftEconomySummary rules={economy} />,
-        }}
+        extraTabs={[
+          {
+            label: 'Economy',
+            disabled: !economy,
+            content: economy && <DraftEconomySummary rules={economy} />,
+          },
+          {
+            label: 'Operator Price',
+            disabled: !economy,
+            content: economy && (
+              <DraftOperatorPrices
+                operators={previewExecution?.pool ?? operators}
+                rules={economy}
+              />
+            ),
+          },
+        ]}
         setup={setup}
         secondaryActions={
           <ClearSquadButton

@@ -13,7 +13,7 @@ export interface DraftPricingProfile {
   operatorCosts: Record<string, number>
 }
 
-// Current tentative 137-operator 6★ priceboard from Draft balance workboard #58.
+// Current tentative 138-operator 6★ priceboard from Draft balance workboard #58.
 // Stable game IDs preserve the price across language/localization changes.
 export const SHARED_BALANCE_SIX_STAR_COSTS: Readonly<Record<string, number>> = {
   // 60 fund — 8 operators.
@@ -21,10 +21,10 @@ export const SHARED_BALANCE_SIX_STAR_COSTS: Readonly<Record<string, number>> = {
   char_1042_phatm2: -60,
   char_1044_hsgma2: -60,
   char_1045_svash2: -60,
-  char_1046_sbell2: -60,
   char_1050_chen3: -60,
   char_1052_kalts2: -60,
   char_2027_wang: -60,
+  char_4152_morphs: -60,
   // 55 fund — 6 operators.
   char_1015_aglna2: -55,
   char_1041_angel2: -55,
@@ -125,16 +125,15 @@ export const SHARED_BALANCE_SIX_STAR_COSTS: Readonly<Record<string, number>> = {
   char_293_thorns: -18,
   char_300_phenxi: -18,
   char_4009_irene: -18,
-  char_4027_heyak: -18,
   char_4042_lumen: -18,
   char_4046_ebnhlz: -18,
   char_4072_ironmn: -18,
   char_4080_lin: -18,
   char_4082_qiubai: -18,
+  char_4246_dminon: -18,
   char_437_mizuki: -18,
   char_472_pasngr: -18,
   // 16 fund — 15 operators.
-  char_010_chen: -16,
   char_1047_halo2: -16,
   char_113_cqbw: -16,
   char_147_shining: -16,
@@ -145,11 +144,13 @@ export const SHARED_BALANCE_SIX_STAR_COSTS: Readonly<Record<string, number>> = {
   char_263_skadi: -16,
   char_340_shwaz: -16,
   char_391_rosmon: -16,
+  char_4027_heyak: -16,
   char_4039_horn: -16,
   char_420_flamtl: -16,
   char_4226_veen: -16,
   char_423_blemsh: -16,
-  // 14 fund — 15 operators.
+  // 14 fund — 16 operators.
+  char_010_chen: -14,
   char_1031_slent2: -14,
   char_1033_swire2: -14,
   char_112_siege: -14,
@@ -172,9 +173,9 @@ export const SHARED_BALANCE_PRICING_PROFILE: DraftPricingProfile = {
   id: SHARED_BALANCE_PRICING_PROFILE_ID,
   name: 'Shared Balance Pricing',
   description:
-    'Shared #58 base-pricing profile: 137 authored 6★ costs from 14–60 fund, with 5★ fallback cost 7.',
+    'Shared #58 base-pricing profile: 138 authored 6★ costs from 14–60 fund, with 5★ fallback cost 7.',
   createdAt: '2026-10-10T00:00:00.000Z',
-  revision: '2026.10-workboard-58',
+  revision: '2026.12-workboard-58.2',
   operatorCosts: { ...SHARED_BALANCE_SIX_STAR_COSTS },
 }
 
@@ -185,11 +186,7 @@ export const BUILT_IN_DRAFT_PRICING_PROFILES: readonly DraftPricingProfile[] = [
 export interface DraftPricingCsvIssue {
   row: number
   code:
-    | 'missing-column'
-    | 'invalid-row'
-    | 'unknown-operator'
-    | 'duplicate-operator'
-    | 'invalid-cost'
+    'missing-column' | 'invalid-row' | 'unknown-operator' | 'duplicate-operator' | 'invalid-cost'
   message: string
 }
 

@@ -11,6 +11,9 @@ import {
 } from '../../shared/draft'
 import type { Operator } from '../../shared/operator'
 
+// Display reference only. A pick always uses its resolved operator cost.
+export const sixStarStartingPrice = -14
+
 export type DraftEconomyTone = 'rebate' | 'neutral' | 'cost'
 
 export interface DraftEconomyValuePresentation {

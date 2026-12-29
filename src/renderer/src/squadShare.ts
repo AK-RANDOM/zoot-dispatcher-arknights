@@ -1,3 +1,4 @@
+import { isStarterTabLabel } from './DispatchModeIcon'
 import { shareLink } from './shareLinks'
 import type { ISOpeningSquad, ISOpeningTheme } from '../../shared/isOpening'
 import type { Operator } from '../../shared/operator'
@@ -54,8 +55,10 @@ export const generatedDateFormat = new Intl.DateTimeFormat('en-GB', {
   year: 'numeric',
 })
 
+export const generatedOn = 'Generated on'
+
 export function squadShareGeneratedLabel(generatedAt: Date): string {
-  return `Generated: ${generatedDateFormat.format(generatedAt)}`
+  return `${generatedOn} ${generatedDateFormat.format(generatedAt)}`
 }
 
 const dailyISShareLabel = 'Daily IS Run'
@@ -63,8 +66,13 @@ const dailyISShareLabel = 'Daily IS Run'
 export function squadShareLabel({ mode, opening }: SquadShareResult): string {
   if (opening?.challengeDate) return dailyISShareLabel
   if (mode === 'Standard Mode') return 'Standard Dispatch'
+  if (mode === 'IS Opening') return isStarterTabLabel
   if (mode === 'Draft Mode') return 'Draft'
   return mode
+}
+
+export function startingHopeLabel(hope: number): string {
+  return `Starting Hope: ${hope}`
 }
 
 export function squadShareDetails({ opening }: SquadShareResult): string[] {
@@ -74,7 +82,7 @@ export function squadShareDetails({ opening }: SquadShareResult): string[] {
         opening.theme,
         opening.squad,
         opening.voucherSet,
-        ...(opening.startingHope == null ? [] : [String(opening.startingHope) + ' starting Hope']),
+        ...(opening.startingHope == null ? [] : [startingHopeLabel(opening.startingHope)]),
       ]
     : []
 }
@@ -115,9 +123,10 @@ export function formatSquadShareText(result: SquadShareResult): string {
       shareLink(result),
     ].join('\n')
   return [
-    ...(opening
-      ? []
-      : [squadShareTitle, squadShareLabel(result), squadShareGeneratedLabel(generatedAt)]),
+    squadShareTitle,
+    ...(!opening?.challengeDate
+      ? [squadShareLabel(result), squadShareGeneratedLabel(generatedAt)]
+      : []),
     ...squadShareDetails(result),
     '',
     'Members',

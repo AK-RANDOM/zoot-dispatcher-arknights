@@ -29,7 +29,7 @@ export default function DispatchSetupPanel({
   secondaryActions,
   headingAction,
   submenu,
-  extraTab,
+  extraTabs = [],
   children,
 }: {
   mode: DispatchMode
@@ -38,7 +38,7 @@ export default function DispatchSetupPanel({
   actions: ReactNode
   secondaryActions?: ReactNode
   headingAction?: ReactNode
-  extraTab?: { label: string; disabled?: boolean; content: ReactNode }
+  extraTabs?: { label: string; disabled?: boolean; content: ReactNode }[]
   submenu?: ReactNode
   children: ReactNode
 }): React.JSX.Element {
@@ -46,10 +46,11 @@ export default function DispatchSetupPanel({
   const dialog = useRef<HTMLDialogElement>(null)
   // Remount nested editors on close so unsubmitted local input never survives a session.
   const [session, setSession] = useState(0)
-  const [secondary, setSecondary] = useState(false)
-  const showExtra = secondary && !!extraTab && !extraTab.disabled
+  const [selected, setSelected] = useState(0)
+  const tabs = [{ label: 'General', disabled: false, content: children }, ...extraTabs]
+  const active = tabs[selected] && !tabs[selected].disabled ? selected : 0
   function close() {
-    setSecondary(false)
+    setSelected(0)
     dialog.current?.close()
     setSession((n) => n + 1)
   }
@@ -146,28 +147,39 @@ export default function DispatchSetupPanel({
             ×
           </button>
         </header>
-        {extraTab && (
+        {extraTabs.length > 0 && (
           <div className="setup-tabs" role="tablist" aria-label={titles[mode] + ' setup'}>
-            {['General', extraTab.label].map((label, index) => (
+            {tabs.map(({ label, disabled }, index) => (
               <button
                 key={label}
                 type="button"
                 role="tab"
                 id={id + '-tab-' + index}
                 aria-controls={id + '-panel-' + index}
-                aria-selected={showExtra === (index === 1)}
-                tabIndex={showExtra === (index === 1) ? 0 : -1}
-                disabled={index === 1 && extraTab.disabled}
+                aria-selected={active === index}
+                tabIndex={active === index ? 0 : -1}
+                disabled={disabled}
                 onKeyDown={(event) => {
                   if (!['ArrowRight', 'ArrowLeft', 'Home', 'End'].includes(event.key)) return
                   event.preventDefault()
-                  const next = event.key === 'Home' ? 0 : event.key === 'End' ? 1 : 1 - index
-                  const tab = event.currentTarget.parentElement!.querySelectorAll('button')[next]
-                  tab.focus()
-                  tab.click()
+                  const enabled = Array.from(
+                    event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>(
+                      'button:enabled',
+                    ),
+                  )
+                  const position = enabled.indexOf(event.currentTarget)
+                  const step = event.key === 'ArrowRight' ? 1 : -1
+                  const next =
+                    event.key === 'Home'
+                      ? 0
+                      : event.key === 'End'
+                        ? enabled.length - 1
+                        : (position + step + enabled.length) % enabled.length
+                  enabled[next].focus()
+                  enabled[next].click()
                 }}
                 onClick={() => {
-                  setSecondary(index === 1)
+                  setSelected(index)
                   dialog.current?.querySelector('.dispatch-setup__body')?.scrollTo(0, 0)
                 }}
               >
@@ -177,28 +189,20 @@ export default function DispatchSetupPanel({
           </div>
         )}
         <div key={session} className="dispatch-setup__body">
-          <div
-            className="dispatch-setup__settings"
-            hidden={showExtra}
-            {...(extraTab && {
-              role: 'tabpanel',
-              id: id + '-panel-0',
-              'aria-labelledby': id + '-tab-0',
-            })}
-          >
-            {children}
-          </div>
-          {extraTab && (
+          {tabs.map(({ label, content }, index) => (
             <div
+              key={label}
               className="dispatch-setup__settings"
-              role="tabpanel"
-              id={id + '-panel-1'}
-              aria-labelledby={id + '-tab-1'}
-              hidden={!showExtra}
+              hidden={active !== index}
+              {...(extraTabs.length > 0 && {
+                role: 'tabpanel',
+                id: id + '-panel-' + index,
+                'aria-labelledby': id + '-tab-' + index,
+              })}
             >
-              {extraTab.content}
+              {(index === 0 || active === index) && content}
             </div>
-          )}
+          ))}
           {submenu && <div className="dispatch-setup__submenu">{submenu}</div>}
         </div>
         {setup?.error && (

@@ -1,4 +1,5 @@
 import type { ResolvedDraftConfiguration } from '../../shared/draft'
+
 function delta(n: number) {
   return n > 0 ? '+' + n : String(n)
 }
@@ -14,22 +15,21 @@ function upkeep(rule: ResolvedDraftConfiguration['economyRules']['holdUpkeep']) 
       return rule.costs.map(delta).join(' → ') + (rule.repeatLast ? ' (last value repeats)' : '')
   }
 }
+export function DraftStartingPoints({ points }: { points: number }) {
+  return <h3 className="draft-starting-points">Starting points · {points}</h3>
+}
+
 export default function DraftEconomySummary({ rules }: { rules: ResolvedDraftConfiguration }) {
   const { economyRules: e, actionRules: a } = rules
-  const rows = [
-    ...Object.entries(e.rarityCosts).map(([rarity, amount]) => [rarity + '★ pick', delta(amount)]),
-  ]
+  const rows: [string, string][] = []
   if (a.hold.enabled) rows.push(['Hold', delta(e.holdCost)], ['Hold upkeep', upkeep(e.holdUpkeep)])
   if (a.reroll.enabled) rows.push(['Reroll', delta(e.rerollCost)])
   if (a.forfeit.enabled) rows.push(['Forfeit', delta(e.forfeitRebate)])
   if (a.slotExpansion.enabled) rows.push(['Expand', delta(e.slotExpansionCost)])
   return (
-    <section className="draft-probability-summary" aria-label="Draft economy">
-      <h3>Starting points · {e.startingPoints}</h3>
-      <p>
-        Positive values add points. Negative values spend points. Individual operators and squad
-        interactions can change the base price.
-      </p>
+    <section className="draft-probability-summary draft-economy-summary" aria-label="Draft economy">
+      <DraftStartingPoints points={e.startingPoints} />
+      <p>Positive values add points. Negative values spend points.</p>
       <table>
         <thead>
           <tr>

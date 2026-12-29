@@ -146,7 +146,7 @@
   gap: 18px;
 }
 
-.standard-setup-section {
+.standard-setup-section:not(.standard-setup-section--chain) {
   border-top: 1px solid var(--theme-line, #2c2c31);
   padding-top: 14px;
 }
@@ -759,72 +759,47 @@
 }
 
 .chain-history {
-  padding: 0;
-}
-.chain-history summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding: 0 12px;
-  font-size: 0.875rem;
-  font-weight: 700;
-  list-style: none;
-  cursor: pointer;
-}
-.chain-history summary::-webkit-details-marker {
-  display: none;
-}
-.chain-history summary::after {
-  content: '';
-  width: 7px;
-  height: 7px;
-  border: solid currentColor;
-  border-width: 0 2px 2px 0;
-  transform: rotate(45deg);
-  margin: 0 4px 4px;
-}
-.chain-history[open] summary::after {
-  transform: rotate(225deg);
-  margin-block: 4px 0;
-}
-.chain-history > div {
-  margin: 0 12px 12px;
-}
-
-.chain-pool-toolbar,
-.chain-pool-sort {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 12px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .chain-pool-toolbar {
-  justify-content: space-between;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
 .chain-pool-sort {
-  margin-inline-start: auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  flex: 1 1 260px;
+  gap: 8px;
+}
+
+.chain-pool-sort :is(.field, select) {
+  min-width: 0;
+  width: 100%;
 }
 
 .chain-pool-views.draft-status-main {
   display: grid;
-  grid-template-columns: auto auto minmax(0, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   flex: 1 1 320px;
   gap: 4px;
 }
 
-.chain-pool-views > .draft-status-item {
+.chain-history .chain-pool-views > .draft-status-item {
   min-width: 0;
-  padding: 6px;
+  padding: 6px 2px;
+  text-align: center;
+  border: 1px solid transparent;
 }
 
 .chain-pool-views button {
-  border: 1px solid transparent;
   border-radius: 4px;
   background: transparent;
-  text-align: left;
 }
 
 .chain-pool-views button:hover,
@@ -834,53 +809,6 @@
 
 .chain-pool-views button[aria-pressed='true'] span {
   color: var(--app-accent-text, var(--app-accent));
-}
-
-.chain-pool-operators {
-  display: grid;
-  gap: 1rem;
-}
-
-.chain-pool-operators :is(p, h3, ul) {
-  margin: 0;
-}
-
-.chain-pool-operators p,
-.chain-pool-operators small {
-  color: #a8a8ad;
-  font-size: 0.75rem;
-}
-
-.chain-pool-operators h3 {
-  margin-bottom: 6px;
-  color: var(--rarity-color);
-  font-size: 0.85rem;
-}
-
-.chain-pool-operators ul {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-  gap: 4px 14px;
-  padding: 0;
-  list-style: none;
-  font-size: 0.85rem;
-}
-
-.chain-pool-operators li,
-.chain-pool-operator-icons {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.chain-pool-operator-icons {
-  flex: none;
-}
-
-.chain-pool-operator-icons .draft-history__operator-icon {
-  flex: 0 0 30px;
-  width: 30px;
-  height: 30px;
 }
 
 .squad-panel .draft-operator-action[aria-pressed='true'] {

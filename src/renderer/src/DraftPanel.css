@@ -113,12 +113,60 @@
 }
 
 .draft-features,
+.draft-operator-prices {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+}
+.draft-starting-points {
+  margin: 0;
+  font-size: 1rem;
+}
+.draft-base-prices {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  margin: 0;
+  padding: 10px 0;
+  border: 1px solid var(--theme-line, #393940);
+  border-radius: 5px;
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.draft-base-prices > div + div {
+  border-left: 1px solid var(--theme-line, #393940);
+}
+.draft-base-prices dt {
+  color: var(--rarity-color);
+}
+.draft-base-prices dd {
+  margin: 4px 0 0;
+  font-variant-numeric: tabular-nums;
+}
+.draft-price-filters {
+  display: flex;
+  align-items: center;
+  gap: 0 12px;
+  flex-wrap: wrap;
+  font-size: 0.875rem;
+}
+.draft-price-filters .field {
+  min-width: 0;
+  flex: 1 1 140px;
+}
+.draft-price-filters input[type='search'] {
+  min-width: 0;
+  width: 100%;
+}
+
 .draft-probability-summary {
   display: grid;
   gap: 12px;
+  font-size: 0.875rem;
+}
+.draft-probability-summary:not(.draft-economy-summary) {
   padding-top: 14px;
   border-top: 1px solid var(--theme-line, #2c2c31);
-  font-size: 0.875rem;
 }
 
 .draft-features h3,

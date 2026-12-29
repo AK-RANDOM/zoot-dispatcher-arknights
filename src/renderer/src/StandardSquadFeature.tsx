@@ -31,7 +31,7 @@ import TextInputDialog from './TextInputDialog'
 import { comparePoolGroups, comparePoolOperators, groupLabel } from './PoolPanelPresentation'
 import PoolSortControls from './PoolSortControls'
 import { useImportedArknightsAccount } from './arknightsAccountState'
-import CompactOperatorAvatar from './CompactOperatorAvatar'
+import SetupOperatorList from './SetupOperatorList'
 import SquadShareButton from './SquadShareButton'
 import ClearSquadButton from './ClearSquadButton'
 import { StandardSquadHistoryRecorder } from './standardSquadHistory'
@@ -764,115 +764,97 @@ export default function StandardSquadFeature({
 
         <DispatchSetupPanel
           mode="standard"
-          extraTab={{
-            label: 'Chain Mode',
-            content: (
-              <section className="standard-setup-section" aria-label="Chain Mode">
-                <div>
-                  <label className="dispatch-setup__checkbox">
-                    <input
-                      type="checkbox"
-                      aria-describedby={modeGroupId + '-chain-description'}
-                      checked={chainMode}
-                      disabled={rolling}
-                      onChange={(event) => setChainMode(event.target.checked)}
-                    />
-                    <span>Chain Mode</span>
-                  </label>
+          extraTabs={[
+            {
+              label: 'Chain Mode',
+              content: (
+                <section
+                  className="standard-setup-section standard-setup-section--chain"
+                  aria-label="Chain Mode"
+                >
+                  <div>
+                    <label className="dispatch-setup__checkbox">
+                      <input
+                        type="checkbox"
+                        aria-describedby={modeGroupId + '-chain-description'}
+                        checked={chainMode}
+                        disabled={rolling}
+                        onChange={(event) => setChainMode(event.target.checked)}
+                      />
+                      <span>Chain Mode</span>
+                    </label>
 
-                  <p id={modeGroupId + '-chain-description'}>
-                    Operators you reroll stay out of the pool for the rest of the session.
-                  </p>
-                </div>
-                {showChainHistory && (
-                  <details className="constraint-group chain-history">
-                    <summary>Chain history</summary>
-                    <div className="chain-pool-toolbar">
-                      <div
-                        className="draft-status-main chain-pool-views"
-                        role="group"
-                        aria-label="Operator Pool view"
-                      >
-                        <div className="draft-status-item">
-                          <span>Pool</span>
-                          <strong>{chainPoolSize}</strong>
+                    <p id={modeGroupId + '-chain-description'}>
+                      Operators you reroll stay out of the pool for the rest of the session.
+                    </p>
+                  </div>
+                  {showChainHistory && (
+                    <section className="chain-history" aria-label="Chain history">
+                      <div className="chain-pool-toolbar">
+                        <div
+                          className="draft-status-main chain-pool-views"
+                          role="group"
+                          aria-label="Operator Pool view"
+                        >
+                          <div className="draft-status-item">
+                            <span>Pool</span>
+                            <strong>{chainPoolSize}</strong>
+                          </div>
+                          <button
+                            type="button"
+                            className="draft-status-item"
+                            aria-pressed={chainPoolView === 'exhausted'}
+                            onClick={() => setChainPoolView('exhausted')}
+                          >
+                            <span>Exhausted</span>
+                            <strong>{chain?.exhausted.length ?? 0}</strong>
+                          </button>
+                          <button
+                            type="button"
+                            className="draft-status-item"
+                            aria-pressed={chainPoolView === 'available'}
+                            onClick={() => setChainPoolView('available')}
+                          >
+                            <span>Available</span>
+                            <strong>{availableChainOperators.length}</strong>
+                          </button>
                         </div>
-                        <button
-                          type="button"
-                          className="draft-status-item"
-                          aria-pressed={chainPoolView === 'exhausted'}
-                          onClick={() => setChainPoolView('exhausted')}
-                        >
-                          <span>Exhausted</span>
-                          <strong>{chain?.exhausted.length ?? 0}</strong>
-                        </button>
-                        <button
-                          type="button"
-                          className="draft-status-item"
-                          aria-pressed={chainPoolView === 'available'}
-                          onClick={() => setChainPoolView('available')}
-                        >
-                          <span>Available to draw</span>
-                          <strong>{availableChainOperators.length}</strong>
-                        </button>
+                        <div className="chain-pool-sort">
+                          <PoolSortControls
+                            hasAccount={Boolean(importedAccount)}
+                            operatorSort={chainPoolSort}
+                            groupBy={chainPoolGroup}
+                            onSortChange={setChainPoolSort}
+                            onGroupChange={setChainPoolGroup}
+                          />
+                        </div>
                       </div>
-                      <div className="chain-pool-sort">
-                        <PoolSortControls
-                          hasAccount={Boolean(importedAccount)}
-                          operatorSort={chainPoolSort}
-                          groupBy={chainPoolGroup}
-                          onSortChange={setChainPoolSort}
-                          onGroupChange={setChainPoolGroup}
-                        />
-                      </div>
-                    </div>
 
-                    <div className="chain-pool-operators">
-                      {displayedChainOperators.length === 0 ? (
-                        <p>
-                          {showingExhausted
+                      <SetupOperatorList
+                        key={chainPoolView}
+                        label={showingExhausted ? 'Exhausted operators' : 'Available operators'}
+                        groups={chainOperatorGroups.map(([label, operators]) => ({
+                          label: chainPoolGroup === 'none' ? undefined : label,
+                          rarity: chainPoolGroup === 'rarity' ? operators[0].rarity : undefined,
+                          operators,
+                        }))}
+                        empty={
+                          showingExhausted
                             ? 'No exhausted operators yet.'
-                            : 'No operators available to draw.'}
-                        </p>
-                      ) : (
-                        <>
-                          {!showingExhausted && (
-                            <p>Slot requirements and squad composition rules still apply.</p>
-                          )}
-                          {chainOperatorGroups.map(([label, operators]) => (
-                            <section
-                              key={label}
-                              data-rarity={
-                                chainPoolGroup === 'rarity' ? operators[0].rarity : undefined
-                              }
-                            >
-                              {chainPoolGroup !== 'none' && (
-                                <h3>
-                                  {label} ({operators.length})
-                                </h3>
-                              )}
-                              <ul>
-                                {operators.map((operator) => (
-                                  <li key={operator.id}>
-                                    <span className="chain-pool-operator-icons" aria-hidden="true">
-                                      <CompactOperatorAvatar operator={operator} />
-                                    </span>
-                                    <span>
-                                      {operator.name} <small>{operator.class}</small>
-                                    </span>
-                                  </li>
-                                ))}
-                              </ul>
-                            </section>
-                          ))}
-                        </>
-                      )}
-                    </div>
-                  </details>
-                )}
-              </section>
-            ),
-          }}
+                            : 'No operators available to draw.'
+                        }
+                        hint={
+                          showingExhausted
+                            ? undefined
+                            : 'Slot requirements and squad composition rules still apply.'
+                        }
+                      />
+                    </section>
+                  )}
+                </section>
+              ),
+            },
+          ]}
           setup={{
             onOpen: setup.onOpen,
             onCancel: setup.onCancel,

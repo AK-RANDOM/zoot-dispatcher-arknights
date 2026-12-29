@@ -2,7 +2,6 @@ import ISThemeLabel from './ISThemeLabel'
 import QRCode from 'qrcode'
 import zootIcon from './assets/zoot.png'
 import { shareLink } from './shareLinks'
-import { generatedDateFormat } from './squadShare'
 import ISOpeningSummary from './ISOpeningSummary'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import DailyChallengeStage from './DailyChallengeStage'
@@ -13,6 +12,9 @@ import MirroredImage from './MirroredImage'
 import SquadResultGrid from './SquadResultGrid'
 import {
   formatSquadShareText,
+  generatedDateFormat,
+  generatedOn,
+  startingHopeLabel,
   squadShareLabel,
   squadShareGeneratedLabel,
   squadShareTitle,
@@ -248,8 +250,9 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
                 <b>{imageLabel}</b>
                 {!openingDate && !result.daily && (
                   <>
-                    {' '}
-                    generated on<strong>{generatedDateFormat.format(result.generatedAt)}</strong>
+                    {' · '}
+                    {generatedOn}
+                    <strong>{generatedDateFormat.format(result.generatedAt)}</strong>
                   </>
                 )}
               </div>
@@ -258,6 +261,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
             {opening && (
               <ISOpeningSummary
                 date={openingDate}
+                startingHope={result.opening?.startingHope}
                 opening={{ ...opening, members: result.members }}
                 forImage
               />
@@ -278,7 +282,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
                 {result.opening.startingHope != null && (
                   <div className="squad-share-opening-hope">
                     <img src={hopeIcon} alt="" />
-                    <span>{result.opening.startingHope} starting Hope</span>
+                    <span>{startingHopeLabel(result.opening.startingHope)}</span>
                   </div>
                 )}
               </div>

@@ -1,7 +1,7 @@
 import { useActionError } from './ActionError'
 import type { SetupActions } from './DispatchSetupPanel'
 import { useAppDialogs } from './AppDialogs'
-import { useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { DraftConfigurationInput } from '../../shared/draft'
 import type { Operator, OperatorDataset } from '../../shared/operator'
 import {
@@ -69,21 +69,30 @@ function ConfiguredRulebookDraft({
 }): React.JSX.Element {
   const [error, setError] = useActionError()
 
-  const execution = useMemo(
-    () =>
-      dataset
-        ? resolveDraftRulebookExecution(rulebook, dataset.operators, globalPool, pricingProfiles)
-        : null,
-    [dataset, globalPool, pricingProfiles, rulebook],
+  const resolvePreset = useCallback(
+    (preset: DraftRulebook) => {
+      if (!dataset) return null
+      const resolved = resolveDraftRulebookExecution(
+        preset,
+        dataset.operators,
+        globalPool,
+        pricingProfiles,
+      )
+      // Apply the Garrison restriction after resolving every Rulebook pool source.
+      const pool = allowedOperatorIds
+        ? resolved.pool.filter((operator) => allowedOperatorIds.has(operator.id))
+        : resolved.pool
+      return { ...resolved, pool, limitedByGarrison: pool.length < resolved.pool.length }
+    },
+    [dataset, globalPool, pricingProfiles, allowedOperatorIds],
+  )
+  const execution = useMemo(() => resolvePreset(rulebook), [rulebook, resolvePreset])
+  const previewExecution = useMemo(
+    () => (previewRulebook === rulebook ? execution : resolvePreset(previewRulebook)),
+    [previewRulebook, rulebook, execution, resolvePreset],
   )
   const configuration = execution?.configuration ?? undefined
-  // Apply the Garrison restriction after resolving every Rulebook pool source.
-  const pool = useMemo(() => {
-    const resolved = execution?.pool ?? []
-    return allowedOperatorIds
-      ? resolved.filter((operator) => allowedOperatorIds.has(operator.id))
-      : resolved
-  }, [allowedOperatorIds, execution])
+  const pool = execution?.pool ?? []
   const { confirmAction } = useAppDialogs()
   const session = useDraftSession({
     pool,
@@ -117,7 +126,8 @@ function ConfiguredRulebookDraft({
         state={session.state}
         completedAt={session.completedAt}
         operators={pool}
-        limitedByGarrison={!!execution && pool.length < execution.pool.length}
+        limitedByGarrison={execution?.limitedByGarrison}
+        previewExecution={previewExecution}
         targetSize={targetSize}
         ready={ready && dataset !== null}
         rulebook={rulebook}

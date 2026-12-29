@@ -84,10 +84,13 @@ describe('squad sharing', () => {
     }
     expect(formatSquadShareText(result)).toBe(
       [
+        'ZOOT Squad Dispatcher',
+        'IS Starter',
+        'Generated on 13 November 2026',
         'IS3: Mizuki & Caerula Arbor',
         'Tactical Assault Squad',
         'As Your Heart Desires',
-        '8 starting Hope',
+        'Starting Hope: 8',
         '',
         'Members',
         '1. 6* SilverAsh',
@@ -95,7 +98,8 @@ describe('squad sharing', () => {
       ].join('\n'),
     )
     const dated = { ...result, opening: { ...result.opening!, challengeDate: '2026-12-24' } }
-    expect(squadShareLabel(result)).toBe('IS Opening')
+    expect(squadShareLabel(result)).toBe('IS Starter')
+    expect(formatSquadShareText(dated)).not.toContain('Generated on')
     expect(squadShareLabel(dated)).toBe('Daily IS Run')
     expect(formatSquadShareText(dated)).toContain('Daily IS Run: 2026-12-24')
     expect(squadShareImageSlots(result).map(({ operator }) => operator)).toEqual([
@@ -113,7 +117,7 @@ describe('squad sharing', () => {
         members: [silverAsh, null, amiya],
       }),
     ).toBe(
-      'ZOOT Squad Dispatcher\nStandard Dispatch\nGenerated: 13 November 2026\n\nMembers\n1. 6* SilverAsh\n2. 5* Amiya',
+      'ZOOT Squad Dispatcher\nStandard Dispatch\nGenerated on 13 November 2026\n\nMembers\n1. 6* SilverAsh\n2. 5* Amiya',
     )
   })
 
@@ -178,5 +182,5 @@ it('shares the selected Daily Challenge date, encounter, modifiers and members w
   expect(text).not.toContain('Completed')
   expect(text).toContain('1. 6* SilverAsh')
   expect(text).toContain('2. 5* Amiya')
-  expect(text).not.toContain('Generated:')
+  expect(text).not.toContain('Generated on')
 })

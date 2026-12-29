@@ -5,7 +5,7 @@ import {
   OpeningSquadDetails,
   OpeningThemeHeading,
 } from './ISOpeningDisplay'
-import type { OpeningDisplay, SquadShareResult } from './squadShare'
+import { startingHopeLabel, type OpeningDisplay, type SquadShareResult } from './squadShare'
 import { parseChallengeDate } from './dailyChallenges'
 import './ISDailyOpening.css'
 
@@ -13,8 +13,10 @@ export default function ISOpeningSummary({
   date,
   opening,
   forImage = false,
+  startingHope,
 }: {
   forImage?: boolean
+  startingHope?: number
   date?: string
   opening: OpeningDisplay & Pick<SquadShareResult, 'members'>
 }) {
@@ -50,6 +52,7 @@ export default function ISOpeningSummary({
             <div className="daily-opening-title">
               <span className="eyebrow">Voucher set</span>
               <strong>{voucher.name}</strong>
+              {startingHope != null && <span>{startingHopeLabel(startingHope)}</span>}
             </div>
           </div>
           <div className="is-opening__recruitment-details">
