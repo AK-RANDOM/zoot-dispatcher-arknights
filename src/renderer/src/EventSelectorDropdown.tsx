@@ -1,3 +1,4 @@
+import ISThemeLabel from './ISThemeLabel'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import MirroredImage from './MirroredImage'
 import type { Operator } from '../../shared/operator'
@@ -9,6 +10,7 @@ export interface EventSelectorOption {
   name: string
   representative: Operator | null
   imageUrl?: string
+  isTheme?: boolean
   imageKind?: 'avatar'
   group?: string
 }
@@ -71,7 +73,7 @@ export default function EventSelectorDropdown({
       ) : (
         <GarrisonEventHelperAvatar operator={option.representative} />
       )}
-      <span>{option.name}</span>
+      <span>{option.isTheme ? <ISThemeLabel text={option.name} /> : option.name}</span>
     </>
   )
   const choice = (option: EventSelectorOption): React.JSX.Element => (

@@ -1,3 +1,4 @@
+import ISThemeLabel from './ISThemeLabel'
 import QRCode from 'qrcode'
 import zootIcon from './assets/zoot.png'
 import { shareLink } from './shareLinks'
@@ -268,7 +269,9 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
             )}
             {result.opening && !opening && (
               <div className="squad-share-opening-details">
-                <strong className="squad-share-opening-theme">{result.opening.theme}</strong>
+                <strong className="squad-share-opening-theme">
+                  <ISThemeLabel text={result.opening.theme} />
+                </strong>
                 <div>
                   <MirroredImage src={result.opening.squadIconUrl} alt="" />
                   <span>{result.opening.squad}</span>

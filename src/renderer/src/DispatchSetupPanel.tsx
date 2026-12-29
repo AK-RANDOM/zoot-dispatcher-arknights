@@ -61,7 +61,11 @@ export default function DispatchSetupPanel({
         <div className="dispatch-setup__heading">
           <div className="dispatch-setup__summary">
             <strong>
-              <ScrollText key={summary.heading} text={summary.heading} />
+              <ScrollText
+                isTheme={mode === 'is-opening'}
+                key={summary.heading}
+                text={summary.heading}
+              />
             </strong>
             <span title={summary.hint}>
               <ScrollText key={summary.detail} text={summary.detail} />

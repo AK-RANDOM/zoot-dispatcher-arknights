@@ -89,6 +89,21 @@
   background: color-mix(in srgb, var(--app-accent) 15%, var(--mode-control-background));
 }
 
+/* Keep IS season labels readable on Stronghold's toolbar and theme picker. */
+:root[data-theme='stronghold'] .dispatch-setup[data-mode='is-opening'] {
+  .dispatch-setup__bar,
+  .is-opening__theme {
+    --mode-control-background: var(--stronghold-inset);
+  }
+
+  .is-opening__theme
+    .release-date-options
+    button:is(:hover, :focus-visible, [aria-pressed='true']) {
+    background: #122422;
+    box-shadow: inset 3px 0 var(--app-accent);
+  }
+}
+
 .squad-panel .mode-primary-actions {
   display: flex;
   flex: 0 0 auto;

@@ -594,6 +594,7 @@ export default function ISOpeningFeature({
                 name: `IS${value.number}: ${value.name}`,
                 representative: null,
                 imageUrl: isThemeAvatarUrl(value),
+                isTheme: true,
                 imageKind: 'avatar',
               }))}
               onChange={(id) => {

@@ -88,7 +88,7 @@ export function SquadHistoryBrowser({
                           <ScrollText text={date} />
                         </time>
                         <h3>
-                          <ScrollText text={entry.setupName} />
+                          <ScrollText isTheme={!!opening} text={entry.setupName} />
                         </h3>
                       </div>
                       <SquadShareButton result={result} label="Share saved squad" />
