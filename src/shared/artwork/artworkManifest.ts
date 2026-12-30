@@ -232,6 +232,10 @@ export class ArtworkManifestClient {
         }
       : null
   }
+  async variantIndex(): Promise<Record<string, string[]>> {
+    await this.refresh()
+    return structuredClone(this.manifest?.variants ?? {})
+  }
   async variantKeys(key: string): Promise<string[]> {
     await this.refresh()
     return [...(this.manifest?.variants?.[key] ?? [])]

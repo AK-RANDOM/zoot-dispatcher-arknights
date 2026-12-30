@@ -54,3 +54,34 @@ export function skinPortraitFilename(portraitId: string): string {
 export function skinAvatarFilename(avatarId: string): string {
   return `${avatarId}.png`
 }
+
+export function skinAppearance(choice: string): {
+  skinId: string
+  artVariant: 1 | 2
+} {
+  const id = choice.startsWith('skin:') ? choice.slice(5) : choice
+  return id.endsWith('::art:2')
+    ? { skinId: id.slice(0, -7), artVariant: 2 }
+    : { skinId: id, artVariant: 1 }
+}
+
+export function skinArtworkKey(
+  operator: Pick<Operator, 'skins'> | undefined,
+  skinId: string,
+  kind: 'avatar' | 'portrait',
+): string | null {
+  const skin = operator?.skins?.find((candidate) => candidate.id === skinId)
+  if (!skin) return null
+  if (kind === 'avatar') return skin.avatarId ? 'avatar/' + skinAvatarFilename(skin.avatarId) : null
+  return 'portrait/' + skinPortraitFilename(skin.portraitId)
+}
+
+export async function artworkVariantKey(
+  key: string,
+  variant: number,
+  variants: (key: string) => Promise<string[]>,
+): Promise<string | null> {
+  if (variant === 1) return key
+  const selected = (await variants(key))[variant - 2]
+  return selected && selected.startsWith(key.slice(0, key.indexOf('/') + 1)) ? selected : null
+}

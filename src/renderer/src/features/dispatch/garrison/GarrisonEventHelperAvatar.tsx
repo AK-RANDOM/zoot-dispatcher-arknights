@@ -1,3 +1,4 @@
+import { watchArtwork } from '../../../components/artwork/artworkUrls'
 import { useEffect, useState } from 'react'
 import type { Operator } from '../../../../../shared/operators/operator'
 
@@ -12,17 +13,11 @@ export default function GarrisonEventHelperAvatar({
     url: string | null
   } | null>(null)
   useEffect(() => {
-    let active = true
-    if (operator) {
-      // Despite its legacy 'e1' API spelling, the promotion-avatar service
-      // explicitly selects defaultArts phase 0 (E0), or the default char ID.
-      void window.desktop.getOperatorPromotionAvatar(operator.id, 'e1').then((url) => {
-        if (active) setAvatar({ operatorId: operator.id, url })
-      })
-    }
-    return () => {
-      active = false
-    }
+    if (!operator) return
+    // The legacy 'e1' API selects defaultArts phase 0 (E0) or the default char ID.
+    return watchArtwork(window.desktop.getOperatorPromotionAvatar(operator.id, 'e1'), (url) =>
+      setAvatar({ operatorId: operator.id, url }),
+    )
   }, [operator?.id])
 
   const imageUrl = avatar?.operatorId === operator?.id ? (avatar?.url ?? null) : null

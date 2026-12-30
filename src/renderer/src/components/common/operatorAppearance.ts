@@ -1,3 +1,5 @@
+import { watchArtwork } from '../artwork/artworkUrls'
+import { skinAppearance } from '../../../../shared/artwork/portraits'
 import { useEffect, useMemo, useState } from 'react'
 import type { ImportedArknightsAccount } from '../../../../shared/account/arknightsAccount'
 import { importedAccountEquippedSkinId } from '../../../../shared/account/arknightsAccountReconciliation'
@@ -18,15 +20,7 @@ import {
 
 export const OPERATOR_APPEARANCE_EVENT = 'arknights-randomizer:operator-appearance-changed'
 
-export function skinAppearance(choice: string): {
-  skinId: string
-  artVariant: 1 | 2
-} {
-  const id = choice.startsWith('skin:') ? choice.slice(5) : choice
-  return id.endsWith('::art:2')
-    ? { skinId: id.slice(0, -7), artVariant: 2 }
-    : { skinId: id, artVariant: 1 }
-}
+export { skinAppearance } from '../../../../shared/artwork/portraits'
 
 const AMIYA_E2_DEFAULT_FORM_IDS = new Set(['char_1001_amiya2', 'char_1037_amiya3'])
 
@@ -271,52 +265,34 @@ export function useOperatorAppearanceImage(operator: Operator, override?: Appear
 
   useEffect(() => {
     let active = true
-
-    const load = async (): Promise<void> => {
-      let portrait: string | null = null
+    let usingPortrait = true
+    const load = async () => {
       const temporaryArt = isTemporaryArtwork(operator)
-      if (temporaryArt) {
-        const imageUrl = await mirroredImage(temporaryArt)
-        if (active) setArtwork({ operator, resolved, imageUrl, usingPortrait: true })
-        return
-      }
+      if (temporaryArt) return mirroredImage(temporaryArt)
+      let portrait: string | null = null
       if (resolved === 'e1' || resolved === 'e2') {
         portrait = await window.desktop.getOperatorPortrait(operator.id, resolved).catch(() => null)
       } else {
         const { skinId, artVariant } = skinAppearance(resolved)
         if (operator.skins?.some((skin) => skin.id === skinId)) {
           portrait = await window.desktop
-            .getOperatorSkinPortrait(operator.id, skinId, ...(artVariant === 2 ? [2 as const] : []))
+            .getOperatorSkinPortrait(operator.id, skinId, artVariant)
             .catch(() => null)
         }
       }
-
       if (active && !portrait && resolved !== 'e2') {
         portrait = await window.desktop.getOperatorPortrait(operator.id, 'e2').catch(() => null)
       }
-      if (!active) return
-      if (portrait) {
-        setArtwork({
-          operator,
-          resolved,
-          imageUrl: portrait,
-          usingPortrait: true,
-        })
-        return
-      }
-      const avatar = await window.desktop.getOperatorImage(operator.id).catch(() => null)
-      if (active)
-        setArtwork({
-          operator,
-          resolved,
-          imageUrl: avatar,
-          usingPortrait: false,
-        })
+      if (!active || portrait) return portrait
+      usingPortrait = false
+      return window.desktop.getOperatorImage(operator.id)
     }
-
-    void load()
+    const release = watchArtwork(load(), (imageUrl) =>
+      setArtwork({ operator, resolved, imageUrl, usingPortrait }),
+    )
     return () => {
       active = false
+      release()
     }
   }, [operator, resolved])
 
@@ -338,57 +314,33 @@ export function useOperatorAppearanceAvatar(
   const [imageUrl, setImageUrl] = useState<string | null>(null)
 
   useEffect(() => {
+    setImageUrl(null)
     if (!enabled) return
     let active = true
-    setImageUrl(null)
-
-    const fallback = async (): Promise<void> => {
-      const avatar = await window.desktop.getOperatorImage(operator.id)
-      if (active) setImageUrl(avatar)
-    }
-
-    const load = async (): Promise<void> => {
+    const load = async () => {
       const temporaryArt = isTemporaryArtwork(operator, true)
-      if (temporaryArt) {
-        const image = await mirroredImage(temporaryArt)
-        if (active) setImageUrl(image)
-        return
-      }
+      if (temporaryArt) return mirroredImage(temporaryArt)
+      let avatar: string | null = null
       if (resolved === 'e1' || resolved === 'e2') {
-        const avatar = await window.desktop.getOperatorPromotionAvatar(operator.id, resolved)
-        if (!active) return
-        if (avatar) {
-          setImageUrl(avatar)
-          return
-        }
-        await fallback()
-        return
+        avatar = await window.desktop
+          .getOperatorPromotionAvatar(operator.id, resolved)
+          .catch(() => null)
+      } else {
+        const { skinId, artVariant } = skinAppearance(resolved)
+        const skin = operator.skins?.find((candidate) => candidate.id === skinId)
+        if (skin)
+          avatar = await window.desktop
+            .getOperatorSkinAvatar(operator.id, skin.id, artVariant)
+            .catch(() => null)
       }
-
-      const { skinId, artVariant } = skinAppearance(resolved)
-      const skin = operator.skins?.find((candidate) => candidate.id === skinId)
-      if (!skin) {
-        await fallback()
-        return
-      }
-      const avatar = await window.desktop.getOperatorSkinAvatar(
-        operator.id,
-        skin.id,
-        ...(artVariant === 2 ? [2 as const] : []),
-      )
-      if (!active) return
-      if (avatar) {
-        setImageUrl(avatar)
-        return
-      }
-      await fallback()
+      return active && !avatar ? window.desktop.getOperatorImage(operator.id) : avatar
     }
-
-    void load().catch(() => void fallback())
+    const release = watchArtwork(load(), setImageUrl)
     return () => {
       active = false
+      release()
     }
   }, [operator, resolved, enabled])
 
-  return { imageUrl, choice }
+  return { imageUrl: enabled ? imageUrl : null, choice }
 }

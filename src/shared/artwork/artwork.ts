@@ -1,3 +1,5 @@
+import { mirroredArtworkUrl, type MirroredArtwork } from './artworkManifest.ts'
+import { portraitFilename, skinPortraitFilename, skinAvatarFilename } from './portraits.ts'
 import type { OperatorDataset } from '../operators/operator.ts'
 import { operatorAvatarSourceFilename, legacyOperatorAvatarIds } from './operatorAvatar.ts'
 import { ARTWORK_SOURCE, artworkSourceUrl } from './artworkSources.ts'
@@ -58,7 +60,10 @@ export function operatorAvatarAsset(operatorId: string): ArtworkAsset {
     `images/${operatorId}.png`,
   ])
 }
-export function enumerateArtwork(dataset: Pick<OperatorDataset, 'operators'>): ArtworkAsset[] {
+export function enumerateArtwork(
+  dataset: Pick<OperatorDataset, 'operators'>,
+  variants: Readonly<Record<string, readonly string[]>> = {},
+): ArtworkAsset[] {
   const assets = new Map<string, ArtworkAsset>()
   const add = (asset: ArtworkAsset) => {
     const previous = assets.get(asset.key)
@@ -67,12 +72,35 @@ export function enumerateArtwork(dataset: Pick<OperatorDataset, 'operators'>): A
   }
   for (const operator of dataset.operators) {
     add(operatorAvatarAsset(operator.id))
-    for (const phase of [1, 2]) add(artworkAsset('portrait', `${operator.id}_${phase}.png`))
-    for (const art of operator.defaultArts ?? []) add(artworkAsset('avatar', `${art.avatarId}.png`))
+    for (const phase of [1, 2] as const)
+      add(artworkAsset('portrait', portraitFilename(operator.id, phase)))
+    for (const art of operator.defaultArts ?? [])
+      add(artworkAsset('avatar', skinAvatarFilename(art.avatarId)))
     for (const skin of operator.skins ?? []) {
-      add(artworkAsset('portrait', `${skin.portraitId}.png`))
-      if (skin.avatarId) add(artworkAsset('avatar', `${skin.avatarId}.png`))
+      add(artworkAsset('portrait', skinPortraitFilename(skin.portraitId)))
+      if (skin.avatarId) add(artworkAsset('avatar', skinAvatarFilename(skin.avatarId)))
+    }
+  }
+  for (const { kind, filename } of [...assets.values()]) {
+    const prefix = kind + '/'
+    for (const key of variants[prefix + filename] ?? []) {
+      if (key.startsWith(prefix)) add(artworkAsset(kind, key.slice(prefix.length)))
     }
   }
   return [...assets.values()].sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0))
+}
+
+export function mirroredAsset(
+  asset: ArtworkAsset,
+  entry?: MirroredArtwork | null,
+): ArtworkAsset | null {
+  return entry
+    ? {
+        ...asset,
+        key: 'sha256:' + entry.sha256,
+        url: mirroredArtworkUrl(entry),
+        expectedSha256: entry.sha256,
+        expectedBytes: entry.bytes,
+      }
+    : null
 }

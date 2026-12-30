@@ -9,7 +9,7 @@ import {
 } from '../../shared/operators/operatorAssets'
 import { getOperatorDataset } from '../data/operatorDataService'
 
-const cache = new Map<string, string | null>()
+const cache = new Map<string, Promise<string | null>>()
 
 function bundledRoot(): string {
   return app.isPackaged
@@ -17,34 +17,34 @@ function bundledRoot(): string {
     : join(app.getAppPath(), 'resources', 'bundled-data', 'operators')
 }
 
-async function readPng(cacheKey: string, path: string): Promise<string | null> {
-  if (cache.has(cacheKey)) return cache.get(cacheKey) ?? null
-  try {
-    const data = await readFile(path)
-    const url = `data:image/png;base64,${data.toString('base64')}`
-    cache.set(cacheKey, url)
-    return url
-  } catch {
-    cache.set(cacheKey, null)
-    return null
-  }
+function readPng(path: string): Promise<string | null> {
+  const existing = cache.get(path)
+  if (existing) return existing
+  const request = readFile(path)
+    .then((data) => 'data:image/png;base64,' + data.toString('base64'))
+    .catch(() => {
+      cache.delete(path)
+      return null
+    })
+  cache.set(path, request)
+  return request
 }
 
 export async function getBundledClassIcon(operatorClass: OperatorClass): Promise<string | null> {
   const filename = CLASS_ICON_FILES[operatorClass]
   if (!filename) return null
-  return readPng(`class:${operatorClass}`, join(bundledRoot(), 'class-icons', filename))
+  return readPng(join(bundledRoot(), 'class-icons', filename))
 }
 
 export async function getSubclassIcon(subclassId: string): Promise<string | null> {
   const filename = subclassIconFile(subclassId)
   if (!filename) return null
-  return readPng(`subclass:${subclassId}`, join(bundledRoot(), 'subclass-icons', filename))
+  return readPng(join(bundledRoot(), 'subclass-icons', filename))
 }
 
 export async function getFactionIcon(factionId: string): Promise<string | null> {
   const dataset = await getOperatorDataset()
   const filename = factionIconFile(dataset.factionLabels[factionId])
   if (!filename) return null
-  return readPng(`faction:${factionId}`, join(bundledRoot(), 'faction-icons', filename))
+  return readPng(join(bundledRoot(), 'faction-icons', filename))
 }

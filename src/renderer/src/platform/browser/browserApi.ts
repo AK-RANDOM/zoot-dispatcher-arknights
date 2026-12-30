@@ -6,16 +6,19 @@ import {
   subclassIconFile,
 } from '../../../../shared/operators/operatorAssets'
 import { operatorAvatarSourceFilename } from '../../../../shared/artwork/operatorAvatar'
-import { artworkBaseUrl } from '../../../../shared/artwork/artworkSources'
+import { artworkSourceUrl } from '../../../../shared/artwork/artworkSources'
 import { artworkReference } from '../../../../shared/artwork/artworkManifest'
-import { mirroredImage, refreshMirroredArtwork } from '../../components/artwork/mirroredArtwork'
 import {
-  PORTRAIT_SOURCE,
+  mirroredImage,
+  refreshMirroredArtwork,
+  mirroredVariants,
+} from '../../components/artwork/mirroredArtwork'
+import {
   promotionAvatarId,
   portraitFilename,
   portraitResolutionOrder,
   skinAvatarFilename,
-  skinPortraitFilename,
+  skinArtworkKey,
 } from '../../../../shared/artwork/portraits'
 import { bundledIconUrl } from '../../components/artwork/bundledIcons'
 import { createBrowserDataPackage } from './browserDataPackage'
@@ -29,31 +32,13 @@ import {
 const dataRoot = `${import.meta.env.BASE_URL}operator-data/`
 const dataPackage = createBrowserDataPackage(dataRoot)
 const getOperatorDataset = () => dataPackage.getDataset()
-const imageRequests = new Map<string, Promise<string | null>>()
-
-function imageUrl(base: string, filename: string | null): Promise<string | null> {
-  if (!filename) return Promise.resolve(null)
-  const url = `${base}/${encodeURIComponent(filename)}`
-  if (url.startsWith('https://raw.githubusercontent.com/AK-RANDOM/zoot-artwork/'))
-    return mirroredImage(url)
-  const cached = imageRequests.get(url)
-  if (cached) return cached
-  const request = new Promise<string | null>((resolve) => {
-    const image = new Image()
-    image.onload = () => resolve(url)
-    image.onerror = () => resolve(null)
-    image.src = url
-  })
-  imageRequests.set(url, request)
-  return request
-}
 
 async function findOperator(operatorId: string) {
   return operatorIndex((await getOperatorDataset()).operators).byId.get(operatorId)
 }
 
 const avatar = (avatarId: string) =>
-  imageUrl(artworkBaseUrl('avatar'), skinAvatarFilename(avatarId))
+  mirroredImage(artworkSourceUrl('avatar', skinAvatarFilename(avatarId)))
 const noOp = () => undefined
 const unavailable = async (): Promise<never> => {
   throw new Error('This action is available in the Windows app.')
@@ -64,7 +49,8 @@ export const browserApi: DesktopApi = {
   getOperatorDataset,
   getOperatorDataInfo: () => dataPackage.getInfo(),
   getGarrisonEvents: (region, locale) => dataPackage.getCatalog(region, locale),
-  getOperatorImage: (id) => imageUrl(artworkBaseUrl('avatar'), operatorAvatarSourceFilename(id)),
+  getOperatorImage: (id) =>
+    mirroredImage(artworkSourceUrl('avatar', operatorAvatarSourceFilename(id))),
   getOperatorAvatarAsset: avatar,
   async getOperatorPromotionAvatar(id, promotion) {
     const preferred = promotionAvatarId(await findOperator(id), promotion)
@@ -73,25 +59,19 @@ export const browserApi: DesktopApi = {
   },
   async getOperatorPortrait(id, promotion) {
     for (const phase of portraitResolutionOrder(id, promotion)) {
-      const url = await imageUrl(PORTRAIT_SOURCE.baseUrl, portraitFilename(id, phase))
+      const url = await mirroredImage(artworkSourceUrl('portrait', portraitFilename(id, phase)))
       if (url) return url
     }
     return null
   },
+  getArtworkVariants: mirroredVariants,
   async getOperatorSkinPortrait(id, skinId, artVariant = 1) {
-    const skin = (await findOperator(id))?.skins?.find(({ id }) => id === skinId)
-    return skin
-      ? mirroredImage(
-          artworkReference(`portrait/${skinPortraitFilename(skin.portraitId)}`),
-          artVariant,
-        )
-      : null
+    const key = skinArtworkKey(await findOperator(id), skinId, 'portrait')
+    return key ? mirroredImage(artworkReference(key), artVariant) : null
   },
   async getOperatorSkinAvatar(id, skinId, artVariant = 1) {
-    const skin = (await findOperator(id))?.skins?.find(({ id }) => id === skinId)
-    return skin?.avatarId
-      ? mirroredImage(artworkReference(`avatar/${skinAvatarFilename(skin.avatarId)}`), artVariant)
-      : null
+    const key = skinArtworkKey(await findOperator(id), skinId, 'avatar')
+    return key ? mirroredImage(artworkReference(key), artVariant) : null
   },
   getClassIcon: async (operatorClass) =>
     bundledIconUrl('class-icons', CLASS_ICON_FILES[operatorClass]),

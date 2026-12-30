@@ -1,5 +1,5 @@
 import { enumerateArtwork } from '../shared/artwork/artwork'
-import { operatorArtworkCache } from './artwork/operatorArtwork'
+import { operatorArtworkCache, artworkManifestClient } from './artwork/operatorArtwork'
 import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
@@ -131,7 +131,7 @@ async function startPortraitSync(): Promise<PortraitSyncProgress> {
       await mkdir(artworkRoot(), { recursive: true })
       const dataset = await getOperatorDataset()
       controller.signal.throwIfAborted()
-      const assets = enumerateArtwork(dataset)
+      const assets = enumerateArtwork(dataset, await artworkManifestClient().variantIndex())
       const result = await operatorArtworkCache().download(assets, {
         signal: controller.signal,
         onProgress: (counts) =>
@@ -209,6 +209,7 @@ function registerIpc(): void {
   ipcMain.handle(DESKTOP_IPC_CHANNELS.operatorAvatarAsset, (_event, avatarId: unknown) =>
     guardedImageRequest(() => getOperatorAvatarAsset(requireAvatarAssetId(avatarId))),
   )
+  ipcMain.handle(DESKTOP_IPC_CHANNELS.artworkVariants, () => artworkManifestClient().variantIndex())
   ipcMain.handle(
     DESKTOP_IPC_CHANNELS.operatorSkinPortrait,
     (_event, operatorId: unknown, skinId: unknown, artVariant: unknown) =>

@@ -38,6 +38,7 @@ const desktopApi: DesktopApi = {
     ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.operatorPromotionAvatar, operatorId, promotionArt),
   getOperatorAvatarAsset: (avatarId) =>
     ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.operatorAvatarAsset, avatarId),
+  getArtworkVariants: () => ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.artworkVariants),
   getOperatorSkinPortrait: (operatorId, skinId, artVariant) =>
     ipcRenderer.invoke(DESKTOP_IPC_CHANNELS.operatorSkinPortrait, operatorId, skinId, artVariant),
   getOperatorSkinAvatar: (operatorId, skinId, artVariant) =>

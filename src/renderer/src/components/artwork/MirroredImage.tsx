@@ -1,3 +1,4 @@
+import { watchArtwork } from './artworkUrls'
 import { useEffect, useState, type ImgHTMLAttributes } from 'react'
 import { mirroredImage } from './mirroredArtwork'
 
@@ -9,15 +10,7 @@ export default function MirroredImage({ src, ...props }: ImgHTMLAttributes<HTMLI
   const remote = typeof src === 'string' && src.startsWith('https://raw.githubusercontent.com/')
   useEffect(() => {
     if (!src || !remote) return
-    let active = true
-    void mirroredImage(src)
-      .catch(() => null)
-      .then((url) => {
-        if (active) setResolved({ source: src, url })
-      })
-    return () => {
-      active = false
-    }
+    return watchArtwork(mirroredImage(src), (url) => setResolved({ source: src, url }))
   }, [src, remote])
   const url = remote ? (resolved?.source === src ? resolved.url : null) : src
   return url ? (

@@ -1,11 +1,15 @@
 import { operatorIndex } from '../../shared/operators/operatorIndex'
-import { promotionAvatarId, type PromotionArt } from '../../shared/artwork/portraits'
+import {
+  promotionAvatarId,
+  skinAvatarFilename,
+  type PromotionArt,
+} from '../../shared/artwork/portraits'
 import { artworkAsset } from '../../shared/artwork/artwork'
 import { operatorArtworkCache } from './operatorArtwork'
 import { getOperatorDataset } from '../data/operatorDataService'
 export async function getOperatorAvatarAsset(avatarId: string): Promise<string | null> {
   if (!/^[a-z0-9_@#+-]+$/i.test(avatarId)) return null
-  return operatorArtworkCache().image(artworkAsset('avatar', avatarId + '.png'))
+  return operatorArtworkCache().image(artworkAsset('avatar', skinAvatarFilename(avatarId)))
 }
 export async function getOperatorPromotionAvatar(
   operatorId: string,

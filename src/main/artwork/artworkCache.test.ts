@@ -155,6 +155,18 @@ describe('shared artwork policy', () => {
     } as unknown as OperatorDataset
     const assets = enumerateArtwork(dataset)
     expect(assets).toHaveLength(3)
+    const variants = enumerateArtwork(dataset, {
+      'portrait/char_test_1.png': ['portrait/char_extra.png'],
+      'avatar/char_test.png': ['avatar/char_extra.png'],
+      'portrait/missing.png': ['portrait/unrelated.png'],
+    })
+    expect(
+      variants
+        .filter((asset) => asset.filename === 'char_extra.png')
+        .map((asset) => asset.kind)
+        .sort(),
+    ).toEqual(['avatar', 'portrait'])
+    expect(variants).toHaveLength(5)
     expect(assets.filter((asset) => asset.kind === 'avatar')[0].legacy).toContain(
       'images/char_test.png',
     )

@@ -1,4 +1,5 @@
-import { promotionAvatarId } from '../../../../shared/artwork/portraits'
+import { watchArtwork } from '../artwork/artworkUrls'
+import { promotionAvatarId, skinAppearance } from '../../../../shared/artwork/portraits'
 import useTouchCardActions from '../../hooks/useTouchCardActions'
 import { useEffect, useState } from 'react'
 import {
@@ -26,17 +27,16 @@ function PoolAvatar({ operator, choice, randomSeed, accountAppearance, metadataR
     metadataRegion,
   )
   useEffect(() => {
-    if (!ready) return
-    let active = true
     setImageUrl(null)
+    if (!ready) return
     let request
     if (resolved.startsWith('skin:')) {
-      const skinId = resolved.slice(5)
+      const { skinId, artVariant } = skinAppearance(resolved)
       const skin = operator.skins?.find((candidate) => candidate.id === skinId)
       request =
-        skin?.isDefault && skin.avatarId
+        skin?.isDefault && skin.avatarId && artVariant === 1
           ? window.desktop.getOperatorAvatarAsset(skin.avatarId)
-          : window.desktop.getOperatorSkinAvatar(operator.id, skinId)
+          : window.desktop.getOperatorSkinAvatar(operator.id, skinId, artVariant)
     } else {
       const promotionArt = resolved === 'e2' ? 'e2' : 'e1'
       const avatarId = promotionAvatarId(operator, promotionArt)
@@ -44,16 +44,7 @@ function PoolAvatar({ operator, choice, randomSeed, accountAppearance, metadataR
         ? window.desktop.getOperatorAvatarAsset(avatarId)
         : window.desktop.getOperatorPromotionAvatar(operator.id, promotionArt)
     }
-    void request
-      .then((next) => {
-        if (active) setImageUrl(next)
-      })
-      .catch(() => {
-        if (active) setImageUrl(null)
-      })
-    return () => {
-      active = false
-    }
+    return watchArtwork(request, setImageUrl)
   }, [operator, resolved, ready])
   return imageUrl ? (
     <img ref={ref} className="pool-avatar" src={imageUrl} alt="" draggable={false} />

@@ -73,6 +73,7 @@ export interface DesktopApi {
   getOperatorPortrait(operatorId: string, promotionArt: PromotionArt): Promise<string | null>
   getOperatorPromotionAvatar(operatorId: string, promotionArt: PromotionArt): Promise<string | null>
   getOperatorAvatarAsset(avatarId: string): Promise<string | null>
+  getArtworkVariants(): Promise<Record<string, string[]>>
   getOperatorSkinPortrait(
     operatorId: string,
     skinId: string,

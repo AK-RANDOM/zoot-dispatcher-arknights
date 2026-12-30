@@ -1,6 +1,6 @@
 # Shared operator artwork handling
 
-M5 consolidates individual requests, manual bulk downloading and developer artwork commands. Metadata stays on the M4 prepared-package path. The operator imagery provider remains `yuanyan3060/ArknightsGameResource`; `artworkSources.ts` selects an exact revision independently from metadata. Account synchronization/profile avatars and bundled UI icons remain separate integrations.
+The [owned mirror](OWNED_ARTWORK.md) supplies operator artwork through a validated manifest. Browser and Windows clients share promotion order, outfit keys, variant selection and filenames. Storage is platform-specific. Build preparation is separate from developer image downloads.
 
 ## Inventory and identities
 
@@ -8,7 +8,7 @@ M5 consolidates individual requests, manual bulk downloading and developer artwo
 
 `artworkInventory.ts` creates an `artwork-inventory.json` with its own identity, policy version, source revision, references and metadata-package linkage. The metadata-package ID is excluded from artwork identity; generated timestamps and unrelated metadata revisions do not change it. Changing only `artworkSources.ts` does not change the metadata build selection. Build preparation writes the inventory and artwork identity beside the metadata/build markers; web outputs also include `artwork-revision.txt`.
 
-The selected source revision is a download target, not proof of the origin of older cached files. Legacy caches have no trustworthy source stamp. Valid legacy PNGs are retained as an offline fallback rather than relabelled as verified bytes from that revision. New downloads use the pinned URL and source-keyed cache.
+The logical image reference resolves to a readable path in the manifest snapshot. The app and developer commands key downloaded bytes by content digest. Legacy PNGs can satisfy a request when their digest matches. Bulk downloads also include declared variants of referenced outfits.
 
 ## One download/cache policy
 
@@ -16,7 +16,9 @@ The selected source revision is a download target, not proof of the origin of ol
 
 Concurrent requests for the same source share a job. Cancellation removes only the requesting subscriber; an on-screen request can finish while a bulk subscriber cancels. Bulk downloading uses at most six jobs at once and reports completed, downloaded, reused, unavailable and failed counts. Resume checks saved files before downloading. The memory cache is bounded separately from the durable disk cache.
 
-New downloaded files live under `operator-data/shared-artwork/<source-key-hash>.png`. Existing `images`, `portraits`, `appearance-avatars`, `skin-portraits` and `skin-avatars` folders are consulted without moving, overwriting or deleting their files. Cached fallback portraits are checked before attempting a network request. Browsers keep their existing browser-managed image loading/cache behavior, using the same pinned source and filename rules; browser bulk/offline artwork storage is not introduced.
+New downloaded files live under `operator-data/shared-artwork/<source-key-hash>.png`. Existing `images`, `portraits`, `appearance-avatars`, `skin-portraits` and `skin-avatars` folders are consulted without moving, overwriting or deleting their files. Cached fallback portraits are checked before attempting a network request. The native data URL cache holds at most 32 entries and 32 MiB of estimated string storage. Concurrent icon requests share a read by bundled path. Only successful reads remain cached.
+
+Browsers store validated PNG responses in Cache Storage under `zoot-artwork-v1`. The renderer shares pending reads by SHA-256. Use `watchArtwork` for each consumer and return its cleanup from the effect. Unmounted or suspended views release their claims. Only idle URLs are eligible for eviction, with a limit of 32 entries and 32 MiB of encoded blobs. The bounds exclude visible images, decoded pixels, pending reads and persistent storage. Eviction runs after awaiting consumers can claim a URL. Browser storage quotas and clearing site data can affect offline availability.
 
 Full downloads run only when explicitly requested. Clearing artwork removes the five old artwork categories and the new shared category, after application-level active-download/display guards; metadata, preferences, account snapshots, Rulebooks and saved Garrisons stay outside that deletion boundary. Windows packaging excludes all operator image categories.
 
@@ -26,11 +28,12 @@ Full downloads run only when explicitly requested. Clearing artwork removes the 
 npm run data:artwork
 npm run data:images
 npm run data:portraits
+node --experimental-transform-types scripts/validate-portrait-coverage.mts
 node --experimental-transform-types scripts/artwork/download-artwork.mts --cache .tmp/artwork --kind avatar
 ```
 
-These commands read the prepared bundle and use the same cache/downloader. They never rebuild metadata. The old portrait script is a compatibility entry point with no separate download implementation. The legacy metadata producer retains only metadata/UI-icon work for audits; its former avatar downloader is retired.
+The commands read the prepared package and validated snapshot. The checker accepts the same `--cache <directory>` argument and checks local E1 and E2 availability using runtime fallback order without fetching images. An absent E2 candidate can be normal for an operator with a single promotion image. The old portrait script delegates to the same downloader.
 
 ## Verification boundary
 
-Automated checks cover source-identity deduplication, legacy/Amiya aliases, PNG corruption/truncation, missing assets versus failures, concurrent individual/bulk calls, subscriber cancellation, bulk cancellation/resume, disk-write failure and cache reuse after restart. The existing metadata/data-reader checks remain separate. Release validation and production promotion are M6 work; M5 alone does not publish application source or advance production data.
+Automated checks cover source-identity deduplication, legacy/Amiya aliases, PNG corruption/truncation, missing assets versus failures, concurrent individual/bulk calls, subscriber cancellation, bulk cancellation/resume, disk-write failure and cache reuse after restart. The existing metadata/data-reader checks remain separate.

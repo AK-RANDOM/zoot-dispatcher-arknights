@@ -1,3 +1,4 @@
+import { watchArtwork } from '../../components/artwork/artworkUrls'
 import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import {
   accountEmailFor,
@@ -96,20 +97,9 @@ export default function ArknightsAccountPanel({
   }, [snapshot])
 
   useEffect(() => {
-    let active = true
     setAvatarImageUrl(null)
-    if (snapshot) {
-      void resolveAvatarImage(snapshot, dataset)
-        .then((image) => {
-          if (active) setAvatarImageUrl(image)
-        })
-        .catch(() => {
-          if (active) setAvatarImageUrl(null)
-        })
-    }
-    return () => {
-      active = false
-    }
+    if (!snapshot) return
+    return watchArtwork(resolveAvatarImage(snapshot, dataset), setAvatarImageUrl)
   }, [dataset, snapshot])
 
   const requestCode = async (): Promise<void> => {

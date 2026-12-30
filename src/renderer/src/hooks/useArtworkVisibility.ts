@@ -1,18 +1,12 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useState } from 'react'
 import { observeNearViewport } from '../components/common/viewportVisibility'
 
-/** Start artwork near the viewport once; keep it ready when scrolling back. */
+/** Release offscreen avatars. A callback ref follows the fallback span when it becomes an image. */
 export default function useArtworkVisibility<ElementType extends HTMLElement>() {
-  const ref = useRef<ElementType>(null)
-  const attach = useCallback((element: ElementType | null) => {
-    ref.current = element
-  }, [])
   const [ready, setReady] = useState(false)
-  useEffect(() => {
-    if (ready || !ref.current) return
-    return observeNearViewport(ref.current, (visible) => {
-      if (visible) setReady(true)
-    })
-  }, [ready])
-  return { ref: attach, ready }
+  const ref = useCallback((element: ElementType | null) => {
+    if (!element) return
+    return observeNearViewport(element, setReady)
+  }, [])
+  return { ref, ready }
 }

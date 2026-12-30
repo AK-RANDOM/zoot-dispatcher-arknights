@@ -1,10 +1,10 @@
+import { watchArtwork } from '../artwork/artworkUrls'
 import { useEffect, useRef, useState } from 'react'
 import type { CSSProperties } from 'react'
 import { importedAccountOwnsSkin } from '../../../../shared/account/arknightsAccountReconciliation'
 import type { ReleaseServer } from '../../../../shared/operators/operator'
 import { skinDisplayName, skinAvailableInRegion } from '../../../../shared/artwork/skinMetadata'
 import { appearanceChoiceForOperator, resolveAccountAppearance } from '../common/operatorAppearance'
-import { mirroredVariantKeys } from '../artwork/mirroredArtwork'
 import MiniOperatorCard from '../operators/MiniOperatorCard'
 import ModalLayer from '../common/ModalLayer'
 
@@ -56,15 +56,9 @@ export function ScrollingOutfitName({ text }: { text: string }): React.JSX.Eleme
 function AppearanceAvatar({ avatarId, fallbackLabel }) {
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   useEffect(() => {
-    let active = true
     setImageUrl(null)
-    if (!avatarId) return () => undefined
-    void window.desktop.getOperatorAvatarAsset(avatarId).then((next) => {
-      if (active) setImageUrl(next)
-    })
-    return () => {
-      active = false
-    }
+    if (!avatarId) return
+    return watchArtwork(window.desktop.getOperatorAvatarAsset(avatarId), setImageUrl)
   }, [avatarId])
   return imageUrl ? (
     <img className="pool-appearance-avatar" src={imageUrl} alt="" draggable={false} />
@@ -77,16 +71,11 @@ function AppearanceAvatar({ avatarId, fallbackLabel }) {
 function OutfitChoiceAvatar({ operatorId, skinId, fallbackLabel, artVariant = 1 }) {
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   useEffect(() => {
-    let active = true
     setImageUrl(null)
-    void window.desktop
-      .getOperatorSkinAvatar(operatorId, skinId, ...(artVariant === 2 ? [2 as const] : []))
-      .then((next) => {
-        if (active) setImageUrl(next)
-      })
-    return () => {
-      active = false
-    }
+    return watchArtwork(
+      window.desktop.getOperatorSkinAvatar(operatorId, skinId, artVariant === 2 ? 2 : 1),
+      setImageUrl,
+    )
   }, [operatorId, skinId, artVariant])
   return imageUrl ? (
     <img className="pool-appearance-avatar" src={imageUrl} alt="" draggable={false} />
@@ -99,14 +88,11 @@ function OutfitChoiceAvatar({ operatorId, skinId, fallbackLabel, artVariant = 1 
 function PromotionChoiceAvatar({ operatorId, promotionArt }) {
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   useEffect(() => {
-    let active = true
     setImageUrl(null)
-    void window.desktop.getOperatorPromotionAvatar(operatorId, promotionArt).then((next) => {
-      if (active) setImageUrl(next)
-    })
-    return () => {
-      active = false
-    }
+    return watchArtwork(
+      window.desktop.getOperatorPromotionAvatar(operatorId, promotionArt),
+      setImageUrl,
+    )
   }, [operatorId, promotionArt])
   return imageUrl ? (
     <img className="pool-appearance-avatar" src={imageUrl} alt="" draggable={false} />
@@ -191,15 +177,20 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
   useEffect(() => {
     let active = true
     setSecondArt(new Set())
-    void Promise.all(
-      (operator.skins ?? [])
-        .filter((skin) => !skin.isDefault)
-        .map(async (skin) =>
-          (await mirroredVariantKeys(`portrait/${skin.portraitId}.png`)).length ? skin.id : null,
-        ),
-    ).then((ids) => {
-      if (active) setSecondArt(new Set(ids.filter((id): id is string => id !== null)))
-    })
+    void window.desktop
+      .getArtworkVariants()
+      .then((variants) => {
+        if (!active) return
+        const ids = (operator.skins ?? [])
+          .filter(
+            (skin) => !skin.isDefault && variants['portrait/' + skin.portraitId + '.png']?.length,
+          )
+          .map((skin) => skin.id)
+        setSecondArt(new Set<string>(ids))
+      })
+      .catch(() => {
+        /* Base outfits remain usable without a manifest. */
+      })
     return () => {
       active = false
     }

@@ -1,51 +1,31 @@
-import { readFile, readdir, stat } from 'node:fs/promises'
-import { dirname, join } from 'node:path'
+import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { readDataPackage } from '../../src/shared/data-package/dataPackageReader.ts'
-import { resolvePortraitFilename } from '../../src/shared/artwork/portraits.ts'
+import { preparedArtwork } from '../lib/preparedArtwork.ts'
+import { artworkAsset } from '../../src/shared/artwork/artwork.ts'
+import { portraitFilename, portraitResolutionOrder } from '../../src/shared/artwork/portraits.ts'
 
-const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
-const operatorRoot = join(projectRoot, 'resources', 'bundled-data', 'operators')
-const portraitDir = join(operatorRoot, 'portraits')
-
-async function main(): Promise<void> {
-  const { dataset } = await readDataPackage(
-    await readFile(join(operatorRoot, '..', 'data-package.json'), 'utf8'),
-  )
-
-  let entries: string[]
-  try {
-    entries = await readdir(portraitDir)
-  } catch {
-    throw new Error('Bundled portrait directory is missing. Run npm run data:portraits first.')
-  }
-
-  const files = new Set(entries)
-  const errors: string[] = []
-
-  for (const operator of dataset.operators as Array<{ id: string }>) {
-    const e1 = resolvePortraitFilename(operator.id, 'e1', files)
-    const e2 = resolvePortraitFilename(operator.id, 'e2', files)
-
-    if (!e1) errors.push(`${operator.id}: no valid E1 portrait`)
-    if (!e2) errors.push(`${operator.id}: no valid E2/E1 fallback portrait`)
-
-    for (const filename of new Set([e1, e2].filter((value): value is string => Boolean(value)))) {
-      const info = await stat(join(portraitDir, filename))
-      if (!info.isFile() || info.size === 0) {
-        errors.push(`${operator.id}: portrait ${filename} is empty or not a file`)
+const args = process.argv.slice(2)
+const index = args.indexOf('--cache')
+const root =
+  index < 0
+    ? fileURLToPath(new URL('../../resources/bundled-data/operators', import.meta.url))
+    : resolve(args[index + 1])
+const { dataset, cache } = await preparedArtwork(root)
+const errors: string[] = []
+for (const operator of dataset.operators) {
+  for (const promotion of ['e1', 'e2'] as const) {
+    let found = false
+    for (const phase of portraitResolutionOrder(operator.id, promotion)) {
+      if (await cache.cachedImage(artworkAsset('portrait', portraitFilename(operator.id, phase)))) {
+        found = true
+        break
       }
     }
+    if (!found) errors.push(operator.id + ': no verified ' + promotion + ' portrait or fallback')
   }
-
-  if (errors.length > 0) {
-    throw new Error(`Portrait coverage validation failed:\n${errors.join('\n')}`)
-  }
-
-  console.log(`Portrait coverage valid for ${dataset.operators.length} playable operators.`)
 }
-
-main().catch((error) => {
-  console.error(error)
-  process.exitCode = 1
-})
+if (errors.length)
+  throw Error(
+    'Portrait coverage validation failed. Run npm run data:portraits first.\n' + errors.join('\n'),
+  )
+console.log('Portrait coverage valid for ' + dataset.operators.length + ' playable operators.')

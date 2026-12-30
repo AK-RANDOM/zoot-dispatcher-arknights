@@ -25,7 +25,7 @@ describe('Curate operator appearance picker', () => {
     expect(panelSource).toContain('resolveAppearanceChoice')
     expect(panelSource).toContain('choice={appearanceChoice}')
     expect(panelSource).toContain('randomSeed={appearanceRandomSeed}')
-    expect(panelSource).toContain('getOperatorSkinAvatar(operator.id, skinId)')
+    expect(panelSource).toContain('getOperatorSkinAvatar(operator.id, skinId, artVariant)')
     expect(panelSource).not.toContain("getOperatorPromotionAvatar(operator.id, 'e1')")
   })
 

@@ -1,12 +1,9 @@
+import { mirroredAsset } from '../../shared/artwork/artwork'
 import { app } from 'electron'
 import { join } from 'node:path'
 import { ArtworkCache } from './artworkCache'
 import { readFile, mkdir, writeFile, rename } from 'node:fs/promises'
-import {
-  ArtworkManifestClient,
-  mirroredArtworkUrl,
-  artworkReferenceKey,
-} from '../../shared/artwork/artworkManifest'
+import { ArtworkManifestClient, artworkReferenceKey } from '../../shared/artwork/artworkManifest'
 
 let manifest: ArtworkManifestClient | undefined
 export function artworkManifestClient(): ArtworkManifestClient {
@@ -35,15 +32,7 @@ export function operatorArtworkCache(): ArtworkCache {
       const key = artworkReferenceKey(asset.url)
       if (!key) return null
       const entry = await artworkManifestClient().resolve(key)
-      return entry
-        ? {
-            ...asset,
-            key: `sha256:${entry.sha256}`,
-            url: mirroredArtworkUrl(entry),
-            expectedSha256: entry.sha256,
-            expectedBytes: entry.bytes,
-          }
-        : null
+      return mirroredAsset(asset, entry)
     },
     bundledRoot: app.isPackaged
       ? join(process.resourcesPath, 'bundled-data/operators')

@@ -1,3 +1,4 @@
+import { watchArtwork } from '../../components/artwork/artworkUrls'
 import { useAppDialogs } from '../../app/AppDialogs'
 import { useEffect, useMemo, useState } from 'react'
 import { TreeGroup, TriStateCheckbox } from '../../components/filters/FilterTreeGroup'
@@ -76,14 +77,8 @@ const welfareLabels: Record<WelfareAcquisitionGroup, string> = {
 function RepresentativePortrait({ operator }: { operator: Operator }): React.JSX.Element {
   const [imageUrl, setImageUrl] = useState<string | null>(null)
   useEffect(() => {
-    let active = true
     setImageUrl(null)
-    void window.desktop.getOperatorImage(operator.id).then((url) => {
-      if (active) setImageUrl(url)
-    })
-    return () => {
-      active = false
-    }
+    return watchArtwork(window.desktop.getOperatorImage(operator.id), setImageUrl)
   }, [operator.id])
   return (
     <span

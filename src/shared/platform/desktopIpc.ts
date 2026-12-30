@@ -22,6 +22,7 @@ export const DESKTOP_IPC_CHANNELS = {
   operatorPortrait: 'operator-data:portrait',
   operatorPromotionAvatar: 'operator-data:promotion-avatar',
   operatorAvatarAsset: 'operator-data:avatar-asset',
+  artworkVariants: 'artwork:variants',
   operatorSkinPortrait: 'operator-data:skin-portrait',
   operatorSkinAvatar: 'operator-data:skin-avatar',
   classIcon: 'operator-data:class-icon',
