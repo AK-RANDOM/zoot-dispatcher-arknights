@@ -166,7 +166,8 @@ export async function prepareDownloadedMonth(
   operators: readonly Operator[],
   expected: z.infer<typeof listing>,
 ) {
-  const input = pack.extend({ stageRevision: z.literal(pin.commit).optional() }).parse(value)
+  const revisions = [pin.commit, ...pin.compatibleDaily.map((entry) => entry.commit)]
+  const input = pack.extend({ stageRevision: z.literal(revisions).optional() }).parse(value)
   if (input.month !== expected.month || input.revision !== expected.revision)
     throw Error('Challenge version mismatch. Retry later.')
   const needsLibrary = input.standard.some(

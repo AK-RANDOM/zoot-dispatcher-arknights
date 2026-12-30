@@ -14,13 +14,19 @@ it('resolves base IDs independently of translated titles, mode, and artwork elig
   expect(() => resolveStage('main_15-09:adverse', ['1a', '1b'])).toThrow('Invalid modifier')
 })
 
-it('keeps repeated codes distinct and leaves CN-only, unknown and manual stages unbound', () => {
+it('resolves CN side stories while keeping repeated codes distinct and unknown stages unbound', () => {
   expect(createEventStage('act18d3', 'SV-1').baseStageId).toBe('act18d3_01')
   expect(createEventStage('act10d5', 'SV-1').baseStageId).toBe('act10d5_01')
   expect(createEventStage('act53side', 'TO-EX-1')).toMatchObject({
     name: 'TO-EX-1',
+    baseStageId: 'act53side_ex01',
     operatorIds: [],
   })
+  expect(eventBaseStageId('act52side', 'YW-1')).toBe('act52side_01')
+  expect(eventBaseStageId('act54side', 'SR-1')).toBe('act54side_01')
+  expect(eventBaseStageId('act55side', 'TL-S-4')).toBe('act55side_s04')
+  expect(eventBaseStageId('act56side', 'DS-1')).toBe('act56side_01')
+  expect(eventBaseStageId('act1dp', 'DS-1')).toBe('act1dp_s01')
   expect(createEventStage('future', 'SV-1').baseStageId).toBeUndefined()
   expect(createGarrisonStage('SV-1').baseStageId).toBeUndefined()
   expect(eventBaseStageId('main:8', 'constructor')).toBeUndefined()

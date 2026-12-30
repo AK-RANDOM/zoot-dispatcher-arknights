@@ -32,6 +32,18 @@ it('resolves an additional mode and reuses the bundled preview offline', async (
   expect(fetch).not.toHaveBeenCalled()
 })
 
+it('keeps the previous Daily pin readable and excludes CN-only stages', async () => {
+  const previous = {
+    ...fixture('act18d0_ex03:normal'),
+    stageRevision: '6b1a54e833c0f399cd7cea7a5dbd7b94b518c22d',
+  }
+  const data = await prepareDownloadedMonth(previous, roster, expected)
+  expect(data.standard[0].stage).toBe('WD-EX-3')
+  await expect(
+    prepareDownloadedMonth(fixture('act55side_01:normal'), roster, expected),
+  ).rejects.toThrow('Unknown stage')
+})
+
 it('rejects an unexpected pin, unknown stage and mismatched artwork before installation', async () => {
   const fetch = vi.fn(async () => new Response('wrong bytes'))
   vi.stubGlobal('fetch', fetch)

@@ -34,6 +34,7 @@ const bundled = {},
   extra = {},
   images = {}
 const localImages = new Set()
+const dailySources = new Set()
 const pending = new Map()
 // Regional catalogs use activity IDs. These two original events predate the
 // matching client stage prefixes. Localized titles and codes alone aren't IDs.
@@ -42,13 +43,13 @@ const originalActivities = new Map([
   ['a003', 'act11d7'],
 ])
 const eventStages = Object.create(null)
-function indexEventStage(id, { category, stage }) {
+function indexEventStage(id, { category, stage, eventId }) {
   const chapter = category === 'story' && /^(?:easy_)?(?:main|sub|hard)_(\d+)-/.exec(id)
   const activity = category === 'event' && /^(a001|a003|act[0-9a-z]+)_/.exec(id)
   if (!chapter && !activity) return
   const event = chapter
     ? 'main:' + Number(chapter[1])
-    : (originalActivities.get(activity[1]) ?? activity[1])
+    : (eventId ?? originalActivities.get(activity[1]) ?? activity[1])
   const codes = (eventStages[event] ??= Object.create(null))
   assert(!Object.hasOwn(codes, stage), 'Ambiguous stage ' + event + ' / ' + stage)
   codes[stage] = id
@@ -56,6 +57,7 @@ function indexEventStage(id, { category, stage }) {
 function image(name, folder, bundle) {
   const asset = assets[name]
   assert(asset && /^[\w.-]+\.(webp|png)$/.test(name), name)
+  dailySources.add(asset.source)
   if (!bundle) {
     images[name] = asset
     return
@@ -75,6 +77,7 @@ function image(name, folder, bundle) {
 for (const [id, record] of Object.entries(records)) {
   // Garrison needs a base ID even for stages without reviewed Daily artwork.
   indexEventStage(id, record)
+  if (record.region && record.region !== manifest.region) continue
   const { stage, name, eventTitle, map, bosses, availableFrom } = record
   if (!map || record.bossReview || record.availability === 'unverified') continue
   for (const [suffix, mode] of Object.entries(record.modes)) {
@@ -110,11 +113,18 @@ for (const entry of entries) {
 }
 for (const file of localImages) delete images[file]
 pending.set(join(output, 'eventStages.json'), JSON.stringify(eventStages, null, 2) + '\n')
-pending.set(join(output, 'catalog.json'), JSON.stringify(bundled, null, 2) + '\n')
-pending.set(
-  join(output, 'library.json'),
-  JSON.stringify({ stages: extra, images, sources: manifest.sources }) + '\n',
+const sources = Object.fromEntries(
+  Object.entries(manifest.sources).filter(([name]) => dailySources.has(name)),
 )
+const catalog = JSON.stringify(bundled, null, 2) + '\n'
+const library = JSON.stringify({ stages: extra, images, sources }) + '\n'
+// A previous feed pin is safe only while both generated Daily files are identical.
+const digest = createHash('sha256').update(catalog).update(library).digest('hex')
+for (const previous of pin.compatibleDaily) {
+  assert.equal(digest, previous.sha256, 'Review Daily compatibility with ' + previous.commit)
+}
+pending.set(join(output, 'catalog.json'), catalog)
+pending.set(join(output, 'library.json'), library)
 for (const [path, bytes] of pending) {
   if (argv.includes('--check')) assert(readFileSync(path, 'utf8') === bytes, 'Out of date: ' + path)
   else writeFileSync(path, bytes)
