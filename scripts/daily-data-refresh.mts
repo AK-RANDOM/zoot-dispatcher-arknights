@@ -1,3 +1,4 @@
+import { cliOptions } from './lib/cliOptions.ts'
 import { producerSourceFingerprint } from './lib/dataProducerInventory.ts'
 import { githubApiFetch } from './lib/githubApiFetch.ts'
 import { OPERATOR_DATA_PIPELINE_VERSION } from '../src/shared/operators/operator.ts'
@@ -44,12 +45,7 @@ import {
 
 const mainRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-function option(name: string): string {
-  const index = args.indexOf(name)
-  if (index < 0 || !args[index + 1] || args[index + 1].startsWith('--'))
-    throw new Error(`${name} needs a path`)
-  return resolve(args[index + 1])
-}
+const { requiredPath: option } = cliOptions(args)
 function runNode(root: string, script: string, args: string[]) {
   const result = spawnSync(
     process.execPath,

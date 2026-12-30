@@ -1,3 +1,4 @@
+import { cliOptions } from './lib/cliOptions.ts'
 import { resolve } from 'node:path'
 import {
   advanceDataChannel,
@@ -5,12 +6,7 @@ import {
 } from '../src/shared/data-package/dataPackageDistribution.ts'
 
 const args = process.argv.slice(2)
-function option(name: string, fallback?: string): string | undefined {
-  const index = args.indexOf(name)
-  if (index < 0) return fallback
-  if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error(`${name} needs a value`)
-  return args[index + 1]
-}
+const { option } = cliOptions(args)
 async function main() {
   if (args.includes('--help')) {
     console.log(

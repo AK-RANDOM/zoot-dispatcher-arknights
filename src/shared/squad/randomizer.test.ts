@@ -5,6 +5,7 @@ import type { Operator } from '../operators/operator'
 import { operatorClasses, operatorRarities } from '../operators/operator'
 import { BUILT_IN_SQUAD_PRESETS, applySquadConfiguration } from './presets'
 import {
+  drawChainSquad,
   filterEligibleOperators,
   canSlotResolveTo,
   createSquadRerollPlanner,
@@ -700,4 +701,26 @@ describe('constraints', () => {
     }
     expect(() => generateSquad(pool, constraints, seededRandom())).toThrow()
   })
+})
+
+it('rejects an undersized eligible Chain pool before any random draws', () => {
+  const pool = Array.from({ length: 12 }, (_, index) =>
+    operator('char_short_' + index, 5, 'Guard', index !== 0),
+  )
+  let calls = 0
+  expect(() =>
+    drawChainSquad(
+      pool,
+      {
+        ...DEFAULT_CONSTRAINTS,
+        squadSize: 12,
+        release: { ...DEFAULT_CONSTRAINTS.release, server: 'global' },
+      },
+      () => {
+        calls++
+        return 0.5
+      },
+    ),
+  ).toThrow('No replacements')
+  expect(calls).toBe(0)
 })

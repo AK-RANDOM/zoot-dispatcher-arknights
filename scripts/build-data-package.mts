@@ -1,3 +1,4 @@
+import { cliOptions } from './lib/cliOptions.ts'
 import { producerSourceInventory } from './lib/dataProducerInventory.ts'
 import { githubApiFetch } from './lib/githubApiFetch.ts'
 import { access, mkdir, mkdtemp, readFile, rename, writeFile } from 'node:fs/promises'
@@ -23,12 +24,7 @@ import { compareJson, operatorBehaviorSnapshot } from './lib/dataBaseline.ts'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-function option(name: string, fallback?: string): string | undefined {
-  const index = args.indexOf(name)
-  if (index < 0) return fallback
-  if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error(`${name} needs a value`)
-  return args[index + 1]
-}
+const { option } = cliOptions(args)
 if (args.includes('--help')) {
   console.log(
     'M1 replay: node --experimental-transform-types scripts/build-data-package.mts --from-baseline <capture directory> --output <new directory>',

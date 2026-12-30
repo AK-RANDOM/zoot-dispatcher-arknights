@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run data:update
       - run: npm run data:validate
-      - run: npm run typecheck
+      # npm run build includes both TypeScript targets.
       - run: npm run lint
       - run: npm test
       - name: Build raw Windows Electron directory

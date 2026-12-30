@@ -1,3 +1,4 @@
+import { cliOptions } from './lib/cliOptions.ts'
 import { execFileSync } from 'node:child_process'
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
@@ -29,12 +30,7 @@ import {
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-function option(name: string, fallback?: string): string | undefined {
-  const index = args.indexOf(name)
-  if (index < 0) return fallback
-  if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error(`${name} needs a value`)
-  return args[index + 1]
-}
+const { option } = cliOptions(args)
 if (args.includes('--help')) {
   console.log(
     'Capture: node --experimental-transform-types scripts/capture-data-baseline.mts --online --output .tmp/data-baseline/capture',

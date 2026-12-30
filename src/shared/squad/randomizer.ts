@@ -612,6 +612,22 @@ function solveAssignment(
         return false
       }
     }
+    // A remaining slot can cover at most one class minimum and one rarity minimum.
+    // Static order has no side effects from searching a dead branch. Dynamic search
+    // reorders later slots during backtracking, so leave its seeded traversal intact.
+    if (slotSelection === 'static') {
+      const remaining = target - depth
+      let classesNeeded = 0
+      for (const key of operatorClasses)
+        classesNeeded += Math.max(0, bounds.class[key].min - countFor(classCounts, key))
+      let raritiesNeeded = 0
+      for (const key of operatorRarities)
+        raritiesNeeded += Math.max(0, bounds.rarity[key].min - countFor(rarityCounts, key))
+      if (classesNeeded > remaining || raritiesNeeded > remaining) {
+        prunedBranches += 1
+        return false
+      }
+    }
     const remainingSlots = slotOrder.slice(depth)
     if (
       !minimumsStillReachable(
@@ -848,6 +864,9 @@ export function drawChainSquad(
   const errors = validateConstraintShape(constraints)
   if (errors.length > 0) throw new Error(errors.join(' '))
   const eligible = filterEligibleOperators(pool, constraints)
+  // An undersized pool cannot fill distinct slots. Avoid retrying an impossible search.
+  if (eligible.length < constraints.squadSize)
+    throw new Error('No replacements satisfy the current squad rules.')
   // Shuffle on every click. Prefer candidates that meet unmet minimums and
   // break ties in shuffled order, as in the feasibility search.
   const deadline = performance.now() + 750

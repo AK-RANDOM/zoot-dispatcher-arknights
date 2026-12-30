@@ -227,13 +227,21 @@ Feature pages compose presentation components and session hooks. Standard separa
 
 `persistence/rendererPersistence.ts` remains the public persistence interface. Its implementation has four owners.
 
-| Module | Responsibility |
-|---|---|
-| `rendererPersistenceTypes.ts` | Shared types, storage key and schema version |
-| `rendererPersistenceMigration.ts` | Normalization and legacy migration |
-| `rendererPersistenceStorage.ts` | Storage access, cached snapshots, external storage events and rebased writes |
-| `rendererPersistenceSelectors.ts` | Field reads and updates |
+| Module                            | Responsibility                                                               |
+| --------------------------------- | ---------------------------------------------------------------------------- |
+| `rendererPersistenceTypes.ts`     | Shared types, storage key and schema version                                 |
+| `rendererPersistenceMigration.ts` | Normalization and legacy migration                                           |
+| `rendererPersistenceStorage.ts`   | Storage access, cached snapshots, external storage events and rebased writes |
+| `rendererPersistenceSelectors.ts` | Field reads and updates                                                      |
 
 Keep the single migration boundary and detached public reads when adding stored fields. Cross-tab updates rebase against the latest serialized state before writing.
 
 Draft projection and committed actions share `src/shared/draft/actionUsage.ts` for action counts and round resets. Economy, offer generation and continuation decisions remain with their existing domain owners. `ConfirmationActions` shares confirmation and cancellation controls used by named-input and Draft confirmation dialogs, including disabled confirmation and focus behavior.
+
+## Regression checks and solver budgets
+
+Run `npm run data:update` and `npm run data:validate` to prepare and check the pinned package before a clean build. Run `npm run lint`, `npm test` and `npm run benchmark` before packaging. The Electron build runs both TypeScript targets and the web build runs the renderer check. The standalone `npm run typecheck` remains available. CI runs benchmarks after the tests. Windows release packaging uses the checked Electron build.
+
+The benchmark runs 100 deterministic seeds per case. Five synthetic pools exercise static/random and dynamic/deficit search, including contradictory exclusivity and narrow slots. The prepared roster exercises the actual Standard and Chain entry points with broad, bounded, final-twelve and eleven-operator pools. Successful draws must satisfy size, uniqueness, membership, bounds where configured, and ordered replay. An undersized pool must return a specific infeasibility error. A timeout fails the test.
+
+Each line reports nearest-rank P1/P10/P25/P50/P75/P90/P99 in milliseconds and a short digest of ordered outcomes. Timings exclude verification and replay. P90 must stay below 125 ms and P99 below 750 ms, using the interactive search retry and overall deadlines as regression budgets. Compare digests on the same prepared roster. Investigate changes before accepting a new baseline, especially changes in seed consumption, operator ordering, eligibility or exclusivity. Avoid competing builds while comparing latency.

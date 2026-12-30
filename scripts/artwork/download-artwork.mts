@@ -1,10 +1,10 @@
+import { cliOptions } from '../lib/cliOptions.ts'
 import { preparedArtwork } from '../lib/preparedArtwork.ts'
 import { resolve } from 'node:path'
 import { enumerateArtwork } from '../../src/shared/artwork/artwork.ts'
 
 const args = process.argv.slice(2)
-const value = (name: string, fallback: string) =>
-  args.includes(name) ? args[args.indexOf(name) + 1] : fallback
+const { option: value } = cliOptions(args)
 const root = resolve(value('--cache', 'resources/bundled-data/operators'))
 const kind = value('--kind', 'all')
 if (!['avatar', 'portrait', 'all'].includes(kind))

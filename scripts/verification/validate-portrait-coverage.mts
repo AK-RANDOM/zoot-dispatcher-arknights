@@ -1,3 +1,4 @@
+import { cliOptions } from '../lib/cliOptions.ts'
 import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { preparedArtwork } from '../lib/preparedArtwork.ts'
@@ -5,11 +6,13 @@ import { artworkAsset } from '../../src/shared/artwork/artwork.ts'
 import { portraitFilename, portraitResolutionOrder } from '../../src/shared/artwork/portraits.ts'
 
 const args = process.argv.slice(2)
-const index = args.indexOf('--cache')
-const root =
-  index < 0
-    ? fileURLToPath(new URL('../../resources/bundled-data/operators', import.meta.url))
-    : resolve(args[index + 1])
+const { option } = cliOptions(args)
+const root = resolve(
+  option(
+    '--cache',
+    fileURLToPath(new URL('../../resources/bundled-data/operators', import.meta.url)),
+  ),
+)
 const { dataset, cache } = await preparedArtwork(root)
 const errors: string[] = []
 for (const operator of dataset.operators) {

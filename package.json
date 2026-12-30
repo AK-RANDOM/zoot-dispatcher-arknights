@@ -25,7 +25,7 @@
     "build:unpack": "npm run data:update && npm run build && electron-builder --dir --publish never",
     "build:win": "npm run data:update && npm run build && electron-builder --win portable --publish never",
     "data:update": "node --experimental-transform-types scripts/install-data-package.mts",
-    "data:update:images": "node --experimental-transform-types scripts/download-artwork.mts --kind avatar",
+    "data:update:images": "npm run data:images --",
     "stages:sync": "node scripts/sync-stages.mjs",
     "stages:check": "node scripts/sync-stages.mjs --check",
     "data:validate": "node --experimental-transform-types scripts/validate-bundled-data.mts",
