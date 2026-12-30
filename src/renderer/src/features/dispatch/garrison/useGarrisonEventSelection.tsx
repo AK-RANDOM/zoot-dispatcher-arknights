@@ -1,8 +1,6 @@
-import { useMemo, useRef } from 'react'
+import { useMemo } from 'react'
 
-import type { Operator } from '../../../../../shared/operators/operator'
 import { availableGarrisonEventStageTypes } from '../../../../../shared/garrison/garrisonEventCatalog'
-
 import { garrisonEventHelperOperator } from '../../../../../shared/garrison/garrisonEventHelper'
 
 type Dependencies = {
@@ -37,14 +35,9 @@ export default function useGarrisonEventSelection({
     : (availableStageTypes[0] ?? 'standard')
   const selectedEventStages = selectedEvent?.stages[selectedStageType] ?? []
 
-  const loadedEventCatalog = useRef<{
-    key: string
-    operators: readonly Operator[]
-  } | null>(null)
   return {
     availableStageTypes,
     eventOptions,
-    loadedEventCatalog,
     selectedEvent,
     selectedEventStages,
     selectedStageType,

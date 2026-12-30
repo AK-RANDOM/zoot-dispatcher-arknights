@@ -1,3 +1,4 @@
+import { operatorIndex } from './operatorIndex'
 import type { ReleaseConstraint } from '../squad/constraints'
 import type { Operator, OperatorDataset } from './operator'
 import { SERVER_LAUNCH_DATES } from './releaseMetadata'
@@ -235,8 +236,9 @@ const launchRepresentativeIds = [
 ]
 
 function launchRepresentatives(operators: readonly Operator[]): Operator[] {
+  const byId = operatorIndex(operators).byId
   return launchRepresentativeIds
-    .map((id) => operators.find((operator) => operator.id === id))
+    .map((id) => byId.get(id))
     .filter((operator): operator is Operator => Boolean(operator))
 }
 

@@ -1,3 +1,5 @@
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
+import { useRegionalEvents } from '../../../hooks/useRegionalEvents'
 import useGarrisonStageActions from './useGarrisonStageActions'
 import useGarrisonLibrary from './useGarrisonLibrary'
 import useGarrisonEventSelection from './useGarrisonEventSelection'
@@ -8,10 +10,7 @@ import { useAppDialogs } from '../../../app/AppDialogs'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
 import type { GameLocale, Operator, ReleaseServer } from '../../../../../shared/operators/operator'
-import {
-  type GarrisonEvent,
-  type GarrisonEventStageType,
-} from '../../../../../shared/garrison/garrisonEventCatalog'
+import { type GarrisonEventStageType } from '../../../../../shared/garrison/garrisonEventCatalog'
 import {
   garrisonEquals,
   getGarrisonParticipation,
@@ -74,9 +73,11 @@ export default function useGarrisonSession({
   } = useGarrisonWorkingCopy({ reportMessage })
   const [stageEditor, setStageEditor] = useState<StageEditorState | null>(null)
   const [squadMethod, setSquadMethod] = useState<StageEditorState | null>(null)
-  const [events, setEvents] = useState<GarrisonEvent[]>([])
-  const [eventsLoading, setEventsLoading] = useState(true)
-  const [eventsError, setEventsError] = useState<string | null>(null)
+  const {
+    events,
+    loading: eventsLoading,
+    error: eventsError,
+  } = useRegionalEvents(operators, metadataRegion, gameLocale, active)
   const eventDialog = useRef<HTMLDialogElement>(null)
   const eventTitleId = useId()
   const [eventNotice, setEventNotice] = useState('')
@@ -103,10 +104,7 @@ export default function useGarrisonSession({
     !garrisonEquals(liveWorking, liveBaseline) ||
     stageEditor !== null ||
     (!setup.draft && conflictDraft !== null)
-  const operatorById = useMemo(
-    () => new Map(operators.map((operator) => [operator.id, operator] as const)),
-    [operators],
-  )
+  const operatorById = operatorIndex(operators).byId
   const stageCountLabel = `${working.stages.length} ${working.stages.length === 1 ? 'stage' : 'stages'}`
   const participation = useMemo(() => getGarrisonParticipation(working), [working])
   const canUndo = stageEditor ? stageEditor.undo !== null : undoWorking !== null
@@ -114,43 +112,14 @@ export default function useGarrisonSession({
   const {
     availableStageTypes,
     eventOptions,
-    loadedEventCatalog,
     selectedEvent,
     selectedEventStages,
     selectedStageType,
   } = useGarrisonEventSelection({ eventId, events, metadataRegion, operators, stageType })
   useEffect(() => {
-    const catalogKey = JSON.stringify([metadataRegion, gameLocale])
-    if (
-      !active ||
-      (loadedEventCatalog.current?.key === catalogKey &&
-        loadedEventCatalog.current.operators === operators)
-    )
-      return
-    let current = true
-    setEventsLoading(true)
-    setEventsError(null)
-    setEvents([])
     setEventId('')
     setEventNotice('')
-    window.desktop.getGarrisonEvents(metadataRegion, gameLocale).then(
-      (catalog) => {
-        if (!current) return
-        loadedEventCatalog.current = { key: catalogKey, operators }
-        setEvents(catalog)
-        setEventsError(null)
-        setEventsLoading(false)
-      },
-      (error: unknown) => {
-        if (!current) return
-        setEventsError(error instanceof Error ? error.message : 'Event catalog unavailable.')
-        setEventsLoading(false)
-      },
-    )
-    return () => {
-      current = false
-    }
-  }, [metadataRegion, gameLocale, operators, active])
+  }, [metadataRegion, gameLocale, operators])
 
   useLayoutEffect(() => {
     saveSavedGarrisons(liveLibrary)

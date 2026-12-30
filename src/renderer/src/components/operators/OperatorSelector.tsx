@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import { useMemo, type ComponentProps } from 'react'
 import OperatorSelectorBase, {
   OperatorMultiSelector,
@@ -23,7 +24,7 @@ export function filterReservedSlotOperatorOptions(
       .map((slot) => slot.operatorId)
       .filter((operatorId): operatorId is string => Boolean(operatorId)),
   )
-  const operatorById = new Map(reservation.operators.map((operator) => [operator.id, operator]))
+  const operatorById = operatorIndex(reservation.operators).byId
   const reservedAlterGroups = new Set<string>()
   if (reservation.constraints.alterExclusivity) {
     for (const operatorId of reservedOperatorIds) {

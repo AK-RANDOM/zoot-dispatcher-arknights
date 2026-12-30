@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import { useEffect, useState } from 'react'
 import OperatorCard from './OperatorCard'
 import OperatorPadlock from './OperatorPadlock'
@@ -34,7 +35,7 @@ export function lockedSlotPresentation(
   operators: readonly Operator[],
 ): LockedSlotPresentation | null {
   if (constraint.operatorId) {
-    const operator = operators.find((candidate) => candidate.id === constraint.operatorId)
+    const operator = operatorIndex(operators).byId.get(constraint.operatorId)
     return operator && operatorMatchesSlotConstraint(operator, constraint)
       ? {
           operator,

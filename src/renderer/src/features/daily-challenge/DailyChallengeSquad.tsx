@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import type { Operator } from '../../../../shared/operators/operator'
 import type { dailyChallenges } from './dailyChallenges'
 import OperatorCard from '../../components/operators/OperatorCard'
@@ -12,7 +13,7 @@ export default function DailyChallengeSquad({
   operators: readonly Operator[]
   forImage?: boolean
 }): React.JSX.Element {
-  const byId = new Map(operators.map((operator) => [operator.id, operator]))
+  const byId = operatorIndex(operators).byId
   return (
     <div className="squad-grid squad-grid--responsive" aria-label="Challenge squad">
       {Array.from({ length: 12 }, (_, index) => {

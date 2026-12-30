@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import DispatchModeIcon, { isStarterTabLabel } from '../../components/dispatch/DispatchModeIcon'
 import DailyChallengeCalendar from './DailyChallengeCalendar'
 import { useEffect, useState, useRef } from 'react'
@@ -79,7 +80,7 @@ export default function DailyChallengePage({
     : standardDate
   if (!standardDate) return <p>Daily Challenges unlock at 18:00 Jakarta time.</p>
   const challenge = challengeByDate.get(standardDate)!
-  const byId = new Map(operators.map((operator) => [operator.id, operator]))
+  const byId = operatorIndex(operators).byId
   const completed = !!date && dailyLogStatus(entries, date) === 'Cleared'
   const opening = isMode && date ? dailyOpening(date, operators) : null
   const members = challenge.squad.map((member) => byId.get(member.id) ?? null)

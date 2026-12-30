@@ -34,7 +34,7 @@ import {
   type ReleaseBoundPreview,
 } from '../../../../shared/operators/releasePreview'
 import ReleaseDateDropdown from '../../components/filters/ReleaseDateDropdown'
-import type { GarrisonEvent } from '../../../../shared/garrison/garrisonEventCatalog'
+import { useRegionalEvents } from '../../hooks/useRegionalEvents'
 import {
   applyReleaseGroupSelection,
   releaseGroupLabel,
@@ -153,32 +153,11 @@ export default function OperatorsPage({
 }): React.JSX.Element {
   const { showNotice } = useAppDialogs()
   const [activeSection, setActiveSection] = useState<GlobalPoolSection>('filter')
-  const [releaseCatalog, setReleaseCatalog] = useState<{
-    server: string
-    locale: string
-    events: GarrisonEvent[]
-  } | null>(null)
-  useEffect(() => {
-    let active = true
-    const server = constraints.release.server
-    const locale = preferences.gameLocale
-    void window.desktop
-      .getGarrisonEvents(server, locale)
-      .then((events) => {
-        if (active) setReleaseCatalog({ server, locale, events })
-      })
-      .catch(() => {
-        if (active) setReleaseCatalog(null)
-      })
-    return () => {
-      active = false
-    }
-  }, [constraints.release.server, preferences.gameLocale, dataset])
-  const releaseEvents =
-    releaseCatalog?.server === constraints.release.server &&
-    releaseCatalog?.locale === preferences.gameLocale
-      ? releaseCatalog.events
-      : undefined
+  const { events: releaseEvents } = useRegionalEvents(
+    dataset?.operators,
+    constraints.release.server,
+    preferences.gameLocale,
+  )
   const importedAccount = useImportedArknightsAccount() ?? null
   const regionalDataset = useMemo(
     () => (dataset ? regionalFilterDataset(dataset, constraints.release.server) : null),

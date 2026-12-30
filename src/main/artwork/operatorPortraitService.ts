@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../shared/operators/operatorIndex'
 import type { PromotionArt } from '../../shared/artwork/portraits'
 import { portraitResolutionOrder } from '../../shared/artwork/portraits'
 import { artworkAsset } from '../../shared/artwork/artwork'
@@ -8,8 +9,7 @@ export async function getOperatorPortrait(
   promotionArt: PromotionArt,
 ): Promise<string | null> {
   if (!/^char_[a-z0-9_]+$/i.test(operatorId) || !['e1', 'e2'].includes(promotionArt)) return null
-  if (!(await getOperatorDataset()).operators.some((operator) => operator.id === operatorId))
-    return null
+  if (!operatorIndex((await getOperatorDataset()).operators).byId.has(operatorId)) return null
   for (const phase of portraitResolutionOrder(operatorId, promotionArt)) {
     const image = await operatorArtworkCache().cachedImage(
       artworkAsset('portrait', `${operatorId}_${phase}.png`),
@@ -30,8 +30,8 @@ export async function getOperatorSkinPortrait(
   artVariant: 1 | 2 = 1,
 ): Promise<string | null> {
   if (!/^char_[a-z0-9_]+$/i.test(operatorId)) return null
-  const skin = (await getOperatorDataset()).operators
-    .find((operator) => operator.id === operatorId)
+  const skin = operatorIndex((await getOperatorDataset()).operators)
+    .byId.get(operatorId)
     ?.skins?.find((skin) => skin.id === skinId)
   if (!skin) return null
   const key =
@@ -50,8 +50,8 @@ export async function getOperatorSkinAvatar(
   artVariant: 1 | 2 = 1,
 ): Promise<string | null> {
   if (!/^char_[a-z0-9_]+$/i.test(operatorId)) return null
-  const skin = (await getOperatorDataset()).operators
-    .find((operator) => operator.id === operatorId)
+  const skin = operatorIndex((await getOperatorDataset()).operators)
+    .byId.get(operatorId)
     ?.skins?.find((skin) => skin.id === skinId)
   if (!skin?.avatarId) return null
   const key =

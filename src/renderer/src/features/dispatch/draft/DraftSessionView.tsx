@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import { ActionError } from '../../../components/common/ActionError'
 import DraftEconomySummary from './DraftEconomySummary'
 import DraftOperatorPrices from './DraftOperatorPrices'
@@ -12,7 +13,7 @@ import {
   hasConfirmedDraftAppSession,
   markDraftAppSessionConfirmed,
 } from './draftConfirmationPolicy'
-import { useId, useMemo, useState, type ReactNode } from 'react'
+import { useId, useState, type ReactNode } from 'react'
 import {
   resolveDraftConfiguration,
   evaluateDraftActionPreflight,
@@ -228,10 +229,7 @@ export default function DraftSessionView({
   setup,
   onClear,
 }: DraftSessionViewProps): React.JSX.Element {
-  const operatorById = useMemo(
-    () => new Map(operators.map((operator) => [operator.id, operator] as const)),
-    [operators],
-  )
+  const operatorById = operatorIndex(operators).byId
   const canStart =
     ready && validationErrors.length === 0 && operators.length >= rulebook.generalRules.offerSize
   const status = resolveDraftStatusPresentation(state, targetSize)

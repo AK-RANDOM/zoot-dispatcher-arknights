@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../shared/operators/operatorIndex'
 import { promotionAvatarId, type PromotionArt } from '../../shared/artwork/portraits'
 import { artworkAsset } from '../../shared/artwork/artwork'
 import { operatorArtworkCache } from './operatorArtwork'
@@ -11,9 +12,7 @@ export async function getOperatorPromotionAvatar(
   promotionArt: PromotionArt,
 ): Promise<string | null> {
   if (!/^char_[a-z0-9_]+$/i.test(operatorId) || !['e1', 'e2'].includes(promotionArt)) return null
-  const operator = (await getOperatorDataset()).operators.find(
-    (candidate) => candidate.id === operatorId,
-  )
+  const operator = operatorIndex((await getOperatorDataset()).operators).byId.get(operatorId)
   if (!operator) return null
   const avatarId = promotionAvatarId(operator, promotionArt)
   if (avatarId) return getOperatorAvatarAsset(avatarId)

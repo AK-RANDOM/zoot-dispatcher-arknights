@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import type { CSSProperties } from 'react'
 import type {
   DraftAction,
@@ -84,7 +85,7 @@ export default function DraftDecisionPlane({
   onPick,
   onAction,
 }: DraftDecisionPlaneProps): React.JSX.Element {
-  const operatorById = new Map(operators.map((operator) => [operator.id, operator] as const))
+  const operatorById = operatorIndex(operators).byId
   const offeredOperators = state.currentOfferIds
     .map((id) => operatorById.get(id))
     .filter((operator): operator is Operator => operator !== undefined)

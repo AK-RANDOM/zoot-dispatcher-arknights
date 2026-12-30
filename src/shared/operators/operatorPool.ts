@@ -1,3 +1,4 @@
+import { operatorIndex } from './operatorIndex'
 import type { RandomizerConstraints } from '../squad/constraints'
 import type { ImportedArknightsAccount } from '../account/arknightsAccount'
 import { importedAccountOperatorState } from '../account/arknightsAccountReconciliation'
@@ -191,19 +192,19 @@ export function reconcileOperatorPreferences(
   preferences: OperatorPreferences,
   operators: readonly Operator[],
 ): OperatorPreferences {
-  const existingIds = new Set(operators.map((operator) => operator.id))
+  const byId = operatorIndex(operators).byId
   const operatorAppearances = Object.fromEntries(
     Object.entries(preferences.operatorAppearances).filter(([id, choice]) => {
-      if (!existingIds.has(id)) return false
+      if (!byId.has(id)) return false
       if (!choice.startsWith('skin:')) return true
-      const operator = operators.find((item) => item.id === id)
+      const operator = byId.get(id)
       const skinId = choice.slice(5)
       return operator?.skins?.some((skin) => skin.id === skinId) ?? false
     }),
   )
   return {
     ...preferences,
-    excludedOperatorIds: preferences.excludedOperatorIds.filter((id) => existingIds.has(id)),
+    excludedOperatorIds: preferences.excludedOperatorIds.filter((id) => byId.has(id)),
     operatorAppearances,
   }
 }

@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import useCompactDispatchViewport from '../../../hooks/useCompactDispatchViewport'
 import { useMemo, useState } from 'react'
 import type { Operator } from '../../../../../shared/operators/operator'
@@ -47,10 +48,7 @@ export default function GarrisonStageEditor({
   onGenerate: () => void
 }): React.JSX.Element {
   const [editingSlotIndex, setEditingSlotIndex] = useState<number | null>(null)
-  const operatorById = useMemo(
-    () => new Map(operators.map((operator) => [operator.id, operator] as const)),
-    [operators],
-  )
+  const operatorById = operatorIndex(operators).byId
   const editingOperatorId =
     editingSlotIndex === null ? null : (stage.operatorIds[editingSlotIndex] ?? null)
 

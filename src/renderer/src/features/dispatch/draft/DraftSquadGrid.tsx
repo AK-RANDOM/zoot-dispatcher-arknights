@@ -1,4 +1,5 @@
-import { useMemo, useRef } from 'react'
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
+import { useRef } from 'react'
 import type {
   DraftAction,
   DraftState,
@@ -210,10 +211,7 @@ export default function DraftSquadGrid({
   configuration,
   onAction,
 }: DraftSquadGridProps): React.JSX.Element {
-  const operatorById = useMemo(
-    () => new Map(operators.map((operator) => [operator.id, operator] as const)),
-    [operators],
-  )
+  const operatorById = operatorIndex(operators).byId
   const squad = resolveDraftSquadPresentation(state)
   const overflowOperator = squad.overflowOperatorId
     ? (operatorById.get(squad.overflowOperatorId) ?? null)

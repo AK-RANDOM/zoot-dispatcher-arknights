@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import { setConflictAssignments } from './garrisonConflictAssignments'
 import ModalLayer from '../../../components/common/ModalLayer'
 import { useAppDialogs } from '../../../app/AppDialogs'
@@ -60,10 +61,7 @@ export default function GarrisonConflictDialog({
   // Keep original choices available even after a pending edit resolves the conflict.
   const [original] = useState(() => cloneGarrison(garrison))
   const initial = useMemo(() => getGarrisonOperatorConflicts(original), [original])
-  const operatorById = useMemo(
-    () => new Map(operators.map((operator) => [operator.id, operator] as const)),
-    [operators],
-  )
+  const operatorById = operatorIndex(operators).byId
   const conflicts = useMemo(() => getGarrisonOperatorConflicts(garrison), [garrison])
   const conflictIds = new Set(conflicts.map((c) => c.operatorId))
   const conflictStages = garrison.stages

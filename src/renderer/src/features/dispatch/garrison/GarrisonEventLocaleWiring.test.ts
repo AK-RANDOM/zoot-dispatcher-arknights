@@ -14,8 +14,7 @@ describe('Garrison event region vs App Localization integration', () => {
   it('uses distinct preferences and reloads when either preference or the dataset changes', () => {
     expect(app).toContain('metadataRegion={operatorPreferences.metadataRegion}')
     expect(app).toContain('gameLocale={operatorPreferences.gameLocale}')
-    expect(feature).toContain('getGarrisonEvents(metadataRegion, gameLocale)')
-    expect(feature).toContain('}, [metadataRegion, gameLocale, operators, active])')
+    expect(feature).toContain('useRegionalEvents(operators, metadataRegion, gameLocale, active)')
     expect(feature).toContain("setEventId('')")
     expect(feature).toContain("'Quick add event'")
     expect(feature).toContain('<EventSelectorDropdown')

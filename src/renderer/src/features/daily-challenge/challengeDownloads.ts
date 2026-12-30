@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import { z } from 'zod'
 import { stages } from '../../../../shared/stages/stageCatalog'
 import pin from '../../../../shared/stages/pin.json'
@@ -78,7 +79,7 @@ export function validateMonth(
   }
   const [year, m] = data.month.split('-').map(Number)
   const count = new Date(Date.UTC(year, m, 0)).getUTCDate()
-  const roster = operators && new Set(operators.map((o) => o.id))
+  const roster = operators && operatorIndex(operators).byId
   const pool = operators && new Set(isOpeningPool(operators).map((o) => o.id))
   if (data.standard.length !== count || data.is.length !== count)
     throw Error('Incomplete challenge month.')

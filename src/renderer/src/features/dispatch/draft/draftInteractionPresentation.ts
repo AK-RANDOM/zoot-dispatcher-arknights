@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import {
   getDraftOperatorCostForStateWithConfiguration,
   getDraftInteractionCostContributionsWithConfiguration,
@@ -48,8 +49,8 @@ function compactValues(values: readonly string[], maximum = 3): string {
 }
 
 function operatorNames(ids: readonly string[], dataset: OperatorDataset): string[] {
-  const byId = new Map(dataset.operators.map((operator) => [operator.id, operator.name] as const))
-  return ids.map((id) => byId.get(id) ?? id)
+  const byId = operatorIndex(dataset.operators).byId
+  return ids.map((id) => byId.get(id)?.name ?? id)
 }
 
 function subclassLabel(id: string, dataset: OperatorDataset): string {

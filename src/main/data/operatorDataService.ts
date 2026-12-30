@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../shared/operators/operatorIndex'
 import { app } from 'electron'
 import { join } from 'node:path'
 import type {
@@ -30,8 +31,7 @@ export async function getOperatorDataInfo(): Promise<OperatorDataInfo> {
 
 export async function getOperatorImage(operatorId: string): Promise<string | null> {
   if (!/^char_[a-z0-9_]+$/i.test(operatorId)) return null
-  if (!(await getOperatorDataset()).operators.some((operator) => operator.id === operatorId))
-    return null
+  if (!operatorIndex((await getOperatorDataset()).operators).byId.has(operatorId)) return null
   return operatorArtworkCache().image(operatorAvatarAsset(operatorId))
 }
 export async function checkOperatorUpdates(): Promise<OperatorUpdateCheck> {

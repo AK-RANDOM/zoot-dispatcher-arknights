@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import {
   accountEmailFor,
   forgetAccountEmail,
@@ -41,7 +42,7 @@ async function resolveAvatarImage(
 
   const nativeSkin = resolveArknightsSkinIdentity(dataset, avatar.id)
   if (nativeSkin) {
-    const operator = dataset.operators.find((candidate) => candidate.id === nativeSkin.operatorId)
+    const operator = operatorIndex(dataset.operators).byId.get(nativeSkin.operatorId)
     const defaultArt = operator?.defaultArts?.find((art) => art.id === nativeSkin.skinId)
     if (defaultArt?.avatarId) return window.desktop.getOperatorAvatarAsset(defaultArt.avatarId)
     const skin = operator?.skins?.find((candidate) => candidate.id === nativeSkin.skinId)

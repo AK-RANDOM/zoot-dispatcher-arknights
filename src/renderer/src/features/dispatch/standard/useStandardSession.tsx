@@ -1,3 +1,4 @@
+import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import useStandardChainPool from './useStandardChainPool'
 import useStandardRerolls from './useStandardRerolls'
 import useStandardPresets from './useStandardPresets'
@@ -156,7 +157,7 @@ export default function useStandardSession({
 
   useEffect(() => {
     if (!dataset || chain) return
-    const byId = new Map(dataset.operators.map((operator) => [operator.id, operator]))
+    const byId = operatorIndex(dataset.operators).byId
     setSquad((current) => current.map((operator) => byId.get(operator.id) ?? operator))
   }, [chain, dataset])
   useEffect(() => {
