@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readComponentSource as readFileSync } from './readComponentSource'
 import { describe, expect, it } from 'vitest'
 
 const poolPanelSource = [

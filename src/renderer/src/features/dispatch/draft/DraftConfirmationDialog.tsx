@@ -1,4 +1,5 @@
 import ModalLayer from '../../../components/common/ModalLayer'
+import ConfirmationActions from '../../../components/common/ConfirmationActions'
 import type { DraftConfirmationCopy } from './draftConfirmation'
 import '../../../app/AppDialogs.css'
 
@@ -42,14 +43,12 @@ export default function DraftConfirmationDialog({
               <span>{copy.suppressionLabel}</span>
             </label>
           )}
-          <div className="confirmation-actions">
-            <button type="button" className="secondary-button" autoFocus onClick={onCancel}>
-              Cancel
-            </button>
-            <button type="button" className="randomize-button" onClick={onConfirm}>
-              {copy.confirmLabel}
-            </button>
-          </div>
+          <ConfirmationActions
+            onCancel={onCancel}
+            onConfirm={onConfirm}
+            confirmLabel={copy.confirmLabel}
+            cancelAutoFocus
+          />
         </div>
       </div>
     </ModalLayer>

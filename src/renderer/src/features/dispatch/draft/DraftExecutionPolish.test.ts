@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readComponentSource as readFileSync } from '../../../test-support/readComponentSource'
 import { describe, expect, it } from 'vitest'
 import { draftConfirmationCopy } from './draftConfirmation'
 

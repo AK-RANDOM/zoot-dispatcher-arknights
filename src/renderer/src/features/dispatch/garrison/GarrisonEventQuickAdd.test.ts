@@ -1,14 +1,36 @@
-import { readFileSync } from 'node:fs'
-import { describe, expect, it } from 'vitest'
+import { readComponentSource as readFileSync } from '../../../test-support/readComponentSource'
+import { describe, expect, it, vi } from 'vitest'
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { AppDialogProvider } from '../../../app/AppDialogs'
+import GarrisonPage from './GarrisonPage'
 const source = (name: string): string => readFileSync(new URL(name, import.meta.url), 'utf8')
 
 describe('Garrison event quick-add toolbar', () => {
   it('appears directly after participating operators, before the stage table', () => {
-    const code = source('./GarrisonPage.tsx')
+    vi.stubGlobal('window', { localStorage: { getItem: () => null, setItem: () => {} } })
+    let code: string
+    try {
+      code = renderToStaticMarkup(
+        createElement(AppDialogProvider, {
+          children: createElement(GarrisonPage, {
+            operators: [],
+            eligibleOperators: [],
+            alterExclusivity: false,
+            metadataRegion: 'global',
+            gameLocale: 'en',
+            onMessage: () => {},
+            onDispatch: () => {},
+          }),
+        }),
+      )
+    } finally {
+      vi.unstubAllGlobals()
+    }
     const overview = code.indexOf('aria-labelledby="garrison-participants-heading"')
-    const toolbar = code.indexOf('className="garrison-stage-quickadd"')
-    const table = code.indexOf('className="garrison-stage-table"')
-    const setupEnd = code.indexOf('</DispatchSetupPanel>')
+    const toolbar = code.indexOf('class="garrison-stage-quickadd"')
+    const table = code.indexOf('class="garrison-stage-table"')
+    const setupEnd = code.indexOf('</dialog>')
     expect(setupEnd).toBeGreaterThan(-1)
     expect(overview).toBeGreaterThan(setupEnd)
     expect(toolbar).toBeGreaterThan(overview)

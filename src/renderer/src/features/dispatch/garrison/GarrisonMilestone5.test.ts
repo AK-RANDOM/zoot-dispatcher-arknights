@@ -1,15 +1,51 @@
-import { readFileSync } from 'node:fs'
+import { readComponentSource as readFileSync } from '../../../test-support/readComponentSource'
 import { describe, expect, it } from 'vitest'
+import {
+  normalizeRendererPersistence,
+  saveRendererPersistence,
+  loadRendererPersistence,
+} from '../../../persistence/rendererPersistence'
 const read = (name: string): string => readFileSync(new URL(name, import.meta.url), 'utf8')
 
 describe('Garrison Squad M5 persistence and polish', () => {
   it('keeps saved Garrisons in the renderer persistence envelope with structural normalization', () => {
-    const persistence = read('../../../persistence/rendererPersistence.ts')
-    expect(persistence).toContain('cloneGarrison')
-    expect(persistence).toContain('loadSavedGarrisons')
-    expect(persistence).toContain('saveSavedGarrisons')
-    expect(persistence).toMatch(/normalize(?:Saved)?Garrisons/)
-    expect(persistence).toContain('duplicateOperatorsAllowed')
+    const input = {
+      version: 1,
+      theme: 'zoot',
+      garrisons: [
+        {
+          id: 'saved',
+          name: 'Historical assignment',
+          duplicateOperatorsAllowed: false,
+          stages: [
+            {
+              id: 'stage',
+              name: 'Stage',
+              operatorIds: ['historical-a', 'historical-a', 'historical-b'],
+            },
+          ],
+        },
+        { id: 'broken' },
+      ],
+    }
+    let raw: string | null = null
+    const storage = {
+      getItem: () => raw,
+      setItem: (_key: string, value: string) => {
+        raw = value
+      },
+    }
+    saveRendererPersistence(normalizeRendererPersistence(input), storage)
+    const restored = loadRendererPersistence(storage)
+    expect(restored.theme).toBe('zoot')
+    expect(restored.garrisons).toHaveLength(1)
+    expect(restored.garrisons[0].duplicateOperatorsAllowed).toBe(false)
+    expect(restored.garrisons[0].stages[0].operatorIds).toEqual(['historical-a', 'historical-b'])
+    restored.garrisons[0].stages[0].operatorIds.push('mutated-read')
+    expect(loadRendererPersistence(storage).garrisons[0].stages[0].operatorIds).toEqual([
+      'historical-a',
+      'historical-b',
+    ])
   })
 
   it('confirms deletion before removing a populated stage', () => {

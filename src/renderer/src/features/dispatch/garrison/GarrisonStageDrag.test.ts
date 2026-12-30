@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readComponentSource as readFileSync } from '../../../test-support/readComponentSource'
 import { describe, expect, it } from 'vitest'
 
 const read = (relative: string): string => readFileSync(new URL(relative, import.meta.url), 'utf8')

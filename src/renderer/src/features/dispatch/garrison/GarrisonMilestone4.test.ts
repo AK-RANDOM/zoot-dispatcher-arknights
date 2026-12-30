@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs'
+import { readComponentSource as readFileSync } from '../../../test-support/readComponentSource'
 import { describe, expect, it } from 'vitest'
 
 const read = (name: string): string => readFileSync(new URL(name, import.meta.url), 'utf8')
@@ -30,7 +30,7 @@ describe('Garrison Squad M4 cross-stage duplicate policy', () => {
 
   it('excludes the currently edited stage from cross-stage conflict lookup', () => {
     const feature = read('./GarrisonPage.tsx')
-    expect(feature).toContain('(entry) => entry.id !== stageEditor.stage.id,')
+    expect(feature).toMatch(/\(entry\)\s*=>\s*entry\.id\s*!==\s*stageEditor\.stage\.id/)
   })
 
   it('retains same-stage duplicate prevention independently of cross-stage policy', () => {

@@ -1,4 +1,5 @@
 import ModalLayer from './ModalLayer'
+import ConfirmationActions from './ConfirmationActions'
 import { useEffect, useId, useRef, useState } from 'react'
 
 export default function TextInputDialog({
@@ -60,19 +61,12 @@ export default function TextInputDialog({
               submit()
             }}
           />
-          <div className="confirmation-actions">
-            <button type="button" className="secondary-button" onClick={onCancel}>
-              Cancel
-            </button>
-            <button
-              type="button"
-              className="randomize-button"
-              disabled={!value.trim()}
-              onClick={submit}
-            >
-              {confirmLabel}
-            </button>
-          </div>
+          <ConfirmationActions
+            onCancel={onCancel}
+            onConfirm={submit}
+            confirmLabel={confirmLabel}
+            confirmDisabled={!value.trim()}
+          />
         </div>
       </div>
     </ModalLayer>
