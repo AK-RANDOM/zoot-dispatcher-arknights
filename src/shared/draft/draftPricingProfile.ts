@@ -372,16 +372,6 @@ export function serializeDraftPricingCsv(profile: DraftPricingProfile): string {
   return `${lines.join('\n')}\n`
 }
 
-export function draftPricingProfileExportFileName(profile: DraftPricingProfile): string {
-  const slug =
-    profile.name
-      .trim()
-      .toLowerCase()
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '') || 'draft-pricing'
-  return `${slug}.draft-pricing.csv`
-}
-
 export function validateDraftPricingProfile(profile: DraftPricingProfile): string[] {
   const errors: string[] = []
   if (profile.schemaVersion !== DRAFT_PRICING_PROFILE_SCHEMA_VERSION)

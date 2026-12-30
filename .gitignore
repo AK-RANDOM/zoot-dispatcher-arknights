@@ -16,3 +16,4 @@ resources/subclass-icons/
 resources/faction-icons/
 .DS_Store
 Thumbs.db
+*.tsbuildinfo

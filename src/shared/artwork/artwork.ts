@@ -10,7 +10,6 @@ export const LEGACY_ARTWORK_CATEGORIES = [
   'skin-portraits',
   'skin-avatars',
 ] as const
-export type ArtworkCategory = (typeof LEGACY_ARTWORK_CATEGORIES)[number]
 export interface ArtworkAsset {
   expectedSha256?: string
   expectedBytes?: number

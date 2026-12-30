@@ -1,26 +1,23 @@
 import { readFile, readdir, stat } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { validateOperatorDataset } from '../../src/shared/operatorData.ts'
+import { readDataPackage } from '../../src/shared/data-package/dataPackageReader.ts'
 import { resolvePortraitFilename } from '../../src/shared/artwork/portraits.ts'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '../..')
 const operatorRoot = join(projectRoot, 'resources', 'bundled-data', 'operators')
-const datasetPath = join(operatorRoot, 'operators.json')
 const portraitDir = join(operatorRoot, 'portraits')
 
 async function main(): Promise<void> {
-  const dataset = JSON.parse(await readFile(datasetPath, 'utf8'))
-  const datasetValidation = validateOperatorDataset(dataset, { requireSourceCommits: true })
-  if (!datasetValidation.valid) {
-    throw new Error(`Bundled dataset failed validation:\n${datasetValidation.errors.join('\n')}`)
-  }
+  const { dataset } = await readDataPackage(
+    await readFile(join(operatorRoot, '..', 'data-package.json'), 'utf8'),
+  )
 
   let entries: string[]
   try {
     entries = await readdir(portraitDir)
   } catch {
-    throw new Error('Bundled portrait directory is missing. Run npm run data:images first.')
+    throw new Error('Bundled portrait directory is missing. Run npm run data:portraits first.')
   }
 
   const files = new Set(entries)

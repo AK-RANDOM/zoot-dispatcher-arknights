@@ -32,7 +32,7 @@ await writeFile(join(directory, 'package.json.gz'), feed.gzip)
 await writeFile(join(directory, 'channel.json'), canonicalPackageJson(feed.pointer))
 await writeFile(
   join(directory, 'config.json'),
-  JSON.stringify({ project, pin: DATA_PACKAGE_PIN, nextId: next.manifest.packageId }),
+  JSON.stringify({ project, pin: DATA_PACKAGE_PIN, nextId: next.manifest.packageId, bundledOperatorCount: JSON.parse(bundled.files['operators.json']).operators.length }),
 )
 const entry = join(directory, 'entry.ts')
 const source = project.replaceAll('\\', '/')
@@ -154,7 +154,7 @@ async function browserSmokeMain() {
       return {info,catalogs}
     })()`)
     assert.equal(first.info.packageId, config.pin.packageId)
-    assert.equal(first.info.operatorCount, 440)
+    assert.equal(first.info.operatorCount, config.bundledOperatorCount)
     assert.equal(first.catalogs.length, 10)
     assert.ok(first.catalogs.every((catalog: { count: number }) => catalog.count > 0))
     report.bundled = first

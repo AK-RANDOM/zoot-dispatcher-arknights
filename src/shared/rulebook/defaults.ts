@@ -5,7 +5,6 @@ import { operatorRarities } from '../operator'
 import {
   DRAFT_RULEBOOK_SCHEMA_VERSION,
   type DraftRulebook,
-  type DraftRulebookEligibility,
 } from './types'
 
 export const STANDARD_DRAFT_RULEBOOK_ID = 'builtin:standard-draft' as const
@@ -229,6 +228,3 @@ export const BUILT_IN_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
   DEV_STRICT_DRAFT_RULEBOOK,
 ]
 
-export function createEmptyDraftRulebookEligibility(): DraftRulebookEligibility {
-  return { allOf: [], anyOf: [], noneOf: [] }
-}
