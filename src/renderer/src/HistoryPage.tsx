@@ -8,7 +8,7 @@ import { loadSquadHistory } from './rendererPersistence'
 import { historyShareResult } from './squadHistoryPresentation'
 import CompactOperatorAvatar from './CompactOperatorAvatar'
 import SquadShareButton from './SquadShareButton'
-import './SquadHistoryFeature.css'
+import './HistoryPage.css'
 
 const dateLabel = (date: string): string =>
   new Date(date).toLocaleString(undefined, {
@@ -146,7 +146,7 @@ export function SquadHistoryBrowser({
   )
 }
 
-export default function SquadHistoryFeature({
+export default function HistoryPage({
   onOpen,
   operators,
   active = true,

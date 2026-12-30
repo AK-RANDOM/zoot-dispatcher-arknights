@@ -1,14 +1,11 @@
 import { describe, expect, it, vi, afterEach } from 'vitest'
-import january from './januaryDailyChallenges.json'
-import openings from './isDailyChallenges.json'
+import january from './months/2027-01.json'
 import { downloadChallenges, validateMonth } from './challengeDownloads'
 import { shareLink, parseShareLink } from './shareLinks'
 import { challengeToday } from './dailyChallenges'
 const sample = {
-  month: '2027-01',
+  ...january,
   revision: 1,
-  standard: january.calendar,
-  is: openings.filter((d) => d.date.startsWith('2027-01')),
 }
 describe('published challenge months', () => {
   afterEach(() => vi.unstubAllGlobals())
@@ -50,4 +47,27 @@ describe('published challenge months', () => {
     expect(challengeToday(new Date('2027-02-01T10:59:59Z'))).toBe('2027-01-31')
     expect(challengeToday(new Date('2027-02-01T11:00:00Z'))).toBe('2027-02-01')
   })
+})
+
+it('reopens expanded offline records and accepts older embedded names and stage details', () => {
+  const data = validateMonth(sample)
+  expect(data.standard[12].modifiers.map((m) => m.id)).toEqual(['1a', '2b'])
+  expect(validateMonth(JSON.parse(JSON.stringify(data)))).toEqual(data)
+  const legacy = {
+    ...data,
+    standard: data.standard.map((day) => ({
+      ...day,
+      squad: day.squad.map(({ id }) => ({ id, name: 'Legacy name' })),
+    })),
+  }
+  expect(validateMonth(legacy)).toEqual(legacy)
+})
+
+it('rejects unresolved compact references and duplicate squad members', () => {
+  const first = sample.standard[0]
+  const replace = (patch: object) =>
+    validateMonth({ ...sample, standard: [{ ...first, ...patch }, ...sample.standard.slice(1)] })
+  expect(() => replace({ stageId: 'missing' })).toThrow('Unknown stage')
+  expect(() => replace({ modifierIds: ['1a'] })).toThrow('Invalid modifier')
+  expect(() => replace({ squad: ['same', 'same'] })).toThrow()
 })

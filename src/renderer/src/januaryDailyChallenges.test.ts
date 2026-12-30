@@ -1,17 +1,18 @@
 import { expect, it } from 'vitest'
-import january from './januaryDailyChallenges.json'
-import december from './decemberDailyChallenges.json'
+import { dailyChallenges } from './dailyChallenges'
 import dataset from '../../../resources/bundled-data/operators/operators.json'
 
-const members = (day: number) => january.calendar[day - 1].squad
-const names = (day: number) => members(day).map((operator) => operator.name)
+const december = dailyChallenges.filter((day) => day.date.startsWith('2026-12'))
+const january = dailyChallenges.filter((day) => day.date.startsWith('2027-01'))
+const members = (day: number) => january[day - 1].squad
+const names = (day: number) => members(day).map((operator) => operators.get(operator.id)?.name)
 const operators = new Map(dataset.operators.map((operator) => [operator.id, operator]))
 
 it('ships the approved January squads with complete operator data and no monthly duplicates', () => {
-  const picks = january.calendar.flatMap((challenge) => challenge.squad)
+  const picks = january.flatMap((challenge) => challenge.squad)
   expect(picks).toHaveLength(253)
   expect(new Set(picks.map((operator) => operator.id)).size).toBe(picks.length)
-  for (const operator of picks) expect(operators.has(operator.id), operator.name).toBe(true)
+  for (const operator of picks) expect(operators.has(operator.id), operator.id).toBe(true)
   expect(names(14)).toEqual(['Mechanist'])
 })
 
@@ -26,7 +27,7 @@ it('retains all five approved squad revisions', () => {
   expect(names(22)).toEqual(
     expect.arrayContaining(['Ifrit', 'Mutsumi Wakaba', 'Typhon', 'Degenbrecher', 'Poncirus']),
   )
-  expect(january.calendar[21].modifiers.map((modifier) => modifier.id)).toEqual(['1b', '2a'])
+  expect(january[21].modifiers.map((modifier) => modifier.id)).toEqual(['1b', '2a'])
   expect(names(31)).toContain('Odda')
   expect(names(31)).not.toContain('Hibiscus')
   const sarkaz = Object.entries(dataset.raceLabels).find(([, label]) => label === 'Sarkaz')?.[0]
@@ -40,14 +41,10 @@ it('retains all five approved squad revisions', () => {
 
 it('keeps January event families and bosses outside the December rotation', () => {
   const decemberEvents = new Set(
-    december.calendar
-      .filter((day) => !day.eventTitle.startsWith('Chapter '))
-      .map((day) => day.eventTitle),
+    december.filter((day) => !day.eventTitle.startsWith('Chapter ')).map((day) => day.eventTitle),
   )
-  const decemberBosses = new Set(
-    december.calendar.flatMap((day) => day.bosses.map((boss) => boss.id)),
-  )
-  for (const challenge of january.calendar) {
+  const decemberBosses = new Set(december.flatMap((day) => day.bosses.map((boss) => boss.id)))
+  for (const challenge of january) {
     if (!challenge.eventTitle.startsWith('Chapter ')) {
       expect(decemberEvents.has(challenge.eventTitle), challenge.stage).toBe(false)
     }

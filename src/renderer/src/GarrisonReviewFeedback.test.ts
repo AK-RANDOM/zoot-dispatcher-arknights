@@ -32,7 +32,7 @@ describe('Garrison review refinements', () => {
 
   it('confirms unresolved conflicts without silently cleaning them or disabling duplicates', () => {
     const dialog = read('./GarrisonConflictDialog.tsx')
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(dialog).toContain('await confirmAction(')
     expect(dialog).toContain('conflicts.length > 0')
     expect(dialog).toContain('onApply(cloneGarrison(garrison))')
@@ -41,7 +41,7 @@ describe('Garrison review refinements', () => {
 
   it('offers individual red-hover icon removals and clear/remove-all stage actions', () => {
     const dialog = read('./GarrisonConflictDialog.tsx')
-    const style = read('./GarrisonSquadFeature.css')
+    const style = read('./GarrisonPage.css')
     expect(dialog).toContain('Remove conflicts')
     expect(dialog).toContain('Clear squad')
     expect(dialog).toContain('garrison-conflict-summary-operator')
@@ -53,7 +53,7 @@ describe('Garrison review refinements', () => {
 
   it('places each stage editor immediately after its row and uses the shorter Garrison label', () => {
     const app = read('./App.tsx')
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(app).toContain("['garrison', 'Garrison']")
     expect(feature).toContain('<span>Allow duplicates</span>')
     expect(feature).toContain('stageEditor?.stage.id === stage.id')

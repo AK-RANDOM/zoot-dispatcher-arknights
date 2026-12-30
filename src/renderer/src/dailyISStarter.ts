@@ -1,4 +1,4 @@
-import bundled from './isDailyChallenges.json'
+import { bundledMonths } from './challengeMonths'
 import {
   isOpeningThemesForRegion,
   IS_OPENING_DIFFICULTIES,
@@ -6,13 +6,13 @@ import {
   isOpeningSelectionCosts,
   isSquadArtUrl,
   isVoucherSetArtUrl,
-} from '../../shared/isOpening'
-import { isOpeningPool } from '../../shared/isOpeningTemporaryOperators'
+} from '../../shared/isStarter'
+import { isOpeningPool } from '../../shared/isStarterTemporaryOperators'
 import type { Operator } from '../../shared/operator'
 import type { SquadShareResult } from './squadShare'
 
-const calendar = [...bundled]
-export function mergeOpenings(days: typeof bundled) {
+const calendar = bundledMonths.flatMap((month) => month.is)
+export function mergeOpenings(days: typeof calendar) {
   const byDate = new Map(calendar.map((day) => [day.date, day]))
   for (const day of days) byDate.set(day.date, day)
   calendar.splice(

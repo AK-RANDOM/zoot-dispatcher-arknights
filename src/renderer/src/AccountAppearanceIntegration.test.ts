@@ -50,9 +50,9 @@ describe('Issue #78 M5 account appearance UI', () => {
 
 const poolPanelCss = readFileSync(new URL('./PoolPanel.css', import.meta.url), 'utf8')
 
-const optionsSource = readFileSync(new URL('./OptionsPanel.tsx', import.meta.url), 'utf8')
-const globalFilterSource = readFileSync(new URL('./GlobalPoolFeature.tsx', import.meta.url), 'utf8')
-const globalFilterCss = readFileSync(new URL('./GlobalPoolFeature.css', import.meta.url), 'utf8')
+const optionsSource = readFileSync(new URL('./SettingsPage.tsx', import.meta.url), 'utf8')
+const globalFilterSource = readFileSync(new URL('./OperatorsPage.tsx', import.meta.url), 'utf8')
+const globalFilterCss = readFileSync(new URL('./OperatorsPage.css', import.meta.url), 'utf8')
 const appSource = readFileSync(new URL('./App.tsx', import.meta.url), 'utf8')
 const operatorCardSource = readFileSync(new URL('./OperatorCard.tsx', import.meta.url), 'utf8')
 

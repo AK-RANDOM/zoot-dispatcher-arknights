@@ -4,7 +4,7 @@ import type { ImportedArknightsAccount } from '../../shared/arknightsAccount'
 import { createDefaultConstraints } from '../../shared/constraints'
 import type { Operator, OperatorDataset } from '../../shared/operator'
 import { createDefaultOperatorPreferences } from '../../shared/operatorPool'
-import OptionsPanel from './OptionsPanel'
+import SettingsPage from './SettingsPage'
 import PoolPanel from './PoolPanel'
 import AppearancePicker from './PoolAppearancePicker'
 import type { OperatorDatasetController } from './useOperatorDataset'
@@ -56,7 +56,7 @@ const noop = () => undefined
 
 function renderOptions() {
   return renderToStaticMarkup(
-    <OptionsPanel
+    <SettingsPage
       version="1.9.0"
       operatorData={{ dataset, busy: false, updateCheck: null } as OperatorDatasetController}
       preferences={preferences}

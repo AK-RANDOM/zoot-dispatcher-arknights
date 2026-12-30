@@ -5,7 +5,7 @@ const read = (name: string): string => readFileSync(new URL(name, import.meta.ur
 
 describe('Garrison Squad M3', () => {
   it('derives Participating Operators from the working stage squads instead of persisting a second copy', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     const model = read('../../shared/garrison.ts')
     const persistence = read('./rendererPersistence.ts')
 
@@ -17,7 +17,7 @@ describe('Garrison Squad M3', () => {
   })
 
   it('shows each unique participating operator once with its number of participating stages', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
 
     expect(feature).toContain('participation.map(({ operatorId, stageCount }) =>')
     expect(feature).toContain('className="garrison-participant-entry"')
@@ -26,8 +26,8 @@ describe('Garrison Squad M3', () => {
   })
 
   it('wraps stage squad thumbnails so every operator remains visible without horizontal scrolling', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
-    const css = read('./GarrisonSquadFeature.css')
+    const feature = read('./GarrisonPage.tsx')
+    const css = read('./GarrisonPage.css')
 
     expect(feature).toContain('className="garrison-stage-squad-icons"')
     expect(read('./CompactOperatorAvatar.tsx')).toContain(
@@ -39,7 +39,7 @@ describe('Garrison Squad M3', () => {
   })
 
   it('uses the latest selected-appearance avatar path for Garrison overview icons', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
 
     expect(feature).toContain('<CompactOperatorAvatar')
     expect(read('./CompactOperatorAvatar.tsx')).toContain(

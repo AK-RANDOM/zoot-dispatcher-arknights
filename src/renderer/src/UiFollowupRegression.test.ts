@@ -5,8 +5,8 @@ const read = (name: string): string => readFileSync(new URL(name, import.meta.ur
 
 describe('Standard and Draft UI follow-up', () => {
   it('centers Standard grid and uses an in-app preset naming dialog', () => {
-    const layout = read('./StandardSquadFeature.css')
-    const standard = read('./StandardSquadFeature.tsx')
+    const layout = read('./StandardPage.css')
+    const standard = read('./StandardPage.tsx')
     expect(layout).toContain('width: min(100%, 1080px)')
     expect(layout).toContain('margin-inline: auto')
     expect(standard).toContain("mode: 'save' | 'duplicate' | 'rename'")
@@ -21,7 +21,7 @@ describe('Standard and Draft UI follow-up', () => {
   })
 
   it('integrates Rulebook selection and protects active Draft navigation', () => {
-    const panel = read('./DraftPanel.tsx')
+    const panel = read('./DraftPage.tsx')
     const session = read('./DraftSessionView.tsx')
     const app = read('./App.tsx')
     expect(panel).toContain('className="draft-rulebook-select"')
@@ -36,14 +36,14 @@ describe('Standard and Draft UI follow-up', () => {
   })
 
   it('keeps Standard squad icon framing and randomize animation consistent', () => {
-    const theme = read('./StandardSquadFeature.css')
+    const theme = read('./StandardPage.css')
     const indicator = read('./SlotClassConstraintIndicator.css')
     const card = read('./OperatorCard.tsx')
     expect(read('./OperatorCard.css')).toContain('inset: -20% 0 auto;')
     expect(read('./OperatorCard.css')).toContain('height: 120%;')
     expect(theme).toContain('.squad-panel .bound-grid--classes .bound-class-icon {')
     expect(theme).toContain('border: 1px solid transparent;')
-    expect(read('./StandardSquadFeature.css')).toContain('background: transparent;')
+    expect(read('./StandardPage.css')).toContain('background: transparent;')
     expect(read('./LockedSlotCard.css')).toContain('.slot-locked-card .operator-card {')
     expect(theme).not.toContain(
       '.squad-grid .slot-locked-card .slot-class-constraint-indicator.is-left',

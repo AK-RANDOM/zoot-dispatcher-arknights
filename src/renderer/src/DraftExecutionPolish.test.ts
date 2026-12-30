@@ -72,7 +72,7 @@ describe('Draft execution polish', () => {
   it('polishes the finalized Draft summary and history presentation', () => {
     const view = read('./DraftSessionView.tsx')
     const grid = read('./DraftSquadGrid.tsx')
-    const panelCss = read('./DraftPanel.css')
+    const panelCss = read('./DraftPage.css')
 
     expect(view).not.toContain('draftCompletionMessage')
     expect(view).not.toContain('className="draft-complete"')

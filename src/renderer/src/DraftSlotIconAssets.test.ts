@@ -27,7 +27,7 @@ describe('Draft and Standard slot icon assets', () => {
   })
 
   it('reuses the Open and Locked icons for Standard Squad placeholders', () => {
-    const source = read('./StandardSquadFeature.tsx')
+    const source = read('./StandardPage.tsx')
     const styles = read('./RandomOperatorCard.css')
     expect(source).toContain('<UnavailableOperatorCard slot={slot} />')
     expect(read('./UnavailableOperatorCard.tsx')).toContain('<DraftEmptySlotFrame')

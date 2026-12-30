@@ -1,13 +1,13 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { IS_OPENING_STRATEGIES } from '../../shared/isOpening'
-import ISOpeningFeature from './ISOpeningFeature'
+import { IS_OPENING_STRATEGIES } from '../../shared/isStarter'
+import ISStarterPage from './ISStarterPage'
 
 vi.mock('./SquadShareButton', () => ({ default: () => null }))
 
 function renderOpening(ready: boolean, region: 'cn' | 'global' = 'cn'): string {
   return renderToStaticMarkup(
-    <ISOpeningFeature
+    <ISStarterPage
       operators={[]}
       metadataRegion={region}
       alterExclusivity={false}

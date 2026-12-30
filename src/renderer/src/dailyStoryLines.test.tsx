@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { dailyStoryLine } from './dailyStoryLines'
 import { dailyChallenges } from './dailyChallenges'
-import DailyChallengeFeature from './DailyChallengeFeature'
+import DailyChallengePage from './DailyChallengePage'
 
 it('provides a valid story-line icon for every published daily challenge', () => {
   for (const challenge of dailyChallenges) {
@@ -23,7 +23,7 @@ it('shows the curator event and mode label above the stage', () => {
   vi.useFakeTimers()
   vi.setSystemTime(new Date(Date.UTC(2026, 11, 7, 11)))
   try {
-    const html = renderToStaticMarkup(<DailyChallengeFeature operators={[]} />)
+    const html = renderToStaticMarkup(<DailyChallengePage operators={[]} />)
     expect(html).toContain('Side Story KA: ')
     expect(html.indexOf('Maria Nearl')).toBeLessThan(html.indexOf('<h3>'))
   } finally {

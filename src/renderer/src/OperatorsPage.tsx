@@ -127,7 +127,7 @@ function ReleasePreviewStrip({
   )
 }
 
-export default function GlobalPoolFeature({
+export default function OperatorsPage({
   curatePresentation,
   dataset,
   constraints,

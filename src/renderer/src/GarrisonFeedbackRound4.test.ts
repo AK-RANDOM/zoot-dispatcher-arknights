@@ -28,8 +28,8 @@ describe('Garrison operator picker and overview review refinements', () => {
   })
 
   it('uses the current accent for duplicate toggle and standard Delete font sizing', () => {
-    const css = source('./GarrisonSquadFeature.css')
-    expect(source('./GarrisonSquadFeature.tsx')).toContain('className="dispatch-setup__checkbox"')
+    const css = source('./GarrisonPage.css')
+    expect(source('./GarrisonPage.tsx')).toContain('className="dispatch-setup__checkbox"')
     expect(source('./DispatchSetupPanel.css')).toMatch(
       /\.dispatch-setup__checkbox input\s*\{[^}]*accent-color: var\(--app-accent\);/,
     )
@@ -37,7 +37,7 @@ describe('Garrison operator picker and overview review refinements', () => {
   })
 
   it('only shows participation badges for two or more stage appearances', () => {
-    const code = source('./GarrisonSquadFeature.tsx')
+    const code = source('./GarrisonPage.tsx')
     expect(code).toContain('{stageCount >= 2 && (')
     expect(code).toContain('className="garrison-participant-count"')
     expect(code).toContain('{participation.length} unique')

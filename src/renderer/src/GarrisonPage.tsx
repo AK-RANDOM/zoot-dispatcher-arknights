@@ -156,7 +156,7 @@ function stageEquals(left: GarrisonStage, right: GarrisonStage): boolean {
   return JSON.stringify(cloneGarrisonStage(left)) === JSON.stringify(cloneGarrisonStage(right))
 }
 
-export default memo(function GarrisonSquadFeature({
+export default memo(function GarrisonPage({
   active = true,
   operators,
   eligibleOperators,

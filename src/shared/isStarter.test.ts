@@ -12,13 +12,13 @@ import {
   isOpeningThemesForRegion,
   IS_OPENING_STRATEGIES,
   isOpeningConflicts,
-} from './isOpening'
+} from './isStarter'
 import {
   isISTemporaryOperator,
   isOpeningPool,
   matchesISVoucher,
   IS_TEMPORARY_OPERATORS,
-} from './isOpeningTemporaryOperators'
+} from './isStarterTemporaryOperators'
 import { operatorClasses, type Operator, type OperatorClass } from './operator'
 
 type TestOperator = Operator & { mandatoryExclusivityGroup: string | null }

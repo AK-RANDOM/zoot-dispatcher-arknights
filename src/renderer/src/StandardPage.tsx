@@ -31,7 +31,7 @@ import TextInputDialog from './TextInputDialog'
 import { comparePoolGroups, comparePoolOperators, groupLabel } from './PoolPanelPresentation'
 import PoolSortControls from './PoolSortControls'
 import { useImportedArknightsAccount } from './arknightsAccountState'
-import SetupOperatorList from './SetupOperatorList'
+import CurateOperatorList from './CurateOperatorList'
 import SquadShareButton from './SquadShareButton'
 import ClearSquadButton from './ClearSquadButton'
 import { StandardSquadHistoryRecorder } from './standardSquadHistory'
@@ -129,7 +129,7 @@ function BatchRerollWarning({ reason }: { reason: string }): React.JSX.Element {
   )
 }
 
-export default function StandardSquadFeature({
+export default function StandardPage({
   userPresets: savedPresets,
   setUserPresets: savePresets,
   dataset,
@@ -830,7 +830,7 @@ export default function StandardSquadFeature({
                         </div>
                       </div>
 
-                      <SetupOperatorList
+                      <CurateOperatorList
                         key={chainPoolView}
                         label={showingExhausted ? 'Exhausted operators' : 'Available operators'}
                         groups={chainOperatorGroups.map(([label, operators]) => ({

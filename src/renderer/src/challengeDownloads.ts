@@ -1,9 +1,13 @@
 import { z } from 'zod'
+import { stages } from '../../shared/stages/stageCatalog'
+import pin from '../../shared/stages/pin.json'
+import { loadStageLibrary, downloadStageImage, type StageLibrary } from './stageLibrary'
+import { expandStandard, openingEntry, standardEntry } from './challengeMonths'
 import type { Operator } from '../../shared/operator'
-import { isOpeningThemesForRegion } from '../../shared/isOpening'
-import { isOpeningPool } from '../../shared/isOpeningTemporaryOperators'
+import { isOpeningThemesForRegion } from '../../shared/isStarter'
+import { isOpeningPool } from '../../shared/isStarterTemporaryOperators'
 import { lastChallengeDate, mergeChallengeDays } from './dailyChallenges'
-import { mergeOpenings } from './isDailyChallenges'
+import { mergeOpenings } from './dailyISStarter'
 import { challengeArtwork } from './challengeArtwork'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import { dailyChallengeBossUrl } from './dailyChallengeBosses'
@@ -15,43 +19,32 @@ const file = z.string().regex(/^[\w.-]+\.(webp|png)$/)
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)
 const listing = z.object({ month, revision: z.number().int().positive() })
 const catalog = z.object({ version: z.literal(1), months: z.array(listing).max(240) })
+// Old downloads embed the full stage. Keep expanded records readable after an offline restart.
+const expandedEntry = z.object({
+  day: z.number().int(),
+  date: z.iso.date(),
+  stage: id,
+  name: id,
+  mode: id,
+  eventTitle: id,
+  condition: z
+    .string()
+    .nullish()
+    .transform((v) => v ?? ''),
+  squad: z
+    .array(z.object({ id, name: id.optional() }))
+    .min(1)
+    .max(12),
+  map: file,
+  bosses: z.array(z.object({ id, name: id, artwork: file })),
+  modifiers: z.array(z.object({ id, label: id, text: z.string() })),
+})
 const pack = listing.extend({
   standard: z
-    .array(
-      z.object({
-        day: z.number().int(),
-        date: z.iso.date(),
-        stage: id,
-        name: id,
-        mode: id,
-        eventTitle: id,
-        condition: z
-          .string()
-          .nullish()
-          .transform((v) => v ?? ''),
-        squad: z
-          .array(z.object({ id, name: id }))
-          .min(1)
-          .max(12),
-        map: file,
-        bosses: z.array(z.object({ id, name: id, artwork: file })),
-        modifiers: z.array(z.object({ id, label: id, text: z.string() })),
-      }),
-    )
+    .array(z.union([standardEntry, expandedEntry]))
     .min(28)
     .max(31),
-  is: z
-    .array(
-      z.object({
-        date: z.iso.date(),
-        themeId: id,
-        squadId: id,
-        voucherSetId: id,
-        operators: z.array(id).length(3),
-      }),
-    )
-    .min(28)
-    .max(31),
+  is: z.array(openingEntry).min(28).max(31),
   artwork: z
     .record(
       file,
@@ -62,10 +55,24 @@ const pack = listing.extend({
     )
     .default({}),
 })
-type Pack = z.infer<typeof pack>
+type Pack = ReturnType<typeof validateMonth>
 const themes = isOpeningThemesForRegion('global')
-export function validateMonth(value: unknown, operators?: readonly Operator[]): Pack {
-  const data = pack.parse(value)
+export function validateMonth(
+  value: unknown,
+  operators?: readonly Operator[],
+  library?: StageLibrary,
+) {
+  const parsed = pack.parse(value)
+  const data = {
+    ...parsed,
+    standard: parsed.standard.map((entry) => {
+      if (!('stageId' in entry)) return entry
+      const from = library?.archiveDates.get(entry.stageId)
+      if (from && Date.parse(from) > Date.parse(entry.date + 'T11:00:00Z'))
+        throw Error('Stage not yet available for ' + entry.date)
+      return expandStandard(entry, library?.stages)
+    }),
+  }
   const [year, m] = data.month.split('-').map(Number)
   const count = new Date(Date.UTC(year, m, 0)).getUTCDate()
   const roster = operators && new Set(operators.map((o) => o.id))
@@ -91,8 +98,15 @@ export function validateMonth(value: unknown, operators?: readonly Operator[]): 
     )
       throw Error('Required operators are unavailable for ' + date)
     if (
-      !(data.artwork[day.map] || dailyChallengeMapUrl(day.map)) ||
-      day.bosses.some((b) => !(data.artwork[b.artwork] || dailyChallengeBossUrl(b.artwork)))
+      !(data.artwork[day.map] || dailyChallengeMapUrl(day.map) || library?.images.has(day.map)) ||
+      day.bosses.some(
+        (b) =>
+          !(
+            data.artwork[b.artwork] ||
+            dailyChallengeBossUrl(b.artwork) ||
+            library?.images.has(b.artwork)
+          ),
+      )
     )
       throw Error('Missing artwork for ' + date)
   }
@@ -142,6 +156,36 @@ async function read(path: string) {
   if (!response.ok) throw Error('Challenge download unavailable (' + response.status + ').')
   return response.json() as Promise<unknown>
 }
+// Cache the expanded month and verified image bytes together. Restoring it needs no network or library.
+export async function prepareDownloadedMonth(
+  value: unknown,
+  operators: readonly Operator[],
+  expected: z.infer<typeof listing>,
+) {
+  const input = pack.extend({ stageRevision: z.literal(pin.commit).optional() }).parse(value)
+  if (input.month !== expected.month || input.revision !== expected.revision)
+    throw Error('Challenge version mismatch. Retry later.')
+  const needsLibrary = input.standard.some(
+    (entry) => 'stageId' in entry && !stages.has(entry.stageId),
+  )
+  const library = needsLibrary ? await loadStageLibrary() : undefined
+  const data = validateMonth(input, operators, library)
+  if (library) {
+    const required = new Set<string>()
+    input.standard.forEach((entry, index) => {
+      if (!('stageId' in entry) || !library.stages.has(entry.stageId)) return
+      const day = data.standard[index]
+      required.add(day.map)
+      for (const boss of day.bosses) required.add(boss.artwork)
+    })
+    for (const file of required) {
+      if (library.images.has(file))
+        data.artwork[file] = await downloadStageImage(library, file, data.artwork[file])
+    }
+  }
+  return validateMonth(data, operators)
+}
+
 export async function downloadChallenges(operators: readonly Operator[]) {
   const check = await window.desktop.checkOperatorUpdates()
   if (!check.online || !check.latest) throw Error(check.message)
@@ -154,9 +198,11 @@ export async function downloadChallenges(operators: readonly Operator[]) {
       (installed.get(entry.month)?.revision ?? 0) >= entry.revision
     )
       continue
-    const next = validateMonth(await read('months/' + entry.month + '.json'), operators)
-    if (next.month !== entry.month || next.revision !== entry.revision)
-      throw Error('Challenge version mismatch. Retry later.')
+    const next = await prepareDownloadedMonth(
+      await read('months/' + entry.month + '.json'),
+      operators,
+      entry,
+    )
     updates.push(next)
   }
   if (updates.length) {

@@ -1,10 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { IS_TEMPORARY_OPERATORS } from '../../shared/isOpeningTemporaryOperators'
+import { IS_TEMPORARY_OPERATORS } from '../../shared/isStarterTemporaryOperators'
 import { historyClone, type ISOpeningHistoryEntry } from '../../shared/squadHistory'
-import {
-  ISOpeningSquadHistoryRecorder,
-  type ISOpeningHistorySnapshot,
-} from './isOpeningSquadHistory'
+import { ISOpeningSquadHistoryRecorder, type ISOpeningHistorySnapshot } from './isStarterHistory'
 import { loadSquadHistory, saveSquadHistoryEntry } from './rendererPersistence'
 import {
   HistoryTestStorage,

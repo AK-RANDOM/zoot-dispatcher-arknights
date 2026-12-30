@@ -1,4 +1,4 @@
-import catalog from './isOpeningCatalog.json'
+import catalog from './isStarterCatalog.json'
 import { operatorClasses, type Operator, type OperatorClass, type ReleaseServer } from './operator'
 import { artworkSourceUrl } from './artworkSources'
 import { artworkReference } from './artworkManifest'
@@ -8,7 +8,7 @@ import {
   isOpeningPool,
   matchesISVoucher,
   matchesISRecruitmentClass,
-} from './isOpeningTemporaryOperators'
+} from './isStarterTemporaryOperators'
 
 export interface ISOpeningSquad {
   id: string

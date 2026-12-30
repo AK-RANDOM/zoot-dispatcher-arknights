@@ -1,0 +1,727 @@
+{
+  "a001_ex06:challenge": {
+    "stage": "GT-HX-3",
+    "name": "Once Upon a Time in the West",
+    "mode": "Challenge",
+    "eventTitle": "Grani and the Knights' Treasure",
+    "condition": "The cost of Roadblocks is tripled.",
+    "map": "a001_ex06.webp",
+    "bosses": [
+      {
+        "id": "enemy_1001_bigbo_2",
+        "name": "Big Adam",
+        "artwork": "enemy_1001_bigbo_2.png"
+      }
+    ]
+  },
+  "a003_08:normal": {
+    "stage": "OF-8",
+    "name": "Siesta Rhapsody",
+    "mode": "Normal",
+    "eventTitle": "Heart of Surging Flame",
+    "condition": null,
+    "map": "a003_08.webp",
+    "bosses": [
+      {
+        "id": "enemy_1050_lslime",
+        "name": "Pompeii",
+        "artwork": "enemy_1050_lslime.png"
+      }
+    ]
+  },
+  "a003_ex04:challenge": {
+    "stage": "OF-EX4",
+    "name": "Getting Better",
+    "mode": "Challenge",
+    "eventTitle": "Heart of Surging Flame",
+    "condition": "Medic Operators cost three times as much to deploy.",
+    "map": "a003_ex04.webp",
+    "bosses": []
+  },
+  "act11d0_08:normal": {
+    "stage": "TW-8",
+    "name": "Sinking Moonlight",
+    "mode": "Normal",
+    "eventTitle": "Twilight of Wolumonde",
+    "condition": null,
+    "map": "act11d0_08.webp",
+    "bosses": [
+      {
+        "id": "enemy_1511_mdrock",
+        "name": "Mudrock",
+        "artwork": "enemy_1511_mdrock.png"
+      }
+    ]
+  },
+  "act12d0_08:normal": {
+    "stage": "RI-8",
+    "name": "Gavial's Fist",
+    "mode": "Normal",
+    "eventTitle": "The Great Chief Returns",
+    "condition": null,
+    "map": "act12d0_08.webp",
+    "bosses": [
+      {
+        "id": "enemy_1512_mcmstr",
+        "name": "The Big Ugly Thing / High Priest",
+        "artwork": "enemy_1512_mcmstr.png"
+      }
+    ]
+  },
+  "act12d0_ex07:challenge": {
+    "stage": "RI-EX-7",
+    "name": "Soft Terrain",
+    "mode": "Challenge",
+    "eventTitle": "The Great Chief Returns",
+    "condition": "Defender Operators cannot be deployed.",
+    "map": "act12d0_ex07.webp",
+    "bosses": []
+  },
+  "act13d5_08:normal": {
+    "stage": "MN-8",
+    "name": "General Chamber of Commerce",
+    "mode": "Normal",
+    "eventTitle": "Maria Nearl",
+    "condition": null,
+    "map": "act13d5_08.webp",
+    "bosses": [
+      {
+        "id": "enemy_1513_dekght",
+        "name": "Corrupted Knight",
+        "artwork": "enemy_1513_dekght.png"
+      },
+      {
+        "id": "enemy_1513_dekght_2",
+        "name": "Withered Knight",
+        "artwork": "enemy_1513_dekght_2.png"
+      }
+    ]
+  },
+  "act13d5_ex02:challenge": {
+    "stage": "MN-EX-2",
+    "name": "Symmetrical Glaciers",
+    "mode": "Challenge",
+    "eventTitle": "Maria Nearl",
+    "condition": "Originium Ice Crystals release frigid waves more frequently.",
+    "map": "act13d5_ex02.webp",
+    "bosses": []
+  },
+  "act13d5_ex05:challenge": {
+    "stage": "MN-EX-5",
+    "name": "Silent Chorus",
+    "mode": "Challenge",
+    "eventTitle": "Maria Nearl",
+    "condition": "Two Gramophones begin under the enemy's control.",
+    "map": "act13d5_ex05.webp",
+    "bosses": []
+  },
+  "act13side_10:normal": {
+    "stage": "NL-10",
+    "name": "The Radiant Knight",
+    "mode": "Normal",
+    "eventTitle": "Near Light",
+    "condition": null,
+    "map": "act13side_10.webp",
+    "bosses": [
+      {
+        "id": "enemy_1524_bldkgt",
+        "name": "The Blood Knight Dikaiopolis",
+        "artwork": "enemy_1524_bldkgt.png"
+      }
+    ]
+  },
+  "act14side_ex06:challenge": {
+    "stage": "BI-EX-6",
+    "name": "Backward Pawn",
+    "mode": "Challenge",
+    "eventTitle": "Break the Ice",
+    "condition": "DP regeneration rate is decreased.",
+    "map": "act14side_ex06.webp",
+    "bosses": []
+  },
+  "act15d0_08:normal": {
+    "stage": "MB-8",
+    "name": "Denouement",
+    "mode": "Normal",
+    "eventTitle": "Mansfield Break",
+    "condition": null,
+    "map": "act15d0_08.webp",
+    "bosses": [
+      {
+        "id": "enemy_1516_jakill",
+        "name": "Jesselton Williams",
+        "artwork": "enemy_1516_jakill.png"
+      }
+    ]
+  },
+  "act16d5_ex03:challenge": {
+    "stage": "WR-EX-3",
+    "name": "The Art of Formation",
+    "mode": "Challenge",
+    "eventTitle": "Who Is Real",
+    "condition": "Dazzled 'Smarties' have significantly increased Movement Speed.",
+    "map": "act16d5_ex03.webp",
+    "bosses": []
+  },
+  "act16side_08:normal": {
+    "stage": "GA-8",
+    "name": "Shadow and Ash",
+    "mode": "Normal",
+    "eventTitle": "Guide Ahead",
+    "condition": "",
+    "map": "act16side_08.webp",
+    "bosses": [
+      {
+        "id": "enemy_1527_martyr",
+        "name": "Andoain, the 'Martyr'",
+        "artwork": "enemy_1527_martyr.png"
+      }
+    ]
+  },
+  "act16side_ex03:challenge": {
+    "stage": "GA-EX-3",
+    "name": "Vanilla Sundae",
+    "mode": "Challenge",
+    "eventTitle": "Guide Ahead",
+    "condition": "Condition\nAll <'Gelato Stop'> on the field begin under enemy control",
+    "map": "act16side_ex03.webp",
+    "bosses": []
+  },
+  "act16side_ex05:challenge": {
+    "stage": "GA-EX-5",
+    "name": "Baumkuchen",
+    "mode": "Challenge",
+    "eventTitle": "Guide Ahead",
+    "condition": "Luscious Snack Carts deal increased Arts Damage when exploding",
+    "map": "act16side_ex05.webp",
+    "bosses": []
+  },
+  "act18d0_ex03:challenge": {
+    "stage": "WD-EX-3",
+    "name": "Long-Range Strike",
+    "mode": "Challenge",
+    "eventTitle": "A Walk in the Dust",
+    "condition": "More enemies will appear.",
+    "map": "act18d0_ex03.webp",
+    "bosses": []
+  },
+  "act18d0_ex04:challenge": {
+    "stage": "WD-EX-4",
+    "name": "Breaking In",
+    "mode": "Challenge",
+    "eventTitle": "A Walk in the Dust",
+    "condition": "Scrap, Scrap Model-U, Anvil, and Anvil Model-B will persist for much longer before retreating.",
+    "map": "act18d0_ex04.webp",
+    "bosses": []
+  },
+  "act18d0_ex05:challenge": {
+    "stage": "WD-EX-5",
+    "name": "Crossfire Support",
+    "mode": "Challenge",
+    "eventTitle": "A Walk in the Dust",
+    "condition": "Deployment Limit is reduced by 1.",
+    "map": "act18d0_ex05.webp",
+    "bosses": []
+  },
+  "act18d3_ex05:challenge": {
+    "stage": "SV-EX-5",
+    "name": "Genesis and Exodus",
+    "mode": "Challenge",
+    "eventTitle": "Under Tides",
+    "condition": "Nourished Reapers have increased ATK and increased Nervous Impairment range.",
+    "map": "act18d3_ex05.webp",
+    "bosses": []
+  },
+  "act19side_ex03:challenge": {
+    "stage": "DV-EX-3",
+    "name": "Matrix Effect",
+    "mode": "Challenge",
+    "eventTitle": "Dorothy's Vision",
+    "condition": "<R-Series Power Armor> placement changed",
+    "map": "act19side_ex03.webp",
+    "bosses": []
+  },
+  "act19side_ex04:challenge": {
+    "stage": "DV-EX-4",
+    "name": "Precision",
+    "mode": "Challenge",
+    "eventTitle": "Dorothy's Vision",
+    "condition": "The DP Cost of Guard and Defender Operators is doubled.",
+    "map": "act19side_ex04.webp",
+    "bosses": []
+  },
+  "act25side_10:normal": {
+    "stage": "CW-10",
+    "name": "Lost Amongst the Stars",
+    "mode": "Normal",
+    "eventTitle": "Lone Trail",
+    "condition": "",
+    "map": "act25side_10.webp",
+    "bosses": [
+      {
+        "id": "enemy_1543_cstlrs",
+        "name": "Kristen",
+        "artwork": "enemy_1543_cstlrs.png"
+      }
+    ]
+  },
+  "act25side_ex03:challenge": {
+    "stage": "CW-EX-3",
+    "name": "Double Trouble",
+    "mode": "Challenge",
+    "eventTitle": "Lone Trail",
+    "condition": "More enemies will appear.",
+    "map": "act25side_ex03.webp",
+    "bosses": []
+  },
+  "act25side_ex04:challenge": {
+    "stage": "CW-EX-4",
+    "name": "Dead End",
+    "mode": "Challenge",
+    "eventTitle": "Lone Trail",
+    "condition": "Deployable Units -2.",
+    "map": "act25side_ex04.webp",
+    "bosses": []
+  },
+  "act25side_ex05:challenge": {
+    "stage": "CW-EX-5",
+    "name": "Traffic Ticket",
+    "mode": "Challenge",
+    "eventTitle": "Lone Trail",
+    "condition": "All allied units have -1 Block.",
+    "map": "act25side_ex05.webp",
+    "bosses": []
+  },
+  "act27side_ex03:challenge": {
+    "stage": "SL-EX-3",
+    "name": "Dirty Old Town",
+    "mode": "Challenge",
+    "eventTitle": "So Long, Adele: Home Away From Home",
+    "condition": "<Steam Soda Bottle> has significantly increased DP cost.",
+    "map": "act27side_ex03.webp",
+    "bosses": []
+  },
+  "act27side_ex04:challenge": {
+    "stage": "SL-EX-4",
+    "name": "Sailing",
+    "mode": "Challenge",
+    "eventTitle": "So Long, Adele: Home Away From Home",
+    "condition": "More enemies will appear.",
+    "map": "act27side_ex04.webp",
+    "bosses": []
+  },
+  "act28side_08:normal": {
+    "stage": "CV-8",
+    "name": "So Long, Stooge",
+    "mode": "Normal",
+    "eventTitle": "Come Catastrophes or Wakes of Vultures",
+    "condition": "",
+    "map": "act28side_08.webp",
+    "bosses": [
+      {
+        "id": "enemy_1546_cliff",
+        "name": "'Clip' Cliff",
+        "artwork": "enemy_1546_cliff.png"
+      }
+    ]
+  },
+  "act28side_ex03:challenge": {
+    "stage": "CV-EX-3",
+    "name": "Cock the Hammer",
+    "mode": "Challenge",
+    "eventTitle": "Come Catastrophes or Wakes of Vultures",
+    "condition": "More <Waste Heat Vents> will appear.",
+    "map": "act28side_ex03.webp",
+    "bosses": []
+  },
+  "act28side_ex04:challenge": {
+    "stage": "CV-EX-4",
+    "name": "Align the Sights",
+    "mode": "Challenge",
+    "eventTitle": "Come Catastrophes or Wakes of Vultures",
+    "condition": "<Waste Heat Vents> recover less SP when attacked and have less starting SP.",
+    "map": "act28side_ex04.webp",
+    "bosses": []
+  },
+  "act29side_ex04:challenge": {
+    "stage": "ZT-EX-4",
+    "name": "Sequence",
+    "mode": "Challenge",
+    "eventTitle": "Zwillingstürme im Herbst",
+    "condition": "All enemies have greatly increased ATK.",
+    "map": "act29side_ex04.webp",
+    "bosses": []
+  },
+  "act33side_ex03:challenge": {
+    "stage": "BB-EX-3",
+    "name": "Severed Horn",
+    "mode": "Challenge",
+    "eventTitle": "Babel",
+    "condition": "More Wandering Mercenary 'Weavers' will appear.",
+    "map": "act33side_ex03.webp",
+    "bosses": []
+  },
+  "act33side_ex04:challenge": {
+    "stage": "BB-EX-4",
+    "name": "Wrapped Shroud",
+    "mode": "Challenge",
+    "eventTitle": "Babel",
+    "condition": "Bounty Hunter 'Grand Knights' have greatly increased ATK and HP.",
+    "map": "act33side_ex04.webp",
+    "bosses": []
+  },
+  "act34side_ex03:challenge": {
+    "stage": "BP-EX-3",
+    "name": "Great Bathhouse - Where Wisdoms Meet",
+    "mode": "Challenge",
+    "eventTitle": "Path of Life",
+    "condition": "Different enemies will appear.",
+    "map": "act34side_ex03.webp",
+    "bosses": []
+  },
+  "act34side_ex04:challenge": {
+    "stage": "BP-EX-4",
+    "name": "Lava Bridge - Mantle's Pulse",
+    "mode": "Challenge",
+    "eventTitle": "Path of Life",
+    "condition": "More enemies will appear.",
+    "map": "act34side_ex04.webp",
+    "bosses": []
+  },
+  "act5d0_10:normal": {
+    "stage": "CB-10",
+    "name": "1:11A.M.",
+    "mode": "Normal",
+    "eventTitle": "Code of Brawl",
+    "condition": null,
+    "map": "act5d0_10.webp",
+    "bosses": [
+      {
+        "id": "enemy_1509_mousek",
+        "name": "Rat King",
+        "artwork": "enemy_1509_mousek.png"
+      }
+    ]
+  },
+  "act5d0_ex05:challenge": {
+    "stage": "CB-EX5",
+    "name": "Crossroads",
+    "mode": "Challenge",
+    "eventTitle": "Code of Brawl",
+    "condition": "The DP Cost of Caster Operators is tripled.",
+    "map": "act5d0_ex05.webp",
+    "bosses": []
+  },
+  "act9d0_08:normal": {
+    "stage": "DM-8",
+    "name": "Separated",
+    "mode": "Normal",
+    "eventTitle": "Darknights Memoir",
+    "condition": null,
+    "map": "act9d0_08.webp",
+    "bosses": []
+  },
+  "act9d0_ex02:challenge": {
+    "stage": "DM-EX-2",
+    "name": "Explosion",
+    "mode": "Challenge",
+    "eventTitle": "Darknights Memoir",
+    "condition": "Sarkaz Centurions and Demolitionists are invisible.",
+    "map": "act9d0_ex02.webp",
+    "bosses": []
+  },
+  "act9d0_ex05:challenge": {
+    "stage": "DM-EX-5",
+    "name": "War Preparations",
+    "mode": "Challenge",
+    "eventTitle": "Darknights Memoir",
+    "condition": "Sniper and Specialist Operators may not be deployed",
+    "map": "act9d0_ex05.webp",
+    "bosses": []
+  },
+  "hard_05-01:h-stage": {
+    "stage": "H5-1",
+    "name": "Operation Inferno-1",
+    "mode": "H stage",
+    "eventTitle": "Chapter 5 - Necessary Solutions",
+    "condition": null,
+    "map": "hard_05-01.webp",
+    "bosses": []
+  },
+  "hard_10-02:h-stage": {
+    "stage": "H10-2",
+    "name": "Operation Helios-2",
+    "mode": "H stage",
+    "eventTitle": "Chapter 10 - Shatterpoint",
+    "condition": "",
+    "map": "hard_10-02.webp",
+    "bosses": [
+      {
+        "id": "enemy_1528_manfri",
+        "name": "Manfred",
+        "artwork": "enemy_1528_manfri.png"
+      }
+    ]
+  },
+  "main_06-14:challenge": {
+    "stage": "6-16",
+    "name": "Black Rabbit, White Rabbit",
+    "mode": "Challenge",
+    "eventTitle": "Chapter 6 - Partial Necrosis",
+    "condition": "Medic Operators cannot be deployed.",
+    "map": "main_06-14.webp",
+    "bosses": [
+      {
+        "id": "enemy_1510_frstar2",
+        "name": "FrostNova, 'Winter's Scar'",
+        "artwork": "enemy_1510_frstar2.png"
+      }
+    ]
+  },
+  "main_07-14:challenge": {
+    "stage": "7-16",
+    "name": "Unrivaled",
+    "mode": "Challenge",
+    "eventTitle": "Chapter 7 - The Birth of Tragedy",
+    "condition": "Maximum squad size is reduced to 7 Operators.",
+    "map": "main_07-14.webp",
+    "bosses": []
+  },
+  "main_07-16:normal": {
+    "stage": "7-18",
+    "name": "Death of a Patriot",
+    "mode": "Normal",
+    "eventTitle": "Chapter 7 - The Birth of Tragedy",
+    "condition": null,
+    "map": "main_07-16.webp",
+    "bosses": [
+      {
+        "id": "enemy_1506_patrt",
+        "name": "Patriot",
+        "artwork": "enemy_1506_patrt.png"
+      }
+    ]
+  },
+  "main_09-04:adverse": {
+    "stage": "9-5",
+    "name": "Critical Value",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 9 - Stormwatch",
+    "condition": "Sniper and Guard Operators have greatly reduced ATK.",
+    "map": "main_09-04.webp",
+    "bosses": []
+  },
+  "main_09-05:adverse": {
+    "stage": "9-6",
+    "name": "Dublinn",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 9 - Stormwatch",
+    "condition": "All allied units have -1 Block.",
+    "map": "main_09-05.webp",
+    "bosses": []
+  },
+  "main_09-11:adverse": {
+    "stage": "9-13",
+    "name": "Battlefield Rescue",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 9 - Stormwatch",
+    "condition": "DP will not regenerate naturally.",
+    "map": "main_09-11.webp",
+    "bosses": []
+  },
+  "main_09-15:adverse": {
+    "stage": "9-17",
+    "name": "Victorian Soldier",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 9 - Stormwatch",
+    "condition": "Enemies have significantly higher DEF.",
+    "map": "main_09-15.webp",
+    "bosses": []
+  },
+  "main_10-01:adverse": {
+    "stage": "10-2",
+    "name": "Raid Target",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 10 - Shatterpoint",
+    "condition": "Sarkaz Royal Court Soldiers have increased HP, and the DP Cost of Guard and Sniper Operators is tripled.",
+    "map": "main_10-01.webp",
+    "bosses": []
+  },
+  "main_10-11:adverse": {
+    "stage": "10-12",
+    "name": "At Vendetta's Close",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 10 - Shatterpoint",
+    "condition": "Touches of the Sanguinarch and Gifts of the Sanguinarch have increased ATK, and the DP cost of Defender Operators is increased.",
+    "map": "main_10-11.webp",
+    "bosses": []
+  },
+  "main_11-14:adverse": {
+    "stage": "11-16",
+    "name": "Glory's Hunting Grounds",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 11 - Return To Mist",
+    "condition": "Enemies have increased Movement Speed, and some enemies will differ.",
+    "map": "main_11-14.webp",
+    "bosses": []
+  },
+  "main_11-16:adverse": {
+    "stage": "11-18",
+    "name": "This is Not What I Wished",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 11 - Return To Mist",
+    "condition": "Medic and Specialist Operators cannot be deployed.",
+    "map": "main_11-16.webp",
+    "bosses": []
+  },
+  "main_12-02:adverse": {
+    "stage": "12-3",
+    "name": "Benevolent Betrayal",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 12 - All Quiet Under the Thunder",
+    "condition": "Allied units have -1 Block; enemy units' DEF is significantly increased.",
+    "map": "main_12-02.webp",
+    "bosses": []
+  },
+  "main_12-12:adverse": {
+    "stage": "12-14",
+    "name": "Ears Muffed",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 12 - All Quiet Under the Thunder",
+    "condition": "'Shadowing Trilby Ashers' have increased HP; all Ranged tiles are no longer available for deployment.",
+    "map": "main_12-12.webp",
+    "bosses": []
+  },
+  "main_12-15:adverse": {
+    "stage": "12-17",
+    "name": "The Abandoned",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 12 - All Quiet Under the Thunder",
+    "condition": "Natural DP regeneration rate is reduced; more enemies will appear.",
+    "map": "main_12-15.webp",
+    "bosses": []
+  },
+  "main_13-04:adverse": {
+    "stage": "13-5",
+    "name": "Anguish Hangs O'er",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 13 - The Whirlpool that is Passion",
+    "condition": "Enemies charge <Londinium Secondary Defense Artillery> more quickly.",
+    "map": "main_13-04.webp",
+    "bosses": []
+  },
+  "main_14-05:adverse": {
+    "stage": "14-6",
+    "name": "Field of Vision",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 14 - Absolved Will Be the Seekers",
+    "condition": "Active Originium Storm expands faster.",
+    "map": "main_14-05.webp",
+    "bosses": []
+  },
+  "main_15-09:adverse": {
+    "stage": "15-10",
+    "name": "Dissociated Space",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 15 - Dissociative Recombination",
+    "condition": "Enemies have greatly increased DEF.",
+    "map": "main_15-09.webp",
+    "bosses": [],
+    "modifiers": [
+      {
+        "id": "1a",
+        "group": "1",
+        "label": "Level 1 A",
+        "text": "Guard Operators cannot be deployed"
+      },
+      {
+        "id": "1b",
+        "group": "1",
+        "label": "Level 1 B",
+        "text": "PRTS deploys additional Weakening Nodes"
+      },
+      {
+        "id": "2a",
+        "group": "2",
+        "label": "Level 2 A",
+        "text": "Stable Sarkaz Caster Crystals gain increased ATK when there are no other enemies around"
+      },
+      {
+        "id": "2b",
+        "group": "2",
+        "label": "Level 2 B",
+        "text": "Stable Sarkaz Caster Crystal DP seal recovery time increased"
+      }
+    ]
+  },
+  "main_16-07:adverse": {
+    "stage": "16-8",
+    "name": "Nowhere to Find",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 16 - Abnormal Spectrum",
+    "condition": "Abnormal Originium Slugs have greatly increased barriers",
+    "map": "main_16-07.webp",
+    "bosses": [],
+    "modifiers": [
+      {
+        "id": "1a",
+        "group": "1",
+        "label": "Level 1 A",
+        "text": "Starting Abnormal Originium Slugs move sooner"
+      },
+      {
+        "id": "1b",
+        "group": "1",
+        "label": "Level 1 B",
+        "text": "Abnormal Originium Slug HP greatly increased"
+      },
+      {
+        "id": "2a",
+        "group": "2",
+        "label": "Level 2 A",
+        "text": "Allies have reduced max HP"
+      },
+      {
+        "id": "2b",
+        "group": "2",
+        "label": "Level 2 B",
+        "text": "2 low-ground tiles on the map are no longer available for deployment"
+      }
+    ]
+  },
+  "main_17-11:adverse": {
+    "stage": "17-12",
+    "name": "The First Handshake",
+    "mode": "Adverse",
+    "eventTitle": "Chapter 17 - Critical Phase Transition",
+    "condition": "'Likho' have greatly increased HP",
+    "map": "main_17-11.webp",
+    "bosses": [],
+    "modifiers": [
+      {
+        "id": "1a",
+        "group": "1",
+        "label": "Level 1 A",
+        "text": "Experimental Subjects A-000 gain increased HP"
+      },
+      {
+        "id": "1b",
+        "group": "1",
+        "label": "Level 1 B",
+        "text": "Experimental Subjects A-000 gain increased ATK"
+      },
+      {
+        "id": "2a",
+        "group": "2",
+        "label": "Level 2 A",
+        "text": "'Rusalka' gain increased Movement Speed"
+      },
+      {
+        "id": "2b",
+        "group": "2",
+        "label": "Level 2 B",
+        "text": "'Rusalka' gain increased ATK"
+      }
+    ]
+  }
+}

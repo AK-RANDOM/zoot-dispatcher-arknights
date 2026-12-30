@@ -6,7 +6,7 @@ const read = (name: string): string => readFileSync(new URL(name, import.meta.ur
 describe('Garrison Squad M2', () => {
   it('receives a resolved eligible pool instead of reaching into Curate state', () => {
     const app = read('./App.tsx')
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(app).toContain('eligibleOperators={finalOperatorPool}')
     expect(feature).toContain('eligibleOperators: readonly Operator[]')
     expect(feature).not.toContain('buildFinalOperatorPool')
@@ -14,7 +14,7 @@ describe('Garrison Squad M2', () => {
 
   it('uses the exact Draft Current Squad geometry with slot 13 as an ordinary slot', () => {
     const editor = read('./GarrisonStageEditor.tsx')
-    const css = read('./GarrisonSquadFeature.css')
+    const css = read('./GarrisonPage.css')
     const draftGrid = read('./DraftSquadGrid.tsx')
     expect(editor).toContain(
       "import { DraftEmptySlotFrame, DraftRosterAvatar } from './DraftSquadGrid'",
@@ -33,7 +33,7 @@ describe('Garrison Squad M2', () => {
 
   it('keeps the stage name in the stage row without a duplicate roster input', () => {
     const editor = read('./GarrisonStageEditor.tsx')
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(editor).not.toContain('StageNameInput')
     expect(feature).toContain('className="garrison-stage-name"')
     expect(feature).toMatch(
@@ -70,7 +70,7 @@ describe('Garrison Squad M2', () => {
   })
 
   it('keeps stage edits transactional and provides one-step undo/redo', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain("mode: 'new' | 'existing'")
     expect(feature).toContain('undo: GarrisonStage | null')
     expect(feature).toContain('redo: GarrisonStage | null')
@@ -83,8 +83,8 @@ describe('Garrison Squad M2', () => {
   })
 
   it('renders stage squads as wrapping Draft History-style icons', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
-    const css = read('./GarrisonSquadFeature.css')
+    const feature = read('./GarrisonPage.tsx')
+    const css = read('./GarrisonPage.css')
     expect(feature).toContain('CompactOperatorAvatar')
     expect(feature).toContain('release-representative draft-history__operator-icon')
     expect(feature).toContain('className="garrison-stage-squad-icons"')
@@ -92,7 +92,7 @@ describe('Garrison Squad M2', () => {
   })
 
   it('exposes Allow duplicates and resolves conflicts on stage Confirm', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     const dialog = read('./GarrisonConflictDialog.tsx')
     expect(feature).toContain('Allow duplicates')
     expect(feature).toContain('changeDuplicatePolicy(event.target.checked)')

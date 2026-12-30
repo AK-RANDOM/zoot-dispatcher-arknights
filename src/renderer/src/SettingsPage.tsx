@@ -50,7 +50,7 @@ function SettingsHeading({ icon, children }: { icon: keyof typeof icons; childre
   )
 }
 
-export default function OptionsPanel({
+export default function SettingsPage({
   version,
   operatorData,
   preferences,

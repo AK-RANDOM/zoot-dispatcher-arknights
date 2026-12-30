@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const feature = readFileSync(new URL('./GarrisonSquadFeature.tsx', import.meta.url), 'utf8')
+const feature = readFileSync(new URL('./GarrisonPage.tsx', import.meta.url), 'utf8')
 const avatar = readFileSync(new URL('./GarrisonEventHelperAvatar.tsx', import.meta.url), 'utf8')
 
 describe('Garrison quick-add helper portrait', () => {

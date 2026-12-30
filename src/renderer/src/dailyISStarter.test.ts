@@ -1,9 +1,11 @@
 import { it, expect } from 'vitest'
-import { dailyOpening, isDailyDates } from './isDailyChallenges'
-import calendar from './isDailyChallenges.json'
+import { dailyOpening, isDailyDates } from './dailyISStarter'
+import { bundledMonths } from './challengeMonths'
 import { formatSquadShareText } from './squadShare'
 import type { Operator } from '../../shared/operator'
 import { shiftChallengeDate } from './dailyChallenges'
+
+const calendar = bundledMonths.flatMap((month) => month.is)
 
 it('uses the IS7 launch dates and the locked January lineup, with fixed vouchers', () => {
   expect(isDailyDates).toEqual([

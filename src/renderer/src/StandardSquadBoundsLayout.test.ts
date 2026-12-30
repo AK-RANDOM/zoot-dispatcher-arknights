@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const featureSource = readFileSync(new URL('./StandardSquadFeature.tsx', import.meta.url), 'utf8')
-const featureStyles = readFileSync(new URL('./StandardSquadFeature.css', import.meta.url), 'utf8')
+const featureSource = readFileSync(new URL('./StandardPage.tsx', import.meta.url), 'utf8')
+const featureStyles = readFileSync(new URL('./StandardPage.css', import.meta.url), 'utf8')
 const constraintStyles = readFileSync(
   new URL('./SquadConstraintEditor.css', import.meta.url),
   'utf8',

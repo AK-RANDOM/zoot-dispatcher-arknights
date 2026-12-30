@@ -162,7 +162,7 @@ function ConfiguredRulebookDraft({
   )
 }
 
-export default function DraftPanel({
+export default function DraftPage({
   onMessage,
   dataset,
   operators,

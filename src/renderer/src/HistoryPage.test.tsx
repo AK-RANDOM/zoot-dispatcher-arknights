@@ -6,7 +6,7 @@ import {
   type SquadHistoryEntry,
   type ISOpeningHistoryEntry,
 } from '../../shared/squadHistory'
-import { SquadHistoryBrowser } from './SquadHistoryFeature'
+import { SquadHistoryBrowser } from './HistoryPage'
 import { DraftHistoryTable } from './DraftSessionView'
 import { historyTestPool, savedDraft } from './__tests__/squadHistoryFixtures'
 

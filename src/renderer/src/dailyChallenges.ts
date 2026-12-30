@@ -1,21 +1,6 @@
-import december from './decemberDailyChallenges.json'
-import january from './januaryDailyChallenges.json'
+import { bundledMonths } from './challengeMonths'
 
-type ChallengeDay = Omit<
-  (typeof january.calendar)[number],
-  'bosses' | 'modifiers' | 'condition'
-> & {
-  condition: string | null
-  bosses: { id: string; name: string; artwork: string }[]
-  modifiers: { id: string; label: string; text: string }[]
-}
-export const dailyChallenges: ChallengeDay[] = [
-  ...december.calendar.map((entry) => ({
-    ...entry,
-    modifiers: [] as { id: string; label: string; text: string }[],
-  })),
-  ...january.calendar,
-].sort((left, right) => left.date.localeCompare(right.date))
+export const dailyChallenges = bundledMonths.flatMap((month) => month.standard)
 
 export const challengeByDate = new Map(dailyChallenges.map((entry) => [entry.date, entry]))
 export const firstChallengeDate = dailyChallenges[0].date

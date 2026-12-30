@@ -1,15 +1,15 @@
-import { isVoucherSetArtUrl } from '../../shared/isOpening'
+import { isVoucherSetArtUrl } from '../../shared/isStarter'
 import {
   GameArt,
   OpeningOperator,
   OpeningSquadDetails,
   OpeningThemeHeading,
-} from './ISOpeningDisplay'
+} from './ISStarterDisplay'
 import { startingHopeLabel, type OpeningDisplay, type SquadShareResult } from './squadShare'
 import { parseChallengeDate } from './dailyChallenges'
-import './ISDailyOpening.css'
+import './DailyISStarter.css'
 
-export default function ISOpeningSummary({
+export default function ISStarterSummary({
   date,
   opening,
   forImage = false,

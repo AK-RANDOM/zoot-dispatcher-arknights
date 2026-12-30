@@ -2,7 +2,7 @@ import ISThemeLabel from './ISThemeLabel'
 import QRCode from 'qrcode'
 import zootIcon from './assets/zoot.png'
 import { shareLink } from './shareLinks'
-import ISOpeningSummary from './ISOpeningSummary'
+import ISStarterSummary from './ISStarterSummary'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import DailyChallengeStage from './DailyChallengeStage'
 import { challengeByDate } from './dailyChallenges'
@@ -259,7 +259,7 @@ function ShareImage({ result }: { result: SquadShareResult }): React.JSX.Element
               <ShareCode url={shareLink(result)} />
             </header>
             {opening && (
-              <ISOpeningSummary
+              <ISStarterSummary
                 date={openingDate}
                 startingHope={result.opening?.startingHope}
                 opening={{ ...opening, members: result.members }}

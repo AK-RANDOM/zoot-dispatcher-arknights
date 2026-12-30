@@ -31,7 +31,7 @@
   width: 20px;
   height: 20px;
   background: currentColor;
-  mask: url('./assets/is-opening.png') center / contain no-repeat;
+  mask: url('./assets/is-starter.png') center / contain no-repeat;
 }
 
 @media (max-width: 760px) {

@@ -5,7 +5,7 @@ import { dailyStoryLine } from './dailyStoryLines'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import { dailyChallengeBossUrl } from './dailyChallengeBosses'
 import type { dailyChallenges } from './dailyChallenges'
-import './DailyChallengeFeature.css'
+import './DailyChallengePage.css'
 
 export default function DailyChallengeStage({
   challenge,

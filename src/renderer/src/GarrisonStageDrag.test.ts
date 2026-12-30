@@ -5,7 +5,7 @@ const read = (relative: string): string => readFileSync(new URL(relative, import
 
 describe('Garrison stage table reorder controls', () => {
   it('supports drag/drop from a handle without blocking editing controls', () => {
-    const code = read('./GarrisonSquadFeature.tsx')
+    const code = read('./GarrisonPage.tsx')
     expect(code).toContain('className="garrison-stage-drag-handle"')
     expect(code).toContain('onDragStart={(event) => stageDragStart(event, stage.id)}')
     expect(code).toContain('onDragOver={(event) => stageDragOver(event, stage.id)}')
@@ -17,7 +17,7 @@ describe('Garrison stage table reorder controls', () => {
   })
 
   it('shows drop indicators and disables the handle while editing', () => {
-    const css = read('./GarrisonSquadFeature.css')
+    const css = read('./GarrisonPage.css')
     expect(css).toContain('.garrison-stage-row.is-drop-before')
     expect(css).toContain('.garrison-stage-row.is-drop-after')
     expect(css).toContain('.garrison-stage-drag-handle:disabled')

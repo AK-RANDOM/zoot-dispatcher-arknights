@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
 const read = (file: string): string => readFileSync(new URL(file, import.meta.url), 'utf8')
-const feature = read('./StandardSquadFeature.tsx')
-const layout = read('./StandardSquadFeature.css')
+const feature = read('./StandardPage.tsx')
+const layout = read('./StandardPage.css')
 const toolbar = read('./ModeToolbar.css')
 const card = read('./OperatorCard.css')
 const random = read('./RandomOperatorCard.css')

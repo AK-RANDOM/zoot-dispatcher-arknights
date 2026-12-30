@@ -2,7 +2,7 @@ import type { Operator } from '../../shared/operator'
 import type { HistoryOperator, SquadHistoryEntry } from '../../shared/squadHistory'
 import type { SquadShareResult } from './squadShare'
 import { resolveDraftCapacityPresentation } from './draftPresentation'
-import { IS_TEMPORARY_OPERATORS } from '../../shared/isOpeningTemporaryOperators'
+import { IS_TEMPORARY_OPERATORS } from '../../shared/isStarterTemporaryOperators'
 
 /** Gameplay labels are frozen; current metadata is used only for artwork. */
 export function resolveHistoryOperator(saved: HistoryOperator, current?: Operator): Operator {

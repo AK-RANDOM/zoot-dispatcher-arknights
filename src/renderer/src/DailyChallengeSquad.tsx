@@ -31,7 +31,7 @@ export default function DailyChallengeSquad({
               />
             ) : member ? (
               <div className="daily-challenge-missing">
-                {member.name}
+                {member.name ?? member.id}
                 <br />
                 Operator data unavailable
               </div>

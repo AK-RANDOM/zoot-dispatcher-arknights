@@ -3,26 +3,26 @@ import DispatchModeIcon, { isStarterTabLabel } from './DispatchModeIcon'
 import { parseShareLink, type ShareRoute } from './shareLinks'
 import zootIcon from './assets/zoot.png'
 import { slidersIconPath } from './slidersIcon'
-import DailyChallengeFeature from './DailyChallengeFeature'
-import SquadHistoryFeature from './SquadHistoryFeature'
+import DailyChallengePage from './DailyChallengePage'
+import HistoryPage from './HistoryPage'
 import { createHistoryContext } from '../../shared/squadHistory'
 import { useAppDialogs } from './AppDialogs'
 import { useCallback, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { initializeCompactCardViewport } from './useCompactDispatchViewport'
-import DraftPanel from './DraftPanel'
+import DraftPage from './DraftPage'
 import DraftConfirmationDialog from './DraftConfirmationDialog'
 import RetainedDispatchPage from './RetainedDispatchPage'
-import GarrisonSquadFeature from './GarrisonSquadFeature'
+import GarrisonPage from './GarrisonPage'
 import {
   garrisonDispatchPool,
   type GarrisonDispatchRequest,
   type GarrisonDispatchControls,
 } from './garrisonDispatch'
-import ISOpeningFeature from './ISOpeningFeature'
-import GlobalPoolFeature from './GlobalPoolFeature'
+import ISStarterPage from './ISStarterPage'
+import OperatorsPage from './OperatorsPage'
 import useCuratePresentation from './useCuratePresentation'
-import OptionsPanel from './OptionsPanel'
-import StandardSquadFeature from './StandardSquadFeature'
+import SettingsPage from './SettingsPage'
+import StandardPage from './StandardPage'
 import useOperatorDataset from './useOperatorDataset'
 import { createDefaultConstraints, type RandomizerConstraints } from '../../shared/constraints'
 import type { GameLocale, Operator, ReleaseServer } from '../../shared/operator'
@@ -466,7 +466,7 @@ export default function App(): React.JSX.Element {
       </nav>
 
       <RetainedDispatchPage active={activeTab === 'daily'}>
-        <DailyChallengeFeature
+        <DailyChallengePage
           link={link?.tab === 'daily' ? link : null}
           operators={data.dataset?.operators ?? []}
         />
@@ -503,7 +503,7 @@ export default function App(): React.JSX.Element {
           garrisonDispatch?.request.mode !== 'standard'
         }
       >
-        <StandardSquadFeature
+        <StandardPage
           userPresets={userPresets}
           setUserPresets={setUserPresets}
           dataset={data.dataset}
@@ -521,7 +521,7 @@ export default function App(): React.JSX.Element {
         active={activeTab === 'squads' && squadMode === 'garrison'}
         suspendEffects={false}
       >
-        <GarrisonSquadFeature
+        <GarrisonPage
           active={activeTab === 'squads' && squadMode === 'garrison'}
           onManualEditChange={setGarrisonManualEditing}
           manualEditResetRevision={garrisonManualEditRevision}
@@ -536,7 +536,7 @@ export default function App(): React.JSX.Element {
       </RetainedDispatchPage>
 
       <RetainedDispatchPage active={activeTab === 'history'}>
-        <SquadHistoryFeature
+        <HistoryPage
           onOpen={(mode) => {
             setSquadMode(mode)
             setActiveTab('squads')
@@ -547,7 +547,7 @@ export default function App(): React.JSX.Element {
       </RetainedDispatchPage>
 
       <RetainedDispatchPage active={activeTab === 'squads' && squadMode === 'is-opening'}>
-        <ISOpeningFeature
+        <ISStarterPage
           key={operatorPreferences.metadataRegion}
           historyContext={
             data.dataset
@@ -574,7 +574,7 @@ export default function App(): React.JSX.Element {
           garrisonDispatch?.request.mode !== 'draft'
         }
       >
-        <DraftPanel
+        <DraftPage
           onMessage={setMessage}
           key={draftRevision}
           onActiveDraftChange={setDraftActive}
@@ -590,7 +590,7 @@ export default function App(): React.JSX.Element {
       {garrisonDispatch && (
         <div hidden={activeTab !== 'squads' || squadMode !== garrisonDispatch.request.mode}>
           {garrisonDispatch.request.mode === 'standard' ? (
-            <StandardSquadFeature
+            <StandardPage
               userPresets={userPresets}
               setUserPresets={setUserPresets}
               dataset={data.dataset}
@@ -604,7 +604,7 @@ export default function App(): React.JSX.Element {
               onMessage={setMessage}
             />
           ) : (
-            <DraftPanel
+            <DraftPage
               onMessage={setMessage}
               onActiveDraftChange={setGarrisonDraftActive}
               dataset={data.dataset}
@@ -620,7 +620,7 @@ export default function App(): React.JSX.Element {
 
       {activeTab === 'setup' && (
         <>
-          <GlobalPoolFeature
+          <OperatorsPage
             curatePresentation={curatePresentation}
             dataset={data.dataset}
             constraints={constraints}
@@ -648,7 +648,7 @@ export default function App(): React.JSX.Element {
       )}
 
       {activeTab === 'options' && (
-        <OptionsPanel
+        <SettingsPage
           version={__APP_VERSION__}
           operatorData={data}
           preferences={operatorPreferences}

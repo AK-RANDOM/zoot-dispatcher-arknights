@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
-const source = readFileSync(new URL('./GlobalPoolFeature.tsx', import.meta.url), 'utf8')
+const source = readFileSync(new URL('./OperatorsPage.tsx', import.meta.url), 'utf8')
 
 describe('Public Global Pool', () => {
   it('omits the manual data update controls', () => {

@@ -5,14 +5,14 @@ import {
   isThemeAvatarUrl,
   type ISOpeningSquad,
   type ISOpeningTheme,
-} from '../../shared/isOpening'
-import { isISTemporaryOperator } from '../../shared/isOpeningTemporaryOperators'
+} from '../../shared/isStarter'
+import { isISTemporaryOperator } from '../../shared/isStarterTemporaryOperators'
 import type { Operator } from '../../shared/operator'
 import MirroredImage from './MirroredImage'
 import OperatorCard from './OperatorCard'
 import OperatorPadlock from './OperatorPadlock'
 import useOverflowScroll from './useOverflowScroll'
-import './ISOpeningFeature.css'
+import './ISStarterPage.css'
 
 export function GameArt({ src, alt }: { src: string; alt: string }): React.JSX.Element {
   const [failed, setFailed] = useState(false)

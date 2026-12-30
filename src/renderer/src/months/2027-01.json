@@ -1,0 +1,649 @@
+{
+  "month": "2027-01",
+  "standard": [
+    {
+      "date": "2027-01-01",
+      "stageId": "act18d0_ex03:challenge",
+      "squad": [
+        "char_423_blemsh",
+        "char_253_greyy",
+        "char_185_frncat",
+        "char_4104_coldst",
+        "char_4017_puzzle",
+        "char_4124_iana",
+        "char_400_weedy",
+        "char_4173_nowell",
+        "char_102_texas"
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "stageId": "main_13-04:adverse",
+      "squad": [
+        "char_381_bubble",
+        "char_4046_ebnhlz",
+        "char_225_haak",
+        "char_4011_lessng",
+        "char_4071_peper",
+        "char_322_lmlee",
+        "char_250_phatom",
+        "char_4072_ironmn"
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "stageId": "act19side_ex03:challenge",
+      "squad": [
+        "char_274_astesi",
+        "char_272_strong",
+        "char_209_ardign",
+        "char_363_toddi",
+        "char_282_catap",
+        "char_278_orchid",
+        "char_211_adnach",
+        "char_391_rosmon",
+        "char_208_melan",
+        "char_212_ansel",
+        "char_124_kroos",
+        "char_4163_rosesa"
+      ]
+    },
+    {
+      "date": "2027-01-04",
+      "stageId": "act16side_ex05:challenge",
+      "squad": [
+        "char_1039_thorn2",
+        "char_4066_highmo",
+        "char_163_hpsts",
+        "char_122_beagle",
+        "char_4051_akkord",
+        "char_198_blackd"
+      ]
+    },
+    {
+      "date": "2027-01-05",
+      "stageId": "act28side_ex03:challenge",
+      "squad": [
+        "char_385_finlpp",
+        "char_4026_vulpis",
+        "char_457_blitz",
+        "char_215_mantic",
+        "char_271_spikes",
+        "char_489_serum",
+        "char_214_kafka",
+        "char_4023_rfalcn"
+      ]
+    },
+    {
+      "date": "2027-01-06",
+      "stageId": "main_09-15:adverse",
+      "squad": [
+        "char_4064_mlynar",
+        "char_1043_leizi2",
+        "char_155_tiger",
+        "char_347_jaksel",
+        "char_4187_graceb"
+      ]
+    },
+    {
+      "date": "2027-01-07",
+      "stageId": "act25side_ex03:challenge",
+      "squad": [
+        "char_4213_skybx",
+        "char_193_frostl",
+        "char_210_stward",
+        "char_394_hadiya",
+        "char_4143_sensi",
+        "char_254_vodfox",
+        "char_1030_noirc2",
+        "char_4119_wanqin",
+        "char_1033_swire2",
+        "char_4031_liesel",
+        "char_279_excu",
+        "char_379_sesa"
+      ]
+    },
+    {
+      "date": "2027-01-08",
+      "stageId": "act18d0_ex04:challenge",
+      "squad": ["char_4048_doroth", "char_336_folivo", "char_4016_kazema"]
+    },
+    {
+      "date": "2027-01-09",
+      "stageId": "act27side_ex03:challenge",
+      "squad": [
+        "char_355_ethan",
+        "char_293_thorns",
+        "char_136_hsguma",
+        "char_4226_veen",
+        "char_4056_titi",
+        "char_430_fartth",
+        "char_345_folnic",
+        "char_195_glassb"
+      ]
+    },
+    {
+      "date": "2027-01-10",
+      "stageId": "main_14-05:adverse",
+      "squad": [
+        "char_164_nightm",
+        "char_284_spot",
+        "char_4041_chnut",
+        "char_4014_lunacu",
+        "char_452_bstalk",
+        "char_4032_provs",
+        "char_4107_vrdant",
+        "char_328_cammou",
+        "char_4165_ctrail",
+        "char_157_dagda"
+      ]
+    },
+    {
+      "date": "2027-01-11",
+      "stageId": "act33side_ex03:challenge",
+      "squad": [
+        "char_4065_judge",
+        "char_302_glaze",
+        "char_147_shining",
+        "char_486_takila",
+        "char_300_phenxi",
+        "char_378_asbest",
+        "char_325_bison"
+      ]
+    },
+    {
+      "date": "2027-01-12",
+      "stageId": "act34side_ex03:challenge",
+      "squad": [
+        "char_459_tachak",
+        "char_286_cast3",
+        "char_494_vendla",
+        "char_4177_brigid",
+        "char_101_sora",
+        "char_349_chiave",
+        "char_306_leizi",
+        "char_4221_ju",
+        "char_401_elysm",
+        "char_107_liskam",
+        "char_4211_snhunt",
+        "char_4223_botany"
+      ]
+    },
+    {
+      "date": "2027-01-13",
+      "stageId": "main_15-09:adverse",
+      "modifierIds": ["1a", "2b"],
+      "squad": [
+        "char_4229_aphris",
+        "char_4234_pedro",
+        "char_476_blkngt",
+        "char_4136_phonor",
+        "char_112_siege",
+        "char_135_halo",
+        "char_4109_baslin",
+        "char_1037_amiya3",
+        "char_174_slbell"
+      ]
+    },
+    {
+      "date": "2027-01-14",
+      "stageId": "act16side_ex03:challenge",
+      "squad": ["char_4230_mcnist"]
+    },
+    {
+      "date": "2027-01-15",
+      "stageId": "main_11-14:adverse",
+      "squad": [
+        "char_1027_greyy2",
+        "char_1021_kroos2",
+        "char_129_bluep",
+        "char_204_platnm",
+        "char_365_aprl",
+        "char_158_milu"
+      ]
+    },
+    {
+      "date": "2027-01-16",
+      "stageId": "act28side_ex04:challenge",
+      "squad": ["char_4182_oblvns", "char_485_pallas", "char_4178_alanna", "char_183_skgoat"]
+    },
+    {
+      "date": "2027-01-17",
+      "stageId": "act16side_08:normal",
+      "squad": [
+        "char_2023_ling",
+        "char_4040_rockr",
+        "char_258_podego",
+        "char_421_crow",
+        "char_405_absin",
+        "char_500_noirc",
+        "char_4171_wulfen",
+        "char_487_bobb",
+        "char_4142_laios",
+        "char_492_quercu"
+      ]
+    },
+    {
+      "date": "2027-01-18",
+      "stageId": "act25side_ex04:challenge",
+      "squad": [
+        "char_289_gyuki",
+        "char_197_poca",
+        "char_2024_chyue",
+        "char_472_pasngr",
+        "char_4093_frston",
+        "char_241_panda",
+        "char_4134_cetsyr",
+        "char_501_durin"
+      ]
+    },
+    {
+      "date": "2027-01-19",
+      "stageId": "main_06-14:challenge",
+      "squad": [
+        "char_196_sunbr",
+        "char_1012_skadi2",
+        "char_213_mostma",
+        "char_369_bena",
+        "char_248_mgllan",
+        "char_426_billro",
+        "char_431_ashlok",
+        "char_4199_makiri"
+      ]
+    },
+    {
+      "date": "2027-01-20",
+      "stageId": "act19side_ex04:challenge",
+      "squad": [
+        "char_145_prove",
+        "char_1036_fang2",
+        "char_4052_surfer",
+        "char_4114_harold",
+        "char_115_headbr",
+        "char_348_ceylon",
+        "char_356_broca",
+        "char_503_rang",
+        "char_4126_fuze",
+        "char_140_whitew"
+      ]
+    },
+    {
+      "date": "2027-01-21",
+      "stageId": "act33side_ex04:challenge",
+      "squad": [
+        "char_474_glady",
+        "char_4145_ulpia",
+        "char_4198_christ",
+        "char_128_plosis",
+        "char_341_sntlla"
+      ]
+    },
+    {
+      "date": "2027-01-22",
+      "stageId": "main_17-11:adverse",
+      "modifierIds": ["1b", "2a"],
+      "squad": [
+        "char_436_whispr",
+        "char_134_ifrit",
+        "char_4130_luton",
+        "char_2012_typhon",
+        "char_4183_mortis",
+        "char_109_fmout",
+        "char_488_buildr",
+        "char_301_cutter",
+        "char_151_myrtle",
+        "char_4047_pianst",
+        "char_4116_blkkgt",
+        "char_108_silent"
+      ]
+    },
+    {
+      "date": "2027-01-23",
+      "stageId": "act27side_ex04:challenge",
+      "squad": [
+        "char_148_nearl",
+        "char_475_akafyu",
+        "char_009_12fce",
+        "char_219_meteo",
+        "char_388_mint",
+        "char_237_gravel",
+        "char_260_durnar",
+        "char_003_kalts"
+      ]
+    },
+    {
+      "date": "2027-01-24",
+      "stageId": "act29side_ex04:challenge",
+      "squad": [
+        "char_366_acdrop",
+        "char_4063_quartz",
+        "char_4080_lin",
+        "char_294_ayer",
+        "char_497_ctable",
+        "char_275_breeze",
+        "char_017_huang",
+        "char_010_chen",
+        "char_484_robrta",
+        "char_252_bibeak",
+        "char_427_vigil",
+        "char_130_doberm"
+      ]
+    },
+    {
+      "date": "2027-01-25",
+      "stageId": "act34side_ex04:challenge",
+      "squad": ["char_450_necras", "char_141_nights", "char_2013_cerber", "char_373_lionhd"]
+    },
+    {
+      "date": "2027-01-26",
+      "stageId": "act18d0_ex05:challenge",
+      "squad": [
+        "char_1001_amiya2",
+        "char_240_wyvern",
+        "char_117_myrrh",
+        "char_236_rope",
+        "char_4146_nymph",
+        "char_337_utage",
+        "char_230_savage"
+      ]
+    },
+    {
+      "date": "2027-01-27",
+      "stageId": "act28side_08:normal",
+      "squad": [
+        "char_377_gdglow",
+        "char_297_hamoni",
+        "char_110_deepcl",
+        "char_496_wildmn",
+        "char_106_franka",
+        "char_4224_turdus",
+        "char_226_hmau",
+        "char_121_lava",
+        "char_144_red"
+      ]
+    },
+    {
+      "date": "2027-01-28",
+      "stageId": "act25side_10:normal",
+      "squad": [
+        "char_350_surtr",
+        "char_263_skadi",
+        "char_4166_varkis",
+        "char_4043_erato",
+        "char_420_flamtl",
+        "char_159_peacok",
+        "char_235_jesica",
+        "char_449_glider"
+      ]
+    },
+    {
+      "date": "2027-01-29",
+      "stageId": "act25side_ex05:challenge",
+      "squad": [
+        "char_4004_pudd",
+        "char_133_mm",
+        "char_469_indigo",
+        "char_491_humus",
+        "char_150_snakek",
+        "char_149_scave",
+        "char_298_susuro",
+        "char_440_pinecn",
+        "char_187_ccheal",
+        "char_126_shotst"
+      ]
+    },
+    {
+      "date": "2027-01-30",
+      "stageId": "main_16-07:adverse",
+      "squad": [
+        "char_127_estell",
+        "char_4140_lasher",
+        "char_123_fang",
+        "char_456_ash",
+        "char_455_nothin",
+        "char_4042_lumen",
+        "char_118_yuki",
+        "char_4078_bdhkgt",
+        "char_344_beewax",
+        "char_466_qanik",
+        "char_199_yak",
+        "char_4122_grabds"
+      ]
+    },
+    {
+      "date": "2027-01-31",
+      "stageId": "hard_10-02:h-stage",
+      "squad": [
+        "char_4088_hodrer",
+        "char_311_mudrok",
+        "char_179_cgbird",
+        "char_4147_mitm",
+        "char_171_bldsk",
+        "char_1024_hbisc2",
+        "char_4102_threye",
+        "char_290_vigna",
+        "char_283_midn",
+        "char_4131_odda"
+      ]
+    }
+  ],
+  "is": [
+    {
+      "date": "2027-01-01",
+      "themeId": "rogue_6",
+      "squadId": "rogue_6_band_6",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_127_estell", "char_206_gnosis", "char_4041_chnut"]
+    },
+    {
+      "date": "2027-01-02",
+      "themeId": "rogue_2",
+      "squadId": "rogue_2_band_5",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_220_grani", "char_133_mm", "char_376_therex"]
+    },
+    {
+      "date": "2027-01-03",
+      "themeId": "rogue_1",
+      "squadId": "rogue_1_band_3",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_4063_quartz", "char_183_skgoat", "char_117_myrrh"]
+    },
+    {
+      "date": "2027-01-04",
+      "themeId": "rogue_4",
+      "squadId": "rogue_4_band_9",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_2026_yu", "char_4004_pudd", "char_235_jesica"]
+    },
+    {
+      "date": "2027-01-05",
+      "themeId": "rogue_3",
+      "squadId": "rogue_3_band_8",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_192_falco", "char_503_rang", "char_437_mizuki"]
+    },
+    {
+      "date": "2027-01-06",
+      "themeId": "rogue_5",
+      "squadId": "rogue_5_band_12",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_493_firwhl", "char_109_fmout", "char_279_excu"]
+    },
+    {
+      "date": "2027-01-07",
+      "themeId": "rogue_2",
+      "squadId": "rogue_2_band_19",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_4145_ulpia", "char_4136_phonor", "char_120_hibisc"]
+    },
+    {
+      "date": "2027-01-08",
+      "themeId": "rogue_6",
+      "squadId": "rogue_6_band_15",
+      "voucherSetId": "recruit_group_4",
+      "operators": ["char_4144_chilc", "char_487_bobb", "char_214_kafka"]
+    },
+    {
+      "date": "2027-01-09",
+      "themeId": "rogue_3",
+      "squadId": "rogue_3_band_5",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_4142_laios", "char_326_glacus", "char_285_medic2"]
+    },
+    {
+      "date": "2027-01-10",
+      "themeId": "rogue_1",
+      "squadId": "rogue_1_band_8",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_284_spot", "char_4133_logos", "char_282_catap"]
+    },
+    {
+      "date": "2027-01-11",
+      "themeId": "rogue_4",
+      "squadId": "rogue_4_band_13",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_131_flameb", "char_174_slbell", "char_187_ccheal"]
+    },
+    {
+      "date": "2027-01-12",
+      "themeId": "rogue_6",
+      "squadId": "rogue_6_band_9",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_4065_judge", "char_328_cammou", "char_4100_caper"]
+    },
+    {
+      "date": "2027-01-13",
+      "themeId": "rogue_5",
+      "squadId": "rogue_5_band_5",
+      "voucherSetId": "recruit_group_4",
+      "operators": ["char_290_vigna", "char_110_deepcl", "char_1041_angel2"]
+    },
+    {
+      "date": "2027-01-14",
+      "themeId": "rogue_2",
+      "squadId": "rogue_2_band_7",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_502_nblade", "char_498_inside", "char_4151_tinman"]
+    },
+    {
+      "date": "2027-01-15",
+      "themeId": "rogue_3",
+      "squadId": "rogue_3_band_3",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_4194_rmixer", "char_210_stward", "char_4000_jnight"]
+    },
+    {
+      "date": "2027-01-16",
+      "themeId": "rogue_6",
+      "squadId": "rogue_6_band_1",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_394_hadiya", "char_4223_botany", "char_4071_peper"]
+    },
+    {
+      "date": "2027-01-17",
+      "themeId": "rogue_1",
+      "squadId": "rogue_1_band_9",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_209_ardign", "char_4031_liesel", "char_4211_snhunt"]
+    },
+    {
+      "date": "2027-01-18",
+      "themeId": "rogue_4",
+      "squadId": "rogue_4_band_16",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_149_scave", "char_4138_narant", "char_272_strong"]
+    },
+    {
+      "date": "2027-01-19",
+      "themeId": "rogue_2",
+      "squadId": "rogue_2_band_7",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_504_rguard", "char_278_orchid", "char_1020_reed2"]
+    },
+    {
+      "date": "2027-01-20",
+      "themeId": "rogue_5",
+      "squadId": "rogue_5_band_11",
+      "voucherSetId": "recruit_group_5",
+      "operators": ["char_464_cement", "char_4164_tecno", "char_1024_hbisc2"]
+    },
+    {
+      "date": "2027-01-21",
+      "themeId": "rogue_1",
+      "squadId": "rogue_1_band_1",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_283_midn", "char_4091_ulika", "char_003_kalts"]
+    },
+    {
+      "date": "2027-01-22",
+      "themeId": "rogue_3",
+      "squadId": "rogue_3_band_11",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_122_beagle", "char_4051_akkord", "char_118_yuki"]
+    },
+    {
+      "date": "2027-01-23",
+      "themeId": "rogue_6",
+      "squadId": "rogue_6_band_13",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_349_chiave", "char_379_sesa", "char_4123_ela"]
+    },
+    {
+      "date": "2027-01-24",
+      "themeId": "rogue_4",
+      "squadId": "rogue_4_band_10",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_002_amiya", "char_4234_pedro", "char_494_vendla"]
+    },
+    {
+      "date": "2027-01-25",
+      "themeId": "rogue_5",
+      "squadId": "rogue_5_band_12",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_476_blkngt", "char_126_shotst", "char_1028_texas2"]
+    },
+    {
+      "date": "2027-01-26",
+      "themeId": "rogue_2",
+      "squadId": "rogue_2_band_2",
+      "voucherSetId": "recruit_group_2",
+      "operators": ["char_4148_philae", "char_121_lava", "char_211_adnach"]
+    },
+    {
+      "date": "2027-01-27",
+      "themeId": "rogue_3",
+      "squadId": "rogue_3_band_3",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_208_melan", "char_1042_phatm2", "char_212_ansel"]
+    },
+    {
+      "date": "2027-01-28",
+      "themeId": "rogue_1",
+      "squadId": "rogue_1_band_8",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_115_headbr", "char_124_kroos", "char_243_waaifu"]
+    },
+    {
+      "date": "2027-01-29",
+      "themeId": "rogue_5",
+      "squadId": "rogue_5_band_21",
+      "voucherSetId": "recruit_group_3",
+      "operators": ["char_4126_fuze", "char_484_robrta", "char_449_glider"]
+    },
+    {
+      "date": "2027-01-30",
+      "themeId": "rogue_6",
+      "squadId": "rogue_6_band_14",
+      "voucherSetId": "recruit_group_5",
+      "operators": ["char_4214_cairn", "char_297_hamoni", "char_4222_taraxa"]
+    },
+    {
+      "date": "2027-01-31",
+      "themeId": "rogue_4",
+      "squadId": "rogue_4_band_21",
+      "voucherSetId": "recruit_group_1",
+      "operators": ["char_4208_wintim", "char_430_fartth", "char_236_rope"]
+    }
+  ]
+}

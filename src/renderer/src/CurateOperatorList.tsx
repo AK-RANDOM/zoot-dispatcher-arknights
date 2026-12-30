@@ -1,7 +1,7 @@
 import type { Operator } from '../../shared/operator'
 import ClassIcon from './ClassIcon'
 import CompactOperatorAvatar from './CompactOperatorAvatar'
-import './SetupOperatorList.css'
+import './CurateOperatorList.css'
 
 export interface SetupOperatorGroup {
   label?: string
@@ -10,7 +10,7 @@ export interface SetupOperatorGroup {
   headingClass?: string
 }
 
-export default function SetupOperatorList({
+export default function CurateOperatorList({
   label,
   groups,
   empty,

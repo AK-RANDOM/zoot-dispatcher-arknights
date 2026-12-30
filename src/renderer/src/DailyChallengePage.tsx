@@ -19,11 +19,11 @@ import type { SquadShareResult } from './squadShare'
 import { dailyLogStatus } from './dailyChallengeLog'
 import DailyChallengeEvidence from './DailyChallengeEvidence'
 import { useDailyChallengeLog } from './useDailyChallengeLog'
-import { dailyOpening, isDailyDates } from './isDailyChallenges'
-import ISOpeningSummary from './ISOpeningSummary'
-import './DailyChallengeFeature.css'
+import { dailyOpening, isDailyDates } from './dailyISStarter'
+import ISStarterSummary from './ISStarterSummary'
+import './DailyChallengePage.css'
 
-export default function DailyChallengeFeature({
+export default function DailyChallengePage({
   operators,
   link,
 }: {
@@ -183,7 +183,7 @@ export default function DailyChallengeFeature({
             {saveError && <p role="alert">{saveError}</p>}
             {isMode ? (
               opening ? (
-                <ISOpeningSummary date={date} opening={opening} />
+                <ISStarterSummary date={date} opening={opening} />
               ) : (
                 <p>Opening unavailable.</p>
               )

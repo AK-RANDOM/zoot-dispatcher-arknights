@@ -13,7 +13,7 @@ describe('Garrison Squad M5 persistence and polish', () => {
   })
 
   it('confirms deletion before removing a populated stage', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain('stage.operatorIds.length > 0')
     expect(feature).toContain('title: `Delete stage “${stage.name}”?`')
     expect(feature).toContain(
@@ -23,7 +23,7 @@ describe('Garrison Squad M5 persistence and polish', () => {
   })
 
   it('keeps historical assignments renderable even when they are outside the current eligible pool', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain('const operatorById = useMemo')
     expect(feature).toContain('new Map(operators.map')
     expect(feature).toContain('eligibleOperators={eligibleOperators}')
@@ -31,7 +31,7 @@ describe('Garrison Squad M5 persistence and polish', () => {
   })
 
   it('keeps stage confirmation explicit and separate from top-level Save Garrison', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     const editor = read('./GarrisonStageEditor.tsx')
     expect(editor).toContain('aria-label="Confirm squad"')
     expect(editor).toContain('Cancel')
@@ -40,7 +40,7 @@ describe('Garrison Squad M5 persistence and polish', () => {
   })
 
   it('preserves Garrison as a non-randomized mode and reuses existing Draft/Standard surfaces', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     const editor = read('./GarrisonStageEditor.tsx')
     expect(feature).not.toContain('generateSquad')
     expect(feature).not.toContain('useDraftSession')
@@ -50,7 +50,7 @@ describe('Garrison Squad M5 persistence and polish', () => {
   })
 
   it('contains responsive and long-name polish for dense Garrison documents', () => {
-    const css = read('./GarrisonSquadFeature.css')
+    const css = read('./GarrisonPage.css')
     expect(css).toContain('text-overflow: ellipsis')
     expect(css).toContain('@media (max-width: 960px)')
     expect(css).toContain('flex-wrap: wrap')

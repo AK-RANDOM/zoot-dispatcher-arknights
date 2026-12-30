@@ -1,11 +1,11 @@
 import { ActionError, useActionError } from './ActionError'
 import DispatchSetupPanel from './DispatchSetupPanel'
 import KeepToggle from './KeepToggle'
-import { GameArt, OpeningOperator, OpeningSquadDetails } from './ISOpeningDisplay'
+import { GameArt, OpeningOperator, OpeningSquadDetails } from './ISStarterDisplay'
 import ModalLayer from './ModalLayer'
 import { useId, useRef, useState, type ReactNode } from 'react'
 import ClearSquadButton from './ClearSquadButton'
-import { ISOpeningSquadHistoryRecorder } from './isOpeningSquadHistory'
+import { ISOpeningSquadHistoryRecorder } from './isStarterHistory'
 import { saveSquadHistoryEntry } from './rendererPersistence'
 import type { HistoryContext } from '../../shared/squadHistory'
 import {
@@ -33,19 +33,19 @@ import {
   isVoucherSetArtUrl,
   type ISOpeningResult,
   type ISOpeningStrategy,
-} from '../../shared/isOpening'
+} from '../../shared/isStarter'
 import {
   isOpeningPool,
   matchesISVoucher,
   isISTemporaryOperator,
   matchesISRecruitmentClass,
-} from '../../shared/isOpeningTemporaryOperators'
+} from '../../shared/isStarterTemporaryOperators'
 import OperatorSelector, { type OperatorSelectorOption } from './OperatorSelector'
 import ClassIcon from './ClassIcon'
 import ClassPickerOption from './ClassPickerOption'
 import EventSelectorDropdown from './EventSelectorDropdown'
 import SquadShareButton from './SquadShareButton'
-import './ISOpeningFeature.css'
+import './ISStarterPage.css'
 
 const lockIcon = new URL('./assets/draft/locked-slot-icon.png', import.meta.url).href
 const hopeIcon = new URL('./assets/hope.webp', import.meta.url).href
@@ -118,7 +118,7 @@ function KeepButton({
   )
 }
 
-export default function ISOpeningFeature({
+export default function ISStarterPage({
   operators,
   historyContext,
   metadataRegion,

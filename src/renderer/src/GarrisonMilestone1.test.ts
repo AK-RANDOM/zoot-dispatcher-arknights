@@ -8,13 +8,13 @@ describe('Garrison Squad M1', () => {
     const app = read('./App.tsx')
     expect(app).toContain("type SquadMode = 'standard' | 'garrison' | 'draft'")
     expect(app).toContain("['garrison', 'Garrison']")
-    expect(app).toContain('<GarrisonSquadFeature')
+    expect(app).toContain('<GarrisonPage')
     expect(app).toContain('suspendEffects={false}')
     expect(app).not.toContain('This Garrison has unsaved changes')
   })
 
   it('reuses the preset toolbar pattern with Save Garrison as the primary action', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain('className="preset-toolbar garrison-toolbar"')
     expect(feature).toContain('Save Garrison')
     expect(feature).toContain('New Garrison')
@@ -25,7 +25,7 @@ describe('Garrison Squad M1', () => {
   })
 
   it('keeps saved and working Garrison state separate', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain('const [library, setLibrary]')
     expect(feature).toContain('const [working, setWorking]')
     expect(feature).toContain('const [baseline, setBaseline]')
@@ -34,7 +34,7 @@ describe('Garrison Squad M1', () => {
   })
 
   it('provides editable ordered stage CRUD without Draft/randomization behavior', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain('Add Stage')
     expect(feature).toContain('deleteStage(stage.id)')
     expect(feature).toContain('renameStage(stage.id, event.target.value)')

@@ -5,7 +5,7 @@ const read = (name: string): string => readFileSync(new URL(name, import.meta.ur
 
 describe('Garrison Squad M4 cross-stage duplicate policy', () => {
   it('keeps the duplicate toggle transactional when existing conflicts are present', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain(
       "type ConflictPurpose = 'stage-confirm' | 'disable-cross-stage-duplicates'",
     )
@@ -17,7 +17,7 @@ describe('Garrison Squad M4 cross-stage duplicate policy', () => {
   })
 
   it('blocks operators used by other stages at selection time instead of hiding them', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     const editor = read('./GarrisonStageEditor.tsx')
     expect(feature).toContain('otherStages={working.stages.filter(')
     expect(feature).toContain('duplicateOperatorsAllowed={working.duplicateOperatorsAllowed}')
@@ -29,7 +29,7 @@ describe('Garrison Squad M4 cross-stage duplicate policy', () => {
   })
 
   it('excludes the currently edited stage from cross-stage conflict lookup', () => {
-    const feature = read('./GarrisonSquadFeature.tsx')
+    const feature = read('./GarrisonPage.tsx')
     expect(feature).toContain('(entry) => entry.id !== stageEditor.stage.id,')
   })
 
