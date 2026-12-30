@@ -40,7 +40,7 @@ import {
 } from '../../../components/pool/PoolPanelPresentation'
 import PoolSortControls from '../../../components/pool/PoolSortControls'
 import { useImportedArknightsAccount } from '../../../persistence/arknightsAccountState'
-import CurateOperatorList from '../../operators/CurateOperatorList'
+import CurateOperatorList from '../../operators/curate/CurateOperatorList'
 import SquadShareButton from '../../../components/sharing/SquadShareButton'
 import ClearSquadButton from '../../../components/dispatch/ClearSquadButton'
 import { StandardSquadHistoryRecorder } from '../../history/standardSquadHistory'

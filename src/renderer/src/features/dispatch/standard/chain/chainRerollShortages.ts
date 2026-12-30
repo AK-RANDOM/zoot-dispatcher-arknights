@@ -1,4 +1,4 @@
-import type { OperatorRarity } from '../../../../../shared/operator'
+import type { OperatorRarity } from '../../../../../../shared/operator'
 
 /**
  * Identify slots competing for too few distinct replacements. A slot that can

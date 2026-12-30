@@ -8,7 +8,7 @@ import SettingsPage from '../features/settings/SettingsPage'
 import PoolPanel from '../components/pool/PoolPanel'
 import AppearancePicker from '../components/pool/PoolAppearancePicker'
 import type { OperatorDatasetController } from '../hooks/useOperatorDataset'
-import type { CuratePresentation } from '../features/operators/useCuratePresentation'
+import type { CuratePresentation } from '../features/operators/curate/useCuratePresentation'
 
 const account = vi.hoisted(() => ({
   snapshot: undefined as ImportedArknightsAccount | null | undefined,

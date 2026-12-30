@@ -20,7 +20,7 @@ import {
 } from '../features/dispatch/garrison/garrisonDispatch'
 import ISStarterPage from '../features/dispatch/is-starter/ISStarterPage'
 import OperatorsPage from '../features/operators/OperatorsPage'
-import useCuratePresentation from '../features/operators/useCuratePresentation'
+import useCuratePresentation from '../features/operators/curate/useCuratePresentation'
 import SettingsPage from '../features/settings/SettingsPage'
 import StandardPage from '../features/dispatch/standard/StandardPage'
 import useOperatorDataset from '../hooks/useOperatorDataset'

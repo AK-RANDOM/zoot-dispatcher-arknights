@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { createDefaultConstraints } from '../../../../../shared/squad/constraints'
+import { createDefaultConstraints } from '../../../../../../shared/squad/constraints'
 import { singleRerollReason } from './chainRerollReason'
 
 describe('single reroll reason', () => {

@@ -43,7 +43,7 @@ import {
 } from '../../../../shared/operators/releaseBounds'
 import OperatorFilters from '../../components/operators/OperatorFilters'
 import PoolPanel from '../../components/pool/PoolPanel'
-import type { CuratePresentation } from './useCuratePresentation'
+import type { CuratePresentation } from './curate/useCuratePresentation'
 import { saveGenderExclusions, saveRaceExclusions } from '../../persistence/rendererPersistence'
 import { useImportedArknightsAccount } from '../../persistence/arknightsAccountState'
 

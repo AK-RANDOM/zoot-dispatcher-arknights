@@ -3,13 +3,13 @@ import {
   rarityGroupKeys,
   type NumericConstraint,
   type RandomizerConstraints,
-} from '../../../../../shared/squad/constraints'
+} from '../../../../../../shared/squad/constraints'
 import {
   operatorClasses,
   operatorRarities,
   type Operator,
   type OperatorRarity,
-} from '../../../../../shared/operator'
+} from '../../../../../../shared/operator'
 
 type Composition = Pick<Operator, 'class' | 'rarity'>
 

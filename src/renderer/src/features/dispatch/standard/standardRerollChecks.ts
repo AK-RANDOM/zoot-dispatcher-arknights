@@ -8,8 +8,8 @@ import {
   type OperatorRarity,
 } from '../../../../../shared/operator'
 import { createSquadRerollPlanner } from '../../../../../shared/squad/randomizer'
-import { rarityShortageMessage, slotsWithReplacementShortages } from './chainRerollShortages'
-import { singleRerollReason } from './chainRerollReason'
+import { rarityShortageMessage, slotsWithReplacementShortages } from './chain/chainRerollShortages'
+import { singleRerollReason } from './chain/chainRerollReason'
 
 export function checkStandardRerolls({
   current,
