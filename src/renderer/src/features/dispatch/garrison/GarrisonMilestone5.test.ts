@@ -1,6 +1,11 @@
 import { readComponentSource as readFileSync } from '../../../test-support/readComponentSource'
 import { describe, expect, it } from 'vitest'
 import {
+  createEventStage,
+  createGarrison,
+  cloneGarrison,
+} from '../../../../../shared/garrison/garrison'
+import {
   normalizeRendererPersistence,
   saveRendererPersistence,
   loadRendererPersistence,
@@ -8,6 +13,20 @@ import {
 const read = (name: string): string => readFileSync(new URL(name, import.meta.url), 'utf8')
 
 describe('Garrison Squad M5 persistence and polish', () => {
+  it('retains event identity across edits and restores older and unknown rows without guessing', () => {
+    const garrison = createGarrison()
+    const stage = createEventStage('act18d3', 'SV-1')
+    garrison.stages.push(stage, createEventStage('future', 'SV-1'))
+    const copy = cloneGarrison(garrison)
+    copy.stages[0].name = 'Custom label'
+    const restored = normalizeRendererPersistence({ version: 1, garrisons: [copy] }).garrisons[0]
+    expect(restored.stages[0]).toMatchObject({
+      id: stage.id,
+      name: 'Custom label',
+      baseStageId: 'act18d3_01',
+    })
+    expect(restored.stages[1]).not.toHaveProperty('baseStageId')
+  })
   it('keeps saved Garrisons in the renderer persistence envelope with structural normalization', () => {
     const input = {
       version: 1,
@@ -60,8 +79,7 @@ describe('Garrison Squad M5 persistence and polish', () => {
 
   it('keeps historical assignments renderable even when they are outside the current eligible pool', () => {
     const feature = read('./GarrisonPage.tsx')
-    expect(feature).toContain('const operatorById = useMemo')
-    expect(feature).toContain('new Map(operators.map')
+    expect(feature).toContain('const operatorById = operatorIndex(operators).byId')
     expect(feature).toContain('eligibleOperators={eligibleOperators}')
     expect(feature).toContain('operatorById.get(operatorId)')
   })

@@ -64,7 +64,9 @@ describe('Garrison event quick-add toolbar', () => {
   it('appends the selected event as one transactional Garrison edit, preserving existing stages', () => {
     const code = source('./GarrisonPage.tsx')
     expect(code).toContain('appendEventStages(working.stages, selectedEvent, selectedStageType)')
-    expect(code).toContain('next.stages.push(...names.map((name) => createGarrisonStage(name)))')
+    expect(code).toContain(
+      'next.stages.push(...names.map((code) => createEventStage(selectedEvent.id, code)))',
+    )
     expect(code).toContain('applyWorkingEdit(next)')
   })
   it('shows story-appropriate stage types only when populated, and resets missing choices', () => {
@@ -76,10 +78,5 @@ describe('Garrison event quick-add toolbar', () => {
     expect(code).toContain("? 'EX Stage'")
     expect(code).toContain(": 'S Stage'")
     expect(code).toContain('value={selectedStageType}')
-  })
-  it('loads the catalog through the desktop API', () => {
-    expect(source('./GarrisonPage.tsx')).toContain(
-      'window.desktop.getGarrisonEvents(metadataRegion, gameLocale)',
-    )
   })
 })

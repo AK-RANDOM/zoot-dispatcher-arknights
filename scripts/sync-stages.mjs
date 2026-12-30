@@ -4,6 +4,7 @@ import { join, resolve } from 'node:path'
 import { argv, env } from 'node:process'
 import { log } from 'node:console'
 import assert from 'node:assert/strict'
+import { resolveStageModifiers } from '../src/shared/stages/stageModifiers.ts'
 
 const app = resolve(import.meta.dirname, '..')
 const sibling = join(app, '../zoot-stages')
@@ -34,6 +35,24 @@ const bundled = {},
   images = {}
 const localImages = new Set()
 const pending = new Map()
+// Regional catalogs use activity IDs. These two original events predate the
+// matching client stage prefixes. Localized titles and codes alone aren't IDs.
+const originalActivities = new Map([
+  ['a001', 'act13d2'],
+  ['a003', 'act11d7'],
+])
+const eventStages = Object.create(null)
+function indexEventStage(id, { category, stage }) {
+  const chapter = category === 'story' && /^(?:easy_)?(?:main|sub|hard)_(\d+)-/.exec(id)
+  const activity = category === 'event' && /^(a001|a003|act[0-9a-z]+)_/.exec(id)
+  if (!chapter && !activity) return
+  const event = chapter
+    ? 'main:' + Number(chapter[1])
+    : (originalActivities.get(activity[1]) ?? activity[1])
+  const codes = (eventStages[event] ??= Object.create(null))
+  assert(!Object.hasOwn(codes, stage), 'Ambiguous stage ' + event + ' / ' + stage)
+  codes[stage] = id
+}
 function image(name, folder, bundle) {
   const asset = assets[name]
   assert(asset && /^[\w.-]+\.(webp|png)$/.test(name), name)
@@ -54,6 +73,8 @@ function image(name, folder, bundle) {
   }
 }
 for (const [id, record] of Object.entries(records)) {
+  // Garrison needs a base ID even for stages without reviewed Daily artwork.
+  indexEventStage(id, record)
   const { stage, name, eventTitle, map, bosses, availableFrom } = record
   if (!map || record.bossReview || record.availability === 'unverified') continue
   for (const [suffix, mode] of Object.entries(record.modes)) {
@@ -81,15 +102,14 @@ for (const entry of entries) {
   assert(stage, 'Stage unavailable: ' + entry.stageId)
   const from = records[entry.stageId.split(':')[0]].availableFrom
   assert(!from || Date.parse(from) <= Date.parse(entry.date + 'T11:00:00Z'), entry.date)
-  const groups = new Set()
-  for (const id of entry.modifierIds ?? []) {
-    const option = stage.modifiers?.find((m) => m.id === id)
-    assert(option && !groups.has(option.group), entry.date)
-    groups.add(option.group)
+  try {
+    resolveStageModifiers(entry.stageId, stage.modifiers, entry.modifierIds)
+  } catch (cause) {
+    throw new Error('Invalid stage options on ' + entry.date, { cause })
   }
-  assert(!groups.has('2') || groups.has('1'), entry.date)
 }
 for (const file of localImages) delete images[file]
+pending.set(join(output, 'eventStages.json'), JSON.stringify(eventStages, null, 2) + '\n')
 pending.set(join(output, 'catalog.json'), JSON.stringify(bundled, null, 2) + '\n')
 pending.set(
   join(output, 'library.json'),
@@ -99,4 +119,13 @@ for (const [path, bytes] of pending) {
   if (argv.includes('--check')) assert(readFileSync(path, 'utf8') === bytes, 'Out of date: ' + path)
   else writeFileSync(path, bytes)
 }
-log('Stage snapshot', pin.commit, 'bundled', selected.size, 'additional', Object.keys(extra).length)
+log(
+  'Stage snapshot',
+  pin.commit,
+  'bundled',
+  selected.size,
+  'additional',
+  Object.keys(extra).length,
+  'event stage identities',
+  Object.values(eventStages).reduce((count, codes) => count + Object.keys(codes).length, 0),
+)

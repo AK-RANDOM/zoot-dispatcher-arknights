@@ -130,6 +130,10 @@ export function normalizeGarrisons(value: unknown): Garrison[] {
       seenStages.add(stageCandidate.id)
       stages.push({
         id: stageCandidate.id,
+        ...(typeof stageCandidate.baseStageId === 'string' &&
+        /^[a-z0-9_-]+$/i.test(stageCandidate.baseStageId)
+          ? { baseStageId: stageCandidate.baseStageId }
+          : {}),
         name: stageCandidate.name,
         operatorIds: stringList(stageCandidate.operatorIds),
       })

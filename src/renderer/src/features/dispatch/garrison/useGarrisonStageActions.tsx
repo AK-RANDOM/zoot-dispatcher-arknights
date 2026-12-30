@@ -6,6 +6,7 @@ import {
   cloneGarrisonStage,
   clearAllGarrisonSquads,
   clearGarrisonStageSquad,
+  createEventStage,
   createGarrisonStage,
   garrisonEquals,
   garrisonHasOperatorConflicts,
@@ -126,7 +127,7 @@ export default function useGarrisonStageActions({
       return
     }
     const next = cloneGarrison(working)
-    next.stages.push(...names.map((name) => createGarrisonStage(name)))
+    next.stages.push(...names.map((code) => createEventStage(selectedEvent.id, code)))
     applyWorkingEdit(next)
     eventDialog.current?.close()
     const skipped = selectedEventStages.length - names.length

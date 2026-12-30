@@ -1,9 +1,12 @@
-export const GARRISON_STAGE_CAPACITY = 13 as const
+import { AMIYA_FORM_IDS } from '../data-pipeline/dataCorrections'
+import { eventBaseStageId } from '../stages/eventStage'
 
-const AMIYA_FORM_IDS = new Set(['char_002_amiya', 'char_1001_amiya2', 'char_1037_amiya3'])
+export const GARRISON_STAGE_CAPACITY = 13 as const
 
 export interface GarrisonStage {
   id: string
+  /** Optional source identity. The editable label and local row ID remain independent. */
+  baseStageId?: string
   name: string
   operatorIds: string[]
 }
@@ -52,6 +55,13 @@ export function createGarrisonStage(name: string, id = createId('stage')): Garri
   }
 }
 
+export function createEventStage(eventId: string, code: string): GarrisonStage {
+  const stage = createGarrisonStage(code)
+  const baseStageId = eventBaseStageId(eventId, code)
+  if (baseStageId) stage.baseStageId = baseStageId
+  return stage
+}
+
 export function createGarrison(name = 'Untitled Garrison', id = createId('garrison')): Garrison {
   return {
     id,
@@ -64,6 +74,7 @@ export function createGarrison(name = 'Untitled Garrison', id = createId('garris
 export function cloneGarrisonStage(stage: GarrisonStage): GarrisonStage {
   return {
     id: stage.id,
+    ...(stage.baseStageId ? { baseStageId: stage.baseStageId } : {}),
     name: stage.name,
     operatorIds: normalizeGarrisonStageOperatorIds(stage.operatorIds),
   }
