@@ -1,3 +1,4 @@
+import { memo } from 'react'
 import PoolSortControls from '../../../components/pool/PoolSortControls'
 import CurateOperatorList from '../../operators/curate/CurateOperatorList'
 
@@ -16,7 +17,7 @@ type Props = Pick<
   | 'setChainPoolView'
   | 'showingExhausted'
 >
-export default function ChainPoolPanel({
+export default memo(function ChainPoolPanel({
   availableChainOperators,
   chain,
   chainOperatorGroups,
@@ -89,4 +90,4 @@ export default function ChainPoolPanel({
       />
     </section>
   )
-}
+})

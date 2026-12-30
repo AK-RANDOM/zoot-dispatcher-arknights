@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import type { Operator } from '../../../../shared/operators/operator'
 import ClassIcon from '../common/ClassIcon'
 import { FactionIcon } from '../filters/FilterAssetIcon'
@@ -136,7 +136,7 @@ function PoolPanel({
     setReversedGroups,
   } = presentation ?? localPresentation
   const groupBy = selectedGroupBy === 'accountState' && !importedAccount ? 'none' : selectedGroupBy
-  const [appearanceOperator, setAppearanceOperator] = useState(null)
+  const [appearanceOperator, setAppearanceOperator] = useState<Operator | null>(null)
   const globalFilterEligible = useMemo(
     () => buildGlobalFilterOperatorPool(dataset.operators, constraints),
     [constraints, dataset],
@@ -207,16 +207,19 @@ function PoolPanel({
       ),
     })
   }
-  const toggleOperator = (operator) => {
-    onPreferencesChange({
-      ...preferences,
-      excludedOperatorIds: setOperatorExcluded(
-        preferences.excludedOperatorIds,
-        operator.id,
-        !excludedIds.has(operator.id),
-      ),
-    })
-  }
+  const toggleOperator = useCallback(
+    (operator) => {
+      onPreferencesChange({
+        ...preferences,
+        excludedOperatorIds: setOperatorExcluded(
+          preferences.excludedOperatorIds,
+          operator.id,
+          !excludedIds.has(operator.id),
+        ),
+      })
+    },
+    [onPreferencesChange, preferences, excludedIds],
+  )
   const chooseAppearance = (operator, choice) => {
     onPreferencesChange({
       ...preferences,
@@ -394,6 +397,11 @@ function PoolPanel({
                 <div className="pool-entries">
                   {visibleOperators.map((operator) => {
                     const appearanceChoice = appearanceChoiceForOperator(preferences, operator.id)
+                    const accountResolution = resolveAccountAppearance(
+                      operator,
+                      importedAccount,
+                      preferences.metadataRegion,
+                    )
                     return (
                       <OperatorEntry
                         key={operator.id}
@@ -404,13 +412,7 @@ function PoolPanel({
                         metadataRegion={preferences.metadataRegion}
                         appearanceChoice={appearanceChoice}
                         appearanceRandomSeed={preferences.appearanceRandomSeed}
-                        accountAppearance={
-                          resolveAccountAppearance(
-                            operator,
-                            importedAccount,
-                            preferences.metadataRegion,
-                          ).choice
-                        }
+                        accountAppearance={accountResolution.choice}
                         appearanceName={appearanceLabel(
                           operator,
                           appearanceChoice === 'account' && !importedAccount
@@ -418,15 +420,11 @@ function PoolPanel({
                             : appearanceChoice,
                           preferences.gameLocale,
                           preferences.appearanceRandomSeed,
-                          resolveAccountAppearance(
-                            operator,
-                            importedAccount,
-                            preferences.metadataRegion,
-                          ),
+                          accountResolution,
                           preferences.metadataRegion,
                         )}
-                        onToggle={() => toggleOperator(operator)}
-                        onAppearance={() => setAppearanceOperator(operator)}
+                        onToggle={toggleOperator}
+                        onAppearance={setAppearanceOperator}
                       />
                     )
                   })}

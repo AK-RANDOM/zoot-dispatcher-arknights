@@ -686,10 +686,7 @@
     justify-content: flex-start;
   }
 
-  .squad-bounds-layout {
-    grid-template-columns: 1fr;
-  }
-
+  .squad-bounds-layout,
   .bound-grid,
   .bound-grid--aggregate {
     grid-template-columns: 1fr;

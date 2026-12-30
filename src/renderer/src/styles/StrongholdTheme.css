@@ -32,10 +32,7 @@
   --rarity-color: var(--app-accent);
 }
 
-[data-theme='stronghold'] .panel {
-  color: #edf4fa;
-}
-
+[data-theme='stronghold'] .panel,
 [data-theme='stronghold'] :is(.arknights-account__auth, .arknights-account__compact) {
   color: #edf4fa;
 }
@@ -163,10 +160,7 @@
   background: var(--stronghold-inset);
 }
 
-[data-theme='stronghold'] .garrison-stage-editor-inline {
-  border-color: var(--line);
-}
-
+[data-theme='stronghold'] .garrison-stage-editor-inline,
 [data-theme='stronghold'] :is(.garrison-stage-row, .garrison-conflict-row) {
   border-color: var(--line);
 }

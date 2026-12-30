@@ -1,8 +1,9 @@
+import { memo } from 'react'
 import type { Operator } from '../../../../shared/operators/operator'
 import { useOperatorAppearanceAvatar } from '../common/operatorAppearance'
 import useArtworkVisibility from '../../hooks/useArtworkVisibility'
 
-export default function CompactOperatorAvatar({
+export default memo(function CompactOperatorAvatar({
   operator,
 }: {
   operator: Operator
@@ -25,4 +26,4 @@ export default function CompactOperatorAvatar({
       )}
     </span>
   )
-}
+})

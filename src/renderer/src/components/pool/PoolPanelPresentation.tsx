@@ -1,17 +1,22 @@
 import { watchArtwork } from '../artwork/artworkUrls'
 import { promotionAvatarId, skinAppearance } from '../../../../shared/artwork/portraits'
 import useTouchCardActions from '../../hooks/useTouchCardActions'
-import { useEffect, useState } from 'react'
+import { memo, useEffect, useState } from 'react'
 import {
   operatorClasses,
   operatorGenders,
   type Operator,
+  type ReleaseServer,
 } from '../../../../shared/operators/operator'
 import { genderLabels, operatorGender } from '../../../../shared/operators/genderMetadata'
 import { releaseGroupLabel } from '../../../../shared/operators/releaseBounds'
 import type { ImportedArknightsAccount } from '../../../../shared/account/arknightsAccount'
 import { importedAccountOperatorState } from '../../../../shared/account/arknightsAccountReconciliation'
-import { resolveAppearanceChoice } from '../common/operatorAppearance'
+import type { OperatorAppearanceChoice } from '../../../../shared/operators/operatorPool'
+import {
+  resolveAppearanceChoice,
+  type ResolvedOperatorAppearanceChoice,
+} from '../common/operatorAppearance'
 import MiniOperatorCard from '../operators/MiniOperatorCard'
 import OperatorEliteLevel, { UnownedOperatorIndicator } from '../operators/OperatorEliteLevel'
 import useArtworkVisibility from '../../hooks/useArtworkVisibility'
@@ -170,7 +175,7 @@ function togglePoolGroup(current: ReadonlySet<string>, label: string) {
   if (!next.delete(label)) next.add(label)
   return next
 }
-function OperatorEntry({
+const OperatorEntry = memo(function OperatorEntry({
   operator,
   included,
   appearanceChoice,
@@ -182,6 +187,18 @@ function OperatorEntry({
   appearanceName,
   onToggle,
   onAppearance,
+}: {
+  operator: Operator
+  included: boolean
+  appearanceChoice: OperatorAppearanceChoice
+  appearanceRandomSeed: number
+  accountAppearance: ResolvedOperatorAppearanceChoice | null
+  importedAccount: ImportedArknightsAccount | null
+  showAccountProgression: boolean
+  metadataRegion: ReleaseServer
+  appearanceName: string
+  onToggle: (operator: Operator) => void
+  onAppearance: (operator: Operator) => void
 }) {
   const { ref: entryRef, handlers: touchActions } = useTouchCardActions<HTMLDivElement>()
 
@@ -196,7 +213,7 @@ function OperatorEntry({
     'aria-pressed': included,
     'aria-label': `${operator.name}, ${stateLabel}`,
     title: `${operator.name} — ${stateLabel}`,
-    onClick: onToggle,
+    onClick: () => onToggle(operator),
     'data-rarity': operator.rarity,
   }
   const avatar = (
@@ -229,7 +246,7 @@ function OperatorEntry({
         <button
           type="button"
           className="draft-operator-action draft-operator-action--pick"
-          onClick={onToggle}
+          onClick={() => onToggle(operator)}
           aria-label={`${actionLabel} ${operator.name}`}
         >
           {actionLabel}
@@ -237,7 +254,7 @@ function OperatorEntry({
         <button
           type="button"
           className="pool-outfits-button draft-operator-action"
-          onClick={onAppearance}
+          onClick={() => onAppearance(operator)}
           aria-label={`Choose artwork for ${operator.name}`}
           title={`${operator.name} artwork: ${appearanceName}`}
         >
@@ -246,7 +263,7 @@ function OperatorEntry({
       </div>
     </div>
   )
-}
+})
 
 export {
   accountStateLabel,

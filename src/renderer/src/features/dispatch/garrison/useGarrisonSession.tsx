@@ -100,10 +100,16 @@ export default function useGarrisonSession({
     [library, selectedGarrisonId],
   )
   const dirty = useMemo(() => !garrisonEquals(working, baseline), [baseline, working])
+  // A setup draft has its own dirty state. Native close must still check the live session.
+  const liveDirty = useMemo(
+    () =>
+      working === liveWorking && baseline === liveBaseline
+        ? dirty
+        : !garrisonEquals(liveWorking, liveBaseline),
+    [working, baseline, liveWorking, liveBaseline, dirty],
+  )
   const hasUnsavedChanges =
-    !garrisonEquals(liveWorking, liveBaseline) ||
-    stageEditor !== null ||
-    (!setup.draft && conflictDraft !== null)
+    liveDirty || stageEditor !== null || (!setup.draft && conflictDraft !== null)
   const operatorById = operatorIndex(operators).byId
   const stageCountLabel = `${working.stages.length} ${working.stages.length === 1 ? 'stage' : 'stages'}`
   const participation = useMemo(() => getGarrisonParticipation(working), [working])

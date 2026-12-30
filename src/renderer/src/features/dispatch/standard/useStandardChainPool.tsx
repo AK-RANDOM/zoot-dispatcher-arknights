@@ -9,6 +9,8 @@ import {
 import { type Operator } from '../../../../../shared/operators/operator'
 import { filterEligibleOperators } from '../../../../../shared/squad/randomizer'
 
+const emptyPool: Operator[] = []
+
 type Dependencies = {
   chain: import('./StandardSupport').ChainSession | null
   chainMode: boolean
@@ -38,8 +40,11 @@ export default function useStandardChainPool({
   showChainHistory,
   squad,
 }: Dependencies) {
-  const chainInitialPool =
-    chainMode && !chain ? filterEligibleOperators(finalOperatorPool, constraints) : []
+  const chainInitialPool = useMemo(
+    () =>
+      chainMode && !chain ? filterEligibleOperators(finalOperatorPool, constraints) : emptyPool,
+    [chainMode, chain, finalOperatorPool, constraints],
+  )
   const availableChainOperators = useMemo(() => {
     if (!chain) return chainInitialPool
     const used = new Set([...squad, ...chain.exhausted].map(({ id }) => id))
@@ -48,7 +53,7 @@ export default function useStandardChainPool({
   const chainPoolSize = chain?.pool.length ?? chainInitialPool.length
   const showingExhausted = chainPoolView === 'exhausted'
   const displayedChainOperators = showingExhausted
-    ? (chain?.exhausted ?? [])
+    ? (chain?.exhausted ?? emptyPool)
     : availableChainOperators
   const chainOperatorGroups = useMemo(() => {
     if (!dataset || !showChainHistory) return []
