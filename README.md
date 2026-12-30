@@ -40,7 +40,7 @@ Plan and save squads across multiple stages. Add custom stages or load stages fr
 
 Choose a theme, squad, vouchers and starting Hope. Randomize the opening or adjust individual slots.
 
-![IS Starter with three selected operators](docs/screenshots/is-opening.png)
+![IS Starter with three selected operators](docs/screenshots/is-starter.png)
 
 ## Daily challenges
 
