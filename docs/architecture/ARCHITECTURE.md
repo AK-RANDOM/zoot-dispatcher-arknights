@@ -218,3 +218,22 @@ Additional boundary rules:
 ## Testing and change boundaries
 
 Pure domain logic belongs under `src/shared` so it can be exercised without Electron. Refactors should preserve public facades and behavior while moving ownership boundaries; schema or gameplay behavior changes should be deliberate, separately reviewed changes rather than incidental consequences of file movement.
+
+## Renderer state ownership
+
+Feature pages compose presentation components and session hooks. Standard separates configuration, presets, reroll planning and Chain pool presentation. Garrison separates the working copy, saved library, event selection and stage actions. IS Starter separates configuration, roster state and recruitment actions. The session hooks coordinate those modules and retain their state across page navigation.
+
+`app/useDispatcherApp.tsx` coordinates the dataset, filters and feature inputs. `app/useAppNavigation.tsx` owns route handling and the guards for unfinished work. The existing retained-page boundaries control visibility and suspended effects.
+
+`persistence/rendererPersistence.ts` remains the public persistence interface. Its implementation has four owners.
+
+| Module | Responsibility |
+|---|---|
+| `rendererPersistenceTypes.ts` | Shared types, storage key and schema version |
+| `rendererPersistenceMigration.ts` | Normalization and legacy migration |
+| `rendererPersistenceStorage.ts` | Storage access, cached snapshots, external storage events and rebased writes |
+| `rendererPersistenceSelectors.ts` | Field reads and updates |
+
+Keep the single migration boundary and detached public reads when adding stored fields. Cross-tab updates rebase against the latest serialized state before writing.
+
+Draft projection and committed actions share `src/shared/draft/actionUsage.ts` for action counts and round resets. Economy, offer generation and continuation decisions remain with their existing domain owners. `ConfirmationActions` shares confirmation and cancellation controls used by named-input and Draft confirmation dialogs, including disabled confirmation and focus behavior.
