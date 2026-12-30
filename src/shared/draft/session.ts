@@ -1,3 +1,4 @@
+import { recordActionUsage, advanceDraftRound } from './actionUsage'
 import type { Operator } from '../operator'
 import {
   evaluateDraftActionWithConfiguration,
@@ -10,7 +11,6 @@ import { generateDraftOffer } from './offers'
 import { assertDraftPoolIdentity, createDraftPoolKey } from './pool'
 import type {
   DraftAction,
-  DraftActionType,
   DraftActionUsageMap,
   DraftCompletionReason,
   DraftEngineOptions,
@@ -27,24 +27,6 @@ function emptyUsage(): DraftActionUsageMap {
     'release-hold': { total: 0, round: 0, lastUsedRound: null },
     reroll: { total: 0, round: 0, lastUsedRound: null },
     'slot-expansion': { total: 0, round: 0, lastUsedRound: null },
-  }
-}
-
-function resetRoundUsage(usage: DraftActionUsageMap): DraftActionUsageMap {
-  return Object.fromEntries(
-    Object.entries(usage).map(([action, value]) => [action, { ...value, round: 0 }]),
-  ) as DraftActionUsageMap
-}
-
-function recordAction(state: DraftState, action: DraftActionType): DraftActionUsageMap {
-  const usage = state.actionUsage[action]
-  return {
-    ...state.actionUsage,
-    [action]: {
-      total: usage.total + 1,
-      round: usage.round + 1,
-      lastUsedRound: state.roundNumber,
-    },
   }
 }
 
@@ -141,13 +123,7 @@ function beginNextRound(
     )
   }
 
-  const nextBase: DraftState = {
-    ...state,
-    roundNumber: state.roundNumber + 1,
-    completedRounds: state.completedRounds + 1,
-    actionUsage: resetRoundUsage(state.actionUsage),
-    currentOfferIds: [],
-  }
+  const nextBase = advanceDraftRound(state)
   const offer = generateDraftOffer(pool, nextBase, options, configuration)
   if (!offer) {
     return completeState({ ...nextBase, roundNumber: state.roundNumber }, 'pool-exhausted')
@@ -247,7 +223,7 @@ export function applyDraftAction(
     throw new Error(`Draft action ${action.type} is unavailable: ${availability.reason}.`)
   }
 
-  const actionUsage = recordAction(state, action.type)
+  const actionUsage = recordActionUsage(state, action.type)
   const history = recordHistoryAction(state, action)
   const points =
     state.points + getDraftActionPointDeltaWithConfiguration(pool, action, configuration, state)

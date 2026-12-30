@@ -1,3 +1,4 @@
+import { recordActionUsage as recordProjectedAction, advanceDraftRound } from './actionUsage'
 import type { Operator } from '../operator'
 import { currentDraftOwnershipCapacity, maxAttainableDraftCapacity } from './capacity'
 import { resolveDraftEngineConfiguration } from './config'
@@ -6,7 +7,6 @@ import type {
   DraftAction,
   DraftActionAvailability,
   DraftActionPreflight,
-  DraftActionUsageMap,
   DraftActionType,
   DraftEngineOptions,
   DraftLimitedActionRules,
@@ -146,24 +146,6 @@ export function getDraftActionAvailability(
   return evaluateDraftActionWithConfiguration(state, pool ?? [], action, configuration)
 }
 
-function resetProjectedRoundUsage(usage: DraftActionUsageMap): DraftActionUsageMap {
-  return Object.fromEntries(
-    Object.entries(usage).map(([action, value]) => [action, { ...value, round: 0 }]),
-  ) as DraftActionUsageMap
-}
-
-function recordProjectedAction(state: DraftState, action: DraftActionType): DraftActionUsageMap {
-  const usage = state.actionUsage[action]
-  return {
-    ...state.actionUsage,
-    [action]: {
-      total: usage.total + 1,
-      round: usage.round + 1,
-      lastUsedRound: state.roundNumber,
-    },
-  }
-}
-
 function projectedStateAfterAction(
   state: DraftState,
   pool: readonly Operator[],
@@ -175,13 +157,7 @@ function projectedStateAfterAction(
   const recordedUsage = recordProjectedAction(state, action.type)
   const carriesHoldForward = draftActionCarriesHoldForward(state, action)
   const holdUpkeepCharges = state.holdUpkeepCharges + (carriesHoldForward ? 1 : 0)
-  const advanceRound = (next: DraftState): DraftState => ({
-    ...next,
-    roundNumber: state.roundNumber + 1,
-    completedRounds: state.completedRounds + 1,
-    currentOfferIds: [],
-    actionUsage: resetProjectedRoundUsage(recordedUsage),
-  })
+  const advanceRound = (next: DraftState): DraftState => advanceDraftRound(next, recordedUsage)
 
   switch (action.type) {
     case 'pick': {
