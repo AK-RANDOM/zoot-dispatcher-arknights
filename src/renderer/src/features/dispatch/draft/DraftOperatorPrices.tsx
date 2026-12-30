@@ -6,7 +6,9 @@ import {
 import { operatorRarities, type Operator } from '../../../../../shared/operator'
 import { draftEconomyValue, draftPointDeltaLabel, sixStarStartingPrice } from './draftPresentation'
 import { DraftStartingPoints } from './DraftEconomySummary'
-import CurateOperatorList, { type SetupOperatorGroup } from '../../operators/curate/CurateOperatorList'
+import CurateOperatorList, {
+  type SetupOperatorGroup,
+} from '../../operators/curate/CurateOperatorList'
 
 function displayedRarityPrice(rarity: Operator['rarity'], rules: ResolvedDraftConfiguration) {
   return rarity === 6 ? sixStarStartingPrice : (rules.economyRules.rarityCosts[rarity] ?? 0)
