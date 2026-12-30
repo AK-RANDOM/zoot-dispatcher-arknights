@@ -2,6 +2,7 @@ import { restoreChallenges } from './features/daily-challenge/challengeDownloads
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './app/App'
+import { InterfaceLanguage } from './app/interfaceLanguage'
 import ViewportBadge from './app/ViewportBadge'
 import { AppDialogProvider } from './app/AppDialogs'
 import { browserApi } from './platform/browser/browserApi'
@@ -25,10 +26,12 @@ if (!window.desktop) {
   rootElement.textContent = 'The Windows app could not start. Close it and try again.'
 } else {
   const app = (
-    <AppDialogProvider>
-      <App />
-      {import.meta.env.DEV && <ViewportBadge />}
-    </AppDialogProvider>
+    <InterfaceLanguage>
+      <AppDialogProvider>
+        <App />
+        {import.meta.env.DEV && <ViewportBadge />}
+      </AppDialogProvider>
+    </InterfaceLanguage>
   )
   rootElement.textContent = 'Loading ZOOT Squad Dispatcher…'
   void restoreChallenges()

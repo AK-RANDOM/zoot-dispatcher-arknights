@@ -1,3 +1,4 @@
+import { interfaceLocale } from '../../../shared/localization/interfaceText'
 import { normalizeDailyChallengeLog } from '../features/daily-challenge/dailyChallengeLog'
 import { normalizeDraftConfirmationMode } from '../features/dispatch/draft/draftConfirmationPolicy'
 import type { DraftRulebook } from '../../../shared/draft/draftRulebook'
@@ -233,6 +234,7 @@ export function createDefaultRendererPersistenceState(): RendererPersistenceStat
   return {
     version: RENDERER_PERSISTENCE_VERSION,
     theme: 'rhodes',
+    interfaceLocale: 'en',
     operatorPreferences: createDefaultOperatorPreferences(),
     squadPresets: [],
     dailyChallengeLog: [],
@@ -260,6 +262,7 @@ export function normalizeRendererPersistence(value: unknown): RendererPersistenc
     theme:
       candidate.theme === 'zoot' || candidate.theme === 'stronghold' ? candidate.theme : 'rhodes',
     operatorPreferences: normalizeOperatorPreferences(candidate.operatorPreferences),
+    interfaceLocale: interfaceLocale(candidate.interfaceLocale),
     squadPresets: normalizeSquadPresets(candidate.squadPresets),
     dailyChallengeLog: normalizeDailyChallengeLog(candidate.dailyChallengeLog),
     squadHistory: normalizeSquadHistory(candidate.squadHistory),

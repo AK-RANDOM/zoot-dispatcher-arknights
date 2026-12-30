@@ -1,5 +1,6 @@
 import { z } from 'zod'
 export { resolveStage, type StageDefinition } from '../stages/stageCatalog'
+export { regionalText } from '../localization/gameText'
 const id = z.string().min(1).max(256)
 export const standardEntry = z.strictObject({
   date: z.iso.date(),

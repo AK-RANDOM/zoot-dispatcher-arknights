@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { displayEvents } from '../../../shared/localization/gameText'
 import type { GarrisonEvent } from '../../../shared/garrison/garrisonEventCatalog'
 import type { GameLocale, Operator, ReleaseServer } from '../../../shared/operators/operator'
 
@@ -19,10 +20,13 @@ export function loadRegionalEvents(
   const key = region + ':' + locale
   const cached = entries.get(key)
   if (cached) return cached
-  const request = window.desktop.getGarrisonEvents(region, locale).catch((error: unknown) => {
-    entries.delete(key)
-    throw error
-  })
+  const request = window.desktop
+    .getGarrisonEvents(region, locale)
+    .then((events) => displayEvents(events, region, locale))
+    .catch((error: unknown) => {
+      entries.delete(key)
+      throw error
+    })
   entries.set(key, request)
   return request
 }

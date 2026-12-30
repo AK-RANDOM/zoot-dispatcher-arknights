@@ -29,6 +29,7 @@ export interface RulebookLibraryEntry {
 export interface RendererPersistenceState {
   version: typeof RENDERER_PERSISTENCE_VERSION
   theme: AppTheme
+  interfaceLocale: string
   operatorPreferences: OperatorPreferences
   squadPresets: StoredSquadPreset[]
   dailyChallengeLog: DailyChallengeLogEntry[]

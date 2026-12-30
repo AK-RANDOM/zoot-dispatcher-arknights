@@ -20,9 +20,10 @@ describe('Garrison event region vs App Localization integration', () => {
     expect(feature).toContain('<EventSelectorDropdown')
   })
 
-  it('calls Metadata Region and App Localization by their correct names', () => {
-    expect(options).toContain('<span className="sr-only">Metadata region</span>')
-    expect(options).toContain('<span className="sr-only">App Localization</span>')
+  it('uses separate labels for metadata, game language and interface language', () => {
+    expect(options).toContain("t('settings.metadata')")
+    expect(options).toContain("t('settings.game')")
+    expect(options).toContain("t('settings.ui')")
     expect(options).not.toContain('<span>Game localization</span>')
   })
 

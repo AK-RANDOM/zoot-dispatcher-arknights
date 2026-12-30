@@ -83,9 +83,9 @@ describe('Issue #78 follow-up account UX', () => {
 
   it('uses a dropdown plus Apply button for bulk appearance actions', () => {
     expect(optionsSource).toContain('bulkAppearanceChoice')
-    expect(optionsSource).toContain('<option value="account">Sync account outfits</option>')
+    expect(optionsSource).toContain(`<option value="account">{t('settings.sync')}</option>`)
     expect(optionsSource).toContain('onBulkAppearanceChange(bulkAppearanceChoice)')
-    expect(optionsSource).toContain('Apply')
+    expect(optionsSource).toContain("t('action.apply')")
     expect(optionsSource).toContain('className="secondary-button"')
     expect(optionsSource).not.toContain('artwork-choice-group')
     expect(appSource).toContain("choice === 'account'")

@@ -1,0 +1,8317 @@
+{
+  "stages": {
+    "a001_01": {
+      "name": "日正當中",
+      "event": "act13d2"
+    },
+    "a001_02": {
+      "name": "察言觀色",
+      "event": "act13d2"
+    },
+    "a001_03": {
+      "name": "意外之旅",
+      "event": "act13d2"
+    },
+    "a001_04": {
+      "name": "污點證人",
+      "event": "act13d2"
+    },
+    "a001_05": {
+      "name": "各抒己見",
+      "event": "act13d2"
+    },
+    "a001_06": {
+      "name": "黃金三角",
+      "event": "act13d2"
+    },
+    "a001_ex01": {
+      "name": "大地驚雷",
+      "event": "act13d2"
+    },
+    "a001_ex02": {
+      "name": "老無所依",
+      "event": "act13d2"
+    },
+    "a001_ex03": {
+      "name": "與狼共舞",
+      "event": "act13d2"
+    },
+    "a001_ex04": {
+      "name": "碧血金沙",
+      "event": "act13d2",
+      "challenge": "我方所有遠程單位的部署費用增加至3倍"
+    },
+    "a001_ex05": {
+      "name": "關山飛渡",
+      "event": "act13d2",
+      "challenge": "敵方所有單位的攻擊速度大幅度提升"
+    },
+    "a001_ex06": {
+      "name": "西部往事",
+      "event": "act13d2",
+      "challenge": "障礙物的部署費用增加至3倍\n敵方所有單位的生命值提升"
+    },
+    "a003_01": {
+      "name": "火山製造",
+      "event": "act11d7"
+    },
+    "a003_02": {
+      "name": "演出繼續",
+      "event": "act11d7"
+    },
+    "a003_03": {
+      "name": "競走賽",
+      "event": "act11d7"
+    },
+    "a003_04": {
+      "name": "他是將軍",
+      "event": "act11d7"
+    },
+    "a003_05": {
+      "name": "別阻止我",
+      "event": "act11d7"
+    },
+    "a003_06": {
+      "name": "殺手女皇",
+      "event": "act11d7"
+    },
+    "a003_07": {
+      "name": "一錘定音",
+      "event": "act11d7"
+    },
+    "a003_08": {
+      "name": "汐斯塔狂想曲",
+      "event": "act11d7"
+    },
+    "a003_ex01": {
+      "name": "預熱活動",
+      "event": "act11d7",
+      "challenge": "敵方遠程單位的射程大幅度提升"
+    },
+    "a003_ex02": {
+      "name": "盛大開幕",
+      "event": "act11d7",
+      "challenge": "敵方單位的防禦力大幅度提升"
+    },
+    "a003_ex03": {
+      "name": "採訪環節",
+      "event": "act11d7",
+      "challenge": "敵方單位的攻擊速度大幅度提升"
+    },
+    "a003_ex04": {
+      "name": "漸入佳境",
+      "event": "act11d7",
+      "challenge": "醫療職業幹員的部署費用提升至三倍"
+    },
+    "a003_ex05": {
+      "name": "高潮迭起",
+      "event": "act11d7",
+      "challenge": "部署費用的自然回復速度降低三分之二"
+    },
+    "a003_ex06": {
+      "name": "完美落幕",
+      "event": "act11d7",
+      "challenge": "可部署的障礙物數量減半"
+    },
+    "a003_f01": {
+      "name": "水上滑梯",
+      "event": "act11d7"
+    },
+    "a003_f02": {
+      "name": "激流勇進",
+      "event": "act11d7"
+    },
+    "a003_f03": {
+      "name": "旋轉木馬",
+      "event": "act11d7"
+    },
+    "a003_f04": {
+      "name": "火山攀岩",
+      "event": "act11d7"
+    },
+    "act10d5_01": {
+      "name": "四面埋伏",
+      "event": "act10d5",
+      "challenge": "所有敵人重量大幅提升"
+    },
+    "act10d5_02": {
+      "name": "平行線",
+      "event": "act10d5",
+      "challenge": "我方單位釋放技能所需技力大幅提升"
+    },
+    "act10d5_03": {
+      "name": "浪潮",
+      "event": "act10d5",
+      "challenge": "所有敵人生命值大幅提升"
+    },
+    "act10d5_04": {
+      "name": "百米衝刺",
+      "event": "act10d5",
+      "challenge": "所有敵人移速提升"
+    },
+    "act10d5_05": {
+      "name": "突破口",
+      "event": "act10d5",
+      "challenge": "<爆破攻堅手>的濺射傷害倍率提升至100%"
+    },
+    "act10d5_06": {
+      "name": "衣衫襤褸",
+      "event": "act10d5",
+      "challenge": "<碎骨>與<酸液源石蟲>攻擊範圍提升"
+    },
+    "act10d5_07": {
+      "name": "空中來客",
+      "event": "act10d5",
+      "challenge": "敵方攻擊範圍大幅提升"
+    },
+    "act10mini_01": {
+      "name": "廢舊通道",
+      "event": "act10mini",
+      "challenge": "出現額外的敵人"
+    },
+    "act10mini_02": {
+      "name": "秘密倉庫",
+      "event": "act10mini",
+      "challenge": "戰場中的7個位置無法部署我方單位，所有敵人的生命值大幅提升"
+    },
+    "act10mini_03": {
+      "name": "沸騰俱樂部",
+      "event": "act10mini",
+      "challenge": "我方單位攻擊力下降"
+    },
+    "act10mini_04": {
+      "name": "流寇幫",
+      "event": "act10mini",
+      "challenge": "戰場中的1個位置無法部署我方單位，粉碎攻堅組長的生命值大幅提升"
+    },
+    "act10mini_05": {
+      "name": "排骨湯巷",
+      "event": "act10mini",
+      "challenge": "薩卡茲魔劍士獲得隱匿"
+    },
+    "act10mini_06": {
+      "name": "貝西林商會",
+      "event": "act10mini",
+      "challenge": "戰場中的8個位置無法部署我方單位"
+    },
+    "act10mini_07": {
+      "name": "巴塔耶夫酒廠",
+      "event": "act10mini",
+      "challenge": "所有敵人的屬性提升，移動速度降低"
+    },
+    "act10mini_08": {
+      "name": "塔西會",
+      "event": "act10mini",
+      "challenge": "萊塔尼亞輕語者爭奪取\"留聲機\"的速度提升"
+    },
+    "act10mini_09": {
+      "name": "白房子酒吧",
+      "event": "act10mini"
+    },
+    "act10mini_10": {
+      "name": "半價古董店",
+      "event": "act10mini"
+    },
+    "act11d0_01": {
+      "name": "緘默不言",
+      "event": "act11d0"
+    },
+    "act11d0_02": {
+      "name": "叛亂前哨",
+      "event": "act11d0"
+    },
+    "act11d0_03": {
+      "name": "高塔煙火",
+      "event": "act11d0"
+    },
+    "act11d0_04": {
+      "name": "復仇之魂",
+      "event": "act11d0"
+    },
+    "act11d0_05": {
+      "name": "冬靈輓歌",
+      "event": "act11d0"
+    },
+    "act11d0_06": {
+      "name": "怒意漫延",
+      "event": "act11d0"
+    },
+    "act11d0_07": {
+      "name": "群巒崩塌",
+      "event": "act11d0"
+    },
+    "act11d0_08": {
+      "name": "月光沉淪",
+      "event": "act11d0"
+    },
+    "act11d0_ex01": {
+      "name": "圍牆守衛",
+      "event": "act11d0",
+      "challenge": "場上有4個位置禁止部署幹員"
+    },
+    "act11d0_ex02": {
+      "name": "停下腳步",
+      "event": "act11d0",
+      "challenge": "所有敵人的移動速度提升"
+    },
+    "act11d0_ex03": {
+      "name": "小鎮邊陲",
+      "event": "act11d0",
+      "challenge": "所有我方單位的阻擋數上限減少1"
+    },
+    "act11d0_ex04": {
+      "name": "旋律陣線",
+      "event": "act11d0",
+      "challenge": "所有我方單位攻擊力大幅降低"
+    },
+    "act11d0_ex05": {
+      "name": "集中防禦",
+      "event": "act11d0",
+      "challenge": "萊塔尼亞吟唱者的攻擊範圍與爭奪“留聲機”效果大幅提升"
+    },
+    "act11d0_ex06": {
+      "name": "廣場之戰",
+      "event": "act11d0",
+      "challenge": "初始額外增加兩座“留聲機”被敵方佔領、<巫師巨像>與<泥岩小隊踐行者組長>的生命值大幅提升"
+    },
+    "act11d0_ex07": {
+      "name": "分別計算",
+      "event": "act11d0",
+      "challenge": "我方幹員防禦力大幅降低"
+    },
+    "act11d0_ex08": {
+      "name": "守望遠方",
+      "event": "act11d0",
+      "challenge": "可攜帶幹員數量不超過10"
+    },
+    "act11d0_mo01": {
+      "name": "沃倫姆德",
+      "event": "act11d0"
+    },
+    "act11d0_s01": {
+      "name": "三座巨像",
+      "event": "act11d0",
+      "challenge": "使用固定幹員進行作戰"
+    },
+    "act11d0_s02": {
+      "name": "一束哀悼",
+      "event": "act11d0",
+      "challenge": "使用固定幹員進行作戰"
+    },
+    "act11d0_tr01": {
+      "name": "爭奪裝置",
+      "event": "act11d0"
+    },
+    "act11mini_01": {
+      "name": "雪地冰天",
+      "event": "act11mini",
+      "challenge": "敵人生命值大幅提升"
+    },
+    "act11mini_02": {
+      "name": "看一場戲",
+      "event": "act11mini",
+      "challenge": "我方單位的阻擋數減1"
+    },
+    "act11mini_03": {
+      "name": "飛沙走石",
+      "event": "act11mini",
+      "challenge": "可移動戰術機庫的位置改變"
+    },
+    "act11mini_04": {
+      "name": "最後的青金",
+      "event": "act11mini",
+      "challenge": "羅伊和莫妮克攻擊速度提升"
+    },
+    "act11mini_05": {
+      "name": "去度假",
+      "event": "act11mini",
+      "challenge": "敵人移動速度提升"
+    },
+    "act11mini_06": {
+      "name": "跋山涉水",
+      "event": "act11mini",
+      "challenge": "我方單位的生命值上限下降"
+    },
+    "act11mini_07": {
+      "name": "事到如今",
+      "event": "act11mini",
+      "challenge": "敵人生命值大幅提升"
+    },
+    "act11mini_08": {
+      "name": "萬眾矚目",
+      "event": "act11mini",
+      "challenge": "出現額外敵人"
+    },
+    "act12d0_01": {
+      "name": "高空墜物",
+      "event": "act12d0"
+    },
+    "act12d0_02": {
+      "name": "粗細有別",
+      "event": "act12d0"
+    },
+    "act12d0_03": {
+      "name": "往昔",
+      "event": "act12d0"
+    },
+    "act12d0_04": {
+      "name": "機獸咆哮",
+      "event": "act12d0"
+    },
+    "act12d0_05": {
+      "name": "各有所長",
+      "event": "act12d0"
+    },
+    "act12d0_06": {
+      "name": "邂逅",
+      "event": "act12d0"
+    },
+    "act12d0_07": {
+      "name": "有客先來",
+      "event": "act12d0"
+    },
+    "act12d0_08": {
+      "name": "嘉維爾之拳",
+      "event": "act12d0"
+    },
+    "act12d0_09": {
+      "name": "走出密林",
+      "event": "act12d0"
+    },
+    "act12d0_ex01": {
+      "name": "聲東擊西",
+      "event": "act12d0",
+      "challenge": "提亞卡烏好戰者獲得<隱匿>效果"
+    },
+    "act12d0_ex02": {
+      "name": "徘徊",
+      "event": "act12d0",
+      "challenge": "提亞卡烏神投手攻擊速度下降但攻擊大幅度提升"
+    },
+    "act12d0_ex03": {
+      "name": "巨蕈叢生",
+      "event": "act12d0",
+      "challenge": "我方最大生命值大幅下降"
+    },
+    "act12d0_ex04": {
+      "name": "顧此失彼",
+      "event": "act12d0",
+      "challenge": "敵方法術抗性提升"
+    },
+    "act12d0_ex05": {
+      "name": "樹葉陷阱",
+      "event": "act12d0",
+      "challenge": "可部署幹員數量減少2"
+    },
+    "act12d0_ex06": {
+      "name": "洪流",
+      "event": "act12d0",
+      "challenge": "可部署的<羅德島臨時雇員>人數減少6,，且敵人的特殊能力不會失效"
+    },
+    "act12d0_ex07": {
+      "name": "鬆軟地形",
+      "event": "act12d0",
+      "challenge": "禁止使用重裝幹員"
+    },
+    "act12d0_ex08": {
+      "name": "橫衝直撞",
+      "event": "act12d0",
+      "challenge": "戰場中的7個位置無法部署我方單位，且所有敵人的特殊能力不會失效"
+    },
+    "act12d0_tr01": {
+      "name": "巨蕈",
+      "event": "act12d0"
+    },
+    "act12mini_01": {
+      "name": "迂回狹道",
+      "event": "act12mini",
+      "challenge": "出現倫蒂尼姆城防副炮\n<倫蒂尼姆城防副炮>能量充滿時，對場上阻擋數最高的我方單位周圍造成無視敵我的大量真實傷害"
+    },
+    "act12mini_02": {
+      "name": "圓心徘徊",
+      "event": "act12mini",
+      "challenge": "出現額外敵人"
+    },
+    "act12mini_03": {
+      "name": "苦笑燈光",
+      "event": "act12mini",
+      "challenge": "燭騎士薇薇安娜的攻擊力提升"
+    },
+    "act12mini_04": {
+      "name": "憑空出現",
+      "event": "act12mini",
+      "challenge": "敵方單位的生命值提升"
+    },
+    "act12mini_05": {
+      "name": "比比皆是",
+      "event": "act12mini",
+      "challenge": "我方單位的阻擋數減少"
+    },
+    "act12mini_06": {
+      "name": "請君入甕",
+      "event": "act12mini",
+      "challenge": "啟動動力裝甲所需的實驗產物減少"
+    },
+    "act12mini_07": {
+      "name": "篡改前路",
+      "event": "act12mini",
+      "challenge": "我方單位的生命值降低"
+    },
+    "act12mini_08": {
+      "name": "夾縫生存",
+      "event": "act12mini",
+      "challenge": "出現額外敵人"
+    },
+    "act12mini_s01": {
+      "name": "入鞘",
+      "event": "act12mini"
+    },
+    "act12mini_s02": {
+      "name": "行路",
+      "event": "act12mini"
+    },
+    "act12side_01": {
+      "name": "意外入選",
+      "event": "act12side"
+    },
+    "act12side_02": {
+      "name": "首輪競賽",
+      "event": "act12side"
+    },
+    "act12side_03": {
+      "name": "拔銃相助",
+      "event": "act12side"
+    },
+    "act12side_04": {
+      "name": "鐵人三項",
+      "event": "act12side"
+    },
+    "act12side_05": {
+      "name": "曲徑求勝",
+      "event": "act12side"
+    },
+    "act12side_06": {
+      "name": "緊追猛趕",
+      "event": "act12side"
+    },
+    "act12side_07": {
+      "name": "沙灘阻擊",
+      "event": "act12side"
+    },
+    "act12side_08": {
+      "name": "搶灘登陸",
+      "event": "act12side"
+    },
+    "act12side_09": {
+      "name": "鼠膽龍威",
+      "event": "act12side"
+    },
+    "act12side_ex01": {
+      "name": "8號商業街",
+      "event": "act12side",
+      "challenge": "控潮術師和領潮員攻擊範圍擴大"
+    },
+    "act12side_ex02": {
+      "name": "陽光沙灘",
+      "event": "act12side",
+      "challenge": "水手長和水手長重艇的攻擊力和最大生命值提升"
+    },
+    "act12side_ex03": {
+      "name": "捉迷藏",
+      "event": "act12side",
+      "challenge": "場上有3個位置無法部署，且“風箏”的射擊間隔縮短"
+    },
+    "act12side_ex04": {
+      "name": "入海口",
+      "event": "act12side",
+      "challenge": "重裝幹員部署費用提升至4倍"
+    },
+    "act12side_ex05": {
+      "name": "海濱瞭望點",
+      "event": "act12side",
+      "challenge": "無人爆破重艇的爆炸傷害提升"
+    },
+    "act12side_ex06": {
+      "name": "沙灘聚會",
+      "event": "act12side",
+      "challenge": "漲潮時，我方受到的持續侵蝕傷害提升"
+    },
+    "act12side_ex07": {
+      "name": "造浪池",
+      "event": "act12side",
+      "challenge": "場上有6個位置無法部署"
+    },
+    "act12side_ex08": {
+      "name": "欲擒故縱",
+      "event": "act12side",
+      "challenge": "我方單位的生命值上限減半"
+    },
+    "act12side_mo01": {
+      "name": "多索雷斯北郊",
+      "event": "act12side"
+    },
+    "act12side_s01": {
+      "name": "鬼使神差",
+      "event": "act12side",
+      "challenge": "我方單位的阻擋數-1"
+    },
+    "act12side_s02": {
+      "name": "龍爭鼠鬥",
+      "event": "act12side",
+      "challenge": "無人爆破重艇的生命流失速度大幅下降，敵方基礎屬性大幅提升"
+    },
+    "act12side_s03": {
+      "name": "故友重逢",
+      "event": "act12side",
+      "challenge": "不可使用特製水上平台"
+    },
+    "act12side_s04": {
+      "name": "最終調查",
+      "event": "act12side",
+      "challenge": "水手長生命值提升，在“水蝕”下不再額外流失生命"
+    },
+    "act12side_tr01": {
+      "name": "初來乍到",
+      "event": "act12side"
+    },
+    "act12side_tr02": {
+      "name": "插翅難飛",
+      "event": "act12side"
+    },
+    "act13d0_01": {
+      "name": "慢性熬煮",
+      "event": "act13d0",
+      "challenge": "毒性霧霾造成的傷害大幅度提升"
+    },
+    "act13d0_02": {
+      "name": "有勇無謀",
+      "event": "act13d0",
+      "challenge": "術師組長獲得隱匿效果"
+    },
+    "act13d0_03": {
+      "name": "夢想賽道",
+      "event": "act13d0",
+      "challenge": "可部署幹員數量減少1"
+    },
+    "act13d0_04": {
+      "name": "障眼法",
+      "event": "act13d0",
+      "challenge": "敵方單位的防禦力大幅度提升"
+    },
+    "act13d0_05": {
+      "name": "迷幻熱情",
+      "event": "act13d0",
+      "challenge": "不再有羅德島臨時雇員可用"
+    },
+    "act13d0_06": {
+      "name": "燎原",
+      "event": "act13d0",
+      "challenge": "敵方最大生命值提升"
+    },
+    "act13d0_07": {
+      "name": "蜂擁而至",
+      "event": "act13d0",
+      "challenge": "幽靈與幽靈組長的最大生命值提升"
+    },
+    "act13d0_08": {
+      "name": "隘口難攻",
+      "event": "act13d0",
+      "challenge": "出現額外的敵人"
+    },
+    "act13d5_01": {
+      "name": "艾倫精選",
+      "event": "act13d5"
+    },
+    "act13d5_02": {
+      "name": "呼嘯守衛",
+      "event": "act13d5"
+    },
+    "act13d5_03": {
+      "name": "玫瑰報業",
+      "event": "act13d5"
+    },
+    "act13d5_04": {
+      "name": "輝煌盾工業",
+      "event": "act13d5"
+    },
+    "act13d5_05": {
+      "name": "斯沃瑪食品",
+      "event": "act13d5"
+    },
+    "act13d5_06": {
+      "name": "藍耳酒窖",
+      "event": "act13d5"
+    },
+    "act13d5_07": {
+      "name": "梅什科集團",
+      "event": "act13d5"
+    },
+    "act13d5_08": {
+      "name": "商業聯合",
+      "event": "act13d5"
+    },
+    "act13d5_ex01": {
+      "name": "通電測試",
+      "event": "act13d5",
+      "challenge": "所有敵人的生命值提升"
+    },
+    "act13d5_ex02": {
+      "name": "對稱冰河",
+      "event": "act13d5",
+      "challenge": "源石冰晶的釋放時間縮短"
+    },
+    "act13d5_ex03": {
+      "name": "會員通道",
+      "event": "act13d5",
+      "challenge": "所有敵人的移動速度提升"
+    },
+    "act13d5_ex04": {
+      "name": "左右逢敵",
+      "event": "act13d5",
+      "challenge": "<沸血騎士團精銳>的生命值大幅提升"
+    },
+    "act13d5_ex05": {
+      "name": "無聲合唱",
+      "event": "act13d5",
+      "challenge": "初始有兩座“留聲機”被敵人佔領"
+    },
+    "act13d5_ex06": {
+      "name": "爆彈迷宮",
+      "event": "act13d5",
+      "challenge": "所有敵人的移動速度提升"
+    },
+    "act13d5_ex07": {
+      "name": "左手之戰",
+      "event": "act13d5",
+      "challenge": "<威龍>的攻擊範圍大幅提升"
+    },
+    "act13d5_ex08": {
+      "name": "古老對決",
+      "event": "act13d5",
+      "challenge": "場上有6個位置無法部署我方單位"
+    },
+    "act13d5_tr01": {
+      "name": "模擬競賽",
+      "event": "act13d5"
+    },
+    "act13mini_01": {
+      "name": "危樓漸潰",
+      "event": "act13mini",
+      "challenge": "敵人重量大幅度提升"
+    },
+    "act13mini_02": {
+      "name": "冷箭炙彈",
+      "event": "act13mini",
+      "challenge": "重裝和特種幹員部署費用變為2倍"
+    },
+    "act13mini_03": {
+      "name": "歧路彷徨",
+      "event": "act13mini",
+      "challenge": "薩卡茲魔劍組長變為薩卡茲積怨者"
+    },
+    "act13mini_04": {
+      "name": "霓虹之夜",
+      "event": "act13mini",
+      "challenge": "欺淩者獲得隱匿"
+    },
+    "act13mini_05": {
+      "name": "一夫當關",
+      "event": "act13mini",
+      "challenge": "復仇者攻擊力大幅提升"
+    },
+    "act13mini_06": {
+      "name": "雨中蜃景",
+      "event": "act13mini",
+      "challenge": "認真的“阿咬”生命值大幅提升"
+    },
+    "act13mini_07": {
+      "name": "雪天路滑",
+      "event": "act13mini",
+      "challenge": "冰爆源石蟲的特殊能力不會失效"
+    },
+    "act13mini_08": {
+      "name": "淩空而過",
+      "event": "act13mini",
+      "challenge": "<弩炮台>造成的傷害提高"
+    },
+    "act13mini_s01": {
+      "name": "保衛阿根",
+      "event": "act13mini"
+    },
+    "act13side_01": {
+      "name": "金盞花",
+      "event": "act13side"
+    },
+    "act13side_02": {
+      "name": "垂死的刺",
+      "event": "act13side"
+    },
+    "act13side_03": {
+      "name": "籌備著",
+      "event": "act13side"
+    },
+    "act13side_04": {
+      "name": "詩的容貌",
+      "event": "act13side"
+    },
+    "act13side_05": {
+      "name": "人言可畏",
+      "event": "act13side"
+    },
+    "act13side_06": {
+      "name": "被包圍者",
+      "event": "act13side"
+    },
+    "act13side_07": {
+      "name": "夢的餘韻",
+      "event": "act13side"
+    },
+    "act13side_08": {
+      "name": "最後的怯薛",
+      "event": "act13side"
+    },
+    "act13side_09": {
+      "name": "歎息",
+      "event": "act13side"
+    },
+    "act13side_10": {
+      "name": "耀騎士",
+      "event": "act13side"
+    },
+    "act13side_ex01": {
+      "name": "都市怪談",
+      "event": "act13side",
+      "challenge": "我方單位的生命值上限減少"
+    },
+    "act13side_ex02": {
+      "name": "合理推測",
+      "event": "act13side",
+      "challenge": "無胄盟刺客組長攻擊力累積速度增快"
+    },
+    "act13side_ex03": {
+      "name": "素材複用",
+      "event": "act13side",
+      "challenge": "戰場中的6個位置無法部署我方單位"
+    },
+    "act13side_ex04": {
+      "name": "自由買賣",
+      "event": "act13side",
+      "challenge": "近衛和重裝幹員部署費用3倍"
+    },
+    "act13side_ex05": {
+      "name": "狂熱粉絲",
+      "event": "act13side",
+      "challenge": "騎士之徽數量減少且部署費用回復速度降低"
+    },
+    "act13side_ex06": {
+      "name": "行為藝術",
+      "event": "act13side",
+      "challenge": "所有敵人攻擊力提升"
+    },
+    "act13side_ex07": {
+      "name": "後援聯誼會",
+      "event": "act13side",
+      "challenge": "工蟻和工蟻組長生命值大幅增加"
+    },
+    "act13side_ex08": {
+      "name": "獨家專訪",
+      "event": "act13side",
+      "challenge": "凝血之刃攻擊力和生命值提升"
+    },
+    "act13side_s01": {
+      "name": "聯合會大樓暗道",
+      "event": "act13side",
+      "challenge": "出現額外敵人"
+    },
+    "act13side_s02": {
+      "name": "冠軍街道",
+      "event": "act13side",
+      "challenge": "騎士之徽數量減少，所有敵人基礎屬性提升"
+    },
+    "act13side_s03": {
+      "name": "散華駐地",
+      "event": "act13side",
+      "challenge": "散華騎士團成員技能冷卻降低且生命上限大幅提升"
+    },
+    "act13side_s04": {
+      "name": "赤盞駐地",
+      "event": "act13side",
+      "challenge": "出現額外敵人"
+    },
+    "act13side_s05": {
+      "name": "無胄盟據點",
+      "event": "act13side",
+      "challenge": "莫尼克及其手下與羅伊及其手下的攻擊速度上升"
+    },
+    "act13side_tr01": {
+      "name": "城市之光",
+      "event": "act13side"
+    },
+    "act13side_tr02": {
+      "name": "騎士流氓",
+      "event": "act13side"
+    },
+    "act14mini_01": {
+      "name": "未竟長路",
+      "event": "act14mini",
+      "challenge": "敵人單位的生命值大幅度提升"
+    },
+    "act14mini_02": {
+      "name": "奔突難止",
+      "event": "act14mini",
+      "challenge": "出現額外敵人"
+    },
+    "act14mini_03": {
+      "name": "水漲池深",
+      "event": "act14mini",
+      "challenge": "<深水區>中的敵人不再流失生命"
+    },
+    "act14mini_04": {
+      "name": "無從逃逸",
+      "event": "act14mini",
+      "challenge": "<射手>獲得隱匿效果"
+    },
+    "act14mini_05": {
+      "name": "且停且行",
+      "event": "act14mini",
+      "challenge": "<薩卡茲宿主百夫長>的攻擊力提升"
+    },
+    "act14mini_06": {
+      "name": "枯生",
+      "event": "act14mini",
+      "challenge": "<薩卡茲子裔補給車>對重生造物的攻擊力加成效果提升"
+    },
+    "act14mini_07": {
+      "name": "凍土堅石",
+      "event": "act14mini",
+      "challenge": "<帝國前鋒精銳>的攻擊力和生命值提升"
+    },
+    "act14mini_08": {
+      "name": "硝煙四起",
+      "event": "act14mini",
+      "challenge": "<“皇帝的利刃”>釋放【國度】所需損失生命值降低"
+    },
+    "act14mini_s01": {
+      "name": "水悠悠",
+      "event": "act14mini"
+    },
+    "act14mini_s02": {
+      "name": "路迢迢",
+      "event": "act14mini"
+    },
+    "act14side_01": {
+      "name": "不歡而聚",
+      "event": "act14side"
+    },
+    "act14side_02": {
+      "name": "息事寧人",
+      "event": "act14side"
+    },
+    "act14side_03": {
+      "name": "人心難測",
+      "event": "act14side"
+    },
+    "act14side_04": {
+      "name": "立雪求道",
+      "event": "act14side"
+    },
+    "act14side_05": {
+      "name": "獵場",
+      "event": "act14side"
+    },
+    "act14side_06": {
+      "name": "歧路",
+      "event": "act14side"
+    },
+    "act14side_07": {
+      "name": "破冰",
+      "event": "act14side"
+    },
+    "act14side_08": {
+      "name": "將軍",
+      "event": "act14side"
+    },
+    "act14side_ex01": {
+      "name": "孤兵",
+      "event": "act14side",
+      "challenge": "冰原獵人隊長的攻擊力提升，攻擊速度降低"
+    },
+    "act14side_ex02": {
+      "name": "過度擴張",
+      "event": "act14side",
+      "challenge": "冰原御法者被擊倒時的範圍傷害大幅提升"
+    },
+    "act14side_ex03": {
+      "name": "吃過路兵",
+      "event": "act14side",
+      "challenge": "所有敵人的攻擊速度提升"
+    },
+    "act14side_ex04": {
+      "name": "疊兵",
+      "event": "act14side",
+      "challenge": "冰原術師隊長的重量增加，生命值提升，且免疫凍結"
+    },
+    "act14side_ex05": {
+      "name": "閃將",
+      "event": "act14side",
+      "challenge": "出現更多的冰原御法者，冰原御法者生命提升"
+    },
+    "act14side_ex06": {
+      "name": "落後兵",
+      "event": "act14side",
+      "challenge": "部署費用回復速度降低"
+    },
+    "act14side_ex07": {
+      "name": "悶殺",
+      "event": "act14side",
+      "challenge": "戰場中的8個位置無法部署我方單位"
+    },
+    "act14side_ex08": {
+      "name": "后翼棄兵",
+      "event": "act14side",
+      "challenge": "鐧的【速殺】移動距離和傷害提升，冷卻時間降低"
+    },
+    "act14side_tr01": {
+      "name": "小心地滑",
+      "event": "act14side"
+    },
+    "act14side_tr02": {
+      "name": "用冰之道",
+      "event": "act14side"
+    },
+    "act15d0_01": {
+      "name": "密會",
+      "event": "act15d0"
+    },
+    "act15d0_02": {
+      "name": "另一個視角",
+      "event": "act15d0"
+    },
+    "act15d0_03": {
+      "name": "首次遇襲",
+      "event": "act15d0"
+    },
+    "act15d0_04": {
+      "name": "勇敢，莽撞",
+      "event": "act15d0"
+    },
+    "act15d0_05": {
+      "name": "危險交易",
+      "event": "act15d0"
+    },
+    "act15d0_06": {
+      "name": "制定計畫",
+      "event": "act15d0"
+    },
+    "act15d0_07": {
+      "name": "背叛",
+      "event": "act15d0"
+    },
+    "act15d0_08": {
+      "name": "激戰之末",
+      "event": "act15d0"
+    },
+    "act15d0_ex01": {
+      "name": "大混戰",
+      "event": "act15d0",
+      "challenge": "禁錮裝置方向改變"
+    },
+    "act15d0_ex02": {
+      "name": "三面楚歌",
+      "event": "act15d0",
+      "challenge": "神射手囚犯獲得<隱匿>效果"
+    },
+    "act15d0_ex03": {
+      "name": "施工漏洞",
+      "event": "act15d0",
+      "challenge": "場上的禁錮裝置數量減少"
+    },
+    "act15d0_ex04": {
+      "name": "監獄走道",
+      "event": "act15d0",
+      "challenge": "巨漢囚犯的攻擊速度大幅度提升"
+    },
+    "act15d0_ex05": {
+      "name": "腹背受敵",
+      "event": "act15d0",
+      "challenge": "戰場中的4個位置無法部署我方單位"
+    },
+    "act15d0_ex06": {
+      "name": "工廠",
+      "event": "act15d0",
+      "challenge": "我方最大生命值大幅下降"
+    },
+    "act15d0_ex07": {
+      "name": "施工中",
+      "event": "act15d0",
+      "challenge": "我方幹員防禦力大幅降低"
+    },
+    "act15d0_ex08": {
+      "name": "先到先得",
+      "event": "act15d0",
+      "challenge": "出現額外的敵人"
+    },
+    "act15d0_tr01": {
+      "name": "鐐銬與舞蹈",
+      "event": "act15d0"
+    },
+    "act15d5_01": {
+      "name": "異常集聚",
+      "event": "act15d5",
+      "challenge": "酸液源石蟲的射程提升"
+    },
+    "act15d5_02": {
+      "name": "強風",
+      "event": "act15d5",
+      "challenge": "場上有3個位置無法部署我方單位"
+    },
+    "act15d5_03": {
+      "name": "致命失誤",
+      "event": "act15d5",
+      "challenge": "敵方單位的移動速度提升"
+    },
+    "act15d5_04": {
+      "name": "戰術配合",
+      "event": "act15d5",
+      "challenge": "弑君者的重量大幅度提升，碎骨的生命值大幅度提升"
+    },
+    "act15d5_05": {
+      "name": "齊唱",
+      "event": "act15d5",
+      "challenge": "特戰術師獲得隱匿效果"
+    },
+    "act15d5_06": {
+      "name": "光榮援助",
+      "event": "act15d5",
+      "challenge": "敵方單位的法術抗性大幅度提升"
+    },
+    "act15d5_07": {
+      "name": "堅守陣地",
+      "event": "act15d5",
+      "challenge": "冬靈血巫和冬靈血巫大師的移動速度提升"
+    },
+    "act15d5_08": {
+      "name": "堵不如疏",
+      "event": "act15d5",
+      "challenge": "可部署單位上限減少2"
+    },
+    "act15mini_01": {
+      "name": "繁榮滋長",
+      "event": "act15mini",
+      "challenge": "部署費用回復速度降低"
+    },
+    "act15mini_02": {
+      "name": "邊境巡邏",
+      "event": "act15mini",
+      "challenge": "<帝國炮火先兆者>的最大生命值提升"
+    },
+    "act15mini_03": {
+      "name": "無序禮炮",
+      "event": "act15mini",
+      "challenge": "敵人攻擊速度提升"
+    },
+    "act15mini_04": {
+      "name": "暗中摸索",
+      "event": "act15mini",
+      "challenge": "可部署單位上限減少2"
+    },
+    "act15mini_05": {
+      "name": "凍結痛覺",
+      "event": "act15mini",
+      "challenge": "<冰原狂戰士>的攻擊力與防禦力提升"
+    },
+    "act15mini_06": {
+      "name": "古老歌謠",
+      "event": "act15mini",
+      "challenge": "我方單位再部署時間增加"
+    },
+    "act15mini_07": {
+      "name": "背離法則",
+      "event": "act15mini",
+      "challenge": "<城市霓虹>的數量與位置改變"
+    },
+    "act15mini_08": {
+      "name": "向光探尋",
+      "event": "act15mini",
+      "challenge": "<殉道者安多恩>【光賜於苦】的閃避效果提升"
+    },
+    "act15mini_s01": {
+      "name": "凍土疆界",
+      "event": "act15mini"
+    },
+    "act15mini_s02": {
+      "name": "非自然知覺",
+      "event": "act15mini"
+    },
+    "act15side_01": {
+      "name": "化物",
+      "event": "act15side"
+    },
+    "act15side_02": {
+      "name": "無尋處",
+      "event": "act15side"
+    },
+    "act15side_03": {
+      "name": "光與影",
+      "event": "act15side"
+    },
+    "act15side_04": {
+      "name": "秉燭",
+      "event": "act15side"
+    },
+    "act15side_05": {
+      "name": "貨與人",
+      "event": "act15side"
+    },
+    "act15side_06": {
+      "name": "傳說",
+      "event": "act15side"
+    },
+    "act15side_07": {
+      "name": "亂局",
+      "event": "act15side"
+    },
+    "act15side_08": {
+      "name": "執念",
+      "event": "act15side"
+    },
+    "act15side_09": {
+      "name": "歲相",
+      "event": "act15side"
+    },
+    "act15side_ex01": {
+      "name": "入蜀",
+      "event": "act15side",
+      "challenge": "磨礱被擊倒後出現的木制瑞印數量提升"
+    },
+    "act15side_ex02": {
+      "name": "蜀道難",
+      "event": "act15side",
+      "challenge": "敵人的生命值大幅提升（不包括器倀的本體）"
+    },
+    "act15side_ex03": {
+      "name": "老店",
+      "event": "act15side",
+      "challenge": "擊倒器倀的本體所需的傷害次數增加"
+    },
+    "act15side_ex04": {
+      "name": "茶棚",
+      "event": "act15side",
+      "challenge": "我方最大生命值下降"
+    },
+    "act15side_ex05": {
+      "name": "梁府",
+      "event": "act15side",
+      "challenge": "戰場中的8個位置無法部署我方單位"
+    },
+    "act15side_ex06": {
+      "name": "邊塞",
+      "event": "act15side",
+      "challenge": "近衛與術師的部署費用提升"
+    },
+    "act15side_ex07": {
+      "name": "尋日峰",
+      "event": "act15side",
+      "challenge": "出現額外敵人"
+    },
+    "act15side_ex08": {
+      "name": "忘水坪",
+      "event": "act15side",
+      "challenge": "擊殺磷火所需傷害次數提升"
+    },
+    "act16d5_01": {
+      "name": "初醒",
+      "event": "act16d5"
+    },
+    "act16d5_02": {
+      "name": "墨魎",
+      "event": "act16d5"
+    },
+    "act16d5_03": {
+      "name": "向陽",
+      "event": "act16d5"
+    },
+    "act16d5_04": {
+      "name": "掌櫃",
+      "event": "act16d5"
+    },
+    "act16d5_05": {
+      "name": "拙山",
+      "event": "act16d5"
+    },
+    "act16d5_06": {
+      "name": "畫中",
+      "event": "act16d5"
+    },
+    "act16d5_07": {
+      "name": "好壞",
+      "event": "act16d5"
+    },
+    "act16d5_08": {
+      "name": "大夢",
+      "event": "act16d5"
+    },
+    "act16d5_09": {
+      "name": "觀花",
+      "event": "act16d5"
+    },
+    "act16d5_10": {
+      "name": "夕",
+      "event": "act16d5"
+    },
+    "act16d5_ex01": {
+      "name": "調和",
+      "event": "act16d5",
+      "challenge": "我方遠程幹員生命值大幅下降"
+    },
+    "act16d5_ex02": {
+      "name": "妒恨",
+      "event": "act16d5",
+      "challenge": "複雜的“妒”特殊攻擊釋放頻率提升"
+    },
+    "act16d5_ex03": {
+      "name": "陣法",
+      "event": "act16d5",
+      "challenge": "恍惚的“得意”移動速度大幅度提升"
+    },
+    "act16d5_ex04": {
+      "name": "美感",
+      "event": "act16d5",
+      "challenge": "恍惚的“得意”生命值大幅度提升"
+    },
+    "act16d5_ex05": {
+      "name": "棧道",
+      "event": "act16d5",
+      "challenge": "我方幹員阻擋數-2"
+    },
+    "act16d5_ex06": {
+      "name": "當關",
+      "event": "act16d5",
+      "challenge": "我方近戰幹員攻擊速度下降但防禦提升，場上額外預置3個障礙物"
+    },
+    "act16d5_ex07": {
+      "name": "迷途",
+      "event": "act16d5",
+      "challenge": "戰場中的9個位置無法部署我方單位"
+    },
+    "act16d5_ex08": {
+      "name": "規矩",
+      "event": "act16d5",
+      "challenge": "攻擊同屬性單位時，我方攻擊力大幅下降"
+    },
+    "act16d5_tr01": {
+      "name": "囈語",
+      "event": "act16d5"
+    },
+    "act16mini_01": {
+      "name": "雙向通風",
+      "event": "act16mini",
+      "challenge": "禁止部署術師幹員"
+    },
+    "act16mini_02": {
+      "name": "熱熔採掘",
+      "event": "act16mini",
+      "challenge": "戰場中的7個位置無法部署我方單位"
+    },
+    "act16mini_03": {
+      "name": "不安全出口",
+      "event": "act16mini",
+      "challenge": "訓練用鉗獸與訓練用殘暴鉗獸攻擊力大幅提升"
+    },
+    "act16mini_04": {
+      "name": "凍結壁交圈",
+      "event": "act16mini",
+      "challenge": "我方所有單位的防禦力減半"
+    },
+    "act16mini_05": {
+      "name": "起爆自由面",
+      "event": "act16mini",
+      "challenge": "我方所有單位的攻擊力降低"
+    },
+    "act16mini_06": {
+      "name": "最小抵抗線",
+      "event": "act16mini",
+      "challenge": "“得意”死亡後爆炸傷害大幅提升"
+    },
+    "act16mini_07": {
+      "name": "牽引山岩",
+      "event": "act16mini",
+      "challenge": "凶豕獸變得更加狂暴"
+    },
+    "act16mini_08": {
+      "name": "主要運輸巷",
+      "event": "act16mini",
+      "challenge": "“越長塵”出現得更多，並獲得隱匿"
+    },
+    "act16mini_s01": {
+      "name": "穿洞繩操作指南",
+      "event": "act16mini"
+    },
+    "act16mini_s02": {
+      "name": "升罐籠注意事項",
+      "event": "act16mini"
+    },
+    "act16side_01": {
+      "name": "燈下黑",
+      "event": "act16side"
+    },
+    "act16side_02": {
+      "name": "散步時光",
+      "event": "act16side"
+    },
+    "act16side_03": {
+      "name": "混血兒",
+      "event": "act16side"
+    },
+    "act16side_04": {
+      "name": "安魂教堂",
+      "event": "act16side"
+    },
+    "act16side_05": {
+      "name": "葬禮",
+      "event": "act16side"
+    },
+    "act16side_06": {
+      "name": "安魂曲",
+      "event": "act16side"
+    },
+    "act16side_07": {
+      "name": "光與影",
+      "event": "act16side"
+    },
+    "act16side_08": {
+      "name": "影與灰",
+      "event": "act16side"
+    },
+    "act16side_ex01": {
+      "name": "巧克力曲奇",
+      "event": "act16side",
+      "challenge": "尋路者精銳狙擊手攜帶彈藥時攻擊力大幅提升"
+    },
+    "act16side_ex02": {
+      "name": "限量蒙布朗",
+      "event": "act16side",
+      "challenge": "場上有3個位置禁止部署幹員"
+    },
+    "act16side_ex03": {
+      "name": "香草聖代",
+      "event": "act16side",
+      "challenge": "場上所有<“冰淇淋機”> 初始被敵方佔領"
+    },
+    "act16side_ex04": {
+      "name": "焦糖布丁",
+      "event": "act16side",
+      "challenge": "<“冰淇淋機”>的生命值大幅提升"
+    },
+    "act16side_ex05": {
+      "name": "年輪卷",
+      "event": "act16side",
+      "challenge": "精緻糖果車爆炸後的法術傷害提升"
+    },
+    "act16side_ex06": {
+      "name": "奶油霜淇淋",
+      "event": "act16side",
+      "challenge": "隊伍裡只能編入最多8個幹員"
+    },
+    "act16side_ex07": {
+      "name": "蘋果派",
+      "event": "act16side",
+      "challenge": "出現額外敵人"
+    },
+    "act16side_ex08": {
+      "name": "千層蛋糕",
+      "event": "act16side",
+      "challenge": "所有敵人在“光賜於苦”中受到的物理及法術傷害大幅減少"
+    },
+    "act16side_tr01": {
+      "name": "甜品時間",
+      "event": "act16side"
+    },
+    "act17d0_01": {
+      "name": "外勤記錄",
+      "event": "act17d0"
+    },
+    "act17d0_02": {
+      "name": "擴大防守範圍",
+      "event": "act17d0"
+    },
+    "act17d0_03": {
+      "name": "安全屋攻防戰",
+      "event": "act17d0"
+    },
+    "act17d0_04": {
+      "name": "場地清理",
+      "event": "act17d0"
+    },
+    "act17d0_05": {
+      "name": "物資回收計劃",
+      "event": "act17d0"
+    },
+    "act17d0_06": {
+      "name": "領主宅邸攻防戰",
+      "event": "act17d0"
+    },
+    "act17d0_07": {
+      "name": "地堡防線",
+      "event": "act17d0"
+    },
+    "act17d0_08": {
+      "name": "滲透作戰",
+      "event": "act17d0"
+    },
+    "act17d0_ex01": {
+      "name": "集群",
+      "event": "act17d0",
+      "challenge": "<畸變體傀儡>被擊敗時分裂的<畸變贅生物>數量增加"
+    },
+    "act17d0_ex02": {
+      "name": "戰場壓力",
+      "event": "act17d0",
+      "challenge": "<土石結構>生命值降低"
+    },
+    "act17d0_ex03": {
+      "name": "伏擊戰",
+      "event": "act17d0",
+      "challenge": "<“紅標”精英滲透者>移動速度提升"
+    },
+    "act17d0_ex04": {
+      "name": "爆破戰術",
+      "event": "act17d0",
+      "challenge": "我方單位攻擊力大幅降低"
+    },
+    "act17d0_ex05": {
+      "name": "場地優勢",
+      "event": "act17d0",
+      "challenge": "場上有2個<土石結構>開場被銷毀"
+    },
+    "act17d0_ex06": {
+      "name": "反伏擊",
+      "event": "act17d0",
+      "challenge": "<源石畸變體α>獲得隱匿效果"
+    },
+    "act17d0_ex07": {
+      "name": "要塞",
+      "event": "act17d0",
+      "challenge": "<全息幻影MK2>的攻擊力與生命值大幅提升"
+    },
+    "act17d0_ex08": {
+      "name": "另一種可能",
+      "event": "act17d0",
+      "challenge": "場上有5個位置無法部署"
+    },
+    "act17d0_tr01": {
+      "name": "薩爾貢岩漠",
+      "event": "act17d0"
+    },
+    "act17mini_01": {
+      "name": "玉門：沙丘狂歡",
+      "event": "act17mini",
+      "challenge": "破陣者替換為破陣者組長"
+    },
+    "act17mini_02": {
+      "name": "天際城：地下奇旅",
+      "event": "act17mini",
+      "challenge": "部分暴徒變為幽靈"
+    },
+    "act17mini_03": {
+      "name": "索倫托：家族聚會",
+      "event": "act17mini",
+      "challenge": "家族專用轎車被擊倒時會卸下更多家族士兵"
+    },
+    "act17mini_04": {
+      "name": "多索雷斯：沙灘尋寶",
+      "event": "act17mini",
+      "challenge": "碼頭水手長在“水蝕”下不再額外流失生命"
+    },
+    "act17mini_05": {
+      "name": "海布里：民兵演習",
+      "event": "act17mini",
+      "challenge": "2個城防自走炮初始位置發生改變"
+    },
+    "act17mini_06": {
+      "name": "汐斯塔：雲頂派對",
+      "event": "act17mini",
+      "challenge": "出現額外敵人"
+    },
+    "act17mini_07": {
+      "name": "諾伯特：清淤重建",
+      "event": "act17mini",
+      "challenge": "薩卡茲子裔改裝補給車天賦效果變為2倍"
+    },
+    "act17mini_08": {
+      "name": "“雙日城脫險”",
+      "event": "act17mini",
+      "challenge": "“風箏”的生命值和攻擊力大幅增加"
+    },
+    "act17mini_s01": {
+      "name": "卡茲戴爾：溫飽之後",
+      "event": "act17mini"
+    },
+    "act17mini_s02": {
+      "name": "卡茲戴爾：精神建設",
+      "event": "act17mini"
+    },
+    "act17side_01": {
+      "name": "中心廣場",
+      "event": "act17side"
+    },
+    "act17side_02": {
+      "name": "廣場南路",
+      "event": "act17side"
+    },
+    "act17side_03": {
+      "name": "安靜的步道",
+      "event": "act17side"
+    },
+    "act17side_04": {
+      "name": "燈塔入口",
+      "event": "act17side"
+    },
+    "act17side_05": {
+      "name": "燈塔控制室",
+      "event": "act17side"
+    },
+    "act17side_06": {
+      "name": "中央通道",
+      "event": "act17side"
+    },
+    "act17side_07": {
+      "name": "黃金迴廊",
+      "event": "act17side"
+    },
+    "act17side_08": {
+      "name": "觀測所",
+      "event": "act17side"
+    },
+    "act17side_09": {
+      "name": "信號燈組",
+      "event": "act17side"
+    },
+    "act17side_10": {
+      "name": "禮儀廣場",
+      "event": "act17side"
+    },
+    "act17side_ex01": {
+      "name": "初登陸",
+      "event": "act17side",
+      "challenge": "敵人的移動速度提升"
+    },
+    "act17side_ex02": {
+      "name": "荒野旅途",
+      "event": "act17side",
+      "challenge": "部署費用的自然回復速度降低"
+    },
+    "act17side_ex03": {
+      "name": "代理人",
+      "event": "act17side",
+      "challenge": "障礙物的再部署時間增加"
+    },
+    "act17side_ex04": {
+      "name": "堂皇宮殿",
+      "event": "act17side",
+      "challenge": "出現額外敵人"
+    },
+    "act17side_ex05": {
+      "name": "愚人之船",
+      "event": "act17side",
+      "challenge": "敵方最大生命值提升"
+    },
+    "act17side_ex06": {
+      "name": "遠望燈塔",
+      "event": "act17side",
+      "challenge": "戰場中的7個位置不可部署"
+    },
+    "act17side_ex07": {
+      "name": "伏波巴領旁",
+      "event": "act17side",
+      "challenge": "富營養的噴濺者變為隱匿"
+    },
+    "act17side_ex08": {
+      "name": "靜謐斷章",
+      "event": "act17side",
+      "challenge": "屠諭者·大群意志的生命值，攻擊力與防禦力提升"
+    },
+    "act17side_s01_a": {
+      "name": "未破之局",
+      "event": "act17side"
+    },
+    "act17side_s01_b": {
+      "name": "未酬之志",
+      "event": "act17side"
+    },
+    "act17side_s02_a": {
+      "name": "未擇之路",
+      "event": "act17side"
+    },
+    "act17side_s02_b": {
+      "name": "未見之人",
+      "event": "act17side"
+    },
+    "act17side_s03_a": {
+      "name": "未履之責",
+      "event": "act17side"
+    },
+    "act17side_s03_b": {
+      "name": "未消之恨",
+      "event": "act17side"
+    },
+    "act17side_s04_a": {
+      "name": "未觸之夢",
+      "event": "act17side"
+    },
+    "act17side_s04_b": {
+      "name": "未竟之願",
+      "event": "act17side"
+    },
+    "act17side_s05": {
+      "name": "一場死亡",
+      "event": "act17side"
+    },
+    "act17side_tr01": {
+      "name": "懲戒軍前線基地",
+      "event": "act17side"
+    },
+    "act18d0_01": {
+      "name": "赤角小鎮之圍",
+      "event": "act18d0"
+    },
+    "act18d0_02": {
+      "name": "綠洲驚雷",
+      "event": "act18d0"
+    },
+    "act18d0_03": {
+      "name": "仙人掌沙丘",
+      "event": "act18d0"
+    },
+    "act18d0_04": {
+      "name": "鳴沙阻擊戰",
+      "event": "act18d0"
+    },
+    "act18d0_05": {
+      "name": "沁礁之地",
+      "event": "act18d0"
+    },
+    "act18d0_06": {
+      "name": "帕夏的夢",
+      "event": "act18d0"
+    },
+    "act18d0_07": {
+      "name": "家園",
+      "event": "act18d0"
+    },
+    "act18d0_08": {
+      "name": "大雪將至",
+      "event": "act18d0"
+    },
+    "act18d0_ex01": {
+      "name": "獸群戰術",
+      "event": "act18d0",
+      "challenge": "可移動戰術機庫的位置改變"
+    },
+    "act18d0_ex02": {
+      "name": "雙線協同",
+      "event": "act18d0",
+      "challenge": "鐵砧B型的生命值大幅度提升"
+    },
+    "act18d0_ex03": {
+      "name": "遠程打擊",
+      "event": "act18d0",
+      "challenge": "出現額外的敵人"
+    },
+    "act18d0_ex04": {
+      "name": "破門而入",
+      "event": "act18d0",
+      "challenge": "破片、破片U型、鐵砧、鐵砧B型的自動撤退時間大幅度推遲"
+    },
+    "act18d0_ex05": {
+      "name": "交叉火力支援",
+      "event": "act18d0",
+      "challenge": "可部署單位上限減少1"
+    },
+    "act18d0_ex06": {
+      "name": "小隊長",
+      "event": "act18d0",
+      "challenge": "可移動戰術機庫的位置改變"
+    },
+    "act18d0_ex07": {
+      "name": "訓練有素",
+      "event": "act18d0",
+      "challenge": "破片U型的攻擊力和攻擊範圍大幅度提升"
+    },
+    "act18d0_ex08": {
+      "name": "如帝國之影",
+      "event": "act18d0",
+      "challenge": "場上有7個位置無法部署"
+    },
+    "act18d0_tr01": {
+      "name": "空援應對訓練",
+      "event": "act18d0"
+    },
+    "act18d3_01": {
+      "name": "闖入者",
+      "event": "act18d3"
+    },
+    "act18d3_02": {
+      "name": "歌手",
+      "event": "act18d3"
+    },
+    "act18d3_03": {
+      "name": "外來者",
+      "event": "act18d3"
+    },
+    "act18d3_04": {
+      "name": "海洋",
+      "event": "act18d3"
+    },
+    "act18d3_05": {
+      "name": "遭棄者",
+      "event": "act18d3"
+    },
+    "act18d3_06": {
+      "name": "厭食",
+      "event": "act18d3"
+    },
+    "act18d3_07": {
+      "name": "守護者",
+      "event": "act18d3"
+    },
+    "act18d3_08": {
+      "name": "親族",
+      "event": "act18d3"
+    },
+    "act18d3_09": {
+      "name": "篤信者",
+      "event": "act18d3"
+    },
+    "act18d3_ex01": {
+      "name": "噴湧而出",
+      "event": "act18d3",
+      "challenge": "所有敵人的最大生命值和攻擊力提升"
+    },
+    "act18d3_ex02": {
+      "name": "快速失敗",
+      "event": "act18d3",
+      "challenge": "部署費用的自然回復速度降低"
+    },
+    "act18d3_ex03": {
+      "name": "投怪忌器",
+      "event": "act18d3",
+      "challenge": "所有我方單位的最大生命值降低"
+    },
+    "act18d3_ex04": {
+      "name": "崩潰邊緣",
+      "event": "act18d3",
+      "challenge": "戰場中的8個位置無法部署我方單位"
+    },
+    "act18d3_ex05": {
+      "name": "開枝散葉",
+      "event": "act18d3",
+      "challenge": "富營養的收割者的攻擊力及造成的範圍神經損傷提升"
+    },
+    "act18d3_ex06": {
+      "name": "牙尖爪利",
+      "event": "act18d3",
+      "challenge": "富營養的收割者的最大生命值與防禦力大幅提升"
+    },
+    "act18d3_ex07": {
+      "name": "水火不容",
+      "event": "act18d3",
+      "challenge": "首言者的最大生命值與攻擊範圍提升"
+    },
+    "act18d3_ex08": {
+      "name": "自由意志",
+      "event": "act18d3",
+      "challenge": "移除戰場中的兩座應急救治設施"
+    },
+    "act18d3_tr01": {
+      "name": "疼痛增幅",
+      "event": "act18d3"
+    },
+    "act18mini_01": {
+      "name": "灼熱的風",
+      "event": "act18mini",
+      "challenge": "<源石污染區>所在地塊改變"
+    },
+    "act18mini_02": {
+      "name": "生為柴薪",
+      "event": "act18mini",
+      "challenge": "出現額外的深池逐火戰士"
+    },
+    "act18mini_03": {
+      "name": "荒草焚蕩",
+      "event": "act18mini",
+      "challenge": "場上3處蘆葦叢初始被點燃"
+    },
+    "act18mini_04": {
+      "name": "孽物哀鳴",
+      "event": "act18mini",
+      "challenge": "孽罪奇美拉替換為瀆罪奇美拉"
+    },
+    "act18mini_05": {
+      "name": "不得安眠",
+      "event": "act18mini",
+      "challenge": "戰場中出現<活性源石風暴>"
+    },
+    "act18mini_06": {
+      "name": "苦痛行軍",
+      "event": "act18mini",
+      "challenge": "可使用障礙物數量減少2"
+    },
+    "act18mini_07": {
+      "name": "血流倒湧",
+      "event": "act18mini",
+      "challenge": "所有薩卡茲駭骨衛士獲得隱匿效果"
+    },
+    "act18mini_08": {
+      "name": "血河交響",
+      "event": "act18mini",
+      "challenge": "所有薩卡茲駭骨衛士被擊倒時，額外留下2個血珀"
+    },
+    "act18mini_s01": {
+      "name": "金鐵失格",
+      "event": "act18mini"
+    },
+    "act18mini_s02": {
+      "name": "血肉失控",
+      "event": "act18mini"
+    },
+    "act18side_01": {
+      "name": "閒聊波爾卡",
+      "event": "act18side"
+    },
+    "act18side_02": {
+      "name": "熱情，或悲愴",
+      "event": "act18side"
+    },
+    "act18side_03": {
+      "name": "自由射手",
+      "event": "act18side"
+    },
+    "act18side_04": {
+      "name": "驚愕",
+      "event": "act18side"
+    },
+    "act18side_05": {
+      "name": "月光",
+      "event": "act18side"
+    },
+    "act18side_06": {
+      "name": "骷髏之舞",
+      "event": "act18side"
+    },
+    "act18side_07": {
+      "name": "昇華之夜",
+      "event": "act18side"
+    },
+    "act18side_08": {
+      "name": "命運",
+      "event": "act18side"
+    },
+    "act18side_ex01": {
+      "name": "單聲部音樂",
+      "event": "act18side",
+      "challenge": "禁止使用近衛和重裝幹員"
+    },
+    "act18side_ex02": {
+      "name": "變奏曲",
+      "event": "act18side",
+      "challenge": "我方單位的攻擊力降低"
+    },
+    "act18side_ex03": {
+      "name": "三角鐵",
+      "event": "act18side",
+      "challenge": "黑水源石蟲和黑水源石蟲·α變為高能源石蟲"
+    },
+    "act18side_ex04": {
+      "name": "雙手練習",
+      "event": "act18side",
+      "challenge": "出現額外敵人"
+    },
+    "act18side_ex05": {
+      "name": "複合節拍",
+      "event": "act18side",
+      "challenge": "敵方單位的攻擊速度提升"
+    },
+    "act18side_ex06": {
+      "name": "四部和聲",
+      "event": "act18side",
+      "challenge": "隊伍裡只能編入最多7名幹員"
+    },
+    "act18side_ex07": {
+      "name": "小步舞曲",
+      "event": "act18side",
+      "challenge": "敵方單位的生命值提升"
+    },
+    "act18side_ex08": {
+      "name": "變格終止",
+      "event": "act18side",
+      "challenge": "戰場中的8個位置無法部署我方單位"
+    },
+    "act18side_tr01": {
+      "name": "作品599",
+      "event": "act18side"
+    },
+    "act18side_tr02": {
+      "name": "作品849",
+      "event": "act18side"
+    },
+    "act19mini_01": {
+      "name": "求同則塞",
+      "event": "act19mini",
+      "challenge": "出現額外敵人"
+    },
+    "act19mini_02": {
+      "name": "求異則悖",
+      "event": "act19mini",
+      "challenge": "“得意”的移動速度大幅增加"
+    },
+    "act19mini_03": {
+      "name": "求遐則失",
+      "event": "act19mini",
+      "challenge": "<田地>病害造成的傷害增加"
+    },
+    "act19mini_04": {
+      "name": "求邇則亂",
+      "event": "act19mini",
+      "challenge": "田鼷和田鼷飛賊的生命值和移動速度大幅增加"
+    },
+    "act19mini_05": {
+      "name": "求緩則遲",
+      "event": "act19mini",
+      "challenge": "我方近戰單位阻擋數-1，遠程單位阻擋數+1"
+    },
+    "act19mini_06": {
+      "name": "求速則貪",
+      "event": "act19mini",
+      "challenge": "可部署人數-2"
+    },
+    "act19mini_07": {
+      "name": "求退則惘",
+      "event": "act19mini",
+      "challenge": "不再持有<泵站>"
+    },
+    "act19mini_08": {
+      "name": "求進則愎",
+      "event": "act19mini",
+      "challenge": "“自在”【破桎而出】屏障吸收傷害量提升，【緯地經天】傷害大幅提升"
+    },
+    "act19mini_s01": {
+      "name": "有求則苦",
+      "event": "act19mini"
+    },
+    "act19mini_s02": {
+      "name": "莫向外求",
+      "event": "act19mini"
+    },
+    "act19side_01": {
+      "name": "特里蒙街道",
+      "event": "act19side"
+    },
+    "act19side_02": {
+      "name": "拓荒者小屋",
+      "event": "act19side"
+    },
+    "act19side_03": {
+      "name": "動力裝甲",
+      "event": "act19side"
+    },
+    "act19side_04": {
+      "name": "無人的小巷",
+      "event": "act19side"
+    },
+    "act19side_05": {
+      "name": "多蘿西的承諾",
+      "event": "act19side"
+    },
+    "act19side_06": {
+      "name": "掙脫美夢",
+      "event": "act19side"
+    },
+    "act19side_07": {
+      "name": "瘋狂的信號",
+      "event": "act19side"
+    },
+    "act19side_08": {
+      "name": "連接內心",
+      "event": "act19side"
+    },
+    "act19side_ex01": {
+      "name": "準確度",
+      "event": "act19side",
+      "challenge": "我方單位的生命值上限減少"
+    },
+    "act19side_ex02": {
+      "name": "方法驗證",
+      "event": "act19side",
+      "challenge": "出現額外<R系列動力裝甲>"
+    },
+    "act19side_ex03": {
+      "name": "基質效應",
+      "event": "act19side",
+      "challenge": "<R系列動力裝甲>位置變化"
+    },
+    "act19side_ex04": {
+      "name": "精密度",
+      "event": "act19side",
+      "challenge": "近衛和重裝幹員的部署費用提升至2倍"
+    },
+    "act19side_ex05": {
+      "name": "選擇性",
+      "event": "act19side",
+      "challenge": "敵方單位生命值大幅提升"
+    },
+    "act19side_ex06": {
+      "name": "容許限",
+      "event": "act19side",
+      "challenge": "我方單位的防禦力大幅下降"
+    },
+    "act19side_ex07": {
+      "name": "篩選方法",
+      "event": "act19side",
+      "challenge": "多蘿西獲得隱匿"
+    },
+    "act19side_ex08": {
+      "name": "最終實驗",
+      "event": "act19side",
+      "challenge": "出現額外敵人"
+    },
+    "act19side_s01": {
+      "name": "困心",
+      "event": "act19side"
+    },
+    "act19side_s02": {
+      "name": "衡慮",
+      "event": "act19side"
+    },
+    "act19side_tr01": {
+      "name": "實驗基地走廊",
+      "event": "act19side"
+    },
+    "act1bossrush_01": {
+      "name": "無盡灼燒與強力破壞",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_02": {
+      "name": "捲土重來",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_03": {
+      "name": "風沙轟隆隆",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_04": {
+      "name": "理念之爭",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_fin04": {
+      "name": "理念之爭",
+      "event": "act1bossrush"
+    },
+    "act1break_01": {
+      "name": "橫衝直進",
+      "event": "act1break"
+    },
+    "act1break_02": {
+      "name": "交通攔截",
+      "event": "act1break"
+    },
+    "act1break_03": {
+      "name": "潮聲轟鳴",
+      "event": "act1break"
+    },
+    "act1break_04": {
+      "name": "機械概括謬誤",
+      "event": "act1break"
+    },
+    "act1break_05": {
+      "name": "止步即死",
+      "event": "act1break"
+    },
+    "act1break_06": {
+      "name": "二次燒成",
+      "event": "act1break"
+    },
+    "act1break_07": {
+      "name": "果蔬亂燉",
+      "event": "act1break"
+    },
+    "act1break_08": {
+      "name": "結構化思維",
+      "event": "act1break"
+    },
+    "act1break_09": {
+      "name": "心碎沙堡",
+      "event": "act1break"
+    },
+    "act1break_10": {
+      "name": "夾道歡迎",
+      "event": "act1break"
+    },
+    "act1break_11": {
+      "name": "寒暑不分",
+      "event": "act1break"
+    },
+    "act1break_12": {
+      "name": "存在性論證",
+      "event": "act1break"
+    },
+    "act1break_h01": {
+      "name": "熱情逼人",
+      "event": "act1break"
+    },
+    "act1break_h02": {
+      "name": "車輪滾滾",
+      "event": "act1break"
+    },
+    "act1break_h03": {
+      "name": "思緒倒影",
+      "event": "act1break"
+    },
+    "act1break_h04": {
+      "name": "有限性原理",
+      "event": "act1break"
+    },
+    "act1break_sp01": {
+      "name": "何必匆忙",
+      "event": "act1break"
+    },
+    "act1break_sp02": {
+      "name": "無暇分心",
+      "event": "act1break"
+    },
+    "act1break_sp03": {
+      "name": "火力掩護",
+      "event": "act1break"
+    },
+    "act1break_sp04": {
+      "name": "齧齒出洞",
+      "event": "act1break"
+    },
+    "act1break_sp05": {
+      "name": "齧齒狂潮",
+      "event": "act1break"
+    },
+    "act1break_sp06": {
+      "name": "擇人而噬",
+      "event": "act1break"
+    },
+    "act1break_sp07": {
+      "name": "投資回報",
+      "event": "act1break"
+    },
+    "act1break_sp08": {
+      "name": "風險投資",
+      "event": "act1break"
+    },
+    "act1break_sp09": {
+      "name": "風塵僕僕",
+      "event": "act1break"
+    },
+    "act1break_sp10": {
+      "name": "行色匆匆",
+      "event": "act1break"
+    },
+    "act1break_sp11": {
+      "name": "爆炸現場",
+      "event": "act1break"
+    },
+    "act1break_sp12": {
+      "name": "巫術排練",
+      "event": "act1break"
+    },
+    "act1break_sp13": {
+      "name": "巫術匯演",
+      "event": "act1break"
+    },
+    "act1break_sp14": {
+      "name": "絕人之路",
+      "event": "act1break"
+    },
+    "act1break_sp15": {
+      "name": "牆開一面",
+      "event": "act1break"
+    },
+    "act1break_sp16": {
+      "name": "活路一條",
+      "event": "act1break"
+    },
+    "act1lock_a-01": {
+      "name": "拂曉之處-認識",
+      "event": "act1lock"
+    },
+    "act1lock_a-02": {
+      "name": "拂曉之處-理想",
+      "event": "act1lock"
+    },
+    "act1lock_a-03": {
+      "name": "拂曉之處-感官",
+      "event": "act1lock"
+    },
+    "act1lock_a-04": {
+      "name": "拂曉之處-物性",
+      "event": "act1lock"
+    },
+    "act1lock_b-01": {
+      "name": "白晝之地-處世",
+      "event": "act1lock"
+    },
+    "act1lock_b-02": {
+      "name": "白晝之地-幻象",
+      "event": "act1lock"
+    },
+    "act1lock_b-03": {
+      "name": "白晝之地-沉思",
+      "event": "act1lock"
+    },
+    "act1lock_b-04": {
+      "name": "白晝之地-堅守",
+      "event": "act1lock"
+    },
+    "act1lock_c-01": {
+      "name": "黃昏秘境",
+      "event": "act1lock"
+    },
+    "act1vecb_01": {
+      "name": "拳拳生風",
+      "event": "act1vecb"
+    },
+    "act1vecb_02": {
+      "name": "低溫徵兆",
+      "event": "act1vecb"
+    },
+    "act1vecb_03": {
+      "name": "重荷",
+      "event": "act1vecb"
+    },
+    "act1vecb_04": {
+      "name": "巨錘與銳槍",
+      "event": "act1vecb"
+    },
+    "act1vecb_05": {
+      "name": "刻骨銘心",
+      "event": "act1vecb"
+    },
+    "act1vecb_06": {
+      "name": "遠方來襲",
+      "event": "act1vecb"
+    },
+    "act1vecb_07": {
+      "name": "赤紅的冰",
+      "event": "act1vecb"
+    },
+    "act1vecb_08": {
+      "name": "思緒之隙",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp01": {
+      "name": "叢林巔峰",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp02": {
+      "name": "狂徒圍攻",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp03": {
+      "name": "巫術糾纏",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp04": {
+      "name": "盾陣隘口",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp05": {
+      "name": "夥友之影",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp06": {
+      "name": "酒廠英豪",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp07": {
+      "name": "異質聚群",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp08": {
+      "name": "炮火泥潭",
+      "event": "act1vecb"
+    },
+    "act20mini_01": {
+      "name": "掌聲之外",
+      "event": "act20mini",
+      "challenge": "初始出現額外的<弩炮台>"
+    },
+    "act20mini_02": {
+      "name": "高腳杯中的泡影",
+      "event": "act20mini",
+      "challenge": "部分西西里人替換為家族士兵"
+    },
+    "act20mini_03": {
+      "name": "立約的藝術",
+      "event": "act20mini",
+      "challenge": "射手的攻擊力提升"
+    },
+    "act20mini_04": {
+      "name": "醒酒之後",
+      "event": "act20mini",
+      "challenge": "匪幫防禦者的生命值大幅提升"
+    },
+    "act20mini_05": {
+      "name": "種豆得豆",
+      "event": "act20mini",
+      "challenge": "控潮術師替換為術師快艇"
+    },
+    "act20mini_06": {
+      "name": "定價",
+      "event": "act20mini",
+      "challenge": "家族角頭光環內被擊倒的敵人使“血債帳款”額外增加"
+    },
+    "act20mini_07": {
+      "name": "輕便的行李",
+      "event": "act20mini",
+      "challenge": "初始出現額外的<特製水上平台>"
+    },
+    "act20mini_08": {
+      "name": "准入許可",
+      "event": "act20mini",
+      "challenge": "出現額外的<弩炮台>，且<弩炮台>造成的傷害提高"
+    },
+    "act20mini_s01": {
+      "name": "新風向",
+      "event": "act20mini"
+    },
+    "act20mini_s02": {
+      "name": "授信之人",
+      "event": "act20mini"
+    },
+    "act20side_01": {
+      "name": "沉浸式遊覽",
+      "event": "act20side"
+    },
+    "act20side_02": {
+      "name": "下墜",
+      "event": "act20side"
+    },
+    "act20side_03": {
+      "name": "奇談怪論",
+      "event": "act20side"
+    },
+    "act20side_04": {
+      "name": "“大水坑”",
+      "event": "act20side"
+    },
+    "act20side_05": {
+      "name": "加速衝線",
+      "event": "act20side"
+    },
+    "act20side_06": {
+      "name": "戰逃反應",
+      "event": "act20side"
+    },
+    "act20side_07": {
+      "name": "生活之道",
+      "event": "act20side"
+    },
+    "act20side_08": {
+      "name": "金屬氣味",
+      "event": "act20side"
+    },
+    "act20side_09": {
+      "name": "穹頂之上",
+      "event": "act20side"
+    },
+    "act20side_ex01": {
+      "name": "丁字路口",
+      "event": "act20side",
+      "challenge": "出現額外的敵人"
+    },
+    "act20side_ex02": {
+      "name": "冷氣開放",
+      "event": "act20side",
+      "challenge": "敵方單位的生命值大幅提升"
+    },
+    "act20side_ex03": {
+      "name": "排隊過長",
+      "event": "act20side",
+      "challenge": "出現額外的敵人"
+    },
+    "act20side_ex04": {
+      "name": "爭奪場地",
+      "event": "act20side",
+      "challenge": "場上有4個位置無法部署"
+    },
+    "act20side_ex05": {
+      "name": "不速之客",
+      "event": "act20side",
+      "challenge": "工蟻組長的生命值大幅提升"
+    },
+    "act20side_ex06": {
+      "name": "連續過彎",
+      "event": "act20side",
+      "challenge": "敵方單位的移動速度大幅提升"
+    },
+    "act20side_ex07": {
+      "name": "危險品運輸",
+      "event": "act20side",
+      "challenge": "烈酒級醒酒助手的能力持續時間大幅提升"
+    },
+    "act20side_ex08": {
+      "name": "理想之城",
+      "event": "act20side",
+      "challenge": "場上有9個位置無法部署"
+    },
+    "act20side_mo01": {
+      "name": "狂歡之巔",
+      "event": "act20side"
+    },
+    "act20side_s01": {
+      "name": "復工之前",
+      "event": "act20side",
+      "challenge": "酒類協會會員的能力持續時間大幅提升，且出現額外的敵人"
+    },
+    "act20side_s02": {
+      "name": "障礙清理",
+      "event": "act20side",
+      "challenge": "場上有4個位置無法部署"
+    },
+    "act20side_s03": {
+      "name": "越幫越忙",
+      "event": "act20side",
+      "challenge": "競賽級沙灘車和烈酒級醒酒助手獲得隱匿效果"
+    },
+    "act20side_s04": {
+      "name": "簡化工程",
+      "event": "act20side",
+      "challenge": "“物欲拮抗者”進入第二形態時受到的暈眩時間大幅降低"
+    },
+    "act20side_sp01": {
+      "name": "表演賽道",
+      "event": "act20side"
+    },
+    "act20side_sp02": {
+      "name": "終極賽道",
+      "event": "act20side"
+    },
+    "act20side_tr01": {
+      "name": "引領潮流",
+      "event": "act20side"
+    },
+    "act21side_01": {
+      "name": "雨落無聲",
+      "event": "act21side"
+    },
+    "act21side_02": {
+      "name": "榮譽之人",
+      "event": "act21side"
+    },
+    "act21side_03": {
+      "name": "萬箭所指",
+      "event": "act21side"
+    },
+    "act21side_04": {
+      "name": "苦夜驚雷",
+      "event": "act21side"
+    },
+    "act21side_05": {
+      "name": "恆久法則",
+      "event": "act21side"
+    },
+    "act21side_06": {
+      "name": "舊日碾軋",
+      "event": "act21side"
+    },
+    "act21side_07": {
+      "name": "何以忘卻",
+      "event": "act21side"
+    },
+    "act21side_08": {
+      "name": "危如累卵",
+      "event": "act21side"
+    },
+    "act21side_09": {
+      "name": "文明的謊言",
+      "event": "act21side"
+    },
+    "act21side_10": {
+      "name": "“狼之主”",
+      "event": "act21side"
+    },
+    "act21side_ex01": {
+      "name": "驟雨喑啞",
+      "event": "act21side",
+      "challenge": "敘拉古平民數量減少"
+    },
+    "act21side_ex02": {
+      "name": "陰雨綿綿",
+      "event": "act21side",
+      "challenge": "出現額外的敵人"
+    },
+    "act21side_ex03": {
+      "name": "暴雨將至",
+      "event": "act21side",
+      "challenge": "近衛，重裝，特種幹員阻擋數-1"
+    },
+    "act21side_ex04": {
+      "name": "風雨如晦",
+      "event": "act21side",
+      "challenge": "家族豪華轎車的攻擊力大幅提升"
+    },
+    "act21side_ex05": {
+      "name": "未雨綢繆",
+      "event": "act21side",
+      "challenge": "家族精英弩手，家族精英術師攻擊範圍大幅提升"
+    },
+    "act21side_ex06": {
+      "name": "沐雨迎霜",
+      "event": "act21side",
+      "challenge": "場上有6個位置無法部署"
+    },
+    "act21side_ex07": {
+      "name": "漏夜聽雨",
+      "event": "act21side",
+      "challenge": "我方幹員與召喚物再部署時間延長100%"
+    },
+    "act21side_ex08": {
+      "name": "斷雨折毫",
+      "event": "act21side",
+      "challenge": "敘拉古平民數量減少"
+    },
+    "act21side_s01": {
+      "name": "謀殺",
+      "event": "act21side",
+      "challenge": "出現額外敵人"
+    },
+    "act21side_s02": {
+      "name": "擺佈",
+      "event": "act21side",
+      "challenge": "家族鐵腕角頭光環內被擊倒的敵人使“血債帳款”額外增加"
+    },
+    "act21side_s03": {
+      "name": "報復",
+      "event": "act21side",
+      "challenge": "家族暗影滅跡人攻擊範圍大幅增加"
+    },
+    "act21side_s04": {
+      "name": "懸賞",
+      "event": "act21side",
+      "challenge": "出現額外的敵人"
+    },
+    "act21side_s05": {
+      "name": "懺悔",
+      "event": "act21side",
+      "challenge": "“狼之主”進入第二形態後，攻擊力大幅提升"
+    },
+    "act21side_tr01": {
+      "name": "以牙還牙",
+      "event": "act21side"
+    },
+    "act22side_01": {
+      "name": "逃離與追逐",
+      "event": "act22side"
+    },
+    "act22side_02": {
+      "name": "不幸重逢",
+      "event": "act22side"
+    },
+    "act22side_03": {
+      "name": "引燃草垛",
+      "event": "act22side"
+    },
+    "act22side_04": {
+      "name": "熱灼夢",
+      "event": "act22side"
+    },
+    "act22side_05": {
+      "name": "祝福的歌謠",
+      "event": "act22side"
+    },
+    "act22side_06": {
+      "name": "無人知曉",
+      "event": "act22side"
+    },
+    "act22side_07": {
+      "name": "生靈火花",
+      "event": "act22side"
+    },
+    "act22side_08": {
+      "name": "她的影子",
+      "event": "act22side"
+    },
+    "act22side_ex01": {
+      "name": "泥濘道路",
+      "event": "act22side",
+      "challenge": "敵方單位生命值大幅提升"
+    },
+    "act22side_ex02": {
+      "name": "夜間巡邏",
+      "event": "act22side",
+      "challenge": "深池弩炮隊長攻擊力大幅提升"
+    },
+    "act22side_ex03": {
+      "name": "懷古之人",
+      "event": "act22side",
+      "challenge": "深池逐火精銳戰士攻擊力大幅提升"
+    },
+    "act22side_ex04": {
+      "name": "火光將至",
+      "event": "act22side",
+      "challenge": "場上額外1處蘆葦叢初始被點燃"
+    },
+    "act22side_ex05": {
+      "name": "致死不休",
+      "event": "act22side",
+      "challenge": "燃燒的蘆葦叢造成的法術傷害與灼燃損傷提升"
+    },
+    "act22side_ex06": {
+      "name": "重獲新生",
+      "event": "act22side",
+      "challenge": "深池逐火精銳護衛攻擊力大幅提升"
+    },
+    "act22side_ex07": {
+      "name": "鬼魂部隊",
+      "event": "act22side",
+      "challenge": "深池逐火精銳護衛和“校官”獲得隱匿"
+    },
+    "act22side_ex08": {
+      "name": "她的火焰",
+      "event": "act22side",
+      "challenge": "場上6處蘆葦叢初始被點燃"
+    },
+    "act22side_tr01": {
+      "name": "潮濕泥土",
+      "event": "act22side"
+    },
+    "act22side_tr02": {
+      "name": "蔓延",
+      "event": "act22side"
+    },
+    "act23side_01": {
+      "name": "塞上春來",
+      "event": "act23side"
+    },
+    "act23side_02": {
+      "name": "沙海黃塵",
+      "event": "act23side"
+    },
+    "act23side_03": {
+      "name": "樹猶如此",
+      "event": "act23side"
+    },
+    "act23side_04": {
+      "name": "不念往昔",
+      "event": "act23side"
+    },
+    "act23side_05": {
+      "name": "風雨欲來",
+      "event": "act23side"
+    },
+    "act23side_06": {
+      "name": "瑟瑟秋華",
+      "event": "act23side"
+    },
+    "act23side_07": {
+      "name": "“屏風衛”",
+      "event": "act23side"
+    },
+    "act23side_08": {
+      "name": "曠古之晤",
+      "event": "act23side"
+    },
+    "act23side_09": {
+      "name": "“冬藏”",
+      "event": "act23side"
+    },
+    "act23side_ex01": {
+      "name": "榜上有名",
+      "event": "act23side",
+      "challenge": "山海眾頭目和山海眾秘使攻擊力提升"
+    },
+    "act23side_ex02": {
+      "name": "開市大吉",
+      "event": "act23side",
+      "challenge": "出現額外<城防路障>"
+    },
+    "act23side_ex03": {
+      "name": "擊鞘血熱",
+      "event": "act23side",
+      "challenge": "場上四個位置無法部署"
+    },
+    "act23side_ex04": {
+      "name": "沙海之渠",
+      "event": "act23side",
+      "challenge": "場上六個位置不可部署"
+    },
+    "act23side_ex05": {
+      "name": "甕城獨醉",
+      "event": "act23side",
+      "challenge": "敵方單位攻擊速度提升"
+    },
+    "act23side_ex06": {
+      "name": "復登臨",
+      "event": "act23side",
+      "challenge": "“碎壁”與山海眾連陣者防禦力大幅提升"
+    },
+    "act23side_ex07": {
+      "name": "鼓聲盡",
+      "event": "act23side",
+      "challenge": "“越長塵”生命值提升"
+    },
+    "act23side_ex08": {
+      "name": "問歲",
+      "event": "act23side",
+      "challenge": "我方單位阻擋數-1，妄境生命值提升"
+    },
+    "act23side_tr01": {
+      "name": "塞上孤城",
+      "event": "act23side"
+    },
+    "act24side_01": {
+      "name": "森林裡的麻煩傢伙",
+      "event": "act24side"
+    },
+    "act24side_02": {
+      "name": "堅硬磐石",
+      "event": "act24side"
+    },
+    "act24side_03": {
+      "name": "迎頭痛擊",
+      "event": "act24side"
+    },
+    "act24side_04": {
+      "name": "破空的飛羽",
+      "event": "act24side"
+    },
+    "act24side_05": {
+      "name": "野蠻肇事者",
+      "event": "act24side"
+    },
+    "act24side_06": {
+      "name": "禁飛區",
+      "event": "act24side"
+    },
+    "act24side_07": {
+      "name": "錐心之刺",
+      "event": "act24side"
+    },
+    "act24side_08": {
+      "name": "奸詐者必自食惡果",
+      "event": "act24side"
+    },
+    "act24side_09": {
+      "name": "決戰！燃燒的狩魂！",
+      "event": "act24side"
+    },
+    "act24side_ex01": {
+      "name": "山地的震顫",
+      "event": "act24side",
+      "challenge": "出現額外敵人"
+    },
+    "act24side_ex02": {
+      "name": "深林大大大暴亂",
+      "event": "act24side",
+      "challenge": "熾焰源石蟲的生命值大幅提升，且出現額外敵人"
+    },
+    "act24side_ex03": {
+      "name": "對對碰，硬邦邦",
+      "event": "act24side",
+      "challenge": "剛甲爪獸和堅岩冠獸受到來自非弱點部位的傷害進一步降低"
+    },
+    "act24side_ex04": {
+      "name": "小心墜落",
+      "event": "act24side",
+      "challenge": "敵人攻擊速度降低，但生命值與攻擊力大幅提升\n<熱泵通道>每隔一段時間便會對其上的我軍和敵軍造成大量傷害"
+    },
+    "act24side_ex05": {
+      "name": "此路不通",
+      "event": "act24side",
+      "challenge": "我方單位阻擋數-1，且出現額外敵人"
+    },
+    "act24side_ex06": {
+      "name": "登高必經險途",
+      "event": "act24side",
+      "challenge": "迅猛鋒羽獸生命值與攻擊力提升，戰場中的15個位置無法部署我方單位"
+    },
+    "act24side_ex07": {
+      "name": "英雄的誕生",
+      "event": "act24side",
+      "challenge": "戰場中的8個位置無法部署我方單位，且出現額外敵人"
+    },
+    "act24side_ex08": {
+      "name": "炬火燎原",
+      "event": "act24side",
+      "challenge": "火龍的生命值與攻擊力提升，作戰道具的再部署時間大幅增加"
+    },
+    "act24side_s01": {
+      "name": "終極鬥技之戰",
+      "event": "act24side"
+    },
+    "act24side_tr01": {
+      "name": "來襲！天空王者！",
+      "event": "act24side"
+    },
+    "act25side_01": {
+      "name": "迷霧重重",
+      "event": "act25side"
+    },
+    "act25side_02": {
+      "name": "無跡可尋",
+      "event": "act25side"
+    },
+    "act25side_03": {
+      "name": "台前幕後",
+      "event": "act25side"
+    },
+    "act25side_04": {
+      "name": "一波又起",
+      "event": "act25side"
+    },
+    "act25side_05": {
+      "name": "柳暗花明",
+      "event": "act25side"
+    },
+    "act25side_06": {
+      "name": "群英薈萃",
+      "event": "act25side"
+    },
+    "act25side_07": {
+      "name": "空中樓閣",
+      "event": "act25side"
+    },
+    "act25side_08": {
+      "name": "過去與現在的交會",
+      "event": "act25side"
+    },
+    "act25side_09": {
+      "name": "恩怨糾葛",
+      "event": "act25side"
+    },
+    "act25side_10": {
+      "name": "散於星辰之間",
+      "event": "act25side"
+    },
+    "act25side_ex01": {
+      "name": "投石問犬",
+      "event": "act25side",
+      "challenge": "敵方生命值大幅提升"
+    },
+    "act25side_ex02": {
+      "name": "未來戰爭",
+      "event": "act25side",
+      "challenge": "場上3個位置不可部署"
+    },
+    "act25side_ex03": {
+      "name": "雙管齊下",
+      "event": "act25side",
+      "challenge": "出現額外敵人"
+    },
+    "act25side_ex04": {
+      "name": "死路",
+      "event": "act25side",
+      "challenge": "可放置人數-2"
+    },
+    "act25side_ex05": {
+      "name": "開罰單",
+      "event": "act25side",
+      "challenge": "我方單位阻擋數-1"
+    },
+    "act25side_ex06": {
+      "name": "交通要道",
+      "event": "act25side",
+      "challenge": "“十字路口”試作型攻擊力大幅提升"
+    },
+    "act25side_ex07": {
+      "name": "前線模擬",
+      "event": "act25side",
+      "challenge": "我方單位的攻擊力與最大生命值大幅減少"
+    },
+    "act25side_ex08": {
+      "name": "寂寥的光",
+      "event": "act25side",
+      "challenge": "重裝與近衛幹員部署費用提升至3倍"
+    },
+    "act25side_s01_a": {
+      "name": "花式滑冰·α",
+      "event": "act25side"
+    },
+    "act25side_s01_b": {
+      "name": "花式滑冰·β",
+      "event": "act25side"
+    },
+    "act25side_s02_a": {
+      "name": "戰壕·α",
+      "event": "act25side"
+    },
+    "act25side_s02_b": {
+      "name": "戰壕·β",
+      "event": "act25side"
+    },
+    "act25side_s03_a": {
+      "name": "拉力賽·α",
+      "event": "act25side"
+    },
+    "act25side_s03_b": {
+      "name": "拉力賽·β",
+      "event": "act25side"
+    },
+    "act25side_s04": {
+      "name": "新星爆發",
+      "event": "act25side",
+      "challenge": "星環周圍8格我方單位攻速大幅減少，每個星環給克麗斯騰提供的減傷增加"
+    },
+    "act25side_sp01": {
+      "name": "懸崖邊緣",
+      "event": "act25side"
+    },
+    "act25side_sp02": {
+      "name": "破釜沉舟",
+      "event": "act25side"
+    },
+    "act25side_tr01": {
+      "name": "先鋒建築",
+      "event": "act25side"
+    },
+    "act25side_tr02": {
+      "name": "先鋒工程",
+      "event": "act25side"
+    },
+    "act26side_01": {
+      "name": "我有一個榮美家鄉",
+      "event": "act26side"
+    },
+    "act26side_02": {
+      "name": "生命運河",
+      "event": "act26side"
+    },
+    "act26side_03": {
+      "name": "豈可空手回天府？",
+      "event": "act26side"
+    },
+    "act26side_04": {
+      "name": "我曾捨命為你",
+      "event": "act26side"
+    },
+    "act26side_05": {
+      "name": "主在聖殿中",
+      "event": "act26side"
+    },
+    "act26side_06": {
+      "name": "夜半歌聲",
+      "event": "act26side"
+    },
+    "act26side_07": {
+      "name": "以愛相連",
+      "event": "act26side"
+    },
+    "act26side_08": {
+      "name": "願跟隨主",
+      "event": "act26side"
+    },
+    "act26side_ex01": {
+      "name": "齊來崇拜",
+      "event": "act26side",
+      "challenge": "敵人生命值大幅提升"
+    },
+    "act26side_ex02": {
+      "name": "帶領我歸家",
+      "event": "act26side",
+      "challenge": "禁止使用重裝和輔助幹員"
+    },
+    "act26side_ex03": {
+      "name": "萬古磐石",
+      "event": "act26side",
+      "challenge": "場上八個位置不可部署"
+    },
+    "act26side_ex04": {
+      "name": "骷髏苦地",
+      "event": "act26side",
+      "challenge": "額外出現兩個<塌落的牆垣>"
+    },
+    "act26side_ex05": {
+      "name": "向高處行",
+      "event": "act26side",
+      "challenge": "場上三個位置不可部署"
+    },
+    "act26side_ex06": {
+      "name": "主接納罪人",
+      "event": "act26side",
+      "challenge": "荒原竊盜者精英獲得<隱匿>"
+    },
+    "act26side_ex07": {
+      "name": "完全的愛",
+      "event": "act26side",
+      "challenge": "額外出現一個<塌落的牆垣>"
+    },
+    "act26side_ex08": {
+      "name": "夕陽西沉",
+      "event": "act26side",
+      "challenge": "落石對我方單位傷害大幅提升"
+    },
+    "act26side_tr01": {
+      "name": "禱告良辰",
+      "event": "act26side"
+    },
+    "act26side_tr02": {
+      "name": "完全平安",
+      "event": "act26side"
+    },
+    "act27side_01": {
+      "name": "你的耳朵長不長？",
+      "event": "act27side"
+    },
+    "act27side_02": {
+      "name": "小藍孩",
+      "event": "act27side"
+    },
+    "act27side_03": {
+      "name": "手指之家",
+      "event": "act27side"
+    },
+    "act27side_04": {
+      "name": "一個水手出海了",
+      "event": "act27side"
+    },
+    "act27side_05": {
+      "name": "我會唱一首彩虹",
+      "event": "act27side"
+    },
+    "act27side_06": {
+      "name": "林中小木屋",
+      "event": "act27side"
+    },
+    "act27side_07": {
+      "name": "靠著我的肩膀哭泣",
+      "event": "act27side"
+    },
+    "act27side_08": {
+      "name": "愛之歌",
+      "event": "act27side"
+    },
+    "act27side_ex01": {
+      "name": "黃金與玫瑰",
+      "event": "act27side",
+      "challenge": "敵人生命值提升"
+    },
+    "act27side_ex02": {
+      "name": "輕裝旅行",
+      "event": "act27side",
+      "challenge": "場上四個位置不可部署"
+    },
+    "act27side_ex03": {
+      "name": "髒舊小城",
+      "event": "act27side",
+      "challenge": "<水汽汽水瓶>的部署費用大幅增加"
+    },
+    "act27side_ex04": {
+      "name": "啟航",
+      "event": "act27side",
+      "challenge": "出現額外敵人"
+    },
+    "act27side_ex05": {
+      "name": "瓶中時光",
+      "event": "act27side",
+      "challenge": "風情街“滿天飛空員”移動速度大幅提升"
+    },
+    "act27side_ex06": {
+      "name": "棉花田野",
+      "event": "act27side",
+      "challenge": "城市“龍捲風行者”造成的傷害大幅提升"
+    },
+    "act27side_ex07": {
+      "name": "離家五百里",
+      "event": "act27side",
+      "challenge": "風情街“超新星術師”的攻擊速度大幅提升"
+    },
+    "act27side_ex08": {
+      "name": "常青樹",
+      "event": "act27side",
+      "challenge": "多利，“羊之主”在漂浮階段時技能釋放頻率增加"
+    },
+    "act27side_mo01": {
+      "name": "鄉間路帶我回家",
+      "event": "act27side"
+    },
+    "act27side_s01": {
+      "name": "慢船行至東",
+      "event": "act27side",
+      "challenge": "城市“龍捲風行者”造成的傷害大幅提升"
+    },
+    "act27side_s02": {
+      "name": "南方從未雨",
+      "event": "act27side",
+      "challenge": "<水汽汽水瓶>的生命值大幅提升"
+    },
+    "act27side_s03": {
+      "name": "我正向西去",
+      "event": "act27side",
+      "challenge": "敵人移動速度提升"
+    },
+    "act27side_s04": {
+      "name": "北境的森林",
+      "event": "act27side",
+      "challenge": "替換部分敵人"
+    },
+    "act27side_s05": {
+      "name": "答案在風中",
+      "event": "act27side",
+      "challenge": "多利，“羊之主”在漂浮階段時的絨毛屏障值提升"
+    },
+    "act27side_sp01": {
+      "name": "瑪麗有隻毛絨絨",
+      "event": "act27side"
+    },
+    "act27side_sp02": {
+      "name": "小農夫在小山谷",
+      "event": "act27side"
+    },
+    "act27side_sp03": {
+      "name": "划呀划呀划小船",
+      "event": "act27side"
+    },
+    "act27side_tr01": {
+      "name": "黑咩咩",
+      "event": "act27side"
+    },
+    "act27side_tr02": {
+      "name": "跟著我拍拍手",
+      "event": "act27side"
+    },
+    "act28side_01": {
+      "name": "孤獨之地",
+      "event": "act28side"
+    },
+    "act28side_02": {
+      "name": "雙重保險",
+      "event": "act28side"
+    },
+    "act28side_03": {
+      "name": "圈套",
+      "event": "act28side"
+    },
+    "act28side_04": {
+      "name": "缺席的人",
+      "event": "act28side"
+    },
+    "act28side_05": {
+      "name": "疑惑之影",
+      "event": "act28side"
+    },
+    "act28side_06": {
+      "name": "獵人之夜",
+      "event": "act28side"
+    },
+    "act28side_07": {
+      "name": "白熱",
+      "event": "act28side"
+    },
+    "act28side_08": {
+      "name": "告別往昔",
+      "event": "act28side"
+    },
+    "act28side_ex01": {
+      "name": "緊握銃柄",
+      "event": "act28side",
+      "challenge": "<廢熱噴口>受擊回復技力效率降低"
+    },
+    "act28side_ex02": {
+      "name": "打開保險",
+      "event": "act28side",
+      "challenge": "<廢熱噴口>釋放間隔大幅增加"
+    },
+    "act28side_ex03": {
+      "name": "扳起擊錘",
+      "event": "act28side",
+      "challenge": "出現額外<廢熱噴口>"
+    },
+    "act28side_ex04": {
+      "name": "平正準星",
+      "event": "act28side",
+      "challenge": "<廢熱噴口>受擊回復技力效率降低且初始技力減少"
+    },
+    "act28side_ex05": {
+      "name": "扣下扳機",
+      "event": "act28side",
+      "challenge": "出現額外<廢熱噴口>"
+    },
+    "act28side_ex06": {
+      "name": "套筒後座",
+      "event": "act28side",
+      "challenge": "輻能源石蟲·α死亡後使場上敵人獲得更多能量"
+    },
+    "act28side_ex07": {
+      "name": "子彈出膛",
+      "event": "act28side",
+      "challenge": "出現額外<廢熱噴口>"
+    },
+    "act28side_ex08": {
+      "name": "正中目標",
+      "event": "act28side",
+      "challenge": "“橋夾”克里夫技能釋放頻率增加"
+    },
+    "act28side_tr01": {
+      "name": "城市熱戰",
+      "event": "act28side"
+    },
+    "act29side_01": {
+      "name": "清唱“晴空之歌”",
+      "event": "act29side"
+    },
+    "act29side_02": {
+      "name": "序曲“哨兵”",
+      "event": "act29side"
+    },
+    "act29side_03": {
+      "name": "練習曲“奇遇”",
+      "event": "act29side"
+    },
+    "act29side_04": {
+      "name": "狂想曲“望想”",
+      "event": "act29side"
+    },
+    "act29side_05": {
+      "name": "奏鳴曲“秋日”",
+      "event": "act29side"
+    },
+    "act29side_06": {
+      "name": "華爾滋“假面”",
+      "event": "act29side"
+    },
+    "act29side_07": {
+      "name": "協奏曲“復活”",
+      "event": "act29side"
+    },
+    "act29side_08": {
+      "name": "夜歌“未見的高塔”",
+      "event": "act29side"
+    },
+    "act29side_09": {
+      "name": "幻想曲“贈答”",
+      "event": "act29side"
+    },
+    "act29side_10": {
+      "name": "彌撒“君王”",
+      "event": "act29side"
+    },
+    "act29side_ex01": {
+      "name": "急板",
+      "event": "act29side",
+      "challenge": "場上一個位置不可部署"
+    },
+    "act29side_ex02": {
+      "name": "對位法",
+      "event": "act29side",
+      "challenge": "<湮滅之相>再部署時間延長"
+    },
+    "act29side_ex03": {
+      "name": "跳進",
+      "event": "act29side",
+      "challenge": "<調諧節點>獲得單向防禦護盾"
+    },
+    "act29side_ex04": {
+      "name": "序列法",
+      "event": "act29side",
+      "challenge": "所有敵人攻擊力大幅提升"
+    },
+    "act29side_ex05": {
+      "name": "和諧進行",
+      "event": "act29side",
+      "challenge": "<調諧節點>獲得單向防禦護盾"
+    },
+    "act29side_ex06": {
+      "name": "術式轉換",
+      "event": "act29side",
+      "challenge": "巫王樂團小號手生命值和攻擊力大幅提升"
+    },
+    "act29side_ex07": {
+      "name": "無調性",
+      "event": "act29side",
+      "challenge": "巫王樂團指揮家攻擊力大幅提升"
+    },
+    "act29side_ex08": {
+      "name": "永恆主題",
+      "event": "act29side",
+      "challenge": "赫爾昏佐倫，“巫王”釋放【慵鈍懲戒】技能的頻率增加，擊破“慵鈍之印”所需的傷害次數增加"
+    },
+    "act29side_s01": {
+      "name": "司律者",
+      "event": "act29side",
+      "challenge": "禁止使用特種幹員"
+    },
+    "act29side_s02": {
+      "name": "管樂團",
+      "event": "act29side",
+      "challenge": "激昂變奏下，巫王樂團管樂家移動速度獲得額外提升"
+    },
+    "act29side_s03": {
+      "name": "拜謁途",
+      "event": "act29side",
+      "challenge": "巫王樂團大提琴家生命值大幅提升，且在沉鬱變奏下，護盾反彈的傷害大幅度提升"
+    },
+    "act29side_s04": {
+      "name": "六重奏",
+      "event": "act29side",
+      "challenge": "<調諧節點>技力消耗增加"
+    },
+    "act29side_s05": {
+      "name": "王座廳",
+      "event": "act29side",
+      "challenge": "赫爾昏佐倫，“巫王”第一形態下瞬移間隔大幅度縮短"
+    },
+    "act29side_tr01": {
+      "name": "指揮技巧",
+      "event": "act29side"
+    },
+    "act29side_tr02": {
+      "name": "創作手法",
+      "event": "act29side"
+    },
+    "act2bossrush_01": {
+      "name": "困頓囚徒",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_02": {
+      "name": "大塊頭和小不點",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_03": {
+      "name": "裂地重擊",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_04": {
+      "name": "驕陽之影",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_fin04": {
+      "name": "驕陽之影",
+      "event": "act2bossrush"
+    },
+    "act2break_01": {
+      "name": "此面朝上",
+      "event": "act2break"
+    },
+    "act2break_02": {
+      "name": "高心率追逐",
+      "event": "act2break"
+    },
+    "act2break_03": {
+      "name": "蜿蜒單行道",
+      "event": "act2break"
+    },
+    "act2break_04": {
+      "name": "空間盲點",
+      "event": "act2break"
+    },
+    "act2break_05": {
+      "name": "一線勝機",
+      "event": "act2break"
+    },
+    "act2break_06": {
+      "name": "灰燼遊行團",
+      "event": "act2break"
+    },
+    "act2break_07": {
+      "name": "真光層下",
+      "event": "act2break"
+    },
+    "act2break_08": {
+      "name": "脈衝隔絕術",
+      "event": "act2break"
+    },
+    "act2break_09": {
+      "name": "緊急逃生",
+      "event": "act2break"
+    },
+    "act2break_10": {
+      "name": "渙散喧囂",
+      "event": "act2break"
+    },
+    "act2break_11": {
+      "name": "生人勿近",
+      "event": "act2break"
+    },
+    "act2break_12": {
+      "name": "維度誤導",
+      "event": "act2break"
+    },
+    "act2break_h01": {
+      "name": "可變性方程",
+      "event": "act2break"
+    },
+    "act2break_h02": {
+      "name": "十九號車道",
+      "event": "act2break"
+    },
+    "act2break_h03": {
+      "name": "自適應悖論",
+      "event": "act2break"
+    },
+    "act2break_h04": {
+      "name": "認知剝離界域",
+      "event": "act2break"
+    },
+    "act2break_sp01": {
+      "name": "自有方圓",
+      "event": "act2break"
+    },
+    "act2break_sp02": {
+      "name": "物歸原主",
+      "event": "act2break"
+    },
+    "act2break_sp03": {
+      "name": "心中一泓",
+      "event": "act2break"
+    },
+    "act2break_sp04": {
+      "name": "蜂鳴不絕",
+      "event": "act2break"
+    },
+    "act2break_sp05": {
+      "name": "汙染危機",
+      "event": "act2break"
+    },
+    "act2break_sp06": {
+      "name": "躁動衝刺",
+      "event": "act2break"
+    },
+    "act2break_sp07": {
+      "name": "慧眼如炬",
+      "event": "act2break"
+    },
+    "act2break_sp08": {
+      "name": "南轅北轍",
+      "event": "act2break"
+    },
+    "act2break_sp09": {
+      "name": "刺骨苦難",
+      "event": "act2break"
+    },
+    "act2break_sp10": {
+      "name": "速遞怪談",
+      "event": "act2break"
+    },
+    "act2break_sp11": {
+      "name": "向死而生",
+      "event": "act2break"
+    },
+    "act2break_sp12": {
+      "name": "狹岸相逢",
+      "event": "act2break"
+    },
+    "act2break_sp13": {
+      "name": "過度狂熱",
+      "event": "act2break"
+    },
+    "act2break_sp14": {
+      "name": "水土不服",
+      "event": "act2break"
+    },
+    "act2break_sp15": {
+      "name": "殊途同歸",
+      "event": "act2break"
+    },
+    "act2break_sp16": {
+      "name": "奪命光影",
+      "event": "act2break"
+    },
+    "act30side_01": {
+      "name": "注意事項",
+      "event": "act30side"
+    },
+    "act30side_02": {
+      "name": "同車異圖",
+      "event": "act30side"
+    },
+    "act30side_03": {
+      "name": "臨時停車",
+      "event": "act30side"
+    },
+    "act30side_04": {
+      "name": "重回正軌",
+      "event": "act30side"
+    },
+    "act30side_05": {
+      "name": "逃票？",
+      "event": "act30side"
+    },
+    "act30side_06": {
+      "name": "補票！",
+      "event": "act30side"
+    },
+    "act30side_07": {
+      "name": "制動失靈",
+      "event": "act30side"
+    },
+    "act30side_08": {
+      "name": "極限時速",
+      "event": "act30side"
+    },
+    "act30side_ex01": {
+      "name": "枕木",
+      "event": "act30side",
+      "challenge": "敵人移動速度大幅提升"
+    },
+    "act30side_ex02": {
+      "name": "訊號燈",
+      "event": "act30side",
+      "challenge": "近衛、重裝、特種幹員阻擋數-1"
+    },
+    "act30side_ex03": {
+      "name": "待避",
+      "event": "act30side",
+      "challenge": "“訪問團持盾長”最大特性層數提升"
+    },
+    "act30side_ex04": {
+      "name": "擋車器",
+      "event": "act30side",
+      "challenge": "先鋒、近衛、重裝部署費用提升至2倍"
+    },
+    "act30side_ex05": {
+      "name": "展線",
+      "event": "act30side",
+      "challenge": "場上初始出現額外敵人"
+    },
+    "act30side_ex06": {
+      "name": "道口",
+      "event": "act30side",
+      "challenge": "“沉眠高山馱獸”初始位置改變"
+    },
+    "act30side_ex07": {
+      "name": "道岔",
+      "event": "act30side",
+      "challenge": "場上有6個位置無法部署"
+    },
+    "act30side_ex08": {
+      "name": "環形回車道",
+      "event": "act30side",
+      "challenge": "<點火石>費用增加至20"
+    },
+    "act30side_tr01": {
+      "name": "安全線內",
+      "event": "act30side"
+    },
+    "act31side_01": {
+      "name": "赴大荒",
+      "event": "act31side"
+    },
+    "act31side_02": {
+      "name": "祭神農",
+      "event": "act31side"
+    },
+    "act31side_03": {
+      "name": "早芒種",
+      "event": "act31side"
+    },
+    "act31side_04": {
+      "name": "話桑麻",
+      "event": "act31side"
+    },
+    "act31side_05": {
+      "name": "紡綾羅",
+      "event": "act31side"
+    },
+    "act31side_06": {
+      "name": "卷赤霞",
+      "event": "act31side"
+    },
+    "act31side_07": {
+      "name": "夢四時",
+      "event": "act31side"
+    },
+    "act31side_08": {
+      "name": "種因",
+      "event": "act31side"
+    },
+    "act31side_09": {
+      "name": "得果",
+      "event": "act31side"
+    },
+    "act31side_ex01": {
+      "name": "整地",
+      "event": "act31side",
+      "challenge": "場上的<泵站>朝向改變"
+    },
+    "act31side_ex02": {
+      "name": "催芽",
+      "event": "act31side",
+      "challenge": "硬豪田鼷生命值大幅提升"
+    },
+    "act31side_ex03": {
+      "name": "育苗",
+      "event": "act31side",
+      "challenge": "部分田地初始受到病害污染"
+    },
+    "act31side_ex04": {
+      "name": "插秧",
+      "event": "act31side",
+      "challenge": "勿玷位於受病害污染的田地上時，造成的法術傷害提升"
+    },
+    "act31side_ex05": {
+      "name": "灌溉",
+      "event": "act31side",
+      "challenge": "出現額外敵人"
+    },
+    "act31side_ex06": {
+      "name": "追肥",
+      "event": "act31side",
+      "challenge": "不再持有<泵站>"
+    },
+    "act31side_ex07": {
+      "name": "防害",
+      "event": "act31side",
+      "challenge": "除穢與厭骯被擊倒時造成的病害污染大幅提升"
+    },
+    "act31side_ex08": {
+      "name": "收割",
+      "event": "act31side",
+      "challenge": "部分田地初始受到病害污染"
+    },
+    "act31side_mo01": {
+      "name": "《爭天時》",
+      "event": "act31side"
+    },
+    "act31side_s01": {
+      "name": "作物種質庫",
+      "event": "act31side",
+      "challenge": "部分田地初始受到病害污染"
+    },
+    "act31side_s02": {
+      "name": "園圃工程所",
+      "event": "act31side",
+      "challenge": "持有的<阻流閥>數量減少"
+    },
+    "act31side_s03": {
+      "name": "環境觀測站",
+      "event": "act31side",
+      "challenge": "出現額外敵人"
+    },
+    "act31side_s04": {
+      "name": "育種實驗室",
+      "event": "act31side",
+      "challenge": "“祟”釋放如梭所需的病害程度閾值大幅降低"
+    },
+    "act31side_tr01": {
+      "name": "職農須知",
+      "event": "act31side"
+    },
+    "act31side_tr02": {
+      "name": "引水疏浚",
+      "event": "act31side"
+    },
+    "act32side_01": {
+      "name": "城市主題展",
+      "event": "act32side"
+    },
+    "act32side_02": {
+      "name": "不對稱庭園",
+      "event": "act32side"
+    },
+    "act32side_03": {
+      "name": "假面舞池",
+      "event": "act32side"
+    },
+    "act32side_04": {
+      "name": "非傳統藝術空間",
+      "event": "act32side"
+    },
+    "act32side_05": {
+      "name": "消防通道",
+      "event": "act32side"
+    },
+    "act32side_06": {
+      "name": "反藝術運動",
+      "event": "act32side"
+    },
+    "act32side_07": {
+      "name": "安全出口",
+      "event": "act32side"
+    },
+    "act32side_08": {
+      "name": "一躍而下",
+      "event": "act32side"
+    },
+    "act32side_ex01": {
+      "name": "頂樓陽台",
+      "event": "act32side",
+      "challenge": "場上5個位置不可部署"
+    },
+    "act32side_ex02": {
+      "name": "觀景迴廊",
+      "event": "act32side",
+      "challenge": "出現額外的源石爆炸物，上方封阻物不再加固"
+    },
+    "act32side_ex03": {
+      "name": "破損牆體",
+      "event": "act32side",
+      "challenge": "出現額外的無畏擲彈兵"
+    },
+    "act32side_ex04": {
+      "name": "臨時遮擋",
+      "event": "act32side",
+      "challenge": "初始部署費用增加但不再回復費用"
+    },
+    "act32side_ex05": {
+      "name": "交錯殘垣",
+      "event": "act32side",
+      "challenge": "出現額外的無畏擲彈兵"
+    },
+    "act32side_ex06": {
+      "name": "危險品倉庫",
+      "event": "act32side",
+      "challenge": "近衛和特種的部署費用翻倍"
+    },
+    "act32side_ex07": {
+      "name": "特展區",
+      "event": "act32side",
+      "challenge": "“馬特奧的近衛”未被阻擋時，受到的物理和法術傷害額外降低"
+    },
+    "act32side_ex08": {
+      "name": "雙腳觸地",
+      "event": "act32side",
+      "challenge": "出現額外的精英敵人"
+    },
+    "act32side_mo01": {
+      "name": "直擊現場",
+      "event": "act32side"
+    },
+    "act32side_tr01": {
+      "name": "“請有序入場”",
+      "event": "act32side"
+    },
+    "act33side_01": {
+      "name": "宏偉願景",
+      "event": "act33side"
+    },
+    "act33side_02": {
+      "name": "命途何在",
+      "event": "act33side"
+    },
+    "act33side_03": {
+      "name": "無聲破裂",
+      "event": "act33side"
+    },
+    "act33side_04": {
+      "name": "悠長的旅途",
+      "event": "act33side"
+    },
+    "act33side_05": {
+      "name": "激變烽煙",
+      "event": "act33side"
+    },
+    "act33side_06": {
+      "name": "燈火閃爍不定",
+      "event": "act33side"
+    },
+    "act33side_07": {
+      "name": "陰影顯現",
+      "event": "act33side"
+    },
+    "act33side_08": {
+      "name": "終局倒數計時",
+      "event": "act33side"
+    },
+    "act33side_09": {
+      "name": "塵埃落定",
+      "event": "act33side"
+    },
+    "act33side_10": {
+      "name": "再見，再見",
+      "event": "act33side"
+    },
+    "act33side_ex01": {
+      "name": "收拾行裝",
+      "event": "act33side",
+      "challenge": "出現額外的薩卡茲刀術師"
+    },
+    "act33side_ex02": {
+      "name": "屏息凝神",
+      "event": "act33side",
+      "challenge": "敵人的移動速度提升"
+    },
+    "act33side_ex03": {
+      "name": "割下頂角",
+      "event": "act33side",
+      "challenge": "出現額外的流浪傭兵“編織者”"
+    },
+    "act33side_ex04": {
+      "name": "裹起軀體",
+      "event": "act33side",
+      "challenge": "賞金獵人“大騎士”的攻擊力、生命值大幅提升"
+    },
+    "act33side_ex05": {
+      "name": "穿越荒野",
+      "event": "act33side",
+      "challenge": "可同時部署人數降至6"
+    },
+    "act33side_ex06": {
+      "name": "越過障礙",
+      "event": "act33side",
+      "challenge": "場上有8個位置無法部署"
+    },
+    "act33side_ex07": {
+      "name": "登上艦體",
+      "event": "act33side",
+      "challenge": "自由傭兵“主音吉他”的攻擊力、生命值大幅提升"
+    },
+    "act33side_ex08": {
+      "name": "奔向死亡",
+      "event": "act33side",
+      "challenge": "障礙物部署消耗的費用大幅提升"
+    },
+    "act33side_mo01": {
+      "name": "打掃街區",
+      "event": "act33side"
+    },
+    "act33side_s01": {
+      "name": "模擬刺殺作戰-1",
+      "event": "act33side",
+      "challenge": "出現額外的流浪傭兵“編織者”，流浪傭兵“編織者”的生命值大幅提升"
+    },
+    "act33side_s02": {
+      "name": "模擬刺殺作戰-2",
+      "event": "act33side",
+      "challenge": "場上有6個位置無法部署"
+    },
+    "act33side_s03": {
+      "name": "模擬刺殺作戰-3",
+      "event": "act33side",
+      "challenge": "巫術弩炮的等級提升"
+    },
+    "act33side_s04": {
+      "name": "模擬刺殺作戰-4",
+      "event": "act33side",
+      "challenge": "場上有5個位置無法部署"
+    },
+    "act33side_tr01": {
+      "name": "卡茲戴爾作戰演習",
+      "event": "act33side"
+    },
+    "act34side_01": {
+      "name": "第一次接觸",
+      "event": "act34side"
+    },
+    "act34side_02": {
+      "name": "評議式迎接",
+      "event": "act34side"
+    },
+    "act34side_03": {
+      "name": "如海雪紛散",
+      "event": "act34side"
+    },
+    "act34side_04": {
+      "name": "犧牲與代價",
+      "event": "act34side"
+    },
+    "act34side_05": {
+      "name": "不治的命運",
+      "event": "act34side"
+    },
+    "act34side_06": {
+      "name": "阿戈爾失格",
+      "event": "act34side"
+    },
+    "act34side_07": {
+      "name": "從歷史中來",
+      "event": "act34side"
+    },
+    "act34side_08": {
+      "name": "“何謂存續？”",
+      "event": "act34side"
+    },
+    "act34side_09": {
+      "name": "文明的壁壘",
+      "event": "act34side"
+    },
+    "act34side_ex01": {
+      "name": "紀恥柱-無謂的紛爭",
+      "event": "act34side",
+      "challenge": "出現額外的敵人"
+    },
+    "act34side_ex02": {
+      "name": "紀念壇-阿戈爾和平",
+      "event": "act34side",
+      "challenge": "異光體飼育者的攻擊速度、移動速度、生命值提升"
+    },
+    "act34side_ex03": {
+      "name": "大浴場-智識交會處",
+      "event": "act34side",
+      "challenge": "部分敵人有所不同"
+    },
+    "act34side_ex04": {
+      "name": "熔岩導橋-地幔脈搏",
+      "event": "act34side",
+      "challenge": "初始出現額外的敵人"
+    },
+    "act34side_ex05": {
+      "name": "水脈中樞-洋流噴泉",
+      "event": "act34side",
+      "challenge": "初始存在的贅生甲殼數量減少"
+    },
+    "act34side_ex06": {
+      "name": "探測基地-謎題之門",
+      "event": "act34side",
+      "challenge": "“受詛者”的攻擊力、生命值提升"
+    },
+    "act34side_ex07": {
+      "name": "基因種質庫-萬物殿",
+      "event": "act34side",
+      "challenge": "場上有1個位置無法部署"
+    },
+    "act34side_ex08": {
+      "name": "瑪利圖斯的鬥智場",
+      "event": "act34side",
+      "challenge": "瑪利圖斯，“海嗣”釋放【引導演化】提供的神經損傷能力大幅提升、釋放【人性之囚】的頻率增加"
+    },
+    "act34side_tr01": {
+      "name": "信標投放演習",
+      "event": "act34side"
+    },
+    "act35side_01": {
+      "name": "節前熱身",
+      "event": "act35side"
+    },
+    "act35side_02": {
+      "name": "館中特別行動",
+      "event": "act35side"
+    },
+    "act35side_03": {
+      "name": "相約大巴扎",
+      "event": "act35side"
+    },
+    "act35side_04": {
+      "name": "家傳金拖鞋",
+      "event": "act35side"
+    },
+    "act35side_05": {
+      "name": "文物也上班",
+      "event": "act35side"
+    },
+    "act35side_06": {
+      "name": "過往雲煙",
+      "event": "act35side"
+    },
+    "act35side_07": {
+      "name": "誰是寵物？",
+      "event": "act35side"
+    },
+    "act35side_08": {
+      "name": "黃沙盡頭",
+      "event": "act35side"
+    },
+    "act35side_09": {
+      "name": "向過去告別",
+      "event": "act35side"
+    },
+    "act35side_ex01": {
+      "name": "小偷與收款人",
+      "event": "act35side",
+      "challenge": "持有的障礙物數量大幅減少"
+    },
+    "act35side_ex02": {
+      "name": "被吹碎的鏡子",
+      "event": "act35side",
+      "challenge": "淨化結晶的效率大幅降低"
+    },
+    "act35side_ex03": {
+      "name": "一捧寶石",
+      "event": "act35side",
+      "challenge": "“彈跳獨輪車”的攻擊速度大幅增加"
+    },
+    "act35side_ex04": {
+      "name": "被盜的錢包",
+      "event": "act35side",
+      "challenge": "初始出現額外的“彈跳獨輪車”"
+    },
+    "act35side_ex05": {
+      "name": "不幸的士兵",
+      "event": "act35side",
+      "challenge": "出現額外的工蟻組長"
+    },
+    "act35side_ex06": {
+      "name": "假帕夏",
+      "event": "act35side",
+      "challenge": "風情區大型車輦獲得<隱匿>"
+    },
+    "act35side_ex07": {
+      "name": "瘋狂的寵物",
+      "event": "act35side",
+      "challenge": "淨化結晶的效率大幅降低"
+    },
+    "act35side_ex08": {
+      "name": "無冕之王與朝聖者",
+      "event": "act35side",
+      "challenge": "禁止使用特種幹員"
+    },
+    "act35side_mo01": {
+      "name": "願我們尋得安詳",
+      "event": "act35side"
+    },
+    "act35side_s01": {
+      "name": "哲理在新生中傳唱",
+      "event": "act35side",
+      "challenge": "結晶為米奧，熱烈的考驗者提供的增益效果大幅增強，大型破碎器皿損失的生命值減少"
+    },
+    "act35side_s02": {
+      "name": "精神在富饒中綻放",
+      "event": "act35side",
+      "challenge": "初始大型破碎器皿的行動路線有所不同，場上有2個位置無法部署"
+    },
+    "act35side_s03": {
+      "name": "筆尖凝聚著願景",
+      "event": "act35side",
+      "challenge": "“彈跳獨輪車”獲得<隱匿>，場上有1個位置無法部署"
+    },
+    "act35side_s04": {
+      "name": "修辭流淌著期望",
+      "event": "act35side",
+      "challenge": "部署在結晶上的單位攻擊速度進一步降低"
+    },
+    "act35side_tr01": {
+      "name": "護衛隊演練",
+      "event": "act35side"
+    },
+    "act36side_01": {
+      "name": "源石蟲農家樂",
+      "event": "act36side"
+    },
+    "act36side_02": {
+      "name": "雨林解毒燉湯",
+      "event": "act36side"
+    },
+    "act36side_03": {
+      "name": "黃金蘿蔔",
+      "event": "act36side"
+    },
+    "act36side_04": {
+      "name": "烤串與預言",
+      "event": "act36side"
+    },
+    "act36side_05": {
+      "name": "會飲圖",
+      "event": "act36side"
+    },
+    "act36side_06": {
+      "name": "海鮮拼盤",
+      "event": "act36side"
+    },
+    "act36side_07": {
+      "name": "健康零食",
+      "event": "act36side"
+    },
+    "act36side_08": {
+      "name": "羅德島大食堂",
+      "event": "act36side"
+    },
+    "act36side_ex01": {
+      "name": "果味大豐收",
+      "event": "act36side",
+      "challenge": "餓肚子流失更多生命，且敵人生命值大幅提升"
+    },
+    "act36side_ex02": {
+      "name": "活力沙拉",
+      "event": "act36side",
+      "challenge": "出現額外的<暴走食人花>"
+    },
+    "act36side_ex03": {
+      "name": "什錦軟糖",
+      "event": "act36side",
+      "challenge": "<簡飼源石蟲>與<精飼源石蟲>隱匿"
+    },
+    "act36side_ex04": {
+      "name": "冰鮮自助餐",
+      "event": "act36side",
+      "challenge": "餓肚子流失更多生命"
+    },
+    "act36side_ex05": {
+      "name": "貪杯宴",
+      "event": "act36side",
+      "challenge": "初始場上的<碩果蟲>不再出現"
+    },
+    "act36side_ex06": {
+      "name": "殼中海洋",
+      "event": "act36side",
+      "challenge": "敵人的生命值和攻擊力大幅提升，開飯需要的食材大幅提升"
+    },
+    "act36side_ex07": {
+      "name": "大地滋味",
+      "event": "act36side",
+      "challenge": "出現道路障礙物"
+    },
+    "act36side_ex08": {
+      "name": "誰是大胃王",
+      "event": "act36side",
+      "challenge": "<“三頭犬”>狂暴狀態下攻擊力、移動速度大幅提升"
+    },
+    "act36side_tr01": {
+      "name": "美食指南",
+      "event": "act36side"
+    },
+    "act37side_01": {
+      "name": "仇怨殘餘",
+      "event": "act37side"
+    },
+    "act37side_02": {
+      "name": "痼疾纏身",
+      "event": "act37side"
+    },
+    "act37side_03": {
+      "name": "議會公決",
+      "event": "act37side"
+    },
+    "act37side_04": {
+      "name": "酒精與安慰劑",
+      "event": "act37side"
+    },
+    "act37side_05": {
+      "name": "廢鐵與鉚釘",
+      "event": "act37side"
+    },
+    "act37side_06": {
+      "name": "“晚飯宣言”",
+      "event": "act37side"
+    },
+    "act37side_07": {
+      "name": "鏽王冠",
+      "event": "act37side"
+    },
+    "act37side_08": {
+      "name": "戰火重鑄之劍",
+      "event": "act37side"
+    },
+    "act37side_09": {
+      "name": "英雄的落幕",
+      "event": "act37side"
+    },
+    "act37side_ex01": {
+      "name": "城牆機動作戰",
+      "event": "act37side",
+      "challenge": "所有敵人出場時攜帶未裝配刀片"
+    },
+    "act37side_ex02": {
+      "name": "秘密通道突擊",
+      "event": "act37side",
+      "challenge": "“街區自治隊”隊長攻擊力提升，且獲得<隱匿>"
+    },
+    "act37side_ex03": {
+      "name": "祭壇緊急拆除",
+      "event": "act37side",
+      "challenge": "“街區自治隊”隊長攻擊力提升"
+    },
+    "act37side_ex04": {
+      "name": "通訊頻段干擾",
+      "event": "act37side",
+      "challenge": "“銑痕”團內精銳傭兵和大容量物資運輸艇最大生命值提升"
+    },
+    "act37side_ex05": {
+      "name": "工廠原料保障",
+      "event": "act37side",
+      "challenge": "場上部分軍工廠指令平台消失"
+    },
+    "act37side_ex06": {
+      "name": "中央區正面對抗",
+      "event": "act37side",
+      "challenge": "“護目鏡”幫派打手出場時攜帶衝擊式施術單元"
+    },
+    "act37side_ex07": {
+      "name": "“休止角行動”",
+      "event": "act37side",
+      "challenge": "場上出現額外的大容量物資運輸艇，部分大容量物資運輸艇初始位置改變"
+    },
+    "act37side_ex08": {
+      "name": "在王座前",
+      "event": "act37side",
+      "challenge": "阿利斯泰爾，帝國餘暉的攻擊範圍擴大至全場"
+    },
+    "act37side_tr01": {
+      "name": "物資難題",
+      "event": "act37side"
+    },
+    "act38side_01": {
+      "name": "失途",
+      "event": "act38side"
+    },
+    "act38side_02": {
+      "name": "擇路",
+      "event": "act38side"
+    },
+    "act38side_03": {
+      "name": "惡客盈門",
+      "event": "act38side"
+    },
+    "act38side_04": {
+      "name": "體面來賓",
+      "event": "act38side"
+    },
+    "act38side_05": {
+      "name": "“致新生活”",
+      "event": "act38side"
+    },
+    "act38side_06": {
+      "name": "“復仇於我”",
+      "event": "act38side"
+    },
+    "act38side_07": {
+      "name": "揭幕時刻",
+      "event": "act38side"
+    },
+    "act38side_08": {
+      "name": "無私鐵棘",
+      "event": "act38side"
+    },
+    "act38side_09": {
+      "name": "狼群與群狼",
+      "event": "act38side"
+    },
+    "act38side_10": {
+      "name": "銃響",
+      "event": "act38side"
+    },
+    "act38side_ex01": {
+      "name": "零食派送",
+      "event": "act38side",
+      "challenge": "<煙火發射器>生命值大幅度降低"
+    },
+    "act38side_ex02": {
+      "name": "熱烈遊行",
+      "event": "act38side",
+      "challenge": "場上有3個位置無法部署"
+    },
+    "act38side_ex03": {
+      "name": "遊樂集市",
+      "event": "act38side",
+      "challenge": "<巡遊零食車>攻擊力大幅度提升"
+    },
+    "act38side_ex04": {
+      "name": "窮街陋巷",
+      "event": "act38side",
+      "challenge": "我方單位阻擋數-1"
+    },
+    "act38side_ex05": {
+      "name": "火花進行曲",
+      "event": "act38side",
+      "challenge": "初始場上出現<“美食快遞”>"
+    },
+    "act38side_ex06": {
+      "name": "巡演大街",
+      "event": "act38side",
+      "challenge": "<煙火發射器>引線火苗變弱"
+    },
+    "act38side_ex07": {
+      "name": "煙火觀景台",
+      "event": "act38side",
+      "challenge": "初始場上的<專業競演者>路線改變"
+    },
+    "act38side_ex08": {
+      "name": "狂歡之主",
+      "event": "act38side",
+      "challenge": "我方單位再部署時間延長"
+    },
+    "act38side_s01": {
+      "name": "無盡玩笑",
+      "event": "act38side",
+      "challenge": "所有<“美食快遞”>替換為<“醉後狂歡”>，且我方單位阻擋數-1"
+    },
+    "act38side_s02": {
+      "name": "荒唐共謀",
+      "event": "act38side",
+      "challenge": "所有<巡遊爵士樂手>替換為<“美食快遞”>"
+    },
+    "act38side_s03": {
+      "name": "倉皇步法",
+      "event": "act38side",
+      "challenge": "<煙火發射器>引線燃燒速度降低"
+    },
+    "act38side_s04": {
+      "name": "遊戲終結",
+      "event": "act38side",
+      "challenge": "場上出現額外的<巡遊零食車>"
+    },
+    "act38side_s05": {
+      "name": "荒蕪謝幕",
+      "event": "act38side",
+      "challenge": "場上出現額外的<熱烈舞團領舞者>，且所有<專業競演者>替換為<巡遊零食車>"
+    },
+    "act38side_sp01": {
+      "name": "試演煙火秀",
+      "event": "act38side"
+    },
+    "act38side_sp02": {
+      "name": "即興煙火秀",
+      "event": "act38side"
+    },
+    "act38side_sp03": {
+      "name": "狂歡之夜煙火秀",
+      "event": "act38side"
+    },
+    "act38side_tr01": {
+      "name": "《煙火燃放須知》",
+      "event": "act38side"
+    },
+    "act39side_01": {
+      "name": "倒懸蒼白海上",
+      "event": "act39side"
+    },
+    "act39side_02": {
+      "name": "腿部拆卸療法",
+      "event": "act39side"
+    },
+    "act39side_03": {
+      "name": "大出血的舞步",
+      "event": "act39side"
+    },
+    "act39side_04": {
+      "name": "重逢不乏意外",
+      "event": "act39side"
+    },
+    "act39side_05": {
+      "name": "熄滅過去的燈",
+      "event": "act39side"
+    },
+    "act39side_06": {
+      "name": "若退路在燃燒",
+      "event": "act39side"
+    },
+    "act39side_07": {
+      "name": "我的羅盤",
+      "event": "act39side"
+    },
+    "act39side_08": {
+      "name": "見證，征服，定義",
+      "event": "act39side"
+    },
+    "act39side_ex01": {
+      "name": "雅隆舊址",
+      "event": "act39side",
+      "challenge": "歷險水手獲得隱匿"
+    },
+    "act39side_ex02": {
+      "name": "陸港遺跡",
+      "event": "act39side",
+      "challenge": "鹽坨子炮攻擊力大幅提升"
+    },
+    "act39side_ex03": {
+      "name": "鹽花田地",
+      "event": "act39side",
+      "challenge": "所有敵人生命值大幅提升"
+    },
+    "act39side_ex04": {
+      "name": "鳴鱗原野",
+      "event": "act39side",
+      "challenge": "場上額外出現2個恐怖廚師"
+    },
+    "act39side_ex05": {
+      "name": "星河水鏡",
+      "event": "act39side",
+      "challenge": "恐怖廚師減少物理與法術傷害的比例提升"
+    },
+    "act39side_ex06": {
+      "name": "鹽鱗墳場",
+      "event": "act39side",
+      "challenge": "禁止使用重裝和特種幹員"
+    },
+    "act39side_ex07": {
+      "name": "鹽船殘骸",
+      "event": "act39side",
+      "challenge": "場上三個位置不可部署"
+    },
+    "act39side_ex08": {
+      "name": "鹽海盡頭",
+      "event": "act39side",
+      "challenge": "美聲水手長召喚歷險水手的間隔縮短"
+    },
+    "act39side_tr01": {
+      "name": "海盜基本素養",
+      "event": "act39side"
+    },
+    "act3bossrush_01": {
+      "name": "適者生存",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_02": {
+      "name": "驚懼與血色",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_03": {
+      "name": "不測之淵",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_04": {
+      "name": "虔信者的前路",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_fin04": {
+      "name": "虔信者的前路",
+      "event": "act3bossrush"
+    },
+    "act40side_01": {
+      "name": "一清二白",
+      "event": "act40side"
+    },
+    "act40side_02": {
+      "name": "糖瓜黏",
+      "event": "act40side"
+    },
+    "act40side_03": {
+      "name": "油潑扯麵",
+      "event": "act40side"
+    },
+    "act40side_04": {
+      "name": "雪裡紅",
+      "event": "act40side"
+    },
+    "act40side_05": {
+      "name": "醍醐湯",
+      "event": "act40side"
+    },
+    "act40side_06": {
+      "name": "勝肉火方",
+      "event": "act40side"
+    },
+    "act40side_07": {
+      "name": "五省盤",
+      "event": "act40side"
+    },
+    "act40side_08": {
+      "name": "金玉藏心",
+      "event": "act40side"
+    },
+    "act40side_09": {
+      "name": "長壽麵",
+      "event": "act40side"
+    },
+    "act40side_ex01": {
+      "name": "酸",
+      "event": "act40side",
+      "challenge": "場上出現額外的“飽食”"
+    },
+    "act40side_ex02": {
+      "name": "甜",
+      "event": "act40side",
+      "challenge": "場上出現額外的飄香"
+    },
+    "act40side_ex03": {
+      "name": "苦",
+      "event": "act40side",
+      "challenge": "可部署的箱子數量大幅減少"
+    },
+    "act40side_ex04": {
+      "name": "辣",
+      "event": "act40side",
+      "challenge": "戰場有3個位置無法部署"
+    },
+    "act40side_ex05": {
+      "name": "鹹",
+      "event": "act40side",
+      "challenge": "出現額外的“裡子”"
+    },
+    "act40side_ex06": {
+      "name": "鮮",
+      "event": "act40side",
+      "challenge": "出現額外的招財"
+    },
+    "act40side_ex07": {
+      "name": "澀",
+      "event": "act40side",
+      "challenge": "<火灶>和<廢棄火灶>位置改變，部分敵人類型改變"
+    },
+    "act40side_ex08": {
+      "name": "百味靈明",
+      "event": "act40side",
+      "challenge": "<火灶>所需技力增加"
+    },
+    "act40side_mo01": {
+      "name": "一日三餐",
+      "event": "act40side"
+    },
+    "act40side_s01": {
+      "name": "週歲宴",
+      "event": "act40side",
+      "challenge": "“廢食”召喚技能冷卻時間減少"
+    },
+    "act40side_s02": {
+      "name": "新婚宴",
+      "event": "act40side",
+      "challenge": "輔助、特種幹員部署費用提升至3倍"
+    },
+    "act40side_s03": {
+      "name": "壽辰宴",
+      "event": "act40side",
+      "challenge": "“飲露餐風”造成的傷害提升"
+    },
+    "act40side_s04": {
+      "name": "白事宴",
+      "event": "act40side",
+      "challenge": "無謂生命值提升"
+    },
+    "act40side_tr01": {
+      "name": "翡翠墨玉",
+      "event": "act40side"
+    },
+    "act41side_01": {
+      "name": "扉頁所見",
+      "event": "act41side"
+    },
+    "act41side_02": {
+      "name": "不過別離",
+      "event": "act41side"
+    },
+    "act41side_03": {
+      "name": "惶惑與衝動",
+      "event": "act41side"
+    },
+    "act41side_04": {
+      "name": "舊舞步",
+      "event": "act41side"
+    },
+    "act41side_05": {
+      "name": "溺火",
+      "event": "act41side"
+    },
+    "act41side_06": {
+      "name": "失路人",
+      "event": "act41side"
+    },
+    "act41side_07": {
+      "name": "燒燈者",
+      "event": "act41side"
+    },
+    "act41side_08": {
+      "name": "夜盡之時",
+      "event": "act41side"
+    },
+    "act41side_ex01": {
+      "name": "帷幕另一側",
+      "event": "act41side",
+      "challenge": "初始場上的<空殼>不再出現"
+    },
+    "act41side_ex02": {
+      "name": "以篝火占卜",
+      "event": "act41side",
+      "challenge": "場上有3個位置無法部署"
+    },
+    "act41side_ex03": {
+      "name": "暖春遊行",
+      "event": "act41side",
+      "challenge": "指路草獲得<隱匿>"
+    },
+    "act41side_ex04": {
+      "name": "窗邊玩偶",
+      "event": "act41side",
+      "challenge": "地形和敵人等有所不同"
+    },
+    "act41side_ex05": {
+      "name": "五月樹",
+      "event": "act41side",
+      "challenge": "戰場上額外出現4個<盾與牆>"
+    },
+    "act41side_ex06": {
+      "name": "歌唱時",
+      "event": "act41side",
+      "challenge": "<盾與牆>初始位置改變"
+    },
+    "act41side_ex07": {
+      "name": "花環",
+      "event": "act41side",
+      "challenge": "場上有5個位置無法部署"
+    },
+    "act41side_ex08": {
+      "name": "冠冕",
+      "event": "act41side",
+      "challenge": "戰場上額外出現2個<盾與牆>"
+    },
+    "act41side_tr01": {
+      "name": "撥霧聲",
+      "event": "act41side"
+    },
+    "act42side_01": {
+      "name": "聖秩",
+      "event": "act42side"
+    },
+    "act42side_02": {
+      "name": "祈禱",
+      "event": "act42side"
+    },
+    "act42side_03": {
+      "name": "禮拜",
+      "event": "act42side"
+    },
+    "act42side_04": {
+      "name": "求道",
+      "event": "act42side"
+    },
+    "act42side_05": {
+      "name": "共融",
+      "event": "act42side"
+    },
+    "act42side_06": {
+      "name": "告解",
+      "event": "act42side"
+    },
+    "act42side_07": {
+      "name": "喪禮",
+      "event": "act42side"
+    },
+    "act42side_08": {
+      "name": "朝聖",
+      "event": "act42side"
+    },
+    "act42side_09": {
+      "name": "解經",
+      "event": "act42side"
+    },
+    "act42side_10": {
+      "name": "降生",
+      "event": "act42side"
+    },
+    "act42side_ex01": {
+      "name": "薩科塔生態園",
+      "event": "act42side",
+      "challenge": "所有敵人法術抗性提升"
+    },
+    "act42side_ex02": {
+      "name": "甜夢大會堂",
+      "event": "act42side",
+      "challenge": "<“薩科塔昂首”>生命值提升"
+    },
+    "act42side_ex03": {
+      "name": "萬眾聖餐廳",
+      "event": "act42side",
+      "challenge": "<聖堂射手扮演者>不再出現"
+    },
+    "act42side_ex04": {
+      "name": "羽獸棲腳台",
+      "event": "act42side",
+      "challenge": "場上三個位置不可部署"
+    },
+    "act42side_ex05": {
+      "name": "聖徒祈禱區",
+      "event": "act42side",
+      "challenge": "<聖徒祈禱像>和<“牧首”>提供屏障的速率提升"
+    },
+    "act42side_ex06": {
+      "name": "信仰蒸餾房",
+      "event": "act42side",
+      "challenge": "<資深聖堂佈道員>技能持續時間提升"
+    },
+    "act42side_ex07": {
+      "name": "原初育嬰室",
+      "event": "act42side",
+      "challenge": "可同時部署幹員單位數-2"
+    },
+    "act42side_ex08": {
+      "name": "“拉特蘭拼圖”",
+      "event": "act42side",
+      "challenge": "術師、醫療幹員部署費用變為2倍"
+    },
+    "act42side_s01": {
+      "name": "甜品展會",
+      "event": "act42side",
+      "challenge": "出現額外敵人且部分<冰淇淋機>初始陣營改變"
+    },
+    "act42side_s02": {
+      "name": "佈道演習",
+      "event": "act42side",
+      "challenge": "出現額外敵人且<荒原竊盜者精英>獲得隱匿"
+    },
+    "act42side_s03": {
+      "name": "全民閱兵",
+      "event": "act42side",
+      "challenge": "出現額外敵人且<資深聖堂保育員>生命值提升"
+    },
+    "act42side_s04": {
+      "name": "萬國峰會",
+      "event": "act42side",
+      "challenge": "<腐敗萃聚使徒>位置和路線變化"
+    },
+    "act42side_s05": {
+      "name": "授律聖事",
+      "event": "act42side",
+      "challenge": "<“聖徒”>額外進行一次<尋根聖事>"
+    },
+    "act42side_tr01": {
+      "name": "聖城的異常",
+      "event": "act42side"
+    },
+    "act43side_01": {
+      "name": "彩排日",
+      "event": "act43side"
+    },
+    "act43side_02": {
+      "name": "排演一齣悲劇",
+      "event": "act43side"
+    },
+    "act43side_03": {
+      "name": "戲劇性",
+      "event": "act43side"
+    },
+    "act43side_04": {
+      "name": "一個荒唐的早晨",
+      "event": "act43side"
+    },
+    "act43side_05": {
+      "name": "終將重逢",
+      "event": "act43side"
+    },
+    "act43side_06": {
+      "name": "倒帶獨白",
+      "event": "act43side"
+    },
+    "act43side_07": {
+      "name": "“血鑽”的歌聲",
+      "event": "act43side"
+    },
+    "act43side_08": {
+      "name": "登台致禮",
+      "event": "act43side"
+    },
+    "act43side_ex01": {
+      "name": "灰塵道具間",
+      "event": "act43side",
+      "challenge": "部署費用的回復速度降低"
+    },
+    "act43side_ex02": {
+      "name": "演員化妝間",
+      "event": "act43side",
+      "challenge": "特種幹員的部署費用提升至1.5倍"
+    },
+    "act43side_ex03": {
+      "name": "攝影棚廠區",
+      "event": "act43side",
+      "challenge": "出現額外的順從內心的設計師"
+    },
+    "act43side_ex04": {
+      "name": "外景拍攝區",
+      "event": "act43side",
+      "challenge": "出現額外的沉浸藝術的臨演，且沉浸藝術的臨演獲得隱匿"
+    },
+    "act43side_ex05": {
+      "name": "電影放映室",
+      "event": "act43side",
+      "challenge": "戰場上額外出現<打光道具>"
+    },
+    "act43side_ex06": {
+      "name": "自助移動酒吧",
+      "event": "act43side",
+      "challenge": "<打光道具>的生命值提升"
+    },
+    "act43side_ex07": {
+      "name": "臨演集合區",
+      "event": "act43side",
+      "challenge": "場上有1個位置無法部署，且意識自由的假人移動速度提升"
+    },
+    "act43side_ex08": {
+      "name": "舞台與無盡的階梯",
+      "event": "act43side",
+      "challenge": "部分敵人有所不同"
+    },
+    "act43side_tr01": {
+      "name": "幕間曲",
+      "event": "act43side"
+    },
+    "act44side_01": {
+      "name": "極道作風",
+      "event": "act44side"
+    },
+    "act44side_02": {
+      "name": "靈異特輯",
+      "event": "act44side"
+    },
+    "act44side_03": {
+      "name": "夜逃通告",
+      "event": "act44side"
+    },
+    "act44side_04": {
+      "name": "百物語",
+      "event": "act44side"
+    },
+    "act44side_05": {
+      "name": "遺禍",
+      "event": "act44side"
+    },
+    "act44side_06": {
+      "name": "漩渦",
+      "event": "act44side"
+    },
+    "act44side_07": {
+      "name": "冷月",
+      "event": "act44side"
+    },
+    "act44side_08": {
+      "name": "逝川",
+      "event": "act44side"
+    },
+    "act44side_ex01": {
+      "name": "青葉撞球場",
+      "event": "act44side",
+      "challenge": "“某種天命”撞擊敵人獲得的“眷顧”大幅下降"
+    },
+    "act44side_ex02": {
+      "name": "疾風速滑道",
+      "event": "act44side",
+      "challenge": "風遁宗師更快起飛"
+    },
+    "act44side_ex03": {
+      "name": "浪切浴場",
+      "event": "act44side",
+      "challenge": "觸發“強運”所需的“眷顧”增加"
+    },
+    "act44side_ex04": {
+      "name": "鳴瓶坂保齡球館",
+      "event": "act44side",
+      "challenge": "天命來襲開啟時所需技力增加"
+    },
+    "act44side_ex05": {
+      "name": "鍛魂遊藝場",
+      "event": "act44side",
+      "challenge": "出現額外敵人"
+    },
+    "act44side_ex06": {
+      "name": "在你的時代之上",
+      "event": "act44side",
+      "challenge": "水遁宗師的生命值大幅提升"
+    },
+    "act44side_ex07": {
+      "name": "盛放的泡沫",
+      "event": "act44side",
+      "challenge": "澪的攻擊力與生命值提升"
+    },
+    "act44side_ex08": {
+      "name": "碎裂的夢",
+      "event": "act44side",
+      "challenge": "“斬”所需費用提升"
+    },
+    "act44side_s01": {
+      "name": "神籤",
+      "event": "act44side",
+      "challenge": "土遁宗師更早行動"
+    },
+    "act44side_s02": {
+      "name": "祓雨",
+      "event": "act44side",
+      "challenge": "雷遁宗師獲得隱匿"
+    },
+    "act44side_s03": {
+      "name": "逢魔",
+      "event": "act44side",
+      "challenge": "場上兩個位置不可部署"
+    },
+    "act44side_s04": {
+      "name": "罪業",
+      "event": "act44side",
+      "challenge": "三船光平更頻繁地使用“握籌布畫”"
+    },
+    "act44side_sp01": {
+      "name": "起點",
+      "event": "act44side"
+    },
+    "act44side_sp02": {
+      "name": "反彈角",
+      "event": "act44side"
+    },
+    "act44side_sp03": {
+      "name": "滿弧閉環",
+      "event": "act44side"
+    },
+    "act44side_tr01": {
+      "name": "天命滾滾",
+      "event": "act44side"
+    },
+    "act44side_tr02": {
+      "name": "雪花雜訊",
+      "event": "act44side"
+    },
+    "act45side_01": {
+      "name": "花格窗邊的夢想",
+      "event": "act45side"
+    },
+    "act45side_02": {
+      "name": "寂靜長廊的兩端",
+      "event": "act45side"
+    },
+    "act45side_03": {
+      "name": "音樂室內的光芒",
+      "event": "act45side"
+    },
+    "act45side_04": {
+      "name": "名為客房區的迷宮",
+      "event": "act45side"
+    },
+    "act45side_05": {
+      "name": "通往舞會的邀請函",
+      "event": "act45side"
+    },
+    "act45side_06": {
+      "name": "回聲飄蕩的大廳",
+      "event": "act45side"
+    },
+    "act45side_07": {
+      "name": "永恆絢爛的藏品",
+      "event": "act45side"
+    },
+    "act45side_08": {
+      "name": "童話的開場",
+      "event": "act45side"
+    },
+    "act45side_ex01": {
+      "name": "第一篇·糖果小屋",
+      "event": "act45side",
+      "challenge": "敵人處於月光下提升更多攻擊速度，且布景大師吹起氣球後獲得屏障大幅提升"
+    },
+    "act45side_ex02": {
+      "name": "第二篇·玩具盒子",
+      "event": "act45side",
+      "challenge": "出現額外的暗黑發條僕從且其防禦力提升"
+    },
+    "act45side_ex03": {
+      "name": "第三篇·閃亮翅膀",
+      "event": "act45side",
+      "challenge": "歡快的卡爾頓生命值大幅提升"
+    },
+    "act45side_ex04": {
+      "name": "第四篇·輕輕眨眼",
+      "event": "act45side",
+      "challenge": "沃爾夫幽影的攻擊範圍擴大，但攻擊速度降低"
+    },
+    "act45side_ex05": {
+      "name": "第五篇·羽絨被褥",
+      "event": "act45side",
+      "challenge": "沉眠伴隨獸的移動速度提升，關卡內一個部署位無法部署"
+    },
+    "act45side_ex06": {
+      "name": "第六篇·鏡中茶會",
+      "event": "act45side",
+      "challenge": "出現額外的“羽化之夢”"
+    },
+    "act45side_ex07": {
+      "name": "第七篇·月下幻夢",
+      "event": "act45side",
+      "challenge": "沉眠伴隨獸的移動速度和最大生命值大幅提升"
+    },
+    "act45side_ex08": {
+      "name": "童話的結局",
+      "event": "act45side",
+      "challenge": "莫菲絲釋放“夢境的演變”獲得屏障大幅提升，“幻夢的糾纏”傷害大幅提升且擊倒的單位受困時間大幅延長"
+    },
+    "act45side_tr01": {
+      "name": "吊橋外的月光",
+      "event": "act45side"
+    },
+    "act46side_01": {
+      "name": "呼號聲中",
+      "event": "act46side"
+    },
+    "act46side_02": {
+      "name": "甜蜜的鄰人",
+      "event": "act46side"
+    },
+    "act46side_03": {
+      "name": "雪灌木中",
+      "event": "act46side"
+    },
+    "act46side_04": {
+      "name": "並蒂生",
+      "event": "act46side"
+    },
+    "act46side_05": {
+      "name": "雪夜獨行",
+      "event": "act46side"
+    },
+    "act46side_06": {
+      "name": "綠翡翠",
+      "event": "act46side"
+    },
+    "act46side_07": {
+      "name": "焚心灼影",
+      "event": "act46side"
+    },
+    "act46side_08": {
+      "name": "宣告在途",
+      "event": "act46side"
+    },
+    "act46side_09": {
+      "name": "凜刃出匣",
+      "event": "act46side"
+    },
+    "act46side_10": {
+      "name": "耶拉岡德在上",
+      "event": "act46side"
+    },
+    "act46side_ex01": {
+      "name": "飲淨水",
+      "event": "act46side",
+      "challenge": "初始出現額外的<伊斯貝塔高台>"
+    },
+    "act46side_ex02": {
+      "name": "敬友鄰",
+      "event": "act46side",
+      "challenge": "堅冰翻身甲與斯托斯貝塔生命值額外提升"
+    },
+    "act46side_ex03": {
+      "name": "禦外敵",
+      "event": "act46side",
+      "challenge": "堅冰翻身甲生命值額外提升"
+    },
+    "act46side_ex04": {
+      "name": "熟食而止",
+      "event": "act46side",
+      "challenge": "一個雪崩禁區的初始雪崩預警增加"
+    },
+    "act46side_ex05": {
+      "name": "皮毛加身",
+      "event": "act46side",
+      "challenge": "出現額外敵人"
+    },
+    "act46side_ex06": {
+      "name": "順時耕作",
+      "event": "act46side",
+      "challenge": "場上5個位置不可部署"
+    },
+    "act46side_ex07": {
+      "name": "以石取石",
+      "event": "act46side",
+      "challenge": "出現額外的雪崩禁區"
+    },
+    "act46side_ex08": {
+      "name": "以人的名",
+      "event": "act46side",
+      "challenge": "所有我方單位的攻擊速度-20"
+    },
+    "act46side_s01": {
+      "name": "打雪仗",
+      "event": "act46side",
+      "challenge": "一個雪崩禁區的位置變換"
+    },
+    "act46side_s02": {
+      "name": "堆雪人",
+      "event": "act46side",
+      "challenge": "雪崩禁區內初始出現額外的雪頑童"
+    },
+    "act46side_s03": {
+      "name": "雪孩子",
+      "event": "act46side",
+      "challenge": "一個雪崩禁區內的<聖女像>朝向改變"
+    },
+    "act46side_s04": {
+      "name": "雪中歌謠",
+      "event": "act46side",
+      "challenge": "部分“噴爆罐”被替換為煥生雪傘"
+    },
+    "act46side_s05": {
+      "name": "雪與我與雪",
+      "event": "act46side",
+      "challenge": "近衛與重裝幹員部署費用提升至2倍"
+    },
+    "act46side_tr01": {
+      "name": "第一片雪",
+      "event": "act46side"
+    },
+    "act47side_01": {
+      "name": "嘈雜的天空",
+      "event": "act47side"
+    },
+    "act47side_02": {
+      "name": "擅闖者",
+      "event": "act47side"
+    },
+    "act47side_03": {
+      "name": "跌落保護",
+      "event": "act47side"
+    },
+    "act47side_04": {
+      "name": "晴空亂流",
+      "event": "act47side"
+    },
+    "act47side_05": {
+      "name": "注目禮",
+      "event": "act47side"
+    },
+    "act47side_06": {
+      "name": "交叉航線",
+      "event": "act47side"
+    },
+    "act47side_07": {
+      "name": "停機坪",
+      "event": "act47side"
+    },
+    "act47side_08": {
+      "name": "棲腳地",
+      "event": "act47side"
+    },
+    "act47side_ex01": {
+      "name": "特色飲料販賣機",
+      "event": "act47side",
+      "challenge": "敵方單位的移動速度提升"
+    },
+    "act47side_ex02": {
+      "name": "後半夜餐廳",
+      "event": "act47side",
+      "challenge": "出現額外的遮天麵包機·果醬款且遮天麵包機·果醬款的生命值提升"
+    },
+    "act47side_ex03": {
+      "name": "除塵體驗艙",
+      "event": "act47side",
+      "challenge": "出現額外敵人"
+    },
+    "act47side_ex04": {
+      "name": "氣球派對",
+      "event": "act47side",
+      "challenge": "焦香螺旋槳獲得隱匿"
+    },
+    "act47side_ex05": {
+      "name": "飛行實驗室",
+      "event": "act47side",
+      "challenge": "初始強力熱氣球數量減少"
+    },
+    "act47side_ex06": {
+      "name": "未來種植業",
+      "event": "act47side",
+      "challenge": "出現額外敵人"
+    },
+    "act47side_ex07": {
+      "name": "緊急跳台",
+      "event": "act47side",
+      "challenge": "狙擊與術師幹員部署費用提升至2倍"
+    },
+    "act47side_ex08": {
+      "name": "天空井",
+      "event": "act47side",
+      "challenge": "【歸於遺忘】命中時立即抵消1層浮力"
+    },
+    "act47side_tr01": {
+      "name": "高空適應症",
+      "event": "act47side"
+    },
+    "act48side_01": {
+      "name": "工作與時日",
+      "event": "act48side"
+    },
+    "act48side_02": {
+      "name": "命定的終點",
+      "event": "act48side"
+    },
+    "act48side_03": {
+      "name": "無解的謎題",
+      "event": "act48side"
+    },
+    "act48side_04": {
+      "name": "失手",
+      "event": "act48side"
+    },
+    "act48side_05": {
+      "name": "匯流",
+      "event": "act48side"
+    },
+    "act48side_06": {
+      "name": "舊日詩篇",
+      "event": "act48side"
+    },
+    "act48side_07": {
+      "name": "奔襲",
+      "event": "act48side"
+    },
+    "act48side_08": {
+      "name": "神諭示顯",
+      "event": "act48side"
+    },
+    "act48side_ex01": {
+      "name": "進場歌",
+      "event": "act48side",
+      "challenge": "出現額外的見習祭司學徒"
+    },
+    "act48side_ex02": {
+      "name": "背景",
+      "event": "act48side",
+      "challenge": "提供的障礙物數量大幅減少"
+    },
+    "act48side_ex03": {
+      "name": "主題",
+      "event": "act48side",
+      "challenge": "失望的雕像攻擊範圍大幅提升"
+    },
+    "act48side_ex04": {
+      "name": "轉折",
+      "event": "act48side",
+      "challenge": "伊利昂的鐵馱獸生命值上升"
+    },
+    "act48side_ex05": {
+      "name": "鋪陳",
+      "event": "act48side",
+      "challenge": "出現額外的敵人"
+    },
+    "act48side_ex06": {
+      "name": "對駁",
+      "event": "act48side",
+      "challenge": "狙擊與術師幹員部署費用提升至3倍"
+    },
+    "act48side_ex07": {
+      "name": "高潮",
+      "event": "act48side",
+      "challenge": "初始出現額外的失望的雕像"
+    },
+    "act48side_ex08": {
+      "name": "合唱歌",
+      "event": "act48side",
+      "challenge": "贊索斯，復仇者與“無數的伊薩科斯”路線改變，部分敵人有所不同"
+    },
+    "act48side_tr01": {
+      "name": "入境隨俗",
+      "event": "act48side"
+    },
+    "act49side_01": {
+      "name": "激石波",
+      "event": "act49side"
+    },
+    "act49side_02": {
+      "name": "大頭鬼",
+      "event": "act49side"
+    },
+    "act49side_03": {
+      "name": "聚墨痕",
+      "event": "act49side"
+    },
+    "act49side_04": {
+      "name": "小雪崩",
+      "event": "act49side"
+    },
+    "act49side_05": {
+      "name": "雙飛燕",
+      "event": "act49side"
+    },
+    "act49side_06": {
+      "name": "裹鋒",
+      "event": "act49side"
+    },
+    "act49side_07": {
+      "name": "相思斷",
+      "event": "act49side"
+    },
+    "act49side_08": {
+      "name": "金錯刀",
+      "event": "act49side"
+    },
+    "act49side_09": {
+      "name": "氣合",
+      "event": "act49side"
+    },
+    "act49side_10": {
+      "name": "鎮神頭",
+      "event": "act49side"
+    },
+    "act49side_11": {
+      "name": "長生劫",
+      "event": "act49side"
+    },
+    "act49side_ex01": {
+      "name": "《談軼》",
+      "event": "act49side",
+      "challenge": "敵方生命值大幅提升"
+    },
+    "act49side_ex02": {
+      "name": "《夜話》",
+      "event": "act49side",
+      "challenge": "活字印章拓印傷害提升"
+    },
+    "act49side_ex03": {
+      "name": "《逸聞》",
+      "event": "act49side",
+      "challenge": "初始出現額外的<扶潮·歸>"
+    },
+    "act49side_ex04": {
+      "name": "《蒙塵錄》",
+      "event": "act49side",
+      "challenge": "<書刀>消耗部署費用提升"
+    },
+    "act49side_ex05": {
+      "name": "《發跡考》",
+      "event": "act49side",
+      "challenge": "初始字格上的字變化"
+    },
+    "act49side_ex06": {
+      "name": "《楊柳見聞》",
+      "event": "act49side",
+      "challenge": "出現額外的<霜劫·爭>"
+    },
+    "act49side_ex07": {
+      "name": "《小史摘鈔》",
+      "event": "act49side",
+      "challenge": "初始字格上的字變化"
+    },
+    "act49side_ex08": {
+      "name": "《朝野彙編》",
+      "event": "act49side",
+      "challenge": "歲會額外召喚敵人"
+    },
+    "act49side_mo01": {
+      "name": "待啟封的錦囊",
+      "event": "act49side"
+    },
+    "act49side_s01": {
+      "name": "《幄機》",
+      "event": "act49side",
+      "challenge": "部分字格無法部署幹員與字"
+    },
+    "act49side_s02": {
+      "name": "《山河武略》",
+      "event": "act49side",
+      "challenge": "幹員技能技力消耗大幅提升"
+    },
+    "act49side_s03": {
+      "name": "《塞語》",
+      "event": "act49side",
+      "challenge": "出現額外敵人"
+    },
+    "act49side_s04": {
+      "name": "《經緯運籌》",
+      "event": "act49side",
+      "challenge": "<椿>釋放【代序】的頻率增加"
+    },
+    "act49side_tr01": {
+      "name": "烏金拓",
+      "event": "act49side"
+    },
+    "act4bossrush_01": {
+      "name": "冰霜與戰火",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_02": {
+      "name": "無關音律",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_03": {
+      "name": "延燒的深池",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_04": {
+      "name": "辭舊歲",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_fin04": {
+      "name": "辭舊歲",
+      "event": "act4bossrush"
+    },
+    "act4d0_01": {
+      "name": "引爆",
+      "event": "act4d0",
+      "challenge": "敵方單位的移動速度大幅度提升"
+    },
+    "act4d0_02": {
+      "name": "聚集",
+      "event": "act4d0",
+      "challenge": "可部署幹員數量減少2"
+    },
+    "act4d0_03": {
+      "name": "斑駁",
+      "event": "act4d0",
+      "challenge": "敵方遠程單位的射程大幅度提升"
+    },
+    "act4d0_04": {
+      "name": "狡詐戲法",
+      "event": "act4d0",
+      "challenge": "敵方的技能範圍大幅度提升"
+    },
+    "act4d0_05": {
+      "name": "延時毀滅",
+      "event": "act4d0",
+      "challenge": "部署費用的自然回復速度降低三分之一"
+    },
+    "act50side_01": {
+      "name": "硬殼下的膽小鬼",
+      "event": "act50side"
+    },
+    "act50side_02": {
+      "name": "還我鍋來！",
+      "event": "act50side"
+    },
+    "act50side_03": {
+      "name": "不能掉以輕心",
+      "event": "act50side"
+    },
+    "act50side_04": {
+      "name": "赤雪之兆",
+      "event": "act50side"
+    },
+    "act50side_05": {
+      "name": "只能成功，不能失敗",
+      "event": "act50side"
+    },
+    "act50side_06": {
+      "name": "來自過去的亡魂",
+      "event": "act50side"
+    },
+    "act50side_07": {
+      "name": "為什麼全是死腦筋？",
+      "event": "act50side"
+    },
+    "act50side_08": {
+      "name": "宿命流轉，蒼霆激盪",
+      "event": "act50side"
+    },
+    "act50side_ex01": {
+      "name": "為了泡影國的未來？",
+      "event": "act50side",
+      "challenge": "出現額外敵人，且橫綱盜殼蟲屏障更難打破"
+    },
+    "act50side_ex02": {
+      "name": "遷徙季",
+      "event": "act50side",
+      "challenge": "荒神大喰怪的攻擊力、生命值、移動速度提升"
+    },
+    "act50side_ex03": {
+      "name": "完美的訓練場",
+      "event": "act50side",
+      "challenge": "反殼龜·縛的數量更少"
+    },
+    "act50side_ex04": {
+      "name": "保護“御輪”",
+      "event": "act50side",
+      "challenge": "影絲蛛·怨的行動更快"
+    },
+    "act50side_ex05": {
+      "name": "新的崗哨",
+      "event": "act50side",
+      "challenge": "“操龍：岩甲獸”的部署費用提升，且盤踞岩峰不可手動撤退"
+    },
+    "act50side_ex06": {
+      "name": "新的獸潮？",
+      "event": "act50side",
+      "challenge": "出現額外敵人"
+    },
+    "act50side_ex07": {
+      "name": "最後的“詛咒”",
+      "event": "act50side",
+      "challenge": "部分敵人會更快開始行動"
+    },
+    "act50side_ex08": {
+      "name": "山河一閃，雷鳴響徹",
+      "event": "act50side",
+      "challenge": "“雷之主”的攻擊力和生命值提升"
+    },
+    "act50side_p-1": {
+      "name": "“百獸奔行”",
+      "event": "act50side"
+    },
+    "act50side_s01": {
+      "name": "群山震顫，百龍夜行",
+      "event": "act50side"
+    },
+    "act50side_tr01": {
+      "name": "狩獵太棒啦！",
+      "event": "act50side"
+    },
+    "act51side_01": {
+      "name": "“卡托加區歡迎你”",
+      "event": "act51side"
+    },
+    "act51side_02": {
+      "name": "枷鎖之中",
+      "event": "act51side"
+    },
+    "act51side_03": {
+      "name": "陽光照耀聖駿堡",
+      "event": "act51side"
+    },
+    "act51side_04": {
+      "name": "一牆之隔",
+      "event": "act51side"
+    },
+    "act51side_05": {
+      "name": "高尚的背叛",
+      "event": "act51side"
+    },
+    "act51side_06": {
+      "name": "各自流亡",
+      "event": "act51side"
+    },
+    "act51side_07": {
+      "name": "死結兩端",
+      "event": "act51side"
+    },
+    "act51side_08": {
+      "name": "一千年後",
+      "event": "act51side"
+    },
+    "act51side_ex01": {
+      "name": "在底層",
+      "event": "act51side",
+      "challenge": "出現額外的警戒塔"
+    },
+    "act51side_ex02": {
+      "name": "活屍",
+      "event": "act51side",
+      "challenge": "部分敵人有所不同"
+    },
+    "act51side_ex03": {
+      "name": "母親",
+      "event": "act51side",
+      "challenge": "狙擊與術師幹員部署費用提升至2倍"
+    },
+    "act51side_ex04": {
+      "name": "長子",
+      "event": "act51side",
+      "challenge": "禁閉所數量減少"
+    },
+    "act51side_ex05": {
+      "name": "三姐妹",
+      "event": "act51side",
+      "challenge": "場上3個位置不可部署"
+    },
+    "act51side_ex06": {
+      "name": "欽差大臣",
+      "event": "act51side",
+      "challenge": "出現額外的敵人"
+    },
+    "act51side_ex07": {
+      "name": "樂觀的悲劇",
+      "event": "act51side",
+      "challenge": "格羅莫夫的生命值與移動速度大幅提升"
+    },
+    "act51side_ex08": {
+      "name": "櫻桃園",
+      "event": "act51side",
+      "challenge": "特種與先鋒幹員部署費用提升至2倍"
+    },
+    "act51side_tr01": {
+      "name": "卑劣與繁榮",
+      "event": "act51side"
+    },
+    "act5bossrush_01": {
+      "name": "嚴寒驟血",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_02": {
+      "name": "無聲破裂",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_03": {
+      "name": "幕間重影",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_04": {
+      "name": "沸海遮日",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_fin04": {
+      "name": "沸海遮日",
+      "event": "act5bossrush"
+    },
+    "act5d0_01": {
+      "name": "6:44P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_02": {
+      "name": "7:15P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_03": {
+      "name": "7:22P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_04": {
+      "name": "7:59P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_05": {
+      "name": "8:31P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_06": {
+      "name": "10:26P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_07": {
+      "name": "11:08P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_08": {
+      "name": "11:41P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_09": {
+      "name": "0:01A.M.",
+      "event": "act5d0"
+    },
+    "act5d0_10": {
+      "name": "1:11A.M.",
+      "event": "act5d0"
+    },
+    "act5d0_ex01": {
+      "name": "群架訣竅",
+      "event": "act5d0",
+      "challenge": "神射手攻擊力大幅度提升"
+    },
+    "act5d0_ex02": {
+      "name": "南轅北轍",
+      "event": "act5d0",
+      "challenge": "近戰敵人攻擊力大幅度提升"
+    },
+    "act5d0_ex03": {
+      "name": "林中小屋",
+      "event": "act5d0",
+      "challenge": "允許編入幹員下降至5名"
+    },
+    "act5d0_ex04": {
+      "name": "施工現場",
+      "event": "act5d0",
+      "challenge": "神射手生命值翻倍且攻擊範圍提升"
+    },
+    "act5d0_ex05": {
+      "name": "十字路口",
+      "event": "act5d0",
+      "challenge": "術士幹員部署費用增加至3倍"
+    },
+    "act5d0_ex06": {
+      "name": "全面衝鋒",
+      "event": "act5d0",
+      "challenge": "近衛與先鋒幹員阻擋數-1"
+    },
+    "act5d0_ex07": {
+      "name": "晨練時間",
+      "event": "act5d0",
+      "challenge": "戰場中的6個位置無法部署我方單位"
+    },
+    "act5d0_ex08": {
+      "name": "日常",
+      "event": "act5d0",
+      "challenge": "指揮終端技能消耗上限提升至1.5倍"
+    },
+    "act6bossrush_01": {
+      "name": "睥睨夜幕",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_02": {
+      "name": "深度產業",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_03": {
+      "name": "荒沙劍影",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_04": {
+      "name": "凋零奏鳴",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_fin04": {
+      "name": "凋零奏鳴",
+      "event": "act6bossrush"
+    },
+    "act6d5_01": {
+      "name": "喜從天降",
+      "event": "act6d5",
+      "challenge": "我方所有遠程幹員的部署費用增至3倍"
+    },
+    "act6d5_02": {
+      "name": "福祿臨門",
+      "event": "act6d5",
+      "challenge": "敵方單位的攻擊力大幅度提升"
+    },
+    "act6d5_03": {
+      "name": "新年掃除",
+      "event": "act6d5",
+      "challenge": "酸液源石蟲的攻擊降低但攻擊速度大幅度提升"
+    },
+    "act6d5_04": {
+      "name": "故友重逢",
+      "event": "act6d5",
+      "challenge": "大鮑勃的生命值大幅度提升"
+    },
+    "act6d5_05": {
+      "name": "潤物無聲",
+      "event": "act6d5",
+      "challenge": "場上1個地塊禁止部署幹員"
+    },
+    "act6d5_06": {
+      "name": "三折優惠",
+      "event": "act6d5",
+      "challenge": "阻擋數減少的負面效果持續時間大幅度提升"
+    },
+    "act6d5_07": {
+      "name": "辭舊迎新",
+      "event": "act6d5",
+      "challenge": "粉碎攻堅組長的生命值大幅度提升"
+    },
+    "act6d5_08": {
+      "name": "恭賀新禧",
+      "event": "act6d5",
+      "challenge": "場上9個地塊禁止部署幹員"
+    },
+    "act7d5_01": {
+      "name": "捷徑",
+      "event": "act7d5",
+      "challenge": "所有敵人防禦力提升至1.5倍"
+    },
+    "act7d5_02": {
+      "name": "交叉口",
+      "event": "act7d5",
+      "challenge": "所有遠程敵人的攻擊範圍擴大"
+    },
+    "act7d5_03": {
+      "name": "峽道",
+      "event": "act7d5",
+      "challenge": "戰場中的4個位置無法部署我方單位"
+    },
+    "act7d5_04": {
+      "name": "四面楚歌",
+      "event": "act7d5",
+      "challenge": "<特戰術師>獲得隱匿效果"
+    },
+    "act7d5_05": {
+      "name": "因地制宜",
+      "event": "act7d5",
+      "challenge": "<狂暴宿主士兵>與<狂暴宿主組長>的移動速度與攻擊力提升"
+    },
+    "act7d5_06": {
+      "name": "福禍相依",
+      "event": "act7d5",
+      "challenge": "最多可編入10名幹員進行作戰"
+    },
+    "act7mini_01": {
+      "name": "深入敵陣",
+      "event": "act7mini",
+      "challenge": "隱形弩手的攻擊力和攻擊範圍提升"
+    },
+    "act7mini_02": {
+      "name": "混淆焦點",
+      "event": "act7mini",
+      "challenge": "禁止部署重裝和狙擊幹員"
+    },
+    "act7mini_03": {
+      "name": "據守",
+      "event": "act7mini",
+      "challenge": "烏薩斯突襲弩手的攻擊力大幅提升，空降組長的生命值和防禦力大幅提升"
+    },
+    "act7mini_04": {
+      "name": "喋血",
+      "event": "act7mini",
+      "challenge": "我方單位阻擋數-2"
+    },
+    "act7mini_05": {
+      "name": "盟軍",
+      "event": "act7mini",
+      "challenge": "移除戰場中的4個<土石結構>和2個<盾衛>"
+    },
+    "act8mini_01": {
+      "name": "側面作戰",
+      "event": "act8mini",
+      "challenge": "遊擊隊盾衛數量減少，額外出現一名提亞卡烏冠軍"
+    },
+    "act8mini_02": {
+      "name": "從天而降",
+      "event": "act8mini",
+      "challenge": "額外出現一名戰爭幽靈"
+    },
+    "act8mini_03": {
+      "name": "親子聚會",
+      "event": "act8mini",
+      "challenge": "畸變體傀儡、變異岩蛛與變異岩蛛α的生命值與攻擊力大幅度提升"
+    },
+    "act8mini_04": {
+      "name": "整裝列隊",
+      "event": "act8mini",
+      "challenge": "我方幹員技力自然回復速度超大幅降低"
+    },
+    "act8mini_05": {
+      "name": "倒帶",
+      "event": "act8mini",
+      "challenge": "浮士德的特殊狙擊傷害提升且觸發時間縮短"
+    },
+    "act8mini_06": {
+      "name": "昨日",
+      "event": "act8mini",
+      "challenge": "我方近衛與術師幹員攻擊力大幅降低"
+    },
+    "act8mini_07": {
+      "name": "分解和絃",
+      "event": "act8mini",
+      "challenge": "我方幹員與召喚物再部署時間延長75%"
+    },
+    "act9d0_01": {
+      "name": "埋藏",
+      "event": "act9d0"
+    },
+    "act9d0_02": {
+      "name": "偶然",
+      "event": "act9d0"
+    },
+    "act9d0_03": {
+      "name": "擠壓",
+      "event": "act9d0"
+    },
+    "act9d0_04": {
+      "name": "進軍",
+      "event": "act9d0"
+    },
+    "act9d0_05": {
+      "name": "旗幟",
+      "event": "act9d0"
+    },
+    "act9d0_06": {
+      "name": "遠遁",
+      "event": "act9d0"
+    },
+    "act9d0_07": {
+      "name": "龜裂",
+      "event": "act9d0"
+    },
+    "act9d0_08": {
+      "name": "離散",
+      "event": "act9d0"
+    },
+    "act9d0_ex01": {
+      "name": "交鋒",
+      "event": "act9d0",
+      "challenge": "敵方遠程單位射程大幅提升"
+    },
+    "act9d0_ex02": {
+      "name": "爆破",
+      "event": "act9d0",
+      "challenge": "薩卡茲百夫長與爆破攻堅手獲得隱匿效果"
+    },
+    "act9d0_ex03": {
+      "name": "突進",
+      "event": "act9d0",
+      "challenge": "薩卡茲穿刺手的衝鋒傷害大幅提升"
+    },
+    "act9d0_ex04": {
+      "name": "裁判",
+      "event": "act9d0",
+      "challenge": "我方生命值上限大幅降低"
+    },
+    "act9d0_ex05": {
+      "name": "備戰",
+      "event": "act9d0",
+      "challenge": "禁止使用特種與狙擊幹員"
+    },
+    "act9d0_ex06": {
+      "name": "對流",
+      "event": "act9d0",
+      "challenge": "薩卡茲哨兵組長的移動速度提升"
+    },
+    "act9d0_mo01": {
+      "name": "塔巴鎮",
+      "event": "act9d0"
+    },
+    "act9mini_01": {
+      "name": "旁敲側擊",
+      "event": "act9mini",
+      "challenge": "所有敵人的生命值大幅度提升"
+    },
+    "act9mini_02": {
+      "name": "風口浪尖",
+      "event": "act9mini",
+      "challenge": "禁止部署近衛幹員"
+    },
+    "act9mini_03": {
+      "name": "磨刀",
+      "event": "act9mini",
+      "challenge": "出現額外的敵人"
+    },
+    "act9mini_04": {
+      "name": "自取滅亡",
+      "event": "act9mini",
+      "challenge": "所有我方幹員的生命值下降"
+    },
+    "act9mini_05": {
+      "name": "競賽",
+      "event": "act9mini",
+      "challenge": "額外出現4名<反裝甲步兵組長>"
+    },
+    "act9mini_06": {
+      "name": "雙人賽",
+      "event": "act9mini",
+      "challenge": "<遊擊隊迫擊炮兵組長>和<“鏽銅”奧爾默·英格拉>獲得隱匿效果"
+    },
+    "easy_sub_09-1-1": {
+      "name": "廢墟堅守",
+      "event": "main:9"
+    },
+    "hard_05-01": {
+      "name": "煉獄行動-1",
+      "event": "main:5"
+    },
+    "hard_05-02": {
+      "name": "煉獄行動-2",
+      "event": "main:5"
+    },
+    "hard_05-03": {
+      "name": "煉獄行動-3",
+      "event": "main:5"
+    },
+    "hard_05-04": {
+      "name": "煉獄行動-4",
+      "event": "main:5"
+    },
+    "hard_06-01": {
+      "name": "冰獄行動-1",
+      "event": "main:6"
+    },
+    "hard_06-02": {
+      "name": "冰獄行動-2",
+      "event": "main:6"
+    },
+    "hard_06-03": {
+      "name": "冰獄行動-3",
+      "event": "main:6"
+    },
+    "hard_06-04": {
+      "name": "冰獄行動-4",
+      "event": "main:6"
+    },
+    "hard_07-01": {
+      "name": "星火行動-1",
+      "event": "main:7"
+    },
+    "hard_07-02": {
+      "name": "星火行動-2",
+      "event": "main:7"
+    },
+    "hard_07-03": {
+      "name": "星火行動-3",
+      "event": "main:7"
+    },
+    "hard_07-04": {
+      "name": "星火行動-4",
+      "event": "main:7"
+    },
+    "hard_08-01": {
+      "name": "狂夜行動-1",
+      "event": "main:8"
+    },
+    "hard_08-02": {
+      "name": "狂夜行動-2",
+      "event": "main:8"
+    },
+    "hard_08-03": {
+      "name": "狂夜行動-3",
+      "event": "main:8"
+    },
+    "hard_08-04": {
+      "name": "狂夜行動-4",
+      "event": "main:8"
+    },
+    "hard_09-01": {
+      "name": "暴風行動-1",
+      "event": "main:9"
+    },
+    "hard_09-02": {
+      "name": "暴風行動-2",
+      "event": "main:9"
+    },
+    "hard_09-03": {
+      "name": "暴風行動-3",
+      "event": "main:9"
+    },
+    "hard_09-04": {
+      "name": "急雨行動-1",
+      "event": "main:9"
+    },
+    "hard_09-05": {
+      "name": "急雨行動-2",
+      "event": "main:9"
+    },
+    "hard_09-06": {
+      "name": "急雨行動-3",
+      "event": "main:9"
+    },
+    "hard_10-01": {
+      "name": "日暈行動-1",
+      "event": "main:10"
+    },
+    "hard_10-02": {
+      "name": "日暈行動-2",
+      "event": "main:10"
+    },
+    "hard_10-03": {
+      "name": "日暈行動-3",
+      "event": "main:10"
+    },
+    "hard_11-01": {
+      "name": "塵霾行動-1",
+      "event": "main:11"
+    },
+    "hard_11-02": {
+      "name": "塵霾行動-2",
+      "event": "main:11"
+    },
+    "hard_11-03": {
+      "name": "塵霾行動-3",
+      "event": "main:11"
+    },
+    "hard_11-04": {
+      "name": "塵霾行動-4",
+      "event": "main:11"
+    },
+    "hard_12-01": {
+      "name": "驚霆行動-1",
+      "event": "main:12"
+    },
+    "hard_12-02": {
+      "name": "驚霆行動-2",
+      "event": "main:12"
+    },
+    "hard_12-03": {
+      "name": "驚霆行動-3",
+      "event": "main:12"
+    },
+    "hard_12-04": {
+      "name": "驚霆行動-4",
+      "event": "main:12"
+    },
+    "hard_13-01": {
+      "name": "湍流行動-1",
+      "event": "main:13"
+    },
+    "hard_13-02": {
+      "name": "湍流行動-2",
+      "event": "main:13"
+    },
+    "hard_13-03": {
+      "name": "湍流行動-3",
+      "event": "main:13"
+    },
+    "hard_13-04": {
+      "name": "湍流行動-4",
+      "event": "main:13"
+    },
+    "hard_14-01": {
+      "name": "燈塔行動-1",
+      "event": "main:14"
+    },
+    "hard_14-02": {
+      "name": "燈塔行動-2",
+      "event": "main:14"
+    },
+    "hard_14-03": {
+      "name": "燈塔行動-3",
+      "event": "main:14"
+    },
+    "hard_14-04": {
+      "name": "燈塔行動-4",
+      "event": "main:14"
+    },
+    "hard_15-01": {
+      "name": "機密預案-1",
+      "event": "main:15"
+    },
+    "hard_15-02": {
+      "name": "機密預案-2",
+      "event": "main:15"
+    },
+    "hard_15-03": {
+      "name": "機密預案-3",
+      "event": "main:15"
+    },
+    "hard_15-04": {
+      "name": "機密預案-4",
+      "event": "main:15"
+    },
+    "hard_16-01": {
+      "name": "異常方案-1",
+      "event": "main:16"
+    },
+    "hard_16-02": {
+      "name": "異常方案-2",
+      "event": "main:16"
+    },
+    "hard_16-03": {
+      "name": "異常方案-3",
+      "event": "main:16"
+    },
+    "hard_16-04": {
+      "name": "異常方案-4",
+      "event": "main:16"
+    },
+    "hard_17-01": {
+      "name": "急變方案-1",
+      "event": "main:17"
+    },
+    "hard_17-02": {
+      "name": "急變方案-2",
+      "event": "main:17"
+    },
+    "hard_17-03": {
+      "name": "急變方案-3",
+      "event": "main:17"
+    },
+    "hard_17-04": {
+      "name": "急變方案-4",
+      "event": "main:17"
+    },
+    "main_00-01": {
+      "name": "坍塌",
+      "event": "main:0",
+      "challenge": "部署費用不自然回復"
+    },
+    "main_00-02": {
+      "name": "守衛",
+      "event": "main:0",
+      "challenge": "我方所有單位攻擊力減半"
+    },
+    "main_00-03": {
+      "name": "追擊",
+      "event": "main:0",
+      "challenge": "敵方單位的生命值大幅度提升"
+    },
+    "main_00-04": {
+      "name": "混戰",
+      "event": "main:0",
+      "challenge": "禁止使用狙擊幹員"
+    },
+    "main_00-05": {
+      "name": "腐化",
+      "event": "main:0",
+      "challenge": "敵方單位的攻擊力大幅度提升"
+    },
+    "main_00-06": {
+      "name": "強擊",
+      "event": "main:0",
+      "challenge": "部署費用的自然回復速度降至一半"
+    },
+    "main_00-07": {
+      "name": "感染",
+      "event": "main:0",
+      "challenge": "術師職業幹員的部署費用增至3倍"
+    },
+    "main_00-08": {
+      "name": "狩獵",
+      "event": "main:0",
+      "challenge": "我方所有單位的最大生命值減半"
+    },
+    "main_00-09": {
+      "name": "臨光",
+      "event": "main:0",
+      "challenge": "禁止使用重裝幹員"
+    },
+    "main_00-10": {
+      "name": "困境",
+      "event": "main:0",
+      "challenge": "我方所有單位的防禦力減半"
+    },
+    "main_00-11": {
+      "name": "突圍",
+      "event": "main:0",
+      "challenge": "我方所有近戰幹員的部署費用增至3倍"
+    },
+    "main_01-01": {
+      "name": "孤島",
+      "event": "main:1",
+      "challenge": "同時可佈置幹員數降至4"
+    },
+    "main_01-02": {
+      "name": "蔓延",
+      "event": "main:1"
+    },
+    "main_01-03": {
+      "name": "狂奔",
+      "event": "main:1",
+      "challenge": "敵方單位的生命值大幅度提升"
+    },
+    "main_01-04": {
+      "name": "先兆",
+      "event": "main:1",
+      "challenge": "我方所有遠程單位的部署費用增至3倍"
+    },
+    "main_01-05": {
+      "name": "麻痺",
+      "event": "main:1",
+      "challenge": "敵方單位的移動速度大幅度提升"
+    },
+    "main_01-06": {
+      "name": "災難",
+      "event": "main:1",
+      "challenge": "可使用的障礙物數量降至1"
+    },
+    "main_01-07": {
+      "name": "暴君",
+      "event": "main:1",
+      "challenge": "部署費用的自然回復速度減半"
+    },
+    "main_01-08": {
+      "name": "意志",
+      "event": "main:1",
+      "challenge": "敵方頭目的能力發動時間間隔大幅度降低"
+    },
+    "main_01-09": {
+      "name": "潰散",
+      "event": "main:1",
+      "challenge": "禁止使用重裝幹員"
+    },
+    "main_01-10": {
+      "name": "殘留",
+      "event": "main:1",
+      "challenge": "敵方遠程單位的攻擊範圍大幅度提升"
+    },
+    "main_01-11": {
+      "name": "遺忘",
+      "event": "main:1"
+    },
+    "main_01-12": {
+      "name": "代價",
+      "event": "main:1",
+      "challenge": "醫療職業幹員的部署費用加倍"
+    },
+    "main_02-01": {
+      "name": "龍門之行",
+      "event": "main:2",
+      "challenge": "禁止使用術師幹員"
+    },
+    "main_02-02": {
+      "name": "兵不接刃",
+      "event": "main:2",
+      "challenge": "禁止使用輔助幹員"
+    },
+    "main_02-03": {
+      "name": "無罪推定",
+      "event": "main:2",
+      "challenge": "障礙物和我方近戰單位的部署費用加倍"
+    },
+    "main_02-04": {
+      "name": "企鵝物流",
+      "event": "main:2",
+      "challenge": "敵方單位的生命值大幅度提升"
+    },
+    "main_02-05": {
+      "name": "高空墜物",
+      "event": "main:2",
+      "challenge": "近衛和狙擊職業幹員的部署費用加倍"
+    },
+    "main_02-06": {
+      "name": "握緊扶手",
+      "event": "main:2",
+      "challenge": "禁止使用術師幹員"
+    },
+    "main_02-07": {
+      "name": "注意衛生",
+      "event": "main:2",
+      "challenge": "敵方遠程單位的射程大幅度提升"
+    },
+    "main_02-08": {
+      "name": "不做約定",
+      "event": "main:2",
+      "challenge": "敵方單位的重量大幅度增加"
+    },
+    "main_02-09": {
+      "name": "操作暗箱",
+      "event": "main:2",
+      "challenge": "敵方單位的生命值大幅度提升"
+    },
+    "main_02-10": {
+      "name": "病入膏肓",
+      "event": "main:2",
+      "challenge": "術師職業幹員的部署費用加倍"
+    },
+    "main_03-01": {
+      "name": "會合",
+      "event": "main:3",
+      "challenge": "我方所有遠程幹員的部署費用加倍"
+    },
+    "main_03-02": {
+      "name": "記憶",
+      "event": "main:3",
+      "challenge": "部署費用的自然回復速度降低三分之一"
+    },
+    "main_03-03": {
+      "name": "迴旋",
+      "event": "main:3",
+      "challenge": "敵方單位的重量增加一個等級"
+    },
+    "main_03-04": {
+      "name": "龜裂",
+      "event": "main:3",
+      "challenge": "部署費用的自然回復速度降低三分之一"
+    },
+    "main_03-05": {
+      "name": "呼叫",
+      "event": "main:3",
+      "challenge": "醫療及重裝職業幹員的攻擊力減半"
+    },
+    "main_03-06": {
+      "name": "決定",
+      "event": "main:3",
+      "challenge": "無法使用偵測器"
+    },
+    "main_03-07": {
+      "name": "轟鳴",
+      "event": "main:3",
+      "challenge": "可使用障礙物數量減少2"
+    },
+    "main_03-08": {
+      "name": "黃昏",
+      "event": "main:3",
+      "challenge": "敵方單位的生命值大幅度提升"
+    },
+    "main_04-01": {
+      "name": "免費擁抱",
+      "event": "main:4",
+      "challenge": "敵方遠程單位的射程大幅度提升"
+    },
+    "main_04-02": {
+      "name": "雨中漫步",
+      "event": "main:4",
+      "challenge": "我方所有單位的防禦力減半"
+    },
+    "main_04-03": {
+      "name": "人工製冷",
+      "event": "main:4",
+      "challenge": "敵方單位的攻擊力大幅度提升"
+    },
+    "main_04-04": {
+      "name": "不要恐慌",
+      "event": "main:4",
+      "challenge": "敵方單位的移動速度大幅度提升"
+    },
+    "main_04-05": {
+      "name": "官僚主義",
+      "event": "main:4",
+      "challenge": "我方所有近戰單位的生命值減半"
+    },
+    "main_04-06": {
+      "name": "少見多怪",
+      "event": "main:4",
+      "challenge": "可部署單位上限減少3"
+    },
+    "main_04-07": {
+      "name": "各取所需",
+      "event": "main:4",
+      "challenge": "敵方源石生物的死亡爆炸傷害大幅度提升"
+    },
+    "main_04-08": {
+      "name": "應激反應",
+      "event": "main:4",
+      "challenge": "我方所有單位的再部署時間加倍"
+    },
+    "main_04-09": {
+      "name": "徹入骨髓",
+      "event": "main:4",
+      "challenge": "敵方單位的防禦力大幅度提升"
+    },
+    "main_04-10": {
+      "name": "燈火將熄",
+      "event": "main:4",
+      "challenge": "霜星的攻擊和技能範圍大幅度提升"
+    },
+    "main_05-01": {
+      "name": "冤家易結",
+      "event": "main:5",
+      "challenge": "我方所有近戰單位的攻擊力減半"
+    },
+    "main_05-02": {
+      "name": "有口難言",
+      "event": "main:5",
+      "challenge": "敵方單位的攻擊速度大幅度提升"
+    },
+    "main_05-03": {
+      "name": "義膽凡軀",
+      "event": "main:5",
+      "challenge": "敵方遠程單位的射程大幅度提升"
+    },
+    "main_05-04": {
+      "name": "沒人在家",
+      "event": "main:5",
+      "challenge": "敵方單位的移動速度大幅度提升"
+    },
+    "main_05-05": {
+      "name": "連綿戰火",
+      "event": "main:5",
+      "challenge": "我方所有單位的再部署時間加倍"
+    },
+    "main_05-06": {
+      "name": "疑兵之計",
+      "event": "main:5",
+      "challenge": "干擾裝置的部署費用加倍"
+    },
+    "main_05-07": {
+      "name": "生死與共",
+      "event": "main:5",
+      "challenge": "禁止使用狙擊和術師幹員"
+    },
+    "main_05-08": {
+      "name": "瞭若指掌",
+      "event": "main:5",
+      "challenge": "敵方單位的防禦力大幅度提升"
+    },
+    "main_05-09": {
+      "name": "孽生惡物",
+      "event": "main:5",
+      "challenge": "敵方單位的生命值大幅度提升"
+    },
+    "main_05-10": {
+      "name": "長夜終盡",
+      "event": "main:5",
+      "challenge": "梅菲斯特的生命值和防禦力極大幅度提升"
+    },
+    "main_06-01": {
+      "name": "僵局",
+      "event": "main:6",
+      "challenge": "可部署單位上限減少2"
+    },
+    "main_06-02": {
+      "name": "一些誤會",
+      "event": "main:6",
+      "challenge": "敵方單位的攻擊速度大幅度提升"
+    },
+    "main_06-03": {
+      "name": "同時走失",
+      "event": "main:6",
+      "challenge": "敵方狂暴宿主士兵的攻擊力大幅度提升"
+    },
+    "main_06-04": {
+      "name": "潰爛的瘡疤",
+      "event": "main:6",
+      "challenge": "敵方狂暴宿主投擲手的生命值大幅度提升"
+    },
+    "main_06-05": {
+      "name": "解決誰？",
+      "event": "main:6",
+      "challenge": "敵方狂暴單位不再自然損失生命"
+    },
+    "main_06-06": {
+      "name": "斷弦",
+      "event": "main:6"
+    },
+    "main_06-07": {
+      "name": "只是從天而降！",
+      "event": "main:6",
+      "challenge": "敵方單位的移動速度大幅度提升"
+    },
+    "main_06-08": {
+      "name": "換一個角度",
+      "event": "main:6",
+      "challenge": "敵方雪怪小隊和霜牙對被【凍結】單位的攻擊力進一步提升"
+    },
+    "main_06-09": {
+      "name": "解開鈴鐺",
+      "event": "main:6",
+      "challenge": "敵方雪怪小隊鑿冰人的生命值和攻擊速度大幅度提升"
+    },
+    "main_06-10": {
+      "name": "“這種事”",
+      "event": "main:6",
+      "challenge": "戰場中7個位置無法部署單位"
+    },
+    "main_06-11": {
+      "name": "冰原之雪",
+      "event": "main:6",
+      "challenge": "源石冰晶的發動頻率大幅度提升"
+    },
+    "main_06-12": {
+      "name": "冰原之霜",
+      "event": "main:6",
+      "challenge": "敵方虛幻無人機的移動速度大幅度提升"
+    },
+    "main_06-13": {
+      "name": "不錯的回憶",
+      "event": "main:6",
+      "challenge": "敵方虛幻無人機的射程減少，但防禦力和生命值大幅度提升"
+    },
+    "main_06-14": {
+      "name": "黑兔子,白兔子",
+      "event": "main:6",
+      "challenge": "禁止使用醫療幹員"
+    },
+    "main_06-15": {
+      "name": "冬逝",
+      "event": "main:6"
+    },
+    "main_07-01": {
+      "name": "別離之夜",
+      "event": "main:7",
+      "challenge": "宿主流浪者與宿主士兵組長生命值大幅提升"
+    },
+    "main_07-02": {
+      "name": "變節之刃",
+      "event": "main:7",
+      "challenge": "我方單位防禦力減半"
+    },
+    "main_07-03": {
+      "name": "並肩之約-1",
+      "event": "main:7",
+      "challenge": "所有敵人移動速度提升"
+    },
+    "main_07-04": {
+      "name": "並肩之約-2",
+      "event": "main:7",
+      "challenge": "遠程單位部署費用提升至2倍"
+    },
+    "main_07-05": {
+      "name": "遺忘之地",
+      "event": "main:7",
+      "challenge": "所有敵人的生命值提升"
+    },
+    "main_07-06": {
+      "name": "沉默者之怒-1",
+      "event": "main:7",
+      "challenge": "我方單位阻擋數-1"
+    },
+    "main_07-07": {
+      "name": "沉默者之怒-2",
+      "event": "main:7",
+      "challenge": "遊擊隊傳令兵生命值大幅提升"
+    },
+    "main_07-08": {
+      "name": "暗淡者之火",
+      "event": "main:7",
+      "challenge": "雇傭軍薩卡茲戰士攻擊速度大幅提升"
+    },
+    "main_07-09": {
+      "name": "浸染-1",
+      "event": "main:7",
+      "challenge": "敵人移動速度-60%，生命值與攻擊力大幅提升"
+    },
+    "main_07-10": {
+      "name": "浸染-2",
+      "event": "main:7",
+      "challenge": "敵人防禦力大幅提升"
+    },
+    "main_07-11": {
+      "name": "感染者之盾-1",
+      "event": "main:7",
+      "challenge": "禁止使用狙擊與近衛幹員"
+    },
+    "main_07-12": {
+      "name": "遊擊-1",
+      "event": "main:7",
+      "challenge": "所有敵人的攻擊力大幅提升"
+    },
+    "main_07-13": {
+      "name": "遊擊-2",
+      "event": "main:7",
+      "challenge": "遊擊隊盾衛生命值減少2/3，但防禦力與法術抗性提升至1.5倍"
+    },
+    "main_07-14": {
+      "name": "無匹",
+      "event": "main:7",
+      "challenge": "最多可攜帶幹員數降至7"
+    },
+    "main_07-15": {
+      "name": "感染者之盾-2",
+      "event": "main:7",
+      "challenge": "禁止使用近衛與術師幹員"
+    },
+    "main_07-16": {
+      "name": "愛國者之死",
+      "event": "main:7",
+      "challenge": "戰場中的6個位置無法部署我方單位"
+    },
+    "main_08-01": {
+      "name": "昨日，穀殼將裂",
+      "event": "main:8",
+      "challenge": "戰場中的3個位置無法部署我方單位"
+    },
+    "main_08-02": {
+      "name": "無辜的血肉",
+      "event": "main:8",
+      "challenge": "我方單位阻擋數-1"
+    },
+    "main_08-03": {
+      "name": "麥稈，極易燃燒",
+      "event": "main:8",
+      "challenge": "遠程單位部署費用提升至2倍"
+    },
+    "main_08-04": {
+      "name": "火種，一觸即滅",
+      "event": "main:8",
+      "challenge": "所有敵方單位的攻擊速度大幅提升"
+    },
+    "main_08-05": {
+      "name": "寒冷，來自知覺",
+      "event": "main:8",
+      "challenge": "烏薩斯突擊者的攻擊力與防禦力大幅提升"
+    },
+    "main_08-06": {
+      "name": "戰場，蔓延不止",
+      "event": "main:8",
+      "challenge": "烏薩斯著鎧術師的攻擊範圍大幅提升"
+    },
+    "main_08-07": {
+      "name": "牽引的炮火",
+      "event": "main:8",
+      "challenge": "帝國火炮先兆者的生命值大幅提升"
+    },
+    "main_08-08": {
+      "name": "人心，向背無常",
+      "event": "main:8",
+      "challenge": "我方單位的攻擊力大幅降低"
+    },
+    "main_08-09": {
+      "name": "再見，只為再見",
+      "event": "main:8",
+      "challenge": "狂暴宿主士兵、狂暴宿主組長、狂暴宿主擲骨手的攻擊速度提升"
+    },
+    "main_08-10": {
+      "name": "相逢，總是離別",
+      "event": "main:8",
+      "challenge": "路障的生命值大幅提升"
+    },
+    "main_08-11": {
+      "name": "沉默的屠夫",
+      "event": "main:8",
+      "challenge": "可部署單位上限減少3"
+    },
+    "main_08-12": {
+      "name": "惡言，報應不爽",
+      "event": "main:8",
+      "challenge": "薩卡茲宿主百夫長的吸血效果大幅提升"
+    },
+    "main_08-13": {
+      "name": "落雪，浸黑國土",
+      "event": "main:8",
+      "challenge": "帝國前鋒精銳與帝國前鋒百戰精銳的攻擊力與生命值提升"
+    },
+    "main_08-14": {
+      "name": "甦醒，浮出夢鄉",
+      "event": "main:8",
+      "challenge": "梅菲斯特，歌者的毒性粉塵造成的傷害大幅提升"
+    },
+    "main_08-15": {
+      "name": "恨火，流向原野",
+      "event": "main:8"
+    },
+    "main_08-16": {
+      "name": "睜眼，便是日暮",
+      "event": "main:8",
+      "challenge": "塔露拉立即進入狂暴狀態"
+    },
+    "main_08-17": {
+      "name": "昂首，足踐烈焰",
+      "event": "main:8",
+      "challenge": "召喚物：能量聚合體造成的法術傷害提升"
+    },
+    "main_09-01": {
+      "name": "鬼魂危機",
+      "event": "main:9",
+      "adverse": "深池偵察犬的生命值大幅度提升"
+    },
+    "main_09-02": {
+      "name": "牌局",
+      "event": "main:9",
+      "adverse": "深池偵察兵和深池重甲衛士的攻擊力與防禦力大幅度提升"
+    },
+    "main_09-03": {
+      "name": "暗火四起",
+      "event": "main:9",
+      "adverse": "深池暗影術師獲得隱匿效果"
+    },
+    "main_09-04": {
+      "name": "臨界值",
+      "event": "main:9",
+      "adverse": "狙擊和近衛幹員攻擊力大幅降低"
+    },
+    "main_09-05": {
+      "name": "深池",
+      "event": "main:9",
+      "adverse": "我方所有單位阻擋數-1"
+    },
+    "main_09-06": {
+      "name": "捉迷藏",
+      "event": "main:9",
+      "adverse": "戰場中的8個位置無法部署我方單位"
+    },
+    "main_09-07": {
+      "name": "無辜者",
+      "event": "main:9",
+      "adverse": "守墓石像的生命值與攻擊力大幅提升"
+    },
+    "main_09-08": {
+      "name": "雷聲轟鳴",
+      "event": "main:9",
+      "adverse": "守墓石像的移動速度大幅提升"
+    },
+    "main_09-09": {
+      "name": "拉鋸",
+      "event": "main:9",
+      "adverse": "敵方單位的移動速度大幅度提升"
+    },
+    "main_09-10": {
+      "name": "鬼影如潮",
+      "event": "main:9",
+      "adverse": "敵方單位的移動速度大幅度提升，戰場中的2個位置無法部署我方單位"
+    },
+    "main_09-11": {
+      "name": "戰地救援",
+      "event": "main:9",
+      "adverse": "部署費用不會自然回復"
+    },
+    "main_09-12": {
+      "name": "風中旗幟",
+      "event": "main:9",
+      "adverse": "移除戰場中的兩個破碎支柱"
+    },
+    "main_09-13": {
+      "name": "大地滾燙",
+      "event": "main:9",
+      "adverse": "敵方單位的移動速度大幅度提升"
+    },
+    "main_09-14": {
+      "name": "突圍",
+      "event": "main:9",
+      "adverse": "深池塑能術師釋放的淨灼之焰所造成的傷害不再隨時間衰減"
+    },
+    "main_09-15": {
+      "name": "維多利亞士兵",
+      "event": "main:9",
+      "adverse": "敵方單位的防禦力大幅度提升"
+    },
+    "main_09-16": {
+      "name": "“破曉”",
+      "event": "main:9",
+      "adverse": "深池夥友衛隊和深池夥友影刃的生命值大幅提升"
+    },
+    "main_09-17": {
+      "name": "長夜槍火",
+      "event": "main:9",
+      "adverse": "蔓德拉的技能傷害大幅提升"
+    },
+    "main_10-01": {
+      "name": "搶奪目標",
+      "event": "main:10",
+      "adverse": "薩卡茲王庭軍戰士的生命值提升，近衛和狙擊幹員的部署費用提升至3倍"
+    },
+    "main_10-02": {
+      "name": "低下頭",
+      "event": "main:10",
+      "adverse": "大君之觸的移動速度提升並獲得隱匿"
+    },
+    "main_10-03": {
+      "name": "鳴銃示警",
+      "event": "main:10",
+      "adverse": "倫蒂尼姆城防副炮的初始能量值提升，部署費用回復速度降低"
+    },
+    "main_10-04": {
+      "name": "城市的呼吸",
+      "event": "main:10",
+      "adverse": "出現額外的敵人，薩卡茲子裔補給車對重生造物的攻擊力加成效果提升"
+    },
+    "main_10-05": {
+      "name": "雖非同族",
+      "event": "main:10",
+      "adverse": "薩卡茲子裔工匠為倫蒂尼姆城防副炮充能的速度提升，大君之觸的生命值提升"
+    },
+    "main_10-06": {
+      "name": "痛覺相連",
+      "event": "main:10",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_10-07": {
+      "name": "無暇哀悼",
+      "event": "main:10",
+      "adverse": "薩卡茲子裔鏈術師攻擊範圍增加，我方單位再部署時間增加"
+    },
+    "main_10-08": {
+      "name": "他鄉故知",
+      "event": "main:10",
+      "adverse": "薩卡茲子裔補給車的生命值大幅提升，戰場中的4個位置無法部署我方單位"
+    },
+    "main_10-09": {
+      "name": "舊日之影",
+      "event": "main:10",
+      "adverse": "渴血的子裔的吸血效果大幅提升，生命值增加"
+    },
+    "main_10-10": {
+      "name": "千瘡百孔",
+      "event": "main:10",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_10-11": {
+      "name": "仇怨的盡頭",
+      "event": "main:10",
+      "adverse": "大君之觸與大君之賜的攻擊力提升，重裝幹員的部署費用提升"
+    },
+    "main_10-12": {
+      "name": "瞄準",
+      "event": "main:10",
+      "adverse": "薩卡茲徵用工程無人機為倫蒂尼姆城防副炮的充能效果提升"
+    },
+    "main_10-13": {
+      "name": "逃離炮火",
+      "event": "main:10",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_10-14": {
+      "name": "血刃高懸",
+      "event": "main:10",
+      "adverse": "我方單位部署後會立即損失一定百分比生命且再部署時間增加"
+    },
+    "main_10-15": {
+      "name": "堅城高牆",
+      "event": "main:10",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_11-01": {
+      "name": "維護榮耀",
+      "event": "main:11",
+      "adverse": "薩卡茲王庭軍術師的攻擊力提升"
+    },
+    "main_11-02": {
+      "name": "一絲光亮",
+      "event": "main:11",
+      "adverse": "【污染穢蝕】傷害大幅提升，薩卡茲枯朽戰士變為薩卡茲枯朽戰士組長"
+    },
+    "main_11-03": {
+      "name": "蒸汽升騰",
+      "event": "main:11",
+      "adverse": "地形和敵人等有所不同，我方單位防禦力降低"
+    },
+    "main_11-04": {
+      "name": "等價交換",
+      "event": "main:11",
+      "adverse": "戰場中3個位置無法部署我方單位，部分枯朽之種變為腐敗之種"
+    },
+    "main_11-05": {
+      "name": "演繹文明",
+      "event": "main:11",
+      "adverse": "敵方單位生命和移動速度提升"
+    },
+    "main_11-06": {
+      "name": "捲入洪流",
+      "event": "main:11",
+      "adverse": "出現額外的汲營枯枝，無法使用阿勒黛的衛護"
+    },
+    "main_11-07": {
+      "name": "停滯",
+      "event": "main:11",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_11-08": {
+      "name": "以命換命",
+      "event": "main:11",
+      "adverse": "禁止使用術師、狙擊幹員，出現額外的敵人"
+    },
+    "main_11-09": {
+      "name": "立場不同",
+      "event": "main:11",
+      "adverse": "部分敵人改變，枯朽之種攻擊範圍提升"
+    },
+    "main_11-10": {
+      "name": "洶湧而來",
+      "event": "main:11",
+      "adverse": "地形和敵人等有所不同，高準度倫蒂尼姆城防自行炮生命提升"
+    },
+    "main_11-11": {
+      "name": "無法停止",
+      "event": "main:11",
+      "adverse": "部分敵人改變，出現額外的敵人"
+    },
+    "main_11-12": {
+      "name": "一場相見",
+      "event": "main:11",
+      "adverse": "出現額外的敵人，我方單位的再部署時間增加"
+    },
+    "main_11-13": {
+      "name": "土地震顫",
+      "event": "main:11",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_11-14": {
+      "name": "榮光獵場",
+      "event": "main:11",
+      "adverse": "敵方移動速度提升，部分敵人改變"
+    },
+    "main_11-15": {
+      "name": "回答我",
+      "event": "main:11"
+    },
+    "main_11-16": {
+      "name": "非我所願",
+      "event": "main:11",
+      "adverse": "禁止使用醫療和特種幹員"
+    },
+    "main_11-17": {
+      "name": "直指命運",
+      "event": "main:11"
+    },
+    "main_11-18": {
+      "name": "最後的蒸汽騎士",
+      "event": "main:11",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_12-01": {
+      "name": "靜候駕臨",
+      "event": "main:12",
+      "adverse": "敵方單位移動速度增加，場上有9個位置無法部署"
+    },
+    "main_12-02": {
+      "name": "善意背叛",
+      "event": "main:12",
+      "adverse": "我方單位的阻擋數-1，敵方單位防禦力大幅增加"
+    },
+    "main_12-03": {
+      "name": "團結就是奢望",
+      "event": "main:12",
+      "adverse": "可放置人數-2，出現額外的敵人"
+    },
+    "main_12-04": {
+      "name": "脆鋼",
+      "event": "main:12",
+      "adverse": "初始費用上限降低，武裝密探攻擊力增加"
+    },
+    "main_12-05": {
+      "name": "誰的戰爭",
+      "event": "main:12",
+      "adverse": "敵方單位的攻擊速度和移動速度提升，部分敵人不同"
+    },
+    "main_12-06": {
+      "name": "平議生死",
+      "event": "main:12",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_12-07": {
+      "name": "火線重逢",
+      "event": "main:12",
+      "adverse": "我方遠程幹員最大生命值大幅減少，部分敵人不同"
+    },
+    "main_12-08": {
+      "name": "熱血年華",
+      "event": "main:12",
+      "adverse": "<街頭應急儲備>數量減少，部分敵人不同"
+    },
+    "main_12-09": {
+      "name": "廣播熱線正繁忙",
+      "event": "main:12",
+      "adverse": "<街頭應急儲備>數量減少，場上有5個位置無法部署"
+    },
+    "main_12-10": {
+      "name": "脫帽致敬",
+      "event": "main:12",
+      "adverse": "我方單位再部署時間延長，敵方單位移動速度增加"
+    },
+    "main_12-11": {
+      "name": "逆光陰影",
+      "event": "main:12",
+      "adverse": "地形和敵人等有所不同\n無法攜帶部分登場角色"
+    },
+    "main_12-12": {
+      "name": "捂住耳朵",
+      "event": "main:12",
+      "adverse": "“見習灰禮帽”生命值增加，所有遠程位置無法部署"
+    },
+    "main_12-13": {
+      "name": "千瘡百孔",
+      "event": "main:12",
+      "adverse": "敵人生命值大幅增加，薩卡茲悖謬裂變學徒的攻擊力大幅增加"
+    },
+    "main_12-14": {
+      "name": "天邊的火燒雲",
+      "event": "main:12"
+    },
+    "main_12-15": {
+      "name": "被棄之人",
+      "event": "main:12",
+      "adverse": "自然回費速度降低，出現額外的敵人"
+    },
+    "main_12-16": {
+      "name": "晚安",
+      "event": "main:12",
+      "adverse": "初始費用及費用上限減少，部分敵人不同"
+    },
+    "main_12-17": {
+      "name": "飛躍，煙火",
+      "event": "main:12",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_12-18": {
+      "name": "誠摯邀請",
+      "event": "main:12",
+      "adverse": "地形和敵人等有所不同"
+    },
+    "main_13-01": {
+      "name": "眼前的傷",
+      "event": "main:13",
+      "adverse": "大君之觸的生命大幅增加"
+    },
+    "main_13-02": {
+      "name": "不得暫歇",
+      "event": "main:13",
+      "adverse": "薩卡茲子裔補給車在場時，重生造物提升更多的攻擊力"
+    },
+    "main_13-03": {
+      "name": "傭兵一日",
+      "event": "main:13",
+      "adverse": "戰場上3個位置無法部署"
+    },
+    "main_13-04": {
+      "name": "苦厄盤桓",
+      "event": "main:13",
+      "adverse": "敵人為<倫蒂尼姆城防副炮>充能的速度提升"
+    },
+    "main_13-05": {
+      "name": "典範之名",
+      "event": "main:13",
+      "adverse": "大君之觸的生命值增加，新生血裔的攻擊速度增加"
+    },
+    "main_13-06": {
+      "name": "喚血祭壇",
+      "event": "main:13",
+      "adverse": "我方單位的再部署時間延長，薩卡茲子裔轟擊者的生命值和防禦力提升"
+    },
+    "main_13-07": {
+      "name": "不虞之會",
+      "event": "main:13",
+      "adverse": "戰場上12個位置無法部署"
+    },
+    "main_13-08": {
+      "name": "幻境遷流",
+      "event": "main:13",
+      "adverse": "我方單位的再部署時間延長"
+    },
+    "main_13-09": {
+      "name": "小鎮翳雲",
+      "event": "main:13",
+      "adverse": "地形和部分敵人有所不同，戰場上5個位置無法部署"
+    },
+    "main_13-10": {
+      "name": "破碎溫室",
+      "event": "main:13",
+      "adverse": "我方遠程單位的生命上限降低"
+    },
+    "main_13-11": {
+      "name": "骸骨之中",
+      "event": "main:13",
+      "adverse": "薩卡茲駭骨鞭笞者的生命和攻擊大幅提升"
+    },
+    "main_13-12": {
+      "name": "猩紅煙火",
+      "event": "main:13",
+      "adverse": "戰場上4個位置無法部署"
+    },
+    "main_13-13": {
+      "name": "短暫齊聚",
+      "event": "main:13",
+      "adverse": "戰場上額外出現1個喚血祭壇"
+    },
+    "main_13-14": {
+      "name": "“我們”",
+      "event": "main:13",
+      "adverse": "敵人的移動速度提升"
+    },
+    "main_13-15": {
+      "name": "誰來傾訴",
+      "event": "main:13",
+      "adverse": "戰場上2個位置無法部署，出現額外的敵人"
+    },
+    "main_13-16": {
+      "name": "挺起胸膛",
+      "event": "main:13",
+      "adverse": "地形和部分敵人有所不同，指揮官厄爾蘇拉的生命值和攻擊力提升"
+    },
+    "main_13-17": {
+      "name": "骸骨走廊",
+      "event": "main:13",
+      "adverse": "薩卡茲子裔責罰者的生命值提升"
+    },
+    "main_13-18": {
+      "name": "血潮翻湧",
+      "event": "main:13",
+      "adverse": "薩卡茲子裔轟擊者獲得隱匿，部署費用的自然回復速度降低"
+    },
+    "main_13-19": {
+      "name": "殷紅君主",
+      "event": "main:13",
+      "adverse": "地形和部分敵人有所不同"
+    },
+    "main_14-01": {
+      "name": "作戰對策會議",
+      "event": "main:14",
+      "adverse": "敵人移動速度提升，部分敵人有所不同"
+    },
+    "main_14-02": {
+      "name": "破解錘砧戰術",
+      "event": "main:14",
+      "adverse": "戰場上4個位置無法部署，部分敵人有所不同"
+    },
+    "main_14-03": {
+      "name": "通訊靜默解除",
+      "event": "main:14",
+      "adverse": "出現額外的薩卡茲枯朽宿衛，部分敵人有所不同"
+    },
+    "main_14-04": {
+      "name": "探查岩洞區域",
+      "event": "main:14",
+      "adverse": "場上出現額外的源石污染區，“靈幛”生命值提升，部分敵人有所不同"
+    },
+    "main_14-05": {
+      "name": "確認交戰視界",
+      "event": "main:14",
+      "adverse": "活性源石風暴範圍成長幅度提高"
+    },
+    "main_14-06": {
+      "name": "執行反制作戰",
+      "event": "main:14",
+      "adverse": "戰場上4個位置無法部署"
+    },
+    "main_14-07": {
+      "name": "抵近支援作戰",
+      "event": "main:14",
+      "adverse": "敵人的生命值提升，部分敵人有所不同"
+    },
+    "main_14-08": {
+      "name": "應對飽和打擊",
+      "event": "main:14",
+      "adverse": "薩卡茲祭壇看護者生命值和移動速度提升"
+    },
+    "main_14-09": {
+      "name": "自光輝中奔湧",
+      "event": "main:14"
+    },
+    "main_14-10": {
+      "name": "所謂“英雄”",
+      "event": "main:14",
+      "adverse": "“慰朽靈幛”攻擊力大幅提升"
+    },
+    "main_14-11": {
+      "name": "使徒",
+      "event": "main:14",
+      "adverse": "惡塵源石蟲死亡時造成的傷害提升，部分敵人有所不同"
+    },
+    "main_14-12": {
+      "name": "高空拒阻行動",
+      "event": "main:14",
+      "adverse": "戰場上2個位置無法部署，部分敵人有所不同，魂靈渦流獲得隱匿效果"
+    },
+    "main_14-13": {
+      "name": "突破外圍防線",
+      "event": "main:14",
+      "adverse": "魂靈渦流防禦力提升"
+    },
+    "main_14-14": {
+      "name": "搶佔舷側區域",
+      "event": "main:14",
+      "adverse": "粹影魂靈法骸攻擊速度提升，部分敵人有所不同"
+    },
+    "main_14-15": {
+      "name": "核心艙攻防戰",
+      "event": "main:14",
+      "adverse": "我方單位再部署時間延長，部分敵人有所不同"
+    },
+    "main_14-16": {
+      "name": "在熾燃間咆哮",
+      "event": "main:14",
+      "adverse": "敵人生命值、攻擊力、防禦力提升"
+    },
+    "main_14-17": {
+      "name": "晶簇之內",
+      "event": "main:14",
+      "adverse": "粹影魂靈法骸生命值、攻擊力、防禦力大幅度提升"
+    },
+    "main_14-18": {
+      "name": "列王行跡",
+      "event": "main:14",
+      "adverse": "部分敵人有所不同"
+    },
+    "main_14-19": {
+      "name": "萬千願景",
+      "event": "main:14",
+      "adverse": "敵人生命值、攻擊力、防禦力提升"
+    },
+    "main_14-20": {
+      "name": "在哀愁綻放的時刻",
+      "event": "main:14"
+    },
+    "main_15-01": {
+      "name": "執此劍者",
+      "event": "main:15"
+    },
+    "main_15-02": {
+      "name": "所謂奇蹟",
+      "event": "main:15",
+      "adverse": "敵人的移動速度提升",
+      "modifiers": {
+        "1a": "冰鎮飲料機的攻擊速度大幅提升",
+        "1b": "冰鎮飲料機的生命值大幅提升",
+        "2a": "場上出現新的敵人",
+        "2b": "戰場中有4個位置無法部署我方單位"
+      }
+    },
+    "main_15-03": {
+      "name": "深淵之側",
+      "event": "main:15",
+      "adverse": "敵人的移動速度提升",
+      "modifiers": {
+        "1a": "無憂貨運幫手的生命值大幅提升",
+        "1b": "無憂貨運幫手的攻擊力大幅提升",
+        "2a": "部分地塊會長出源石晶簇造成範圍傷害",
+        "2b": "場上出現新的敵人"
+      }
+    },
+    "main_15-04": {
+      "name": "喧嘩爭端",
+      "event": "main:15",
+      "adverse": "部分敵人有所不同",
+      "modifiers": {
+        "1a": "禁止使用狙擊和近衛幹員",
+        "1b": "禁止使用術師和特種幹員",
+        "2a": "戰場中有4個位置無法部署我方單位",
+        "2b": "可部署幹員數量減少2"
+      }
+    },
+    "main_15-05": {
+      "name": "刻骨入髓",
+      "event": "main:15",
+      "adverse": "內測版自助出餐終端召喚技能冷卻時間減少",
+      "modifiers": {
+        "1a": "可部署幹員數量減少2",
+        "1b": "我方單位的阻擋數-1",
+        "2a": "內測版自助出餐終端召喚技能冷卻時間進一步減少",
+        "2b": "內測版自助出餐終端和迷茫的修理小助手獲得<隱匿>效果"
+      }
+    },
+    "main_15-06": {
+      "name": "臨界時刻",
+      "event": "main:15",
+      "adverse": "內測版自助出餐終端召喚技能冷卻時間減少",
+      "modifiers": {
+        "1a": "活性源石提高攻擊力的效果翻倍",
+        "1b": "先鋒幹員、重裝幹員、近衛幹員和特種幹員的再部署時間大幅增加",
+        "2a": "我方單位生命值在50%以下時受到的傷害增加",
+        "2b": "場上出現新的敵人"
+      }
+    },
+    "main_15-07": {
+      "name": "破碎迴響",
+      "event": "main:15",
+      "adverse": "穩定態薩卡茲術師結晶的防禦力大幅提升",
+      "modifiers": {
+        "1a": "部分敵人有所不同",
+        "1b": "冰鎮飲料機的攻擊範圍擴大",
+        "2a": "我方單位的部署費用+3",
+        "2b": "我方單位的再部署時間大幅增加"
+      }
+    },
+    "main_15-08": {
+      "name": "減壓症候",
+      "event": "main:15",
+      "adverse": "戰場中有4個位置無法部署我方單位",
+      "modifiers": {
+        "1a": "失控的修理小助手移動速度增加",
+        "1b": "失控的修理小助手防禦力增加",
+        "2a": "狙擊幹員的部署費用提升至2倍",
+        "2b": "術師幹員的部署費用提升至2倍"
+      }
+    },
+    "main_15-09": {
+      "name": "隔離淨空",
+      "event": "main:15",
+      "adverse": "敵人的防禦力大幅提升",
+      "modifiers": {
+        "1a": "禁止使用近衛幹員",
+        "1b": "PRTS將部署額外的弱化節點",
+        "2a": "穩定態薩卡茲術師結晶周圍沒有其他敵人時攻擊力提升",
+        "2b": "穩定態薩卡茲術師結晶封鎖費用回復的時間增加"
+      }
+    },
+    "main_15-10": {
+      "name": "一段長夢將醒",
+      "event": "main:15",
+      "adverse": "部署費用的回復速度降低",
+      "modifiers": {
+        "1a": "戰場中有4個位置無法部署我方單位",
+        "1b": "場上出現新的敵人",
+        "2a": "近衛和重裝幹員的部署費用提升至2倍",
+        "2b": "狙擊和術師幹員的部署費用提升至2倍"
+      }
+    },
+    "main_15-11": {
+      "name": "目擊眾神死亡的荒原",
+      "event": "main:15",
+      "adverse": "部分敵人有所不同",
+      "modifiers": {
+        "1a": "禁止使用狙擊幹員",
+        "1b": "“寒災迴響”的攻擊範圍擴大",
+        "2a": "我方單位的阻擋數-1",
+        "2b": "“寒災迴響”獲得緩慢回復生命效果"
+      }
+    },
+    "main_15-12": {
+      "name": "成為你的眼睛",
+      "event": "main:15",
+      "adverse": "我方單位的攻擊力降低",
+      "modifiers": {
+        "1a": "戰場中有2個地面位置無法部署我方單位",
+        "1b": "戰場中有2個高台位置無法部署我方單位",
+        "2a": "固化源石巨像的生命值提升",
+        "2b": "場上出現新的敵人"
+      }
+    },
+    "main_15-13": {
+      "name": "在塵或血中",
+      "event": "main:15",
+      "adverse": "部分地塊會長出源石晶簇造成範圍傷害",
+      "modifiers": {
+        "1a": "源石晶簇長出的間隔時間縮短",
+        "1b": "源石晶簇爆炸造成的傷害增加",
+        "2a": "“寒災迴響”的攻擊速度提升",
+        "2b": "敵人周圍沒有其他敵人時攻擊力提升"
+      }
+    },
+    "main_15-14": {
+      "name": "拒絕哀悼",
+      "event": "main:15",
+      "adverse": "部分敵人有所不同",
+      "modifiers": {
+        "1a": "轉譯基底·β變形需要的攻擊次數增加",
+        "1b": "轉譯基底·β變形後的攻擊速度提升",
+        "2a": "戰場中有2個地面位置無法部署我方單位",
+        "2b": "戰場中有2個高台位置無法部署我方單位"
+      }
+    },
+    "main_15-15": {
+      "name": "“她”",
+      "event": "main:15",
+      "adverse": "敵人的攻擊力大幅提升",
+      "modifiers": {
+        "1a": "部署費用的回復速度降低",
+        "1b": "可部署幹員數量減少3",
+        "2a": "PRTS部署的“寒災迴響”位置改變",
+        "2b": "轉譯基底·β攻擊生命值低於50%的目標時傷害提升"
+      }
+    },
+    "main_15-16": {
+      "name": "從未懷疑，從未遠離",
+      "event": "main:15",
+      "adverse": "我方單位的防禦力降低",
+      "modifiers": {
+        "1a": "轉譯基底·β的移動速度提升",
+        "1b": "轉譯基底·β的生命值提升",
+        "2a": "部署費用的回復速度降低",
+        "2b": "禁止使用輔助和術師幹員"
+      }
+    },
+    "main_15-17": {
+      "name": "直至，此刻",
+      "event": "main:15"
+    },
+    "main_15-18": {
+      "name": "得以重回",
+      "event": "main:15",
+      "adverse": "敵人的移動速度提升",
+      "modifiers": {
+        "1a": "狙擊和近衛幹員的部署費用提升至2倍",
+        "1b": "術師和特種幹員的部署費用提升至2倍",
+        "2a": "場上出現新的敵人",
+        "2b": "敵人周圍沒有其他敵人時攻擊力提升"
+      }
+    },
+    "main_16-01": {
+      "name": "晨曦遙遠",
+      "event": "main:16",
+      "adverse": "礦工游擊隊的生命值下降",
+      "modifiers": {
+        "1a": "感染者糾察官和感染者高級糾察官生命值提升",
+        "1b": "感染者糾察官和感染者高級糾察官攻擊力提升",
+        "2a": "可同時部署單位數-2",
+        "2b": "所有我方單位阻擋數-1"
+      }
+    },
+    "main_16-02": {
+      "name": "道路以目",
+      "event": "main:16",
+      "adverse": "我方單位再部署時間大幅提升",
+      "modifiers": {
+        "1a": "烏薩斯突襲弩手攻擊力提升",
+        "1b": "集團軍潛行兵生命值提升",
+        "2a": "烏薩斯突襲弩手攻擊範圍提升",
+        "2b": "出現額外集團軍潛行兵"
+      }
+    },
+    "main_16-03": {
+      "name": "友人成眾",
+      "event": "main:16",
+      "adverse": "遠程幹員部署費用提升",
+      "modifiers": {
+        "1a": "集團軍機動弩手攻擊速度提升",
+        "1b": "集團軍機動弩手攻擊力提升",
+        "2a": "我方單位攻擊速度下降",
+        "2b": "我方單位攻擊力下降"
+      }
+    },
+    "main_16-04": {
+      "name": "分水嶺線",
+      "event": "main:16",
+      "adverse": "我方單位最大生命值降低",
+      "modifiers": {
+        "1a": "所有我方單位部署費用+3",
+        "1b": "我方單位再部署時間大幅增加",
+        "2a": "集團軍輕型火炮攻擊速度提升",
+        "2b": "集團軍輕型火炮生命值大幅提升"
+      }
+    },
+    "main_16-05": {
+      "name": "痛覺明滅",
+      "event": "main:16",
+      "adverse": "我方幹員的防禦力降低",
+      "modifiers": {
+        "1a": "費用自然回復速度下降",
+        "1b": "出現額外破城者",
+        "2a": "重裝幹員的部署費用變為3倍",
+        "2b": "破城者會更頻繁施放技能"
+      }
+    },
+    "main_16-06": {
+      "name": "最後歡愉",
+      "event": "main:16",
+      "adverse": "集團軍前線指揮員的生命值大幅提升",
+      "modifiers": {
+        "1a": "出現額外集團軍潛行兵",
+        "1b": "出現額外集團軍輕型火炮",
+        "2a": "戰場左側4個地面位置變為不可部署",
+        "2b": "戰場中央4個地面位置變為不可部署"
+      }
+    },
+    "main_16-07": {
+      "name": "無處可尋",
+      "event": "main:16",
+      "adverse": "異質源石蟲的屏障量大幅提升",
+      "modifiers": {
+        "1a": "初始在場地中的異質源石蟲會更早行動",
+        "1b": "異質源石蟲生命值大幅提升",
+        "2a": "我方單位最大生命值下降",
+        "2b": "戰場中2個地面位置變為不可部署"
+      }
+    },
+    "main_16-08": {
+      "name": "瘋人的辯護",
+      "event": "main:16"
+    },
+    "main_16-09": {
+      "name": "哭聲漸息",
+      "event": "main:16",
+      "adverse": "可部署單位上限-2",
+      "modifiers": {
+        "1a": "異質源石蟲的外殼需要礦工游擊隊更多次的攻擊破除",
+        "1b": "異質源石蟲的外殼反傷效果提升",
+        "2a": "異質裂獸的外殼需要礦工游擊隊更多次的攻擊破除",
+        "2b": "集團軍幽靈兵變為可以阻擋2名礦工游擊隊"
+      }
+    },
+    "main_16-10": {
+      "name": "來到墳塋",
+      "event": "main:16",
+      "adverse": "出現額外敵人",
+      "modifiers": {
+        "1a": "異質源石蟲的外殼反傷效果提升",
+        "1b": "異質裂獸的外殼額外減少物理與法術傷害",
+        "2a": "戰場中3個地面位置變為不可部署",
+        "2b": "我方單位攻擊力下降"
+      }
+    },
+    "main_16-11": {
+      "name": "深埋地底",
+      "event": "main:16",
+      "adverse": "狂躁異質裂獸的生命值大幅提升",
+      "modifiers": {
+        "1a": "狂躁異質裂獸攻擊力提升",
+        "1b": "狂躁異質裂獸首次逃跑時會強制保留更多比例生命值",
+        "2a": "禁止使用狙擊和術師幹員",
+        "2b": "禁止使用重裝和醫療幹員"
+      }
+    },
+    "main_16-12": {
+      "name": "不曾遺忘",
+      "event": "main:16",
+      "adverse": "嚴重汙染設施的生命值大幅提升",
+      "modifiers": {
+        "1a": "出現額外集團軍盾衛",
+        "1b": "可同時部署單位數-2",
+        "2a": "出現額外嚴重汙染設施",
+        "2b": "“惘核”攻擊力大幅提升"
+      }
+    },
+    "main_16-13": {
+      "name": "唯有坦途",
+      "event": "main:16",
+      "adverse": "出現額外集團軍中堅盾衛",
+      "modifiers": {
+        "1a": "集團軍幽靈兵生命值提升",
+        "1b": "集團軍中堅盾衛生命值提升",
+        "2a": "戰場右側2個高台位置變為不可部署",
+        "2b": "異質裂獸·α攻擊力提升"
+      }
+    },
+    "main_16-14": {
+      "name": "曠野轟鳴",
+      "event": "main:16",
+      "adverse": "出現額外集團軍重型火炮",
+      "modifiers": {
+        "1a": "費用自然回復速率降低",
+        "1b": "戰場中3個位置變為不可部署",
+        "2a": "集團軍重型火炮攻擊速度提升",
+        "2b": "異質裂獸·α攻擊力提升"
+      }
+    },
+    "main_16-15": {
+      "name": "示我以真",
+      "event": "main:16",
+      "adverse": "“惘核”獲得隱匿",
+      "modifiers": {
+        "1a": "狙擊、輔助幹員部署費用提升至3倍",
+        "1b": "特種、術師幹員部署費用提升至3倍",
+        "2a": "聖愚生命值和攻擊速度提升",
+        "2b": "出現額外破城者·Ⅱ型"
+      }
+    },
+    "main_16-16": {
+      "name": "力竭聲嘶",
+      "event": "main:16",
+      "adverse": "費用不再自然回復，但初始費用提升",
+      "modifiers": {
+        "1a": "阻道岩壁生命值大幅提升",
+        "1b": "戰場中8個地面位置變為不可部署",
+        "2a": "所有敵人生命值提升",
+        "2b": "帝國炮火中樞先兆者等待時間減少"
+      }
+    },
+    "main_16-17": {
+      "name": "紅日留駐",
+      "event": "main:16"
+    },
+    "main_17-01": {
+      "name": "救贖遲來",
+      "event": "main:17",
+      "adverse": "我方單位防禦力降低",
+      "modifiers": {
+        "1a": "實驗樣本F-009生命值提升",
+        "1b": "實驗樣本F-009攻擊力提升",
+        "2a": "實驗樣本R-044生命值提升",
+        "2b": "實驗樣本R-044攻擊範圍提升"
+      }
+    },
+    "main_17-02": {
+      "name": "良心之刺",
+      "event": "main:17",
+      "adverse": "我方單位最大生命值降低",
+      "modifiers": {
+        "1a": "異種菌生命值提升",
+        "1b": "異種菌充能效率提升",
+        "2a": "異種菌攻擊力提升",
+        "2b": "洩漏源攻擊力提升"
+      }
+    },
+    "main_17-03": {
+      "name": "沉默眾生",
+      "event": "main:17",
+      "adverse": "我方單位攻擊力降低",
+      "modifiers": {
+        "1a": "破石草生命值提升",
+        "1b": "破石草防禦力提升",
+        "2a": "出現額外的破石草",
+        "2b": "破石草的重量增加3個等級"
+      }
+    },
+    "main_17-04": {
+      "name": "不過空殼",
+      "event": "main:17",
+      "adverse": "出現額外敵人",
+      "modifiers": {
+        "1a": "初始出現額外的洩漏源",
+        "1b": "洩漏源攻擊力提升",
+        "2a": "實驗樣本A-000生命值提升",
+        "2b": "狙擊和術師幹員的部署費用變為3倍"
+      }
+    },
+    "main_17-05": {
+      "name": "風波暗湧",
+      "event": "main:17",
+      "adverse": "出現額外洩漏源",
+      "modifiers": {
+        "1a": "實驗樣本A-000移動速度提升",
+        "1b": "破石草生命值提升",
+        "2a": "實驗樣本A-000攻擊力提升",
+        "2b": "我方單位阻擋數-1"
+      }
+    },
+    "main_17-06": {
+      "name": "理性失衡",
+      "event": "main:17",
+      "adverse": "三生花生命值大幅提升",
+      "modifiers": {
+        "1a": "初始出現額外三生花",
+        "1b": "後續出現額外三生花，且數量更多",
+        "2a": "三生花受到洩漏源影響後，受到攻擊時造成的傷害提升",
+        "2b": "三生花受到洩漏源影響後，受到攻擊時造成的傷害濺射範圍提升"
+      }
+    },
+    "main_17-07": {
+      "name": "歷史洪流",
+      "event": "main:17",
+      "adverse": "禁止部署重裝幹員",
+      "modifiers": {
+        "1a": "提供的障礙物數量大幅減少",
+        "1b": "“希希加”攻擊力提升",
+        "2a": "出現額外“希希加”",
+        "2b": "“希希加”生命值提升"
+      }
+    },
+    "main_17-08": {
+      "name": "永不祈禱",
+      "event": "main:17",
+      "adverse": "出現額外的“里霍”",
+      "modifiers": {
+        "1a": "出現額外三生花",
+        "1b": "出現額外“希希加”",
+        "2a": "戰場下方3個高台位置變為不可部署",
+        "2b": "戰場中間2個高台位置變為不可部署"
+      }
+    },
+    "main_17-09": {
+      "name": "愛的尺度",
+      "event": "main:17",
+      "adverse": "出現額外“魯塞爾卡”",
+      "modifiers": {
+        "1a": "“魯塞爾卡”移動速度提升",
+        "1b": "“里霍”生命值提升",
+        "2a": "費用自然回復速率降低",
+        "2b": "“魯塞爾卡”攻擊力提升"
+      }
+    },
+    "main_17-10": {
+      "name": "孤寂生地",
+      "event": "main:17",
+      "adverse": "我方單位最大生命值降低",
+      "modifiers": {
+        "1a": "我方單位部署費用+3",
+        "1b": "我方單位再部署時間提升",
+        "2a": "洩漏源攻擊力提升",
+        "2b": "幹員需要花費更長時間消除洩漏源"
+      }
+    },
+    "main_17-11": {
+      "name": "初次握手",
+      "event": "main:17",
+      "adverse": "“里霍”生命值大幅提升",
+      "modifiers": {
+        "1a": "實驗樣本A-000生命值提升",
+        "1b": "實驗樣本A-000攻擊力提升",
+        "2a": "“魯塞爾卡”移動速度提升",
+        "2b": "“魯塞爾卡”攻擊力提升"
+      }
+    },
+    "main_17-12": {
+      "name": "並非獨行",
+      "event": "main:17",
+      "adverse": "我方單位攻擊力降低",
+      "modifiers": {
+        "1a": "所有敵人重量增加1個等級",
+        "1b": "所有敵人生命值提升",
+        "2a": "可攜帶幹員數降低至7",
+        "2b": "可同時部署單位數-3"
+      }
+    },
+    "main_17-13": {
+      "name": "難如雪覆",
+      "event": "main:17"
+    },
+    "main_17-14": {
+      "name": "人的價值",
+      "event": "main:17",
+      "adverse": "烏薩斯戰爭術師生命值大幅提升",
+      "modifiers": {
+        "1a": "烏薩斯戰爭術師偷取的攻擊力提升",
+        "1b": "烏薩斯戰爭術師攜帶護盾時的防禦力與法術抗性提升",
+        "2a": "烏薩斯戰爭術師的等待時間減少",
+        "2b": "出現額外烏薩斯戰爭術師"
+      }
+    },
+    "main_17-15": {
+      "name": "唯有向前",
+      "event": "main:17"
+    },
+    "main_17-16": {
+      "name": "不曾懷疑",
+      "event": "main:17",
+      "adverse": "初始出現的敵人有所不同",
+      "modifiers": {
+        "1a": "醫療和術師幹員的部署費用變為3倍",
+        "1b": "狙擊和特種幹員的部署費用變為3倍",
+        "2a": "戰場左邊2個高台位置變為不可部署",
+        "2b": "戰場右邊3個高台位置變為不可部署"
+      }
+    },
+    "main_17-17": {
+      "name": "靈魂悄然",
+      "event": "main:17"
+    },
+    "pro_a_1": {
+      "name": "防守",
+      "event": "zone:weekly_1"
+    },
+    "pro_a_2": {
+      "name": "據守",
+      "event": "zone:weekly_1"
+    },
+    "pro_b_1": {
+      "name": "干涉",
+      "event": "zone:weekly_2"
+    },
+    "pro_b_2": {
+      "name": "打擊",
+      "event": "zone:weekly_2"
+    },
+    "pro_c_1": {
+      "name": "急行",
+      "event": "zone:weekly_3"
+    },
+    "pro_c_2": {
+      "name": "衝鋒",
+      "event": "zone:weekly_3"
+    },
+    "pro_d_1": {
+      "name": "突破",
+      "event": "zone:weekly_4"
+    },
+    "pro_d_2": {
+      "name": "猛攻",
+      "event": "zone:weekly_4"
+    },
+    "sub_02-01": {
+      "name": "遲緩-1",
+      "event": "main:2"
+    },
+    "sub_02-02": {
+      "name": "遲緩-2",
+      "event": "main:2"
+    },
+    "sub_02-03": {
+      "name": "封鎖-1",
+      "event": "main:2"
+    },
+    "sub_02-04": {
+      "name": "封鎖-2",
+      "event": "main:2"
+    },
+    "sub_02-05": {
+      "name": "術師-1",
+      "event": "main:2"
+    },
+    "sub_02-06": {
+      "name": "術師-2",
+      "event": "main:2"
+    },
+    "sub_02-07": {
+      "name": "術師-3",
+      "event": "main:2"
+    },
+    "sub_02-08": {
+      "name": "陷阱-1",
+      "event": "main:2"
+    },
+    "sub_02-09": {
+      "name": "陷阱-2",
+      "event": "main:2"
+    },
+    "sub_02-10": {
+      "name": "窒息-1",
+      "event": "main:2"
+    },
+    "sub_02-11": {
+      "name": "窒息-2",
+      "event": "main:2"
+    },
+    "sub_02-12": {
+      "name": "窒息-3",
+      "event": "main:2"
+    },
+    "sub_03-1-1": {
+      "name": "潛伏-1",
+      "event": "main:3"
+    },
+    "sub_03-1-2": {
+      "name": "潛伏-2",
+      "event": "main:3"
+    },
+    "sub_03-2-1": {
+      "name": "偵察-1",
+      "event": "main:3"
+    },
+    "sub_03-2-2": {
+      "name": "偵察-2",
+      "event": "main:3"
+    },
+    "sub_03-2-3": {
+      "name": "偵察-3",
+      "event": "main:3"
+    },
+    "sub_03-3-1": {
+      "name": "集火-1",
+      "event": "main:3"
+    },
+    "sub_03-3-2": {
+      "name": "隱匿-1",
+      "event": "main:3"
+    },
+    "sub_04-1-1": {
+      "name": "晶簇-1",
+      "event": "main:4"
+    },
+    "sub_04-1-2": {
+      "name": "晶簇-2",
+      "event": "main:4"
+    },
+    "sub_04-1-3": {
+      "name": "晶簇-3",
+      "event": "main:4"
+    },
+    "sub_04-2-1": {
+      "name": "多足-1",
+      "event": "main:4"
+    },
+    "sub_04-2-2": {
+      "name": "多足-2",
+      "event": "main:4"
+    },
+    "sub_04-2-3": {
+      "name": "多足-3",
+      "event": "main:4"
+    },
+    "sub_04-3-1": {
+      "name": "狂怒-1",
+      "event": "main:4"
+    },
+    "sub_04-3-2": {
+      "name": "狂怒-2",
+      "event": "main:4"
+    },
+    "sub_04-3-3": {
+      "name": "狂怒-3",
+      "event": "main:4"
+    },
+    "sub_04-4-1": {
+      "name": "堅守-1",
+      "event": "main:4"
+    },
+    "sub_05-1-1": {
+      "name": "盤踞-1",
+      "event": "main:5"
+    },
+    "sub_05-1-2": {
+      "name": "盤踞-2",
+      "event": "main:5"
+    },
+    "sub_05-2-1": {
+      "name": "惡寒-1",
+      "event": "main:5"
+    },
+    "sub_05-2-2": {
+      "name": "惡寒-2",
+      "event": "main:5"
+    },
+    "sub_05-3-1": {
+      "name": "恐慌-1",
+      "event": "main:5"
+    },
+    "sub_05-3-2": {
+      "name": "恐慌-2",
+      "event": "main:5"
+    },
+    "sub_05-4-1": {
+      "name": "盤旋-1",
+      "event": "main:5"
+    },
+    "sub_05-4-2": {
+      "name": "盤旋-2",
+      "event": "main:5"
+    },
+    "sub_05-4-3": {
+      "name": "異狀-1",
+      "event": "main:5"
+    },
+    "sub_06-1-1": {
+      "name": "凝結-1",
+      "event": "main:6"
+    },
+    "sub_06-1-2": {
+      "name": "凝結-2",
+      "event": "main:6"
+    },
+    "sub_06-2-1": {
+      "name": "霜凍-1",
+      "event": "main:6"
+    },
+    "sub_06-2-2": {
+      "name": "霜凍-2",
+      "event": "main:6"
+    },
+    "sub_07-1-1": {
+      "name": "埋伏-1",
+      "event": "main:7"
+    },
+    "sub_07-1-2": {
+      "name": "埋伏-2",
+      "event": "main:7"
+    },
+    "sub_09-1-2": {
+      "name": "背向火灼",
+      "event": "main:9"
+    },
+    "sub_09-1-3": {
+      "name": "灰燼之下",
+      "event": "main:9"
+    },
+    "sub_09-1-4": {
+      "name": "退無可退",
+      "event": "main:9"
+    },
+    "tr_02": {
+      "name": "定向瞄準",
+      "event": "zone:main_0"
+    },
+    "tr_03": {
+      "name": "精確打擊",
+      "event": "zone:main_0"
+    },
+    "tr_04": {
+      "name": "小隊先鋒",
+      "event": "zone:main_0"
+    },
+    "tr_05": {
+      "name": "源石技藝",
+      "event": "zone:main_0"
+    },
+    "tr_06": {
+      "name": "範圍殺傷",
+      "event": "zone:main_0"
+    },
+    "tr_07": {
+      "name": "戰鬥技巧",
+      "event": "zone:main_0"
+    },
+    "tr_08": {
+      "name": "障礙設置",
+      "event": "zone:main_1"
+    },
+    "tr_09": {
+      "name": "間接防護",
+      "event": "zone:main_1"
+    },
+    "tr_10": {
+      "name": "小隊防禦",
+      "event": "zone:main_1"
+    },
+    "tr_11": {
+      "name": "戰術阻滯",
+      "event": "zone:main_2"
+    },
+    "tr_12": {
+      "name": "施術單元",
+      "event": "zone:main_2"
+    },
+    "tr_13": {
+      "name": "先發制人",
+      "event": "zone:main_2"
+    },
+    "tr_14": {
+      "name": "地形攻勢",
+      "event": "zone:main_2"
+    },
+    "tr_15": {
+      "name": "戰略轉移",
+      "event": "zone:main_3"
+    },
+    "tr_16": {
+      "name": "惡劣環境",
+      "event": "zone:main_6"
+    },
+    "tr_17": {
+      "name": "重點打擊",
+      "event": "zone:main_7"
+    },
+    "tr_18": {
+      "name": "疏散平民",
+      "event": "zone:main_8"
+    },
+    "tr_19": {
+      "name": "廢墟行動",
+      "event": "zone:main_9"
+    },
+    "tr_20": {
+      "name": "城牆之下",
+      "event": "zone:main_10"
+    },
+    "tr_21": {
+      "name": "枯枝",
+      "event": "zone:main_11"
+    },
+    "tr_22": {
+      "name": "明辨是非",
+      "event": "zone:main_12"
+    },
+    "tr_23": {
+      "name": "惡魔誘惑",
+      "event": "zone:main_12"
+    },
+    "tr_24": {
+      "name": "尋跡而行",
+      "event": "zone:main_13"
+    },
+    "tr_25": {
+      "name": "特殊環境適應作戰",
+      "event": "act1mainss"
+    },
+    "tr_26": {
+      "name": "內在威脅",
+      "event": "act2mainss"
+    },
+    "tr_27": {
+      "name": "迷蹤",
+      "event": "act3mainss"
+    },
+    "tr_28": {
+      "name": "無權責問",
+      "event": "act4mainss"
+    },
+    "wk_armor_1": {
+      "name": "廢墟清剿",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_2": {
+      "name": "窩點清剿",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_3": {
+      "name": "哨所清剿",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_4": {
+      "name": "據地清剿",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_5": {
+      "name": "要塞清剿",
+      "event": "zone:weekly_8"
+    },
+    "wk_fly_1": {
+      "name": "療養用地淨空",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_2": {
+      "name": "勘探基點淨空",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_3": {
+      "name": "巡邏路線淨空",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_4": {
+      "name": "任務區域淨空",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_5": {
+      "name": "戰略要道淨空",
+      "event": "zone:weekly_6"
+    },
+    "wk_kc_1": {
+      "name": "遭遇戰演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_2": {
+      "name": "遊擊戰演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_3": {
+      "name": "陣地戰演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_4": {
+      "name": "特種戰演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_5": {
+      "name": "殲滅戰演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_6": {
+      "name": "運動戰演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_melee_1": {
+      "name": "私人傢俱押運",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_2": {
+      "name": "工業設備押運",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_3": {
+      "name": "珍貴原料押運",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_4": {
+      "name": "國際重犯押運",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_5": {
+      "name": "機密情報押運",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_6": {
+      "name": "實驗原件押運",
+      "event": "zone:weekly_9"
+    },
+    "wk_toxic_1": {
+      "name": "源石開採保全",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_2": {
+      "name": "源石運輸保全",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_3": {
+      "name": "精煉器材保全",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_4": {
+      "name": "礦材倉庫保全",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_5": {
+      "name": "精煉工廠保全",
+      "event": "zone:weekly_5"
+    }
+  },
+  "events": {
+    "act13d2": "騎兵與獵人",
+    "act11d7": "火藍之心",
+    "act10d5": "烏薩斯的孩子們",
+    "act10mini": "陰雲火花",
+    "act11d0": "沃倫姆德的薄暮",
+    "act11mini": "未盡篇章",
+    "act12d0": "密林悍將歸來",
+    "act12mini": "日暮尋路",
+    "act12side": "多索雷斯假日",
+    "act13d0": "踏尋往昔之風",
+    "act13d5": "瑪莉婭·臨光",
+    "act13mini": "好久不見",
+    "act13side": "長夜臨光",
+    "act14mini": "春分",
+    "act14side": "風雪過境",
+    "act15d0": "孤島風雲",
+    "act15d5": "此地之外",
+    "act15mini": "眠於樹影之中",
+    "act15side": "將進酒",
+    "act16d5": "畫中人",
+    "act16mini": "去咧嘴谷",
+    "act16side": "吾導先路",
+    "act17d0": "源石塵行動",
+    "act17mini": "熔爐“還魂”記",
+    "act17side": "愚人號",
+    "act18d0": "遺塵漫步",
+    "act18d3": "覆潮之下",
+    "act18mini": "我們明日見",
+    "act18side": "塵影餘音",
+    "act19mini": "鏡中集",
+    "act19side": "綠野幻夢",
+    "act1bossrush": "引航者試煉",
+    "act1break": "向量突破：無機物",
+    "act1lock": "荷謨伊智境",
+    "act1vecb": "向量突破",
+    "act20mini": "十字路口",
+    "act20side": "理想城：長夏狂歡季",
+    "act21side": "敘拉古人",
+    "act22side": "照我以火",
+    "act23side": "登臨意",
+    "act24side": "落葉逐火",
+    "act25side": "孤星",
+    "act26side": "空想花庭",
+    "act27side": "火山旅夢",
+    "act28side": "不義之財",
+    "act29side": "崔林特爾梅之金",
+    "act2bossrush": "引航者試煉",
+    "act2break": "向量突破#2 巫術之夜",
+    "act30side": "銀心湖列車",
+    "act31side": "懷黍離",
+    "act32side": "水晶箭行動",
+    "act33side": "巴別塔",
+    "act34side": "生路",
+    "act35side": "太陽甩在身後",
+    "act36side": "泰拉飯",
+    "act37side": "追跡日落以西",
+    "act38side": "揭幕者們",
+    "act39side": "出蒼白海",
+    "act3bossrush": "引航者試煉",
+    "act40side": "相見歡",
+    "act41side": "輓歌燃燒殆盡",
+    "act42side": "眾生行記",
+    "act43side": "紅絲絨",
+    "act44side": "墟",
+    "act45side": "無憂夢囈",
+    "act46side": "雪山降臨1101",
+    "act47side": "未許之地",
+    "act48side": "雅賽努斯復仇記",
+    "act49side": "辭歲行",
+    "act4bossrush": "引航者試煉",
+    "act4d0": "戰地祕聞",
+    "act50side": "泡影蒼霆",
+    "act51side": "人們，我們",
+    "act5bossrush": "引航者試煉",
+    "act5d0": "喧鬧法則",
+    "act6bossrush": "引航者試煉",
+    "act6d5": "洪爐示歲",
+    "act7d5": "午間逸話",
+    "act7mini": "燈火序曲",
+    "act8mini": "如我所見",
+    "act9d0": "生於黑夜",
+    "act9mini": "紅松林",
+    "main:9": "風暴瞭望",
+    "main:5": "標靶藥物",
+    "main:6": "局部壞死",
+    "main:7": "苦難搖籃",
+    "main:8": "怒號光明",
+    "main:10": "破碎日冕",
+    "main:11": "淬火塵霾",
+    "main:12": "驚霆無聲",
+    "main:13": "惡兆湍流",
+    "main:14": "慈悲燈塔",
+    "main:15": "解離重組",
+    "main:16": "反常光譜",
+    "main:17": "相變臨界",
+    "main:0": "黑暗時代·上",
+    "main:1": "黑暗時代·下",
+    "main:2": "異卵同生",
+    "main:3": "二次呼吸",
+    "main:4": "急性衰竭",
+    "zone:weekly_1": "固若金湯",
+    "zone:weekly_2": "摧枯拉朽",
+    "zone:weekly_3": "勢不可擋",
+    "zone:weekly_4": "身先士卒",
+    "zone:main_0": "黑暗時代·上",
+    "zone:main_1": "黑暗時代·下",
+    "zone:main_2": "異卵同生",
+    "zone:main_3": "二次呼吸",
+    "zone:main_6": "局部壞死",
+    "zone:main_7": "苦難搖籃",
+    "zone:main_8": "怒號光明",
+    "zone:main_9": "風暴瞭望",
+    "zone:main_10": "破碎日冕",
+    "zone:main_11": "淬火塵霾",
+    "zone:main_12": "驚霆無聲",
+    "zone:main_13": "惡兆湍流",
+    "act1mainss": "慈悲燈塔",
+    "act2mainss": "解離重組",
+    "act3mainss": "反常光譜",
+    "act4mainss": "相變臨界",
+    "zone:weekly_8": "資源保障",
+    "zone:weekly_6": "空中威脅",
+    "zone:weekly_7": "戰術演習",
+    "zone:weekly_9": "貨物運送",
+    "zone:weekly_5": "粉碎防禦"
+  },
+  "bosses": {
+    "enemy_1001_bigbo": "大鮑勃",
+    "enemy_1001_bigbo_2": "大亞當",
+    "enemy_1050_lslime": "“龐貝”",
+    "enemy_1511_mdrock": "泥岩",
+    "enemy_1512_mcmstr": "“巨大的醜東西”",
+    "enemy_1513_dekght": "腐敗騎士",
+    "enemy_1513_dekght_2": "凋零騎士",
+    "enemy_1524_bldkgt": "血騎士狄開俄波利斯",
+    "enemy_1516_jakill": "傑斯頓·威廉姆斯",
+    "enemy_1527_martyr": "“殉道者”，安多恩",
+    "enemy_1529_dsdevr": "屠諭者，大群意志",
+    "enemy_1520_empgrd": "“皇帝的利刃”，追獵者",
+    "enemy_1535_wlfmster": "扎羅，“狼之主”",
+    "enemy_1543_cstlrs": "克麗斯騰",
+    "enemy_1546_cliff": "“橋夾”克里夫",
+    "enemy_1509_mousek": "“鼠王”",
+    "enemy_1528_manfri": "曼弗雷德",
+    "enemy_1547_blord": "杜卡雷，“君主之紅”",
+    "enemy_1510_frstar2": "霜星，“冬痕”",
+    "enemy_1506_patrt": "愛國者",
+    "enemy_1523_mandra": "蔓德拉",
+    "enemy_1533_stmkgt": "“最後的蒸汽騎士”"
+  }
+}

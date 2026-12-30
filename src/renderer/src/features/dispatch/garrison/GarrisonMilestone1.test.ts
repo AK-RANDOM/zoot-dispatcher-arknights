@@ -7,7 +7,7 @@ describe('Garrison Squad M1', () => {
   it('adds Garrison as a non-randomized Get Squad mode', () => {
     const app = read('../../../app/App.tsx')
     expect(app).toContain("type SquadMode = 'standard' | 'garrison' | 'draft'")
-    expect(app).toContain("['garrison', 'Garrison']")
+    expect(app).toContain("['garrison', t('mode.garrison')]")
     expect(app).toContain('<GarrisonPage')
     expect(app).toContain('suspendEffects={false}')
     expect(app).not.toContain('This Garrison has unsaved changes')

@@ -1,3 +1,5 @@
+import { useInterfaceLanguage } from '../../app/interfaceLanguage'
+import { interfaceLanguages } from '../../../../shared/localization/interfaceText'
 import { ActionError } from '../../components/common/ActionError'
 import { downloadChallenges } from '../daily-challenge/challengeDownloads'
 import type { DraftConfirmationMode } from '../dispatch/draft/draftConfirmationPolicy'
@@ -73,6 +75,7 @@ export default function SettingsPage({
   onGameLocaleChange: (locale: GameLocale) => void
   onBulkAppearanceChange: (choice: 'e1' | 'e2' | 'random' | 'account') => void
 }): React.JSX.Element {
+  const { locale: uiLanguage, t, change } = useInterfaceLanguage()
   const confirmDraftActions = useDraftActionConfirmationPreference()
   const importedAccount = useImportedArknightsAccount()
   const [selectedBulkAppearance, setBulkAppearanceChoice] = useState<
@@ -95,12 +98,12 @@ export default function SettingsPage({
     setDownloading(true)
     try {
       const count = await downloadChallenges(dataset.operators)
-      setDownloadStatus(count ? 'Challenge calendar updated.' : 'Challenges are up to date.')
+      setDownloadStatus(count ? t('settings.updated') : t('settings.current'))
     } catch (e) {
       setDownloadError(
         e instanceof Error && !(e instanceof SyntaxError) && e.name !== 'ZodError'
           ? e.message
-          : 'Invalid challenge download. Existing challenges are still available.',
+          : t('settings.invalid'),
       )
     } finally {
       setDownloading(false)
@@ -109,7 +112,7 @@ export default function SettingsPage({
   const updateAvailable = updateCheck?.updateAvailable
 
   return (
-    <section className="panel options-panel" aria-label="Settings">
+    <section className="panel options-panel" aria-label={t('nav.options')}>
       {(accountSyncAvailable || import.meta.env.DEV) && (
         <>
           <div className="account-heading">
@@ -138,15 +141,15 @@ export default function SettingsPage({
           <ArknightsAccountPanel dataset={dataset} previewOnly={!accountSyncAvailable} />
         </>
       )}
-      <SettingsHeading icon="region">Region &amp; Language</SettingsHeading>
+      <SettingsHeading icon="region">{t('settings.region')}</SettingsHeading>
       <div className="settings-group">
         <div className="option-setting">
           <div className="option-setting__copy">
-            <strong id="metadata-region-heading">Metadata region</strong>
-            <p>Sets operator and event availability, release dates and the Kernel pool.</p>
+            <strong id="metadata-region-heading">{t('settings.metadata')}</strong>
+            <p>{t('settings.metadataHint')}</p>
           </div>
           <label className="field">
-            <span className="sr-only">Metadata region</span>
+            <span className="sr-only">{t('settings.metadata')}</span>
             <select
               value={preferences.metadataRegion}
               onChange={(event) => onMetadataRegionChange(event.target.value as ReleaseServer)}
@@ -159,11 +162,27 @@ export default function SettingsPage({
 
         <div className="option-setting">
           <div className="option-setting__copy">
-            <strong id="app-localization-heading">App Localization</strong>
-            <p>Changes names and game terms. Menus stay in English.</p>
+            <strong>{t('settings.ui')}</strong>
+            <p>{t('settings.uiHint')}</p>
           </div>
           <label className="field">
-            <span className="sr-only">App Localization</span>
+            <span className="sr-only">{t('settings.ui')}</span>
+            <select value={uiLanguage} onChange={(e) => change(e.target.value)}>
+              {interfaceLanguages.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+        <div className="option-setting">
+          <div className="option-setting__copy">
+            <strong id="app-localization-heading">{t('settings.game')}</strong>
+            <p>{t('settings.gameHint')}</p>
+          </div>
+          <label className="field">
+            <span className="sr-only">{t('settings.game')}</span>
             <select
               value={preferences.gameLocale}
               onChange={(event) => onGameLocaleChange(event.target.value as GameLocale)}
@@ -177,14 +196,14 @@ export default function SettingsPage({
           </label>
         </div>
       </div>
-      <SettingsHeading icon="appearance">Appearance</SettingsHeading>
+      <SettingsHeading icon="appearance">{t('settings.appearance')}</SettingsHeading>
       <div className="settings-group">
         <div className="option-setting">
           <div className="option-setting__copy">
-            <strong>Theme</strong>
+            <strong>{t('settings.theme')}</strong>
           </div>
           <label className="field">
-            <span className="sr-only">Theme</span>
+            <span className="sr-only">{t('settings.theme')}</span>
             <select
               value={theme}
               onChange={(event) => onThemeChange(event.target.value as AppTheme)}
@@ -198,24 +217,22 @@ export default function SettingsPage({
 
         <div className="option-setting">
           <div className="option-setting__copy">
-            <strong>Bulk operator appearance</strong>
-            <p>
-              Changes artwork for all loaded operators. Customize outfits in Operators → Curate.
-            </p>
+            <strong>{t('settings.bulk')}</strong>
+            <p>{t('settings.bulkHint')}</p>
           </div>
           <div className="bulk-appearance-control">
             <label className="field">
-              <span>Appearance</span>
+              <span>{t('settings.appearance')}</span>
               <select
                 value={bulkAppearanceChoice}
                 onChange={(event) =>
                   setBulkAppearanceChoice(event.target.value as 'e1' | 'e2' | 'random' | 'account')
                 }
               >
-                <option value="e1">Elite 1 for all</option>
-                <option value="e2">Elite 2 for all</option>
-                <option value="random">Randomize all</option>
-                {hasAccount && <option value="account">Sync account outfits</option>}
+                <option value="e1">{t('settings.e1')}</option>
+                <option value="e2">{t('settings.e2')}</option>
+                <option value="random">{t('settings.random')}</option>
+                {hasAccount && <option value="account">{t('settings.sync')}</option>}
               </select>
             </label>
             <button
@@ -223,49 +240,46 @@ export default function SettingsPage({
               className="secondary-button"
               onClick={() => onBulkAppearanceChange(bulkAppearanceChoice)}
             >
-              Apply
+              {t('action.apply')}
             </button>
           </div>
         </div>
       </div>
-      <SettingsHeading icon="gameplay">Gameplay</SettingsHeading>
+      <SettingsHeading icon="gameplay">{t('settings.gameplay')}</SettingsHeading>
       <div className="settings-group">
         <div className="option-setting">
           <div className="option-setting__copy">
-            <strong>Draft action confirmations</strong>
-            <p>
-              A run ends when you finalize or discard it. A session ends when you close or reload
-              the app.
-            </p>
+            <strong>{t('settings.confirm')}</strong>
+            <p>{t('settings.confirmHint')}</p>
           </div>
           <label className="field">
-            <span>Confirmation frequency</span>
+            <span>{t('settings.frequency')}</span>
             <select
               value={confirmDraftActions}
               onChange={(event) =>
                 setDraftActionConfirmationPreference(event.target.value as DraftConfirmationMode)
               }
             >
-              <option value="action">Confirm every action</option>
-              <option value="run">Confirm every Draft run</option>
-              <option value="session">Confirm every app session</option>
-              <option value="never">Never</option>
+              <option value="action">{t('settings.action')}</option>
+              <option value="run">{t('settings.run')}</option>
+              <option value="session">{t('settings.session')}</option>
+              <option value="never">{t('settings.never')}</option>
             </select>
           </label>
         </div>
       </div>
       <>
-        <SettingsHeading icon="updates">Data &amp; Updates</SettingsHeading>
+        <SettingsHeading icon="updates">{t('settings.updates')}</SettingsHeading>
         <div className="settings-group data-updates">
           <div className="option-setting">
             <div className="option-setting__copy">
-              <strong>Operator data</strong>
-              <p>Includes Garrison events.</p>
+              <strong>{t('settings.operatorData')}</strong>
+              <p>{t('settings.eventsHint')}</p>
               <p className="data-update-status" role="status">
                 {busy
                   ? updateAvailable
-                    ? 'Updating operator and event data…'
-                    : 'Checking for operator and event updates…'
+                    ? t('settings.updating')
+                    : t('settings.checking')
                   : operatorData.updateStatus}
               </p>
             </div>
@@ -277,18 +291,18 @@ export default function SettingsPage({
             >
               {busy
                 ? updateAvailable
-                  ? 'Updating…'
-                  : 'Checking…'
+                  ? t('settings.updatingShort')
+                  : t('settings.checkingShort')
                 : updateAvailable
-                  ? 'Update data'
-                  : 'Check data updates'}
+                  ? t('settings.update')
+                  : t('settings.check')}
             </button>
           </div>
           <div className="option-setting">
             <div className="option-setting__copy">
-              <strong>Daily challenges</strong>
-              <p>Update operator data before downloading monthly challenges.</p>
-              <p role="status">{downloading ? 'Checking for new challenges…' : downloadStatus}</p>
+              <strong>{t('settings.daily')}</strong>
+              <p>{t('settings.dailyHint')}</p>
+              <p role="status">{downloading ? t('settings.checkDaily') : downloadStatus}</p>
               {downloadError && (
                 <ActionError message={downloadError} onDismiss={() => setDownloadError(null)} />
               )}
@@ -299,43 +313,43 @@ export default function SettingsPage({
               disabled={busy || downloading || !dataset}
               onClick={() => void updateChallenges()}
             >
-              {downloading ? 'Checking…' : 'Download challenges'}
+              {downloading ? t('settings.checkingShort') : t('settings.download')}
             </button>
           </div>
         </div>
         {!isBrowser && <ArtworkDownloadStatus />}
       </>
 
-      <SettingsHeading icon="about">About</SettingsHeading>
+      <SettingsHeading icon="about">{t('settings.about')}</SettingsHeading>
       <div className="settings-group">
         <div className="option-setting">
           <div className="option-setting__copy">
             <strong>ZOOT Squad Dispatcher</strong>
-            <p>Version {version}</p>
+            <p>{t('settings.version', { version })}</p>
           </div>
           <div className="settings-links">
             <a href={REPOSITORY} target="_blank" rel="noreferrer">
-              GitHub repository
+              {t('settings.github')}
             </a>
             <a href={REPOSITORY + '/blob/main/LICENSE'} target="_blank" rel="noreferrer">
-              MIT license
+              {t('settings.license')}
             </a>
             <a
               href={REPOSITORY + '/blob/main/THIRD_PARTY_NOTICES.md'}
               target="_blank"
               rel="noreferrer"
             >
-              Credits &amp; notices
+              {t('settings.credits')}
             </a>
           </div>
         </div>
         {isBrowser && (
           <div className="option-setting">
             <div className="option-setting__copy">
-              <strong>Windows app</strong>
+              <strong>{t('settings.windows')}</strong>
             </div>
             <a className="secondary-button options-windows-download" href={WINDOWS_DOWNLOAD}>
-              Windows downloads (x64)
+              {t('settings.winDownload')}
             </a>
           </div>
         )}

@@ -54,7 +54,7 @@ describe('Garrison review refinements', () => {
   it('places each stage editor immediately after its row and uses the shorter Garrison label', () => {
     const app = read('../../../app/App.tsx')
     const feature = read('./GarrisonPage.tsx')
-    expect(app).toContain("['garrison', 'Garrison']")
+    expect(app).toContain("['garrison', t('mode.garrison')]")
     expect(feature).toContain('<span>Allow duplicates</span>')
     expect(feature).toContain('stageEditor?.stage.id === stage.id')
     expect(feature).toContain('garrison-stage-editor-inline')

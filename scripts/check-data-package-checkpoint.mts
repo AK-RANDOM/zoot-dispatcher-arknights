@@ -388,7 +388,7 @@ async function checkpointMain() {
           const field=name=>[...document.querySelectorAll('label')].find(label=>label.querySelector('span')?.textContent.trim()===name)?.querySelector('select')
           const set=(name,value)=>{const select=field(name);if(!select)throw Error('Missing field '+name);select.value=value;select.dispatchEvent(new Event('change',{bubbles:true}))}
           for(const region of ['cn','global']) {set('Metadata region',region);await new Promise(r=>setTimeout(r,40))}
-          for(const locale of ['jp','kr','tw','cn','en']) {set('App Localization',locale);await new Promise(r=>setTimeout(r,40))}
+          for(const locale of ['jp','kr','tw','cn','en']) {set('Game language',locale);await new Promise(r=>setTimeout(r,40))}
           set('Theme','zoot');await new Promise(r=>setTimeout(r,40))
           if(document.documentElement.dataset.theme!=='zoot')throw Error('Theme preference did not apply')
         })()`)

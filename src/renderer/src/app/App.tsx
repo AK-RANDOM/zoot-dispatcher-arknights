@@ -1,3 +1,5 @@
+import { useInterfaceLanguage } from './interfaceLanguage'
+import { StageLanguage } from '../features/daily-challenge/stageLanguage'
 import { ActionError } from '../components/common/ActionError'
 import DispatchModeIcon, { isStarterTabLabel } from '../components/dispatch/DispatchModeIcon'
 
@@ -34,6 +36,7 @@ import {
 import useDispatcherApp from './useDispatcherApp'
 
 export default function App(): React.JSX.Element {
+  const { t } = useInterfaceLanguage()
   const {
     activeTab,
     changeTheme,
@@ -98,19 +101,15 @@ export default function App(): React.JSX.Element {
           {data.loadError ? (
             <>
               <div role="alert">
-                <strong>Operator data unavailable</strong>
-                <p>
-                  {window.desktop.platform === 'browser'
-                    ? 'Check your connection and try loading the operator data again.'
-                    : data.loadError}
-                </p>
+                <strong>{t('load.unavailable')}</strong>
+                <p>{window.desktop.platform === 'browser' ? t('load.hint') : data.loadError}</p>
               </div>
               <button type="button" className="randomize-button" onClick={data.retry}>
-                Retry
+                {t('load.retry')}
               </button>
             </>
           ) : (
-            <strong role="status">Loading operator data…</strong>
+            <strong role="status">{t('load.progress')}</strong>
           )}
         </section>
       </main>
@@ -123,7 +122,7 @@ export default function App(): React.JSX.Element {
       {showWindowsDownloadNotice && (
         <aside className="windows-download-notice" aria-label="Windows app available">
           <p>
-            <strong>Windows app available.</strong> Download the standalone app from Settings.
+            <strong>{t('windows.title')}</strong> {t('windows.hint')}
           </p>
           <button
             className="secondary-button"
@@ -133,19 +132,19 @@ export default function App(): React.JSX.Element {
               setShowWindowsDownloadNotice(false)
             }}
           >
-            Dismiss
+            {t('action.dismiss')}
           </button>
         </aside>
       )}
 
-      <nav className="main-tabs" aria-label="Main navigation">
+      <nav className="main-tabs" aria-label={t('nav.main')}>
         {(
           [
-            ['squads', 'Dispatch'],
-            ['daily', 'Daily Challenge'],
-            ['history', 'History'],
-            ['setup', 'Operators'],
-            ['options', 'Settings'],
+            ['squads', t('nav.squads')],
+            ['daily', t('nav.daily')],
+            ['history', t('nav.history')],
+            ['setup', t('nav.setup')],
+            ['options', t('nav.options')],
           ] as const
         ).map(([tab, label]) => (
           <button
@@ -174,20 +173,22 @@ export default function App(): React.JSX.Element {
       </nav>
 
       <RetainedDispatchPage active={activeTab === 'daily'}>
-        <DailyChallengePage
-          link={link?.tab === 'daily' ? link : null}
-          operators={data.dataset?.operators ?? []}
-        />
+        <StageLanguage locale={operatorPreferences.gameLocale}>
+          <DailyChallengePage
+            link={link?.tab === 'daily' ? link : null}
+            operators={data.dataset?.operators ?? []}
+          />
+        </StageLanguage>
       </RetainedDispatchPage>
 
       {activeTab === 'squads' && (
-        <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label="Squad construction mode">
+        <nav className="squad-mode-tabs dispatch-mode-tabs" aria-label={t('nav.modes')}>
           {(
             [
-              ['standard', 'Standard'],
-              ['draft', 'Draft'],
+              ['standard', t('mode.standard')],
+              ['draft', t('mode.draft')],
               ['is-opening', isStarterTabLabel],
-              ['garrison', 'Garrison'],
+              ['garrison', t('mode.garrison')],
             ] as const
           ).map(([mode, label]) => (
             <button

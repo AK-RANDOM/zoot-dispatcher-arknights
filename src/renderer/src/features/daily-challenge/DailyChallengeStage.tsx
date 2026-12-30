@@ -1,3 +1,5 @@
+import { useInterfaceLanguage } from '../../app/interfaceLanguage'
+import { useStageText } from './stageLanguage'
 import useTouchCardActions from '../../hooks/useTouchCardActions'
 import ScrollText from '../../components/common/ScrollText'
 import { useRef, type ReactNode } from 'react'
@@ -8,7 +10,7 @@ import type { dailyChallenges } from './dailyChallenges'
 import './DailyChallengePage.css'
 
 export default function DailyChallengeStage({
-  challenge,
+  challenge: canonical,
   children,
   forImage = false,
 }: {
@@ -16,16 +18,18 @@ export default function DailyChallengeStage({
   children?: ReactNode
   challenge: (typeof dailyChallenges)[number]
 }): React.JSX.Element {
+  const { t } = useInterfaceLanguage()
+  const challenge = useStageText(canonical)!
   const zoomDialog = useRef<HTMLDialogElement>(null)
   const { ref: mapRef, handlers: mapActions } = useTouchCardActions<HTMLDivElement>(!forImage)
   const date = new Date(challenge.date + 'T12:00:00Z')
-  const storyLine = dailyStoryLine(challenge.eventTitle)
-  const storyPrefix =
+  const storyLine = dailyStoryLine(canonical.eventTitle)
+  const storyTitle =
     storyLine?.code === 'MS'
-      ? 'Main Story: '
+      ? t('daily.story', { event: challenge.eventTitle })
       : storyLine
-        ? 'Side Story ' + storyLine.code + ': '
-        : ''
+        ? t('daily.side', { event: challenge.eventTitle, code: storyLine.code })
+        : challenge.eventTitle
   const details = (
     <>
       <div
@@ -34,11 +38,11 @@ export default function DailyChallengeStage({
         <h4>
           {challenge.condition
             ? challenge.mode === 'Adverse'
-              ? 'Adverse Mode condition'
-              : 'Challenge Mode condition'
-            : 'Regular Stage'}
+              ? t('daily.adverse')
+              : t('daily.challenge')
+            : t('daily.regular')}
         </h4>
-        <p>{challenge.condition || 'No additional condition added'}</p>
+        <p>{challenge.condition || t('daily.regularHint')}</p>
         {challenge.modifiers.length > 0 && (
           <ul className="daily-challenge-modifiers" aria-label="Selected stage modifiers">
             {challenge.modifiers.map((modifier) => (
@@ -56,7 +60,7 @@ export default function DailyChallengeStage({
               <div className="daily-challenge-boss" key={boss.id}>
                 <img src={dailyChallengeBossUrl(boss.artwork)} alt={boss.name} />
                 <div className="daily-challenge-boss-info">
-                  <h4>Boss</h4>
+                  <h4>{t('daily.boss')}</h4>
                   <p>{boss.name}</p>
                 </div>
               </div>
@@ -94,7 +98,7 @@ export default function DailyChallengeStage({
                 aria-hidden="true"
               />
             )}
-            <ScrollText text={storyPrefix + challenge.eventTitle} forImage={forImage} />
+            <ScrollText text={storyTitle} forImage={forImage} />
           </p>
           <div className="daily-challenge-stage-title">
             <h3>

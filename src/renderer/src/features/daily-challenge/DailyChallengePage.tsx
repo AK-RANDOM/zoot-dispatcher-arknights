@@ -1,3 +1,5 @@
+import { useInterfaceLanguage } from '../../app/interfaceLanguage'
+import { useStageText } from './stageLanguage'
 import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import DispatchModeIcon, { isStarterTabLabel } from '../../components/dispatch/DispatchModeIcon'
 import DailyChallengeCalendar from './DailyChallengeCalendar'
@@ -31,6 +33,7 @@ export default function DailyChallengePage({
   link?: { date: string; isMode: boolean } | null
   operators: readonly Operator[]
 }): React.JSX.Element {
+  const { t } = useInterfaceLanguage()
   const [isMode, setISMode] = useState(link?.isMode ?? false)
   const [selected, setDate] = useState(() => link?.date ?? initialChallengeDate())
   const handled = useRef(link)
@@ -78,8 +81,10 @@ export default function DailyChallengePage({
       : (isDailyDates.filter((d) => d <= today).at(-1) ??
         (localPreview ? isDailyDates[0] : undefined))
     : standardDate
-  if (!standardDate) return <p>Daily Challenges unlock at 18:00 Jakarta time.</p>
-  const challenge = challengeByDate.get(standardDate)!
+  const canonical = standardDate ? challengeByDate.get(standardDate) : undefined
+  const challenge = useStageText(canonical)
+  if (!standardDate || !challenge || !canonical)
+    return <p>Daily Challenges unlock at 18:00 Jakarta time.</p>
   const byId = operatorIndex(operators).byId
   const completed = !!date && dailyLogStatus(entries, date) === 'Cleared'
   const opening = isMode && date ? dailyOpening(date, operators) : null
@@ -108,7 +113,7 @@ export default function DailyChallengePage({
         date !== today &&
         (isMode ? isDailyDates.includes(today) : challengeAvailable(today, today)) && (
           <div role="status" className="validation-box">
-            A new challenge is available.{' '}
+            {t('daily.new')}{' '}
             <button
               className="secondary-button"
               onClick={() => {
@@ -116,10 +121,10 @@ export default function DailyChallengePage({
                 setLastSeen(today)
               }}
             >
-              View today
+              {t('daily.today')}
             </button>
             <button className="secondary-button" onClick={() => setLastSeen(today)}>
-              Dismiss
+              {t('action.dismiss')}
             </button>
           </div>
         )}
@@ -141,11 +146,11 @@ export default function DailyChallengePage({
             }}
           >
             <DispatchModeIcon mode={mode} />
-            {mode === 'standard' ? 'Standard' : isStarterTabLabel}
+            {mode === 'standard' ? t('mode.standard') : isStarterTabLabel}
           </button>
         ))}
       </nav>
-      <section className="panel squad-panel daily-challenge-panel" aria-label="Daily Challenge">
+      <section className="panel squad-panel daily-challenge-panel" aria-label={t('nav.daily')}>
         {!date ? (
           <p>IS Daily Challenges begin on 23 December 2026 at 18:00 Jakarta time.</p>
         ) : (
@@ -160,16 +165,14 @@ export default function DailyChallengePage({
               entries={entries}
             />
             <div className="daily-challenge-actions">
-              <label className="daily-challenge-complete" title="Mark day completed">
+              <label className="daily-challenge-complete" title={t('daily.complete')}>
                 <input
                   type="checkbox"
-                  aria-label="Mark day completed"
+                  aria-label={t('daily.complete')}
                   checked={completed}
                   onChange={(event) => {
                     setSaveError(
-                      setCompleted(date, event.target.checked)
-                        ? ''
-                        : 'Could not save completion. Please try again.',
+                      setCompleted(date, event.target.checked) ? '' : t('daily.saveError'),
                     )
                   }}
                 />
@@ -178,7 +181,7 @@ export default function DailyChallengePage({
               <DailyChallengeEvidence completed={completed} opening={isMode} />
               <SquadShareButton
                 result={isMode ? (opening?.share ?? null) : shareResult}
-                label="Share Daily Challenge"
+                label={t('daily.share')}
               />
             </div>
             {saveError && <p role="alert">{saveError}</p>}
@@ -186,10 +189,10 @@ export default function DailyChallengePage({
               opening ? (
                 <ISStarterSummary date={date} opening={opening} />
               ) : (
-                <p>Opening unavailable.</p>
+                <p>{t('daily.unavailable')}</p>
               )
             ) : (
-              <DailyChallengeStage key={challenge.date} challenge={challenge}>
+              <DailyChallengeStage key={challenge.date} challenge={canonical}>
                 <DailyChallengeSquad challenge={challenge} operators={operators} />
               </DailyChallengeStage>
             )}

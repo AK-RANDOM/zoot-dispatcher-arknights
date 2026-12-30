@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import type { GameLocale, Operator, OperatorDataset } from '../../../shared/operators/operator'
 import type { OperatorDataInfo, OperatorUpdateCheck } from '../../../shared/platform/desktop'
-import { localizeOperatorDataset } from '../../../shared/operators/gameLocalization'
+import { displayOperators } from '../../../shared/localization/gameText'
 
 export interface OperatorDatasetController {
   dataset: OperatorDataset | null
@@ -47,7 +47,7 @@ export default function useOperatorDataset({
       ])
       if (!isActive()) return
       setLoadError(null)
-      const localized = localizeOperatorDataset(nextDataset, gameLocale)
+      const localized = displayOperators(nextDataset, gameLocale)
       setDataset(localized)
       setDataInfo(nextInfo)
       onOperatorsLoaded(localized.operators)
