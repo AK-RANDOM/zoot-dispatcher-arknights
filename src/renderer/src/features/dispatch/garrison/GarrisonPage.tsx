@@ -1,160 +1,24 @@
-import useCompactDispatchViewport from '../../../hooks/useCompactDispatchViewport'
-import { useSetupDraft } from '../draft/useSetupDraft'
+import GarrisonSetupPanel from './GarrisonSetupPanel'
+import GarrisonStageTable from './GarrisonStageTable'
+import GarrisonEventDialog from './GarrisonEventDialog'
+
 import GarrisonActionIcon from './GarrisonActionIcon'
-import ClearSquadButton from '../../../components/dispatch/ClearSquadButton'
-import DispatchSetupPanel from '../../../components/dispatch/DispatchSetupPanel'
-import { useAppDialogs } from '../../../app/AppDialogs'
-import {
-  Activity,
-  memo,
-  Fragment,
-  useEffect,
-  useId,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react'
-import type { DragEvent, KeyboardEvent, ReactNode } from 'react'
+
+import { Activity, memo } from 'react'
+
 import type { GameLocale, Operator, ReleaseServer } from '../../../../../shared/operator'
-import {
-  appendEventStages,
-  availableGarrisonEventStageTypes,
-  type GarrisonEvent,
-  type GarrisonEventStageType,
-} from '../../../../../shared/garrisonEventCatalog'
-import {
-  cloneGarrison,
-  cloneGarrisonStage,
-  clearAllGarrisonSquads,
-  clearGarrisonStageSquad,
-  createGarrison,
-  createGarrisonStage,
-  garrisonEquals,
-  getGarrisonParticipation,
-  garrisonHasOperatorConflicts,
-  reorderGarrisonStages,
-  normalizeGarrisonStageOperatorIds,
-  type Garrison,
-  type GarrisonStage,
-} from '../../../../../shared/garrison/garrison'
-import { garrisonEventHelperOperator } from '../../../../../shared/garrisonEventHelper'
-import EventSelectorDropdown from '../../../components/common/EventSelectorDropdown'
+
+import { garrisonHasOperatorConflicts } from '../../../../../shared/garrison/garrison'
+
 import GarrisonConflictDialog from './GarrisonConflictDialog'
-import GarrisonStageEditor from './GarrisonStageEditor'
+
 import GarrisonSquadMethodDialog from './GarrisonSquadMethodDialog'
-import { garrisonDispatchExclusions, type GarrisonDispatchRequest } from './garrisonDispatch'
+import { type GarrisonDispatchRequest } from './garrisonDispatch'
 import CompactOperatorAvatar from '../../../components/operators/CompactOperatorAvatar'
-import SquadShareButton from '../../../components/sharing/SquadShareButton'
+
 import TextInputDialog from '../../../components/common/TextInputDialog'
-import { loadSavedGarrisons, saveSavedGarrisons } from '../../../persistence/rendererPersistence'
 
-type NameDialogMode = 'new' | 'save' | 'duplicate' | 'rename'
-type StageEditorState = {
-  mode: 'new' | 'existing'
-  stage: GarrisonStage
-  undo: GarrisonStage | null
-  redo: GarrisonStage | null
-}
-
-type ConflictPurpose = 'stage-confirm' | 'disable-cross-stage-duplicates'
-
-const GARRISON_RECOVERY_KEY = 'arknights-randomizer:garrison-working-copy:v1'
-
-function StageActions({
-  compact,
-  name,
-  disabled,
-  children,
-}: {
-  compact: boolean
-  name: string
-  disabled: boolean
-  children: ReactNode
-}): React.JSX.Element {
-  const id = useId()
-  const trigger = useRef<HTMLButtonElement>(null)
-  const menu = useRef<HTMLDivElement>(null)
-  const [open, setOpen] = useState(false)
-
-  useLayoutEffect(() => {
-    if (!open) return
-    if (!compact) {
-      setOpen(false)
-      return
-    }
-    const panel = menu.current!
-    const button = trigger.current!
-    const position = () => {
-      const rect = button.getBoundingClientRect()
-      if (rect.bottom <= 0 || rect.top >= window.innerHeight) {
-        panel.hidePopover()
-        return
-      }
-      const below = window.innerHeight - rect.bottom
-      const above = rect.top
-      const flip = below < panel.scrollHeight + 16 && above > below
-      panel.style.right = Math.max(8, window.innerWidth - rect.right) + 'px'
-      panel.style.maxHeight = Math.max(0, (flip ? above : below) - 14) + 'px'
-      panel.style.top = flip ? 'auto' : rect.bottom + 6 + 'px'
-      panel.style.bottom = flip ? window.innerHeight - rect.top + 6 + 'px' : 'auto'
-    }
-    position()
-    panel.querySelector<HTMLButtonElement>('button:enabled')?.focus({ preventScroll: true })
-    window.addEventListener('resize', position)
-    window.addEventListener('scroll', position, true)
-    return () => {
-      window.removeEventListener('resize', position)
-      window.removeEventListener('scroll', position, true)
-    }
-  }, [open, compact])
-
-  if (!compact) return <>{children}</>
-  return (
-    <>
-      <button
-        ref={trigger}
-        type="button"
-        className="secondary-button garrison-stage-more"
-        popoverTarget={id}
-        aria-label={`Stage actions for ${name}`}
-        disabled={disabled}
-      >
-        <svg width="20" height="20" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
-          <circle cx="3" cy="10" r="2" />
-          <circle cx="10" cy="10" r="2" />
-          <circle cx="17" cy="10" r="2" />
-        </svg>
-      </button>
-      <div
-        ref={menu}
-        id={id}
-        popover="auto"
-        role="group"
-        aria-label={name}
-        className="garrison-action-menu"
-        onToggle={(event) => setOpen(event.newState === 'open')}
-        onClickCapture={(event) => {
-          const action = (event.target as Element).closest('button:enabled')
-          if (action) event.currentTarget.hidePopover()
-        }}
-      >
-        {children}
-      </div>
-    </>
-  )
-}
-
-function nextStageName(stages: readonly { name: string }[]): string {
-  const used = new Set(stages.map((stage) => stage.name.trim().toLowerCase()))
-  let index = stages.length + 1
-  while (used.has(`stage ${index}`)) index += 1
-  return `Stage ${index}`
-}
-
-function stageEquals(left: GarrisonStage, right: GarrisonStage): boolean {
-  return JSON.stringify(cloneGarrisonStage(left)) === JSON.stringify(cloneGarrisonStage(right))
-}
+import useGarrisonSession from './useGarrisonSession'
 
 export default memo(function GarrisonPage({
   active = true,
@@ -179,695 +43,88 @@ export default memo(function GarrisonPage({
   onManualEditChange?: (editing: boolean) => void
   manualEditResetRevision?: number
 }): React.JSX.Element {
-  const { confirmAction, showNotice, chooseSaveBeforeClose } = useAppDialogs()
-  const compact = useCompactDispatchViewport()
-  const [liveLibrary, commitLibrary] = useState<Garrison[]>(() => loadSavedGarrisons())
-  const [liveWorking, commitWorking] = useState<Garrison>(createGarrison)
-  const [liveBaseline, commitBaseline] = useState<Garrison>(() => cloneGarrison(liveWorking))
-  const [liveSelectedGarrisonId, commitSelectedGarrisonId] = useState<string | null>(null)
-  const [liveUndoWorking, commitUndoWorking] = useState<Garrison | null>(null)
-  const [liveRedoWorking, commitRedoWorking] = useState<Garrison | null>(null)
-  const setup = useSetupDraft({
-    library: liveLibrary,
-    working: liveWorking,
-    baseline: liveBaseline,
-    selectedGarrisonId: liveSelectedGarrisonId,
-    undoWorking: liveUndoWorking,
-    redoWorking: liveRedoWorking,
+  const {
+    addEvent,
+    addStage,
+    applySetup,
+    applyWorkingEdit,
+    availableStageTypes,
+    beginNewGarrison,
+    canRedo,
+    canUndo,
+    cancelStageEditor,
+    changeDuplicatePolicy,
+    changeStageEditor,
+    clearEverySquad,
+    clearStageSquad,
+    compact,
+    confirmDiscardIfNeeded,
+    confirmNameDialog,
+    confirmStageEditor,
+    conflictDraft,
+    conflictPurpose,
+    deleteSelectedGarrison,
+    deleteStage,
+    dirty,
+    displayedStages,
+    draggedStageId,
+    editStage,
+    eventDialog,
+    eventId,
+    eventNotice,
+    eventOptions,
+    eventTitleId,
+    events,
+    eventsError,
+    eventsLoading,
+    generateStage,
+    library,
+    loadGarrison,
+    nameDialog,
+    onMessage,
+    operatorById,
+    participation,
+    renameStage,
+    restoreEdit,
+    saveGarrison,
+    selectSquadMethod,
+    selectedEvent,
+    selectedEventStages,
+    selectedGarrison,
+    selectedGarrisonId,
+    selectedStageType,
+    setConflictDraft,
+    setConflictPurpose,
+    setDraggedStageId,
+    setEventId,
+    setEventNotice,
+    setNameDialog,
+    setSquadMethod,
+    setStageDropHint,
+    setStageEditor,
+    setStageType,
+    setup,
+    squadMethod,
+    stageCountLabel,
+    stageDragOver,
+    stageDragStart,
+    stageDrop,
+    stageDropHint,
+    stageEditor,
+    stageHandleKeyDown,
+    working,
+  } = useGarrisonSession({
+    active,
+    operators,
+    eligibleOperators,
+    alterExclusivity,
+    metadataRegion,
+    gameLocale,
+    onMessage: reportMessage,
+    onDispatch,
+    onManualEditChange,
+    manualEditResetRevision,
   })
-  const [library, setLibrary] = setup.field('library', commitLibrary)
-  const [working, setWorking] = setup.field('working', commitWorking)
-  const [baseline, setBaseline] = setup.field('baseline', commitBaseline)
-  const [selectedGarrisonId, setSelectedGarrisonId] = setup.field(
-    'selectedGarrisonId',
-    commitSelectedGarrisonId,
-  )
-  const [undoWorking, setUndoWorking] = setup.field('undoWorking', commitUndoWorking)
-  const [redoWorking, setRedoWorking] = setup.field('redoWorking', commitRedoWorking)
-  const onMessage = setup.draft ? setup.setNotice : reportMessage
-  const applySetup = () => {
-    commitLibrary(library)
-    commitWorking(working)
-    commitBaseline(baseline)
-    commitSelectedGarrisonId(selectedGarrisonId)
-    commitUndoWorking(undoWorking)
-    commitRedoWorking(redoWorking)
-    setup.onCancel()
-    reportMessage(setup.notice || 'Garrison setup applied.')
-    return true
-  }
-  const [stageEditor, setStageEditor] = useState<StageEditorState | null>(null)
-  const [squadMethod, setSquadMethod] = useState<StageEditorState | null>(null)
-  const [events, setEvents] = useState<GarrisonEvent[]>([])
-  const [eventsLoading, setEventsLoading] = useState(true)
-  const [eventsError, setEventsError] = useState<string | null>(null)
-  const eventDialog = useRef<HTMLDialogElement>(null)
-  const eventTitleId = useId()
-  const [eventNotice, setEventNotice] = useState('')
-  const [eventId, setEventId] = useState('')
-  const [stageType, setStageType] = useState<GarrisonEventStageType>('standard')
-  const [draggedStageId, setDraggedStageId] = useState<string | null>(null)
-  const [stageDropHint, setStageDropHint] = useState<{
-    stageId: string
-    placement: 'before' | 'after'
-  } | null>(null)
-  const [conflictDraft, setConflictDraft] = useState<Garrison | null>(null)
-  const [conflictPurpose, setConflictPurpose] = useState<ConflictPurpose | null>(null)
-  const [nameDialog, setNameDialog] = useState<{
-    mode: NameDialogMode
-    initialValue: string
-  } | null>(null)
-
-  const selectedGarrison = useMemo(
-    () => library.find((garrison) => garrison.id === selectedGarrisonId) ?? null,
-    [library, selectedGarrisonId],
-  )
-  const dirty = useMemo(() => !garrisonEquals(working, baseline), [baseline, working])
-  const hasUnsavedChanges =
-    !garrisonEquals(liveWorking, liveBaseline) ||
-    stageEditor !== null ||
-    (!setup.draft && conflictDraft !== null)
-  const operatorById = useMemo(
-    () => new Map(operators.map((operator) => [operator.id, operator] as const)),
-    [operators],
-  )
-  const stageCountLabel = `${working.stages.length} ${working.stages.length === 1 ? 'stage' : 'stages'}`
-  const participation = useMemo(() => getGarrisonParticipation(working), [working])
-  const canUndo = stageEditor ? stageEditor.undo !== null : undoWorking !== null
-  const canRedo = stageEditor ? stageEditor.redo !== null : redoWorking !== null
-  const selectedEvent = events.find((event) => event.id === eventId)
-  const eventOptions = useMemo(
-    () =>
-      events.map((event) => ({
-        id: event.id,
-        name: event.name,
-        representative: garrisonEventHelperOperator(event, operators, metadataRegion),
-        group: event.group === 'main' ? 'Main Story' : 'Side Story',
-      })),
-    [events, operators, metadataRegion],
-  )
-  const availableStageTypes = selectedEvent ? availableGarrisonEventStageTypes(selectedEvent) : []
-  // The selected type may not exist for the next event. Always use a valid option.
-  const selectedStageType = availableStageTypes.includes(stageType)
-    ? stageType
-    : (availableStageTypes[0] ?? 'standard')
-  const selectedEventStages = selectedEvent?.stages[selectedStageType] ?? []
-
-  const loadedEventCatalog = useRef<{
-    key: string
-    operators: readonly Operator[]
-  } | null>(null)
-  useEffect(() => {
-    const catalogKey = JSON.stringify([metadataRegion, gameLocale])
-    if (
-      !active ||
-      (loadedEventCatalog.current?.key === catalogKey &&
-        loadedEventCatalog.current.operators === operators)
-    )
-      return
-    let current = true
-    setEventsLoading(true)
-    setEventsError(null)
-    setEvents([])
-    setEventId('')
-    setEventNotice('')
-    window.desktop.getGarrisonEvents(metadataRegion, gameLocale).then(
-      (catalog) => {
-        if (!current) return
-        loadedEventCatalog.current = { key: catalogKey, operators }
-        setEvents(catalog)
-        setEventsError(null)
-        setEventsLoading(false)
-      },
-      (error: unknown) => {
-        if (!current) return
-        setEventsError(error instanceof Error ? error.message : 'Event catalog unavailable.')
-        setEventsLoading(false)
-      },
-    )
-    return () => {
-      current = false
-    }
-  }, [metadataRegion, gameLocale, operators, active])
-
-  useLayoutEffect(() => {
-    saveSavedGarrisons(liveLibrary)
-  }, [liveLibrary])
-
-  // Remove recovery copies created by older builds; unfinished work stays in memory.
-  useEffect(() => {
-    try {
-      localStorage.removeItem(GARRISON_RECOVERY_KEY)
-    } catch {
-      // Storage restrictions do not affect the current working session.
-    }
-  }, [])
-
-  const manualEditing = stageEditor !== null
-  useEffect(() => {
-    onManualEditChange?.(manualEditing)
-    return () => onManualEditChange?.(false)
-  }, [manualEditing, onManualEditChange])
-
-  const lastManualEditReset = useRef(manualEditResetRevision)
-  useEffect(() => {
-    if (lastManualEditReset.current === manualEditResetRevision) return
-    lastManualEditReset.current = manualEditResetRevision
-    setStageEditor(null)
-    setConflictDraft(null)
-    setConflictPurpose(null)
-  }, [manualEditResetRevision])
-
-  // Electron waits for an in-app decision before closing or requesting a save.
-  useEffect(
-    () =>
-      window.desktop.onGarrisonCloseDecisionRequested(() => {
-        void chooseSaveBeforeClose({
-          title: 'Save your Garrison before closing the application?',
-          message:
-            'Save Garrison saves your working stages and operators. Discard Changes closes without saving.',
-        }).then((choice) => window.desktop.completeGarrisonCloseDecision(choice))
-      }),
-    [chooseSaveBeforeClose],
-  )
-
-  useEffect(
-    () =>
-      window.desktop.onGarrisonCloseSaveFailed(() => {
-        showNotice({
-          title: 'Garrison could not be saved',
-          message: 'Resolve unfinished edits or conflicts, then try again.',
-        })
-      }),
-    [showNotice],
-  )
-
-  useEffect(() => {
-    window.desktop.setGarrisonCloseDirty(hasUnsavedChanges)
-  }, [hasUnsavedChanges])
-
-  useEffect(() => {
-    return () => window.desktop.setGarrisonCloseDirty(false)
-  }, [])
-
-  const resetHistory = (): void => {
-    setUndoWorking(null)
-    setRedoWorking(null)
-  }
-
-  const applyWorkingEdit = (next: Garrison): void => {
-    if (garrisonEquals(working, next)) return
-    setUndoWorking(cloneGarrison(working))
-    setRedoWorking(null)
-    setWorking(cloneGarrison(next))
-  }
-
-  const beginNewGarrison = (): void => {
-    setNameDialog({ mode: 'new', initialValue: '' })
-  }
-
-  const confirmDiscardIfNeeded = async (action: () => void): Promise<boolean> => {
-    if (
-      hasUnsavedChanges &&
-      !(await confirmAction({
-        confirmLabel: 'Discard',
-        title: 'Discard unsaved Garrison changes?',
-        message: 'Your saved Garrisons will not be changed.',
-      }))
-    )
-      return false
-    action()
-    return true
-  }
-
-  const loadGarrison = (garrison: Garrison): void => {
-    const next = cloneGarrison(garrison)
-    setWorking(next)
-    setBaseline(cloneGarrison(next))
-    setSelectedGarrisonId(garrison.id)
-    setStageEditor(null)
-    setConflictDraft(null)
-    setConflictPurpose(null)
-    resetHistory()
-    onMessage(`Opened Garrison “${garrison.name}”.`)
-  }
-
-  const persistGarrison = (candidate: Garrison, recordUndo = false): void => {
-    const normalizedName = candidate.name.trim() || 'Untitled Garrison'
-    const saved = cloneGarrison({ ...candidate, name: normalizedName })
-    if (recordUndo && !garrisonEquals(working, saved)) {
-      setUndoWorking(cloneGarrison(working))
-      setRedoWorking(null)
-    }
-    setWorking(saved)
-    setBaseline(cloneGarrison(saved))
-    setSelectedGarrisonId(saved.id)
-    setConflictDraft(null)
-    setConflictPurpose(null)
-    setLibrary((current) => {
-      const existingIndex = current.findIndex((garrison) => garrison.id === saved.id)
-      if (existingIndex < 0) return [...current, saved]
-      return current.map((garrison) => (garrison.id === saved.id ? saved : garrison))
-    })
-    onMessage(
-      selectedGarrison
-        ? `Saved changes to Garrison “${saved.name}”.`
-        : `Saved Garrison “${saved.name}”.`,
-    )
-  }
-
-  const saveGarrison = (): void => {
-    if (stageEditor || conflictDraft) return
-    if (selectedGarrisonId === null && working.name === 'Untitled Garrison') {
-      setNameDialog({ mode: 'save', initialValue: '' })
-      return
-    }
-    persistGarrison(
-      cloneGarrison({
-        ...working,
-        name: working.name.trim() || 'Untitled Garrison',
-      }),
-    )
-  }
-
-  // Persist synchronously before acknowledging Electron's close request.
-  // Unconfirmed manual edits must be confirmed or canceled before saving.
-  useEffect(() => {
-    return window.desktop.onGarrisonCloseSaveRequested(() => {
-      if (stageEditor || conflictDraft) {
-        reportMessage(
-          'Confirm or cancel unfinished Garrison squad edits before saving and closing.',
-        )
-        window.desktop.completeGarrisonCloseSave(false)
-        return
-      }
-      try {
-        const candidate = cloneGarrison(liveWorking)
-        if (!candidate.duplicateOperatorsAllowed && garrisonHasOperatorConflicts(candidate)) {
-          reportMessage('Resolve duplicate assignments before saving and closing.')
-          window.desktop.completeGarrisonCloseSave(false)
-          return
-        }
-        const saved = cloneGarrison({
-          ...candidate,
-          name: candidate.name.trim() || 'Untitled Garrison',
-        })
-        const nextLibrary = liveLibrary.some((item) => item.id === saved.id)
-          ? liveLibrary.map((item) => (item.id === saved.id ? saved : item))
-          : [...liveLibrary, saved]
-        saveSavedGarrisons(nextLibrary)
-        window.desktop.completeGarrisonCloseSave(true)
-      } catch (error) {
-        reportMessage(
-          error instanceof Error
-            ? `Could not save Garrison: ${error.message}`
-            : 'Could not save Garrison.',
-        )
-        window.desktop.completeGarrisonCloseSave(false)
-      }
-    })
-  }, [liveWorking, liveLibrary, stageEditor, conflictDraft, reportMessage])
-
-  const deleteSelectedGarrison = async (): Promise<void> => {
-    if (!selectedGarrison || stageEditor || conflictDraft) return
-    const extra = dirty ? ' Unsaved working changes will also be discarded.' : ''
-    if (
-      !(await confirmAction({
-        confirmLabel: 'Delete',
-        title: `Delete Garrison “${selectedGarrison.name}”?`,
-        message: `This removes the Garrison from your saved Garrisons.${extra}`,
-      }))
-    )
-      return
-    setLibrary((current) => current.filter((garrison) => garrison.id !== selectedGarrison.id))
-    const deletedName = selectedGarrison.name
-    const next = createGarrison()
-    setWorking(next)
-    setBaseline(cloneGarrison(next))
-    setSelectedGarrisonId(null)
-    resetHistory()
-    onMessage(`Deleted Garrison “${deletedName}”.`)
-  }
-
-  const confirmNameDialog = (name: string): void => {
-    const action = nameDialog
-    if (!action) return
-    if (action.mode === 'new') {
-      confirmDiscardIfNeeded(() => {
-        const next = createGarrison(name)
-        setWorking(next)
-        setBaseline(cloneGarrison(next))
-        setSelectedGarrisonId(null)
-        setStageEditor(null)
-        setConflictDraft(null)
-        setConflictPurpose(null)
-        resetHistory()
-        setNameDialog(null)
-        onMessage('Started a new Garrison.')
-      })
-      return
-    }
-    setNameDialog(null)
-    if (action.mode === 'save') {
-      persistGarrison(cloneGarrison({ ...working, name }))
-      return
-    }
-    if (action.mode === 'rename') {
-      applyWorkingEdit({ ...working, name })
-      onMessage('Garrison renamed in the working copy. Save Garrison to keep the change.')
-      return
-    }
-
-    const duplicate = cloneGarrison(working)
-    duplicate.id = createGarrison(name).id
-    duplicate.name = name.trim() || `${working.name} copy`
-    duplicate.stages = duplicate.stages.map((stage) => ({
-      ...stage,
-      id: createGarrisonStage(stage.name).id,
-    }))
-    setLibrary((current) => [...current, duplicate])
-    setWorking(duplicate)
-    setBaseline(cloneGarrison(duplicate))
-    setSelectedGarrisonId(duplicate.id)
-    resetHistory()
-    onMessage(`Duplicated Garrison as “${duplicate.name}”.`)
-  }
-
-  const changeDuplicatePolicy = (allowDuplicates: boolean): void => {
-    if (stageEditor || conflictDraft || allowDuplicates === working.duplicateOperatorsAllowed)
-      return
-
-    const next = cloneGarrison({
-      ...working,
-      duplicateOperatorsAllowed: allowDuplicates,
-    })
-    if (!allowDuplicates && garrisonHasOperatorConflicts(next)) {
-      setConflictDraft(next)
-      setConflictPurpose('disable-cross-stage-duplicates')
-      onMessage(
-        'Cross-stage duplicates already exist. Resolve them before duplicate prevention can become active.',
-      )
-      return
-    }
-
-    applyWorkingEdit(next)
-    onMessage(
-      allowDuplicates
-        ? 'Operators may now be reused across stages. Save Garrison to keep the change.'
-        : 'Cross-stage duplicate prevention enabled. Save Garrison to keep the change.',
-    )
-  }
-
-  const addEvent = (): void => {
-    if (stageEditor || conflictDraft || !selectedEvent) return
-    const names = appendEventStages(working.stages, selectedEvent, selectedStageType)
-    if (!names.length) {
-      setEventNotice(
-        `No new ${selectedStageType.toUpperCase()} stages to add for “${selectedEvent.name}”.`,
-      )
-      return
-    }
-    const next = cloneGarrison(working)
-    next.stages.push(...names.map((name) => createGarrisonStage(name)))
-    applyWorkingEdit(next)
-    eventDialog.current?.close()
-    const skipped = selectedEventStages.length - names.length
-    onMessage(
-      `Added ${names.length} stage${names.length === 1 ? '' : 's'} from “${selectedEvent.name}”${skipped ? `; skipped ${skipped} already present` : ''}. Save Garrison to keep the change.`,
-    )
-  }
-
-  const addStage = (): void => {
-    if (stageEditor || conflictDraft) return
-    setSquadMethod({
-      mode: 'new',
-      stage: createGarrisonStage(nextStageName(working.stages)),
-      undo: null,
-      redo: null,
-    })
-  }
-
-  const editStage = (stage: GarrisonStage): void => {
-    if (stageEditor || conflictDraft) return
-    setStageEditor({
-      mode: 'existing',
-      stage: cloneGarrisonStage(stage),
-      undo: null,
-      redo: null,
-    })
-  }
-
-  const generateStage = (stage: GarrisonStage): void => {
-    if (conflictDraft || (stageEditor && stageEditor.stage.id !== stage.id)) return
-    setSquadMethod(
-      stageEditor ?? {
-        mode: 'existing',
-        stage: cloneGarrisonStage(stage),
-        undo: null,
-        redo: null,
-      },
-    )
-  }
-
-  const selectSquadMethod = (method: 'manual' | 'standard' | 'draft'): void => {
-    if (!squadMethod) return
-    const pending = squadMethod
-    setSquadMethod(null)
-    if (method === 'manual') {
-      setStageEditor(pending)
-      return
-    }
-    const excludedOperatorIds = garrisonDispatchExclusions(working, pending.stage.id)
-    const eligibleIds = new Set(eligibleOperators.map((operator) => operator.id))
-    setStageEditor(null)
-    onDispatch({
-      mode: method,
-      stageName: pending.stage.name.trim() || 'Untitled Stage',
-      excludedOperatorIds,
-      onCancel: stageEditor ? () => setStageEditor(pending) : undefined,
-      onConfirm: (operatorIds) => {
-        const normalized = normalizeGarrisonStageOperatorIds(operatorIds)
-        if (
-          !normalized.length ||
-          normalized.length !== operatorIds.length ||
-          normalized.some((id) => !eligibleIds.has(id) || excludedOperatorIds.includes(id))
-        ) {
-          onMessage('This squad cannot be assigned to the Garrison stage. Generate a new squad.')
-          return false
-        }
-        const committed = cloneGarrisonStage({
-          ...pending.stage,
-          operatorIds: normalized,
-        })
-        committed.name = committed.name.trim() || 'Untitled Stage'
-        const next = cloneGarrison(working)
-        next.stages =
-          pending.mode === 'new'
-            ? [...next.stages, committed]
-            : next.stages.map((stage) => (stage.id === committed.id ? committed : stage))
-        if (!next.duplicateOperatorsAllowed && garrisonHasOperatorConflicts(next)) return false
-        applyWorkingEdit(next)
-        onMessage(`Assigned squad to “${committed.name}”. Save Garrison to keep the change.`)
-        return true
-      },
-    })
-  }
-
-  const changeStageEditor = (stage: GarrisonStage): void => {
-    setStageEditor((current) => {
-      if (!current || stageEquals(current.stage, stage)) return current
-      return {
-        ...current,
-        stage: cloneGarrisonStage(stage),
-        undo: cloneGarrisonStage(current.stage),
-        redo: null,
-      }
-    })
-  }
-
-  const confirmStageEditor = (): void => {
-    if (!stageEditor) return
-    const committed = cloneGarrisonStage({
-      ...stageEditor.stage,
-      name: stageEditor.stage.name.trim() || 'Untitled Stage',
-    })
-    const next = cloneGarrison(working)
-    next.stages =
-      stageEditor.mode === 'new'
-        ? [...next.stages, committed]
-        : next.stages.map((stage) => (stage.id === committed.id ? committed : stage))
-
-    if (!next.duplicateOperatorsAllowed && garrisonHasOperatorConflicts(next)) {
-      setConflictDraft(next)
-      setConflictPurpose('stage-confirm')
-      onMessage('Conflict detected. Resolve repeated operators before confirming this stage.')
-      return
-    }
-
-    const mode = stageEditor.mode
-    setStageEditor(null)
-    applyWorkingEdit(next)
-    onMessage(
-      `${mode === 'new' ? 'Added' : 'Updated'} stage “${committed.name}” in the working Garrison. Save Garrison to keep the change.`,
-    )
-  }
-
-  const cancelStageEditor = (): void => {
-    if (!stageEditor) return
-    const mode = stageEditor.mode
-    setStageEditor(null)
-    onMessage(
-      mode === 'new'
-        ? 'Canceled new stage; no stage was added.'
-        : 'Canceled stage edits; the working Garrison was not changed.',
-    )
-  }
-
-  const renameStage = (stageId: string, name: string): void => {
-    if (stageEditor || conflictDraft) return
-    const next = cloneGarrison(working)
-    next.stages = next.stages.map((stage) => (stage.id === stageId ? { ...stage, name } : stage))
-    applyWorkingEdit(next)
-  }
-
-  const moveStage = (
-    movingStageId: string,
-    targetStageId: string,
-    placement: 'before' | 'after',
-  ): void => {
-    if (stageEditor || conflictDraft) return
-    const next = reorderGarrisonStages(working, movingStageId, targetStageId, placement)
-    if (garrisonEquals(working, next)) return
-    applyWorkingEdit(next)
-    onMessage('Reordered Garrison stages. Save Garrison to keep the new order.')
-  }
-
-  const stageDragStart = (event: DragEvent<HTMLButtonElement>, stageId: string): void => {
-    if (stageEditor || conflictDraft) {
-      event.preventDefault()
-      return
-    }
-    event.dataTransfer.effectAllowed = 'move'
-    event.dataTransfer.setData('text/plain', stageId)
-    setDraggedStageId(stageId)
-    setStageDropHint(null)
-  }
-
-  const stageDragOver = (event: DragEvent<HTMLDivElement>, stageId: string): void => {
-    if (!draggedStageId || draggedStageId === stageId || stageEditor || conflictDraft) return
-    event.preventDefault()
-    event.dataTransfer.dropEffect = 'move'
-    const placement =
-      event.clientY <
-      event.currentTarget.getBoundingClientRect().top +
-        event.currentTarget.getBoundingClientRect().height / 2
-        ? 'before'
-        : 'after'
-    setStageDropHint((current) =>
-      current?.stageId === stageId && current.placement === placement
-        ? current
-        : { stageId, placement },
-    )
-  }
-
-  const stageDrop = (event: DragEvent<HTMLDivElement>, stageId: string): void => {
-    event.preventDefault()
-    const movingStageId = draggedStageId
-    const placement =
-      event.clientY <
-      event.currentTarget.getBoundingClientRect().top +
-        event.currentTarget.getBoundingClientRect().height / 2
-        ? 'before'
-        : 'after'
-    setDraggedStageId(null)
-    setStageDropHint(null)
-    if (movingStageId) moveStage(movingStageId, stageId, placement)
-  }
-
-  const stageHandleKeyDown = (event: KeyboardEvent<HTMLButtonElement>, stageId: string): void => {
-    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return
-    if (stageEditor || conflictDraft) return
-    event.preventDefault()
-    const currentIndex = working.stages.findIndex((stage) => stage.id === stageId)
-    const targetIndex = currentIndex + (event.key === 'ArrowUp' ? -1 : 1)
-    const target = working.stages[targetIndex]
-    if (target) moveStage(stageId, target.id, event.key === 'ArrowUp' ? 'before' : 'after')
-  }
-
-  const clearStageSquad = (stageId: string): void => {
-    if (stageEditor || conflictDraft) return
-    const stage = working.stages.find((entry) => entry.id === stageId)
-    if (!stage?.operatorIds.length) return
-    applyWorkingEdit(clearGarrisonStageSquad(working, stageId))
-    onMessage(`Cleared operators from “${stage.name}”. Stage retained; use Undo Edit to restore.`)
-  }
-
-  const clearEverySquad = async (): Promise<void> => {
-    if (stageEditor || conflictDraft || !working.stages.some((stage) => stage.operatorIds.length))
-      return
-    if (
-      !(await confirmAction({
-        confirmLabel: 'Clear',
-        title: 'Clear all operator assignments?',
-        message: 'The stage table will be kept, and you can undo this edit.',
-      }))
-    )
-      return
-    applyWorkingEdit(clearAllGarrisonSquads(working))
-    onMessage('Cleared all stage squads without removing any stages. Use Undo Edit to restore.')
-  }
-
-  const deleteStage = async (stageId: string): Promise<void> => {
-    if (stageEditor || conflictDraft) return
-    const stage = working.stages.find((candidate) => candidate.id === stageId)
-    if (!stage) return
-    if (
-      stage.operatorIds.length > 0 &&
-      !(await confirmAction({
-        confirmLabel: 'Delete',
-        title: `Delete stage “${stage.name}”?`,
-        message: `This removes the stage and its ${stage.operatorIds.length} operator assignment${stage.operatorIds.length === 1 ? '' : 's'}.`,
-      }))
-    )
-      return
-    const next = cloneGarrison(working)
-    next.stages = next.stages.filter((candidate) => candidate.id !== stageId)
-    applyWorkingEdit(next)
-    onMessage(
-      `Deleted stage “${stage.name}” from the working Garrison. Save Garrison to keep the change.`,
-    )
-  }
-
-  const restoreEdit = (direction: 'undo' | 'redo'): void => {
-    if (conflictDraft) return
-    const opposite = direction === 'undo' ? 'redo' : 'undo'
-    const action = direction === 'undo' ? 'Undid' : 'Redid'
-    if (stageEditor) {
-      if (!stageEditor[direction]) return
-      setStageEditor((current) =>
-        current?.[direction]
-          ? {
-              ...current,
-              stage: cloneGarrisonStage(current[direction]),
-              [direction]: null,
-              [opposite]: cloneGarrisonStage(current.stage),
-            }
-          : current,
-      )
-      onMessage(`${action} the previous stage edit.`)
-      return
-    }
-    const snapshot = direction === 'undo' ? undoWorking : redoWorking
-    if (!snapshot) return
-    setUndoWorking(direction === 'undo' ? null : cloneGarrison(working))
-    setRedoWorking(direction === 'redo' ? null : cloneGarrison(working))
-    setWorking(cloneGarrison(snapshot))
-    onMessage(`${action} the previous Garrison edit.`)
-  }
-
-  const displayedStages =
-    stageEditor?.mode === 'new' ? [...working.stages, stageEditor.stage] : working.stages
-
   const content = (
     <>
       <section className="panel squad-panel garrison-panel" aria-labelledby="garrison-heading">
@@ -878,187 +135,27 @@ export default memo(function GarrisonPage({
           </div>
         </div>
 
-        <DispatchSetupPanel
-          mode="garrison"
-          setup={{
-            onOpen: setup.onOpen,
-            onCancel: setup.onCancel,
-            onApply: applySetup,
-            disabled: !!stageEditor || !!conflictDraft,
-          }}
-          secondaryActions={
-            <ClearSquadButton
-              label="Clear all stage squads"
-              disabled={
-                stageEditor !== null ||
-                conflictDraft !== null ||
-                !working.stages.some((stage) => stage.operatorIds.length > 0)
-              }
-              onClick={clearEverySquad}
-            />
-          }
-          summary={{
-            heading: working.name,
-            detail: `${stageCountLabel} · Duplicates ${working.duplicateOperatorsAllowed ? 'allowed' : 'off'}`,
-          }}
-          actions={
-            <div className="mode-primary-actions">
-              <button
-                type="button"
-                className="randomize-button garrison-save-button"
-                aria-label="Save Garrison"
-                aria-describedby="garrison-save-status"
-                disabled={
-                  stageEditor !== null ||
-                  conflictDraft !== null ||
-                  (selectedGarrison !== null && !dirty)
-                }
-                onClick={saveGarrison}
-              >
-                <span>Save Garrison</span>
-                <small id="garrison-save-status" role="status">
-                  {stageEditor
-                    ? 'Editing Stage'
-                    : conflictDraft
-                      ? 'Resolve Conflict'
-                      : dirty
-                        ? 'Unsaved Changes'
-                        : selectedGarrison
-                          ? 'Saved'
-                          : 'New Garrison'}
-                </small>
-              </button>
-              <SquadShareButton
-                label="Share Garrison"
-                result={
-                  working.stages.length && !stageEditor && !conflictDraft
-                    ? {
-                        mode: 'Garrison',
-                        generatedAt: new Date(),
-                        members: [],
-                        garrison: {
-                          name: working.name,
-                          duplicateOperatorsAllowed: working.duplicateOperatorsAllowed,
-                          stages: working.stages.map((stage) => ({
-                            name: stage.name,
-                            members: stage.operatorIds.map(
-                              (id) =>
-                                operatorById.get(id) ?? {
-                                  id,
-                                  name: `Unknown operator (${id})`,
-                                },
-                            ),
-                          })),
-                        },
-                      }
-                    : null
-                }
-              />
-            </div>
-          }
-        >
-          <div className="preset-toolbar garrison-toolbar">
-            <label className="preset-select">
-              <span>Garrison</span>
-              <select
-                aria-label="Saved Garrison"
-                value={selectedGarrisonId ?? 'new'}
-                disabled={stageEditor !== null || conflictDraft !== null}
-                onChange={async (event) => {
-                  const select = event.currentTarget
-                  const id = select.value
-                  if (id === 'new') {
-                    if (selectedGarrisonId === null) return
-                    beginNewGarrison()
-                    return
-                  }
-                  const garrison = library.find((candidate) => candidate.id === id)
-                  if (garrison && !(await confirmDiscardIfNeeded(() => loadGarrison(garrison)))) {
-                    select.value = selectedGarrisonId ?? 'new'
-                  }
-                }}
-              >
-                <option value="new">
-                  {selectedGarrisonId === null && working.name !== 'Untitled Garrison'
-                    ? working.name
-                    : 'New Garrison'}
-                </option>
-                {library.length > 0 && (
-                  <optgroup label="Saved">
-                    {library.map((garrison) => (
-                      <option key={garrison.id} value={garrison.id}>
-                        {garrison.id === selectedGarrisonId ? working.name : garrison.name}
-                      </option>
-                    ))}
-                  </optgroup>
-                )}
-              </select>
-            </label>
-            <div className="preset-actions">
-              <button
-                type="button"
-                className="secondary-button garrison-library-action"
-                aria-label="New Garrison"
-                title="New Garrison"
-                disabled={stageEditor !== null || conflictDraft !== null}
-                onClick={beginNewGarrison}
-              >
-                <GarrisonActionIcon action="new" />
-              </button>
-              <button
-                type="button"
-                className="secondary-button garrison-library-action"
-                aria-label="Duplicate Garrison"
-                title="Duplicate Garrison"
-                disabled={stageEditor !== null || conflictDraft !== null}
-                onClick={() =>
-                  setNameDialog({
-                    mode: 'duplicate',
-                    initialValue: `${working.name} copy`,
-                  })
-                }
-              >
-                <GarrisonActionIcon action="duplicate" />
-              </button>
-              <button
-                type="button"
-                className="secondary-button garrison-library-action"
-                aria-label="Rename Garrison"
-                title="Rename Garrison"
-                disabled={stageEditor !== null || conflictDraft !== null}
-                onClick={() => setNameDialog({ mode: 'rename', initialValue: working.name })}
-              >
-                <GarrisonActionIcon action="rename" />
-              </button>
-              <button
-                type="button"
-                className="secondary-button garrison-library-action garrison-library-action--delete"
-                aria-label="Delete Garrison"
-                title="Delete Garrison"
-                disabled={!selectedGarrison || stageEditor !== null || conflictDraft !== null}
-                onClick={deleteSelectedGarrison}
-              >
-                <GarrisonActionIcon action="delete" />
-              </button>
-            </div>
-          </div>
-          <div className="garrison-duplicate-policy">
-            <label className="dispatch-setup__checkbox">
-              <input
-                type="checkbox"
-                aria-describedby="garrison-duplicate-help"
-                checked={working.duplicateOperatorsAllowed}
-                disabled={stageEditor !== null || conflictDraft !== null}
-                onChange={(event) => changeDuplicatePolicy(event.target.checked)}
-              />
-              <span>Allow duplicates</span>
-            </label>
-
-            <p id="garrison-duplicate-help">
-              Allow the same operator to join squads on multiple stages.
-            </p>
-          </div>
-        </DispatchSetupPanel>
+        <GarrisonSetupPanel
+          applySetup={applySetup}
+          beginNewGarrison={beginNewGarrison}
+          changeDuplicatePolicy={changeDuplicatePolicy}
+          clearEverySquad={clearEverySquad}
+          confirmDiscardIfNeeded={confirmDiscardIfNeeded}
+          conflictDraft={conflictDraft}
+          deleteSelectedGarrison={deleteSelectedGarrison}
+          dirty={dirty}
+          library={library}
+          loadGarrison={loadGarrison}
+          operatorById={operatorById}
+          saveGarrison={saveGarrison}
+          selectedGarrison={selectedGarrison}
+          selectedGarrisonId={selectedGarrisonId}
+          setNameDialog={setNameDialog}
+          setup={setup}
+          stageCountLabel={stageCountLabel}
+          stageEditor={stageEditor}
+          working={working}
+        />
 
         <section
           className="garrison-participation-summary"
@@ -1156,280 +253,58 @@ export default memo(function GarrisonPage({
             {canUndo ? 'Undo Edit' : 'Redo Edit'}
           </button>
         </div>
-        <dialog
-          ref={eventDialog}
-          className="setup-dialog garrison-event-dialog"
-          aria-labelledby={eventTitleId}
-          onClose={(event) => event.currentTarget.querySelector('details')?.removeAttribute('open')}
-        >
-          <header>
-            <h2 id={eventTitleId}>Add Event</h2>
-            <button
-              className="icon-button"
-              type="button"
-              aria-label="Close Add Event"
-              onClick={() => eventDialog.current?.close()}
-            >
-              ×
-            </button>
-          </header>
-          <div className="dispatch-setup__body">
-            <div className="garrison-event-picker">
-              <span>Event</span>
-              <EventSelectorDropdown
-                label="Event name"
-                showLabel={false}
-                options={eventOptions}
-                value={eventId}
-                groups={['Main Story', 'Side Story']}
-                placeholder={
-                  eventsLoading
-                    ? 'Loading events…'
-                    : events.length
-                      ? 'Quick add event'
-                      : 'Events unavailable'
-                }
-                disabled={
-                  eventsLoading || !events.length || stageEditor !== null || conflictDraft !== null
-                }
-                onChange={(id) => {
-                  setEventNotice('')
-                  setEventId(id)
-                  return true
-                }}
-              />
-            </div>
-            <label className="garrison-type-selector">
-              <span>Stage type</span>
-              <select
-                aria-label="Stage type"
-                value={selectedStageType}
-                disabled={
-                  availableStageTypes.length === 0 || stageEditor !== null || conflictDraft !== null
-                }
-                onChange={(event) => {
-                  setEventNotice('')
-                  setStageType(event.target.value as GarrisonEventStageType)
-                }}
-              >
-                {availableStageTypes.map((type) => (
-                  <option key={type} value={type}>
-                    {type === 'standard'
-                      ? 'Standard Stage'
-                      : type === 'h'
-                        ? 'H Stage'
-                        : type === 'ex'
-                          ? 'EX Stage'
-                          : 'S Stage'}
-                  </option>
-                ))}
-              </select>
-            </label>
-
-            {eventNotice && (
-              <p role="status" className="garrison-event-error">
-                {eventNotice}
-              </p>
-            )}
-          </div>
-          <footer>
-            <button
-              className="secondary-button"
-              type="button"
-              onClick={() => eventDialog.current?.close()}
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              className="randomize-button"
-              disabled={
-                !selectedEventStages.length || stageEditor !== null || conflictDraft !== null
-              }
-              onClick={addEvent}
-              title={
-                selectedEvent
-                  ? `Add ${selectedEventStages.length} ${selectedStageType.toUpperCase()} stages from ${selectedEvent.name}`
-                  : 'Select an event first'
-              }
-            >
-              Add Event
-            </button>
-          </footer>
-        </dialog>
+        <GarrisonEventDialog
+          addEvent={addEvent}
+          availableStageTypes={availableStageTypes}
+          conflictDraft={conflictDraft}
+          eventDialog={eventDialog}
+          eventId={eventId}
+          eventNotice={eventNotice}
+          eventOptions={eventOptions}
+          eventTitleId={eventTitleId}
+          events={events}
+          eventsLoading={eventsLoading}
+          selectedEvent={selectedEvent}
+          selectedEventStages={selectedEventStages}
+          selectedStageType={selectedStageType}
+          setEventId={setEventId}
+          setEventNotice={setEventNotice}
+          setStageType={setStageType}
+          stageEditor={stageEditor}
+        />
         {eventsError && (
           <p className="garrison-event-error" role="status">
             {eventsError}
           </p>
         )}
 
-        <div className="garrison-stage-table" role="table" aria-label="Garrison stages">
-          <div className="garrison-stage-row garrison-stage-row--header" role="row">
-            <span role="columnheader">Stage name</span>
-            <span role="columnheader">Squad</span>
-            <span role="columnheader">Actions</span>
-          </div>
-          {displayedStages.length === 0 ? (
-            <div className="garrison-empty-stages">No stages yet. Add a stage to begin.</div>
-          ) : (
-            displayedStages.map((stage) => (
-              <Fragment key={stage.id}>
-                <div
-                  className={[
-                    'garrison-stage-row',
-                    draggedStageId === stage.id ? 'is-dragging' : '',
-                    stageDropHint?.stageId === stage.id ? `is-drop-${stageDropHint.placement}` : '',
-                  ]
-                    .filter(Boolean)
-                    .join(' ')}
-                  role="row"
-                  onDragOver={(event) => stageDragOver(event, stage.id)}
-                  onDrop={(event) => stageDrop(event, stage.id)}
-                >
-                  <div className="garrison-stage-name-cell" role="cell">
-                    <button
-                      type="button"
-                      className="garrison-stage-drag-handle"
-                      draggable={stageEditor === null && conflictDraft === null}
-                      disabled={stageEditor !== null || conflictDraft !== null}
-                      aria-label={`Reorder ${stage.name}; use Up or Down arrow keys`}
-                      title="Drag to reorder; use Up/Down arrow keys when focused"
-                      onDragStart={(event) => stageDragStart(event, stage.id)}
-                      onDragEnd={() => {
-                        setDraggedStageId(null)
-                        setStageDropHint(null)
-                      }}
-                      onKeyDown={(event) => stageHandleKeyDown(event, stage.id)}
-                    >
-                      <span aria-hidden="true">⠿</span>
-                    </button>
-                    <label className="garrison-stage-name">
-                      <span className="sr-only">Stage name</span>
-                      <input
-                        type="text"
-                        value={
-                          stageEditor?.stage.id === stage.id ? stageEditor.stage.name : stage.name
-                        }
-                        disabled={
-                          (stageEditor !== null && stageEditor.stage.id !== stage.id) ||
-                          conflictDraft !== null
-                        }
-                        onChange={(event) =>
-                          stageEditor?.stage.id === stage.id
-                            ? changeStageEditor({
-                                ...stageEditor.stage,
-                                name: event.target.value,
-                              })
-                            : renameStage(stage.id, event.target.value)
-                        }
-                      />
-                    </label>
-                  </div>
-                  <div className="garrison-stage-squad-preview" role="cell">
-                    {stageEditor?.stage.id === stage.id ? null : stage.operatorIds.length === 0 ? (
-                      <span className="garrison-stage-squad-placeholder">Empty</span>
-                    ) : (
-                      <div
-                        className="garrison-stage-squad-icons"
-                        aria-label={`${stage.operatorIds.length} assigned operators`}
-                      >
-                        {stage.operatorIds.map((operatorId) => {
-                          const operator = operatorById.get(operatorId)
-                          return operator ? (
-                            <CompactOperatorAvatar key={operatorId} operator={operator} />
-                          ) : (
-                            <span
-                              key={operatorId}
-                              className="release-representative draft-history__operator-icon garrison-stage-missing-icon"
-                              title={operatorId}
-                            >
-                              ?
-                            </span>
-                          )
-                        })}
-                      </div>
-                    )}
-                  </div>
-                  <div className="garrison-stage-actions" role="cell">
-                    <StageActions
-                      compact={compact}
-                      name={stage.name}
-                      disabled={stageEditor !== null || conflictDraft !== null}
-                    >
-                      <button
-                        type="button"
-                        className="secondary-button garrison-stage-icon-button"
-                        aria-label={`Edit ${stage.name}`}
-                        title="Edit"
-                        disabled={stageEditor !== null || conflictDraft !== null}
-                        onClick={() => editStage(stage)}
-                      >
-                        <GarrisonActionIcon action="rename" />
-                        {compact && 'Edit stage'}
-                      </button>
-                      <button
-                        type="button"
-                        className="secondary-button garrison-stage-icon-button"
-                        aria-label={`Generate squad for ${stage.name}`}
-                        title="Generate squad · Standard / Draft"
-                        disabled={stageEditor !== null || conflictDraft !== null}
-                        onClick={() => generateStage(stage)}
-                      >
-                        <GarrisonActionIcon action="generate" />
-                        {compact && 'Generate squad'}
-                      </button>
-                      <button
-                        type="button"
-                        className="secondary-button garrison-stage-icon-button"
-                        aria-label={`Clear squad for ${stage.name}`}
-                        disabled={
-                          stageEditor !== null ||
-                          conflictDraft !== null ||
-                          stage.operatorIds.length === 0
-                        }
-                        onClick={() => clearStageSquad(stage.id)}
-                        title={`Clear operators from ${stage.name} without deleting the stage`}
-                      >
-                        <GarrisonActionIcon action="clear" />
-                        {compact && 'Clear squad'}
-                      </button>
-                      <button
-                        type="button"
-                        className="danger-button garrison-stage-icon-button"
-                        aria-label={`Delete ${stage.name}`}
-                        title="Delete stage"
-                        disabled={stageEditor !== null || conflictDraft !== null}
-                        onClick={() => deleteStage(stage.id)}
-                      >
-                        <GarrisonActionIcon action="delete" />
-                        {compact && 'Delete stage'}
-                      </button>
-                    </StageActions>
-                  </div>
-                </div>
-                {stageEditor?.stage.id === stage.id && (
-                  <div className="garrison-stage-editor-inline" role="row">
-                    <GarrisonStageEditor
-                      mode={stageEditor.mode}
-                      stage={stageEditor.stage}
-                      otherStages={working.stages.filter(
-                        (entry) => entry.id !== stageEditor.stage.id,
-                      )}
-                      duplicateOperatorsAllowed={working.duplicateOperatorsAllowed}
-                      alterExclusivity={alterExclusivity}
-                      operators={operators}
-                      eligibleOperators={eligibleOperators}
-                      onChange={changeStageEditor}
-                      onCancel={cancelStageEditor}
-                      onConfirm={confirmStageEditor}
-                      onGenerate={() => generateStage(stageEditor.stage)}
-                    />
-                  </div>
-                )}
-              </Fragment>
-            ))
-          )}
-        </div>
+        <GarrisonStageTable
+          alterExclusivity={alterExclusivity}
+          cancelStageEditor={cancelStageEditor}
+          changeStageEditor={changeStageEditor}
+          clearStageSquad={clearStageSquad}
+          compact={compact}
+          confirmStageEditor={confirmStageEditor}
+          conflictDraft={conflictDraft}
+          deleteStage={deleteStage}
+          displayedStages={displayedStages}
+          draggedStageId={draggedStageId}
+          editStage={editStage}
+          eligibleOperators={eligibleOperators}
+          generateStage={generateStage}
+          operatorById={operatorById}
+          operators={operators}
+          renameStage={renameStage}
+          setDraggedStageId={setDraggedStageId}
+          setStageDropHint={setStageDropHint}
+          stageDragOver={stageDragOver}
+          stageDragStart={stageDragStart}
+          stageDrop={stageDrop}
+          stageDropHint={stageDropHint}
+          stageEditor={stageEditor}
+          stageHandleKeyDown={stageHandleKeyDown}
+          working={working}
+        />
 
         <button
           type="button"
