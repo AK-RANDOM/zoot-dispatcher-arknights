@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { ArknightsAccountProtocol } from '../main/arknightsAccount/protocol'
+import { ArknightsAccountProtocol } from '../main/account/protocol'
 import worker from './accountWorker'
 
 const origin = 'https://randomizer.example'

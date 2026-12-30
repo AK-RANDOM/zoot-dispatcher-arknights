@@ -5,10 +5,10 @@ import { spawn, execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { build } from 'vite'
 import { canonicalPackageJson, dataSha256 } from '../src/shared/dataPackageJson.ts'
-import { readDataPackage } from '../src/shared/dataPackageReader.ts'
+import { readDataPackage } from '../src/shared/data-package/dataPackageReader.ts'
 import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
 import { checkpointDataSnapshot } from './lib/dataPackageCheckpoint.ts'
-import { fixtureFeed, rehashDataPackage } from './testFixtures/dataPackage.ts'
+import { fixtureFeed, rehashDataPackage } from './test-fixtures/dataPackage.ts'
 import type { DataPackageArtifact } from '../src/shared/dataPackage.ts'
 
 // Run after desktop/web builds. Generated candidates, profiles and reports stay under .tmp.
@@ -75,8 +75,8 @@ await fs.writeFile(
   entry,
   [
     `export { checkpointDataSnapshot } from '${source}/scripts/lib/dataPackageCheckpoint.ts'`,
-    `export { browserDataPackageStorage } from '${source}/src/renderer/src/browserDataPackage.ts'`,
-    `export { createGarrison, createGarrisonStage } from '${source}/src/shared/garrison.ts'`,
+    `export { browserDataPackageStorage } from '${source}/src/renderer/src/platform/browser/browserDataPackage.ts'`,
+    `export { createGarrison, createGarrisonStage } from '${source}/src/shared/garrison/garrison.ts'`,
   ].join('\n'),
 )
 await build({

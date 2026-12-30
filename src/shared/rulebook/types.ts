@@ -3,8 +3,8 @@ import type {
   DraftEconomyRules,
   PartialDraftActionRules,
   ResolvedDraftConfiguration,
-} from '../draft'
-import type { DraftPullDistribution } from '../draftDistribution'
+} from '../draft/draft'
+import type { DraftPullDistribution } from '../draft/draftDistribution'
 import type { OperatorClass, OperatorRarity } from '../operator'
 
 export const DRAFT_RULEBOOK_SCHEMA_VERSION = 4 as const

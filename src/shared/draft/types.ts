@@ -1,5 +1,5 @@
 import type { Operator } from '../operator'
-import type { DraftPullDistribution } from '../draftDistribution'
+import type { DraftPullDistribution } from './draftDistribution'
 
 export const DRAFT_OFFER_SIZE = 3 as const
 

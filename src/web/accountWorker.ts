@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto'
-import { parseArknightsSyncData } from '../main/arknightsAccount/parser'
-import { ArknightsAccountProtocol } from '../main/arknightsAccount/protocol'
-import { requireArknightsAccountServer } from '../shared/desktopIpc'
+import { parseArknightsSyncData } from '../main/account/parser'
+import { ArknightsAccountProtocol } from '../main/account/protocol'
+import { requireArknightsAccountServer } from '../shared/platform/desktopIpc'
 
 interface AccountWorkerBindings {
   ACCOUNT_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> }

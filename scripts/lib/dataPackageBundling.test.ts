@@ -4,7 +4,7 @@ import { join, resolve, sep } from 'node:path'
 import { gzipSync } from 'node:zlib'
 import { bundleSelectedData } from './dataPackageBundling'
 import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin'
-import { packageDigest } from '../../src/shared/dataPackageDistribution'
+import { packageDigest } from '../../src/shared/data-package/dataPackageDistribution'
 
 const roots: string[] = []
 async function fixture() {

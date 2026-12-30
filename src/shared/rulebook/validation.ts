@@ -1,4 +1,4 @@
-import { resolveDraftConfiguration, validateDraftConfiguration } from '../draft'
+import { resolveDraftConfiguration, validateDraftConfiguration } from '../draft/draft'
 import { operatorRarities, type OperatorRarity } from '../operator'
 import {
   DRAFT_RULEBOOK_SCHEMA_VERSION,

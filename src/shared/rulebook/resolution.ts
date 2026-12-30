@@ -1,8 +1,8 @@
 import {
   resolveDraftConfiguration,
   validateDraftConfiguration,
-} from '../draft'
-import type { DraftPricingProfile } from '../draftPricingProfile'
+} from '../draft/draft'
+import type { DraftPricingProfile } from '../draft/draftPricingProfile'
 import type {
   DraftRulebook,
   ResolvedDraftRulebook,

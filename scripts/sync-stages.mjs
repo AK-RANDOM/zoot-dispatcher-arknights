@@ -24,7 +24,7 @@ assert.equal(manifest.region, 'en')
 const load = (key) => JSON.parse(verified(join(source, 'data', key + '.json'), manifest.files[key]))
 const records = load('stages'),
   assets = load('assets')
-const months = join(renderer, 'months')
+const months = join(renderer, 'features/daily-challenge/months')
 const entries = readdirSync(months)
   .filter((name) => name.endsWith('.json'))
   .flatMap((name) => JSON.parse(readFileSync(join(months, name), 'utf8')).standard)

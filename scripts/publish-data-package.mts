@@ -1,5 +1,5 @@
 import { resolve } from 'node:path'
-import { advanceDataChannel, publishPreparedData } from '../src/shared/dataPackageDistribution.ts'
+import { advanceDataChannel, publishPreparedData } from '../src/shared/data-package/dataPackageDistribution.ts'
 
 const args = process.argv.slice(2)
 function option(name: string, fallback?: string): string | undefined {

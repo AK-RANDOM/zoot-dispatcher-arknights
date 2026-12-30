@@ -2,6 +2,6 @@ import { defineConfig } from 'vitest/config'
 
 export default defineConfig({
   test: {
-    include: ['src/shared/randomizer.bench.ts'],
+    include: ['src/shared/squad/randomizer.bench.ts'],
   },
 })

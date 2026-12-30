@@ -8,13 +8,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
 import { ARTWORK_SOURCE } from '../src/shared/artworkSources.ts'
 import { validateArtworkManifest, validateArtworkPointer } from '../src/shared/artworkManifest.ts'
-import { requiredOperatorArtwork } from '../src/shared/artworkRequirements.ts'
+import { requiredOperatorArtwork } from '../src/shared/artwork/artworkRequirements.ts'
 import { fetchLatestDataPackageSources } from '../src/shared/dataPackageInputs.ts'
 import { canonicalPackageJson, dataSha256 } from '../src/shared/dataPackageJson.ts'
 import {
   publishPreparedData,
   readDataPackageDirectory,
-} from '../src/shared/dataPackageDistribution.ts'
+} from '../src/shared/data-package/dataPackageDistribution.ts'
 import type { DataPackageArtifact, DataPackageInputSnapshot } from '../src/shared/dataPackage.ts'
 import {
   assertCleanCheckout,
@@ -200,7 +200,7 @@ async function main() {
     )
     if (Date.parse(artifact.manifest.generatedAt) < Date.parse(old.manifest.generatedAt))
       throw new Error('Refusing to replace a branch with older metadata.')
-    const reader = await import(pathToFileURL(join(root, 'src/shared/dataPackageReader.ts')).href)
+    const reader = await import(pathToFileURL(join(root, 'src/shared/data-package/dataPackageReader.ts')).href)
     await reader.readDataPackage(artifact)
     const validator = await import(
       pathToFileURL(join(root, 'src/shared/dataPackageValidationNode.ts')).href
@@ -261,7 +261,7 @@ async function main() {
         confirmProduction: channel === 'production' ? selection.packageId : undefined,
       })
     } else {
-      const { advanceDataChannel } = await import('../src/shared/dataPackageDistribution.ts')
+      const { advanceDataChannel } = await import('../src/shared/data-package/dataPackageDistribution.ts')
       await advanceDataChannel({
         store,
         channel,

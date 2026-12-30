@@ -1,8 +1,8 @@
-import type { DesktopApi } from '../../src/shared/desktop.ts'
+import type { DesktopApi } from '../../src/shared/platform/desktop.ts'
 import { gameLocales } from '../../src/shared/operator.ts'
 import { localizeOperatorDataset } from '../../src/shared/gameLocalization.ts'
 import { canonicalPackageJson } from '../../src/shared/dataPackageFormat.ts'
-import { digestData } from '../../src/shared/dataPackageReader.ts'
+import { digestData } from '../../src/shared/data-package/dataPackageReader.ts'
 
 /** Fingerprint actual API results, preserving every field and array order. */
 export async function checkpointDataSnapshot(

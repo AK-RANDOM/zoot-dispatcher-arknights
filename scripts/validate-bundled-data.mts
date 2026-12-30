@@ -1,4 +1,4 @@
-import { buildArtworkInventory } from '../src/shared/artworkInventory.ts'
+import { buildArtworkInventory } from '../src/shared/artwork/artworkInventory.ts'
 import { access, readFile } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { join } from 'node:path'
@@ -13,7 +13,7 @@ import {
 } from '../src/shared/operatorAssets.ts'
 import type { OperatorDataset } from '../src/shared/operator.ts'
 import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
-import { parseDataPackageArtifact } from '../src/shared/dataPackageDistribution.ts'
+import { parseDataPackageArtifact } from '../src/shared/data-package/dataPackageDistribution.ts'
 import { dataSha256, canonicalPackageJson } from '../src/shared/dataPackageJson.ts'
 
 const operatorRoot = join(process.cwd(), 'resources', 'bundled-data', 'operators')

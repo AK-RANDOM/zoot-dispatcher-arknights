@@ -1,4 +1,4 @@
-import type { DraftPullDistribution, DraftRateUpRule } from '../draftDistribution'
+import type { DraftPullDistribution, DraftRateUpRule } from './draftDistribution'
 import { DRAFT_OFFER_SIZE } from './types'
 import type {
   DraftActionRules,

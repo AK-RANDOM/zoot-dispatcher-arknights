@@ -53,4 +53,4 @@ Arknights and its associated game data, artwork, names, logos, and other game as
 
 If an upstream source changes its licensing or attribution requirements, this notice and the project's use of that source should be reviewed accordingly.
 
-Daily Challenge map and enemy reference images are mirrored in `AK-RANDOM/zoot-artwork`. Their immutable mirror revisions are recorded in `src/renderer/src/dailyChallengeMaps.ts` and `dailyChallengeBosses.ts`; these reference images are bundled in both Windows and website builds.
+Daily Challenge map and enemy reference images are mirrored in `AK-RANDOM/zoot-artwork`. Their immutable mirror revisions are recorded in `src/renderer/src/features/daily-challenge/dailyChallengeMaps.ts` and `dailyChallengeBosses.ts`; these reference images are bundled in both Windows and website builds.

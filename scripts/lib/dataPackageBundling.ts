@@ -1,4 +1,4 @@
-import { buildArtworkInventory } from '../../src/shared/artworkInventory.ts'
+import { buildArtworkInventory } from '../../src/shared/artwork/artworkInventory.ts'
 import type { OperatorDataset } from '../../src/shared/operator.ts'
 import * as fs from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
@@ -12,7 +12,7 @@ import {
   packageDigest,
   parseDataPackageArtifact,
   validatePublishedSnapshot,
-} from '../../src/shared/dataPackageDistribution.ts'
+} from '../../src/shared/data-package/dataPackageDistribution.ts'
 import { canonicalPackageJson, dataSha256 } from '../../src/shared/dataPackageJson.ts'
 
 export interface DataBuildInfo {

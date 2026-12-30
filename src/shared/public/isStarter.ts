@@ -1,2 +1,2 @@
-export * from '../isStarter'
-export * from '../isStarterTemporaryOperators'
+export * from '../is-starter/isStarter'
+export * from '../is-starter/isStarterTemporaryOperators'

@@ -1,6 +1,6 @@
 import { contextBridge, ipcRenderer } from 'electron'
-import type { DesktopApi, PortraitSyncProgress } from '../shared/desktop'
-import { DESKTOP_IPC_CHANNELS } from '../shared/desktopIpc'
+import type { DesktopApi, PortraitSyncProgress } from '../shared/platform/desktop'
+import { DESKTOP_IPC_CHANNELS } from '../shared/platform/desktopIpc'
 
 const desktopApi: DesktopApi = {
   platform: process.platform,
