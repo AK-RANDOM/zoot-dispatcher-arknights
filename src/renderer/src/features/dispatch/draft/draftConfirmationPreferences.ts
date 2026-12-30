@@ -1,6 +1,9 @@
 import type { DraftConfirmationMode } from './draftConfirmationPolicy'
 import { useEffect, useState } from 'react'
-import { loadDraftConfirmationMode, saveDraftConfirmationMode } from '../../../persistence/rendererPersistence'
+import {
+  loadDraftConfirmationMode,
+  saveDraftConfirmationMode,
+} from '../../../persistence/rendererPersistence'
 
 const DRAFT_CONFIRMATION_PREFERENCE_EVENT = 'arknights-randomizer:draft-confirmations-changed'
 

@@ -8,7 +8,11 @@ function syncRequest(requestOrigin = origin) {
   return new Request(`${origin}/api/arknights/sync`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Origin: requestOrigin },
-    body: JSON.stringify({ server: 'en', email: 'doctor@example.com', code: '123456' }),
+    body: JSON.stringify({
+      server: 'en',
+      email: 'doctor@example.com',
+      code: '123456',
+    }),
   })
 }
 
@@ -24,7 +28,10 @@ describe('web account sync', () => {
     const response = await worker.fetch(
       new Request(`${origin}/api/arknights/sync`, {
         method: 'OPTIONS',
-        headers: { Origin: pagesOrigin, 'Access-Control-Request-Method': 'POST' },
+        headers: {
+          Origin: pagesOrigin,
+          'Access-Control-Request-Method': 'POST',
+        },
       }),
       env,
     )
@@ -41,30 +48,40 @@ describe('web account sync', () => {
       user: { troop: { chars: {} }, email: 'doctor@example.com' },
     })
     const limit = vi.fn().mockResolvedValue({ success: true })
-    const response = await worker.fetch(syncRequest(), { ACCOUNT_LIMIT: { limit } })
+    const response = await worker.fetch(syncRequest(), {
+      ACCOUNT_LIMIT: { limit },
+    })
     expect(response.status).toBe(200)
     expect(response.headers.get('Cache-Control')).toBe('no-store')
     const result = await response.text()
-    expect(JSON.parse(result).snapshot).toMatchObject({ server: 'en', operators: [] })
+    expect(JSON.parse(result).snapshot).toMatchObject({
+      server: 'en',
+      operators: [],
+    })
     expect(result).not.toMatch(/upstream secret|doctor@example\.com|123456/)
     expect(limit).toHaveBeenCalledTimes(2)
   })
 
   it('blocks cross-origin and rate-limited requests before contacting upstream', async () => {
     const upstream = vi.spyOn(ArknightsAccountProtocol.prototype, 'fetchSyncDataWithEmailCode')
-    const env = { ACCOUNT_LIMIT: { limit: vi.fn().mockResolvedValue({ success: false }) } }
+    const env = {
+      ACCOUNT_LIMIT: { limit: vi.fn().mockResolvedValue({ success: false }) },
+    }
     expect((await worker.fetch(syncRequest('https://other.example'), env)).status).toBe(403)
     expect((await worker.fetch(syncRequest(), env)).status).toBe(429)
     expect(upstream).not.toHaveBeenCalled()
   })
 
   it('uses manual redirects and refuses to forward the code request to a redirect', async () => {
-    const fetch = vi
-      .spyOn(globalThis, 'fetch')
-      .mockResolvedValue(
-        new Response(null, { status: 307, headers: { Location: 'https://example.com' } }),
-      )
-    const env = { ACCOUNT_LIMIT: { limit: vi.fn().mockResolvedValue({ success: true }) } }
+    const fetch = vi.spyOn(globalThis, 'fetch').mockResolvedValue(
+      new Response(null, {
+        status: 307,
+        headers: { Location: 'https://example.com' },
+      }),
+    )
+    const env = {
+      ACCOUNT_LIMIT: { limit: vi.fn().mockResolvedValue({ success: true }) },
+    }
     const request = new Request(`${origin}/api/arknights/send-code`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Origin: origin },

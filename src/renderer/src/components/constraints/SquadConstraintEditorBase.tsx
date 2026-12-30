@@ -50,7 +50,11 @@ function cloneDraft(value: SlotConstraint): SlotConstraint {
 }
 
 function withoutSpecificOperator(value: SlotConstraint): SlotConstraint {
-  return { ...cloneDraft(value), operatorId: null, mandatoryExclusivityGroup: null }
+  return {
+    ...cloneDraft(value),
+    operatorId: null,
+    mandatoryExclusivityGroup: null,
+  }
 }
 
 function sortAmiyaForms(forms: readonly Operator[]): Operator[] {
@@ -189,7 +193,9 @@ export default function SquadConstraintEditor({
           ).length
           const valid =
             directCandidates > 0 &&
-            canSlotResolveTo(operators, constraints, slotIndex, draft, { rarity })
+            canSlotResolveTo(operators, constraints, slotIndex, draft, {
+              rarity,
+            })
           return [
             rarity,
             {
@@ -326,13 +332,19 @@ export default function SquadConstraintEditor({
       const next = new Set(allowed)
       if (next.has(subclassId)) next.delete(subclassId)
       else next.add(subclassId)
-      return { ...current, subclasses: normalizeAllowedSubclasses(next, allSubclassIds) }
+      return {
+        ...current,
+        subclasses: normalizeAllowedSubclasses(next, allSubclassIds),
+      }
     })
   }
 
   const handleClassClick = (operatorClass: OperatorClass): void => {
     if (operatorLocked) {
-      setDraft((current) => ({ ...current, classes: toggleValue(current.classes, operatorClass) }))
+      setDraft((current) => ({
+        ...current,
+        classes: toggleValue(current.classes, operatorClass),
+      }))
       setSelectedClass(null)
       return
     }
@@ -361,7 +373,11 @@ export default function SquadConstraintEditor({
 
   const selectOperator = (option: OperatorSelectorOption | null): void => {
     if (!option) {
-      setDraft((current) => ({ ...current, operatorId: null, mandatoryExclusivityGroup: null }))
+      setDraft((current) => ({
+        ...current,
+        operatorId: null,
+        mandatoryExclusivityGroup: null,
+      }))
       return
     }
     if (option.disabled) return
@@ -488,7 +504,11 @@ export default function SquadConstraintEditor({
                   }))
                 }
                 onSelectNone={() => {
-                  setDraft((current) => ({ ...current, classes: [], subclasses: [] }))
+                  setDraft((current) => ({
+                    ...current,
+                    classes: [],
+                    subclasses: [],
+                  }))
                   setSelectedClass(null)
                 }}
               />
@@ -547,8 +567,9 @@ export default function SquadConstraintEditor({
             <div className={`slot-feasibility${validation.valid ? ' is-valid' : ' is-invalid'}`}>
               {validation.valid ? (
                 <span>
-                  ✓ {candidateCount} eligible operator{candidateCount === 1 ? '' : 's'} match this
-                  slot; a complete squad remains feasible.
+                  ✓ {candidateCount} eligible operator
+                  {candidateCount === 1 ? '' : 's'} match this slot; a complete squad remains
+                  feasible.
                 </span>
               ) : (
                 <span>

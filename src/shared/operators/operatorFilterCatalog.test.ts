@@ -26,7 +26,10 @@ function operator(
     rarity: 6,
     subclass: { id: branch, name },
     availableOn: { cn: true, global: global !== null },
-    release: { cn: { date: cn, yearGroup: null }, global: { date: global, yearGroup: null } },
+    release: {
+      cn: { date: cn, yearGroup: null },
+      global: { date: global, yearGroup: null },
+    },
     faction: { main: null, affiliations: [] },
     acquisition: { family: 'standard', group: null },
     collaboration: null,
@@ -39,11 +42,26 @@ function operator(
 describe('collaboration source display order', () => {
   it('uses the earliest regional release per source and puts undated sources last', () => {
     const operators = [
-      { ...operator('rerun', 'lord', 'Lord', '2025-01-01'), collaboration: 'Zulu' },
-      { ...operator('first', 'lord', 'Lord', '2022-01-01', '2024-01-01'), collaboration: 'Zulu' },
-      { ...operator('second', 'lord', 'Lord', '2023-01-01', '2023-01-01'), collaboration: 'Beta' },
-      { ...operator('tie', 'lord', 'Lord', '2023-01-01', '2023-01-01'), collaboration: 'Alpha' },
-      { ...operator('cn-only', 'lord', 'Lord', '2021-01-01', null), collaboration: 'CN Only' },
+      {
+        ...operator('rerun', 'lord', 'Lord', '2025-01-01'),
+        collaboration: 'Zulu',
+      },
+      {
+        ...operator('first', 'lord', 'Lord', '2022-01-01', '2024-01-01'),
+        collaboration: 'Zulu',
+      },
+      {
+        ...operator('second', 'lord', 'Lord', '2023-01-01', '2023-01-01'),
+        collaboration: 'Beta',
+      },
+      {
+        ...operator('tie', 'lord', 'Lord', '2023-01-01', '2023-01-01'),
+        collaboration: 'Alpha',
+      },
+      {
+        ...operator('cn-only', 'lord', 'Lord', '2021-01-01', null),
+        collaboration: 'CN Only',
+      },
       {
         ...operator('undated', 'lord', 'Lord', null),
         availableOn: { global: true, cn: true },
@@ -80,11 +98,17 @@ describe('faction operator counts', () => {
     { main: 'Solo', affiliations: ['Solo', 'Hidden'] },
     { main: 'Solo', affiliations: ['Solo'] },
     { main: null, affiliations: ['Hidden'] },
-  ].map((faction, index) => ({ ...operator(String(index), 'lord', 'Lord', null), faction }))
+  ].map((faction, index) => ({
+    ...operator(String(index), 'lord', 'Lord', null),
+    faction,
+  }))
   const dataset = { operators, factionLabels: {} } as OperatorDataset
   const active = new Set(['0', '1', '3', '5'])
   it('keeps Any affiliation ordering across mode changes and exclusions', () => {
-    const any = buildFactionTree(dataset, { matchMode: 'any', excludedIds: [] })
+    const any = buildFactionTree(dataset, {
+      matchMode: 'any',
+      excludedIds: [],
+    })
     const main = buildFactionTree(dataset, { matchMode: 'main', excludedIds: ['Hidden'] }, active)
     expect(main.map((n) => n.id)).toEqual(any.map((n) => n.id))
   })
@@ -95,7 +119,11 @@ describe('faction operator counts', () => {
       ['Parent', 0, 1],
       ['Solo', 1, 2],
     ])
-    expect(tree[1].children[0]).toMatchObject({ id: 'Team', activeCount: 2, operatorCount: 2 })
+    expect(tree[1].children[0]).toMatchObject({
+      id: 'Team',
+      activeCount: 2,
+      operatorCount: 2,
+    })
   })
   it('includes hidden affiliations once without inferring additional ancestors', () => {
     const tree = buildFactionTree(dataset, { matchMode: 'any', excludedIds: [] }, active)
@@ -109,7 +137,10 @@ describe('faction operator counts', () => {
     'zeros unchecked rows even when members remain active in %s mode',
     (matchMode) => {
       const tree = buildFactionTree(dataset, { matchMode, excludedIds: ['Solo', 'Team'] }, active)
-      expect(tree.find((n) => n.id === 'Solo')).toMatchObject({ activeCount: 0, operatorCount: 2 })
+      expect(tree.find((n) => n.id === 'Solo')).toMatchObject({
+        activeCount: 0,
+        operatorCount: 2,
+      })
       expect(tree.find((n) => n.id === 'Parent')?.children[0]).toMatchObject({
         activeCount: 0,
         operatorCount: 2,
@@ -133,7 +164,10 @@ describe('subclass display order', () => {
     const dataset = {
       operators: [shared, cnOnly],
       raceLabels: { 'shared-race': 'Shared race', 'cn-race': 'CN race' },
-      factionLabels: { 'shared-faction': 'Shared faction', 'cn-faction': 'Dublinn' },
+      factionLabels: {
+        'shared-faction': 'Shared faction',
+        'cn-faction': 'Dublinn',
+      },
     } as unknown as OperatorDataset
     const global = regionalFilterDataset(dataset, 'global')
     expect(

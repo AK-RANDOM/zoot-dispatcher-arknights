@@ -17,9 +17,14 @@ describe('release metadata fallbacks', () => {
       'export const generatedOperatorReleaseEventList = []',
       undefined,
       { char_4229_aphris: '2026-07-10' },
-      { basicInfo: { act21mini: { startTime: 1797508800, isReplicate: false } } },
+      {
+        basicInfo: { act21mini: { startTime: 1797508800, isReplicate: false } },
+      },
     )
-    expect(dates.char_4229_aphris).toEqual({ cn: '2026-07-10', global: '2026-12-17' })
+    expect(dates.char_4229_aphris).toEqual({
+      cn: '2026-07-10',
+      global: '2026-12-17',
+    })
     expect(dates.char_4234_pedro.global).toBe('2026-12-17')
     expect(dates.unrelated.global).toBeNull()
   })
@@ -125,7 +130,10 @@ describe('release metadata fallbacks', () => {
       undefined,
       { char_383_snsant: '2020-01-09', char_2014_nian: '2020-01-16' },
     )
-    expect(dates.char_383_snsant).toEqual({ cn: '2020-01-16', global: '2020-07-29' })
+    expect(dates.char_383_snsant).toEqual({
+      cn: '2020-01-16',
+      global: '2020-07-29',
+    })
   })
   it('retains Catapult’s Grani association on both servers for the Skadi date override', () => {
     const op = {
@@ -138,7 +146,9 @@ describe('release metadata fallbacks', () => {
     } as Operator
     const source =
       'export const generatedOperatorReleaseEventList = [{id:"1stact",category:"side_story",operatorIds:["char_282_catap"]}]'
-    const records = buildReleaseEventNames(source, [op], { global: { '1stact': 'Grani event' } })
+    const records = buildReleaseEventNames(source, [op], {
+      global: { '1stact': 'Grani event' },
+    })
     expect(records).toHaveLength(2)
     expect(records.map(({ server }) => server)).toEqual(['cn', 'global'])
   })
@@ -156,7 +166,9 @@ describe('release metadata fallbacks', () => {
     const events =
       'export const generatedOperatorReleaseEventList = [{id:"event",name:"Source name",operatorIds:["operator","missing"]}]'
     expect(
-      buildReleaseEventNames(events, operators, { global: { event: 'Official name' } }),
+      buildReleaseEventNames(events, operators, {
+        global: { event: 'Official name' },
+      }),
     ).toEqual([
       {
         id: 'event',
@@ -187,9 +199,18 @@ describe('release metadata fallbacks', () => {
     const dates = buildReleaseDateMap(info, candidates, events, {
       gachaPoolClient: {
         debut: { openTime, limitParam: { limitedCharId: 'char_4247_oxi' } },
-        later: { openTime: openTime + 86_400, limitParam: { limitedCharId: 'char_4247_oxi' } },
-        known: { openTime, limitParam: { limitedCharId: ['char_known', 'char_candidate'] } },
-        invalid: { openTime: 'invalid', limitParam: { limitedCharId: 'char_invalid' } },
+        later: {
+          openTime: openTime + 86_400,
+          limitParam: { limitedCharId: 'char_4247_oxi' },
+        },
+        known: {
+          openTime,
+          limitParam: { limitedCharId: ['char_known', 'char_candidate'] },
+        },
+        invalid: {
+          openTime: 'invalid',
+          limitParam: { limitedCharId: 'char_invalid' },
+        },
       },
     })
     expect(dates.char_4247_oxi).toEqual({ cn: '2026-11-01', global: null })

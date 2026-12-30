@@ -16,7 +16,11 @@ function jsonResponse(data: unknown, status = 200): Response {
 
 describe('Arknights account protocol', () => {
   it('creates stable YoStar authorization for a fixed clock/device/body', () => {
-    const body = JSON.stringify({ Account: 'doctor@example.com', Randstr: '', Ticket: '' })
+    const body = JSON.stringify({
+      Account: 'doctor@example.com',
+      Randstr: '',
+      Ticket: '',
+    })
     const authorization = JSON.parse(
       createYostarAuthorization('en', body, DEVICE_IDS.deviceId, 1_700_000_000),
     ) as { Head: Record<string, unknown>; Sign: string }

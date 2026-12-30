@@ -5,7 +5,11 @@ import {
   OpeningSquadDetails,
   OpeningThemeHeading,
 } from './ISStarterDisplay'
-import { startingHopeLabel, type OpeningDisplay, type SquadShareResult } from '../../../components/sharing/squadShare'
+import {
+  startingHopeLabel,
+  type OpeningDisplay,
+  type SquadShareResult,
+} from '../../../components/sharing/squadShare'
 import { parseChallengeDate } from '../../daily-challenge/dailyChallenges'
 import '../../daily-challenge/DailyISStarter.css'
 
@@ -31,7 +35,12 @@ export default function ISStarterSummary({
         {day && (
           <time className="daily-challenge-detail-date" dateTime={date}>
             <span>{day.toLocaleDateString('en-GB', { weekday: 'short' })}</span>
-            <b>{day.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}</b>
+            <b>
+              {day.toLocaleDateString('en-GB', {
+                day: 'numeric',
+                month: 'short',
+              })}
+            </b>
           </time>
         )}
         <div className="daily-challenge-detail-label">

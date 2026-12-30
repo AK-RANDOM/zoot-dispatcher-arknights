@@ -33,11 +33,9 @@ function interactionModifier(
       let connectionCount = 0
       for (const draftedOperatorId of draftedOperatorIds) {
         const completesForward =
-          candidateIsSource &&
-          includesOperator(interaction.targetOperatorIds, draftedOperatorId)
+          candidateIsSource && includesOperator(interaction.targetOperatorIds, draftedOperatorId)
         const completesReverse =
-          candidateIsTarget &&
-          includesOperator(interaction.sourceOperatorIds, draftedOperatorId)
+          candidateIsTarget && includesOperator(interaction.sourceOperatorIds, draftedOperatorId)
         if (completesForward || completesReverse) connectionCount += 1
       }
       if (connectionCount === 0) return null

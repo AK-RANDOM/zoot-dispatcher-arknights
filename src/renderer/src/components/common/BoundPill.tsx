@@ -53,9 +53,12 @@ export default function BoundPill({
     if (!open) setDraft({ ...resolved })
   }, [open, resolved.min, resolved.max])
 
-  useEffect(() => () => {
-    if (activeBoundPopover?.token === instanceToken) activeBoundPopover = null
-  }, [instanceToken])
+  useEffect(
+    () => () => {
+      if (activeBoundPopover?.token === instanceToken) activeBoundPopover = null
+    },
+    [instanceToken],
+  )
 
   const invalid = draft.min > draft.max
 

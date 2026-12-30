@@ -77,9 +77,21 @@ describe('release bound previews', () => {
         operator('low', 'Low', 3, '2021-07-01'),
       ]
       const releaseEvents = [
-        { category: 'login', name: 'Login Event: Gift', operatorIds: ['login'] },
-        { category: 'crisis', name: 'CC#2: Operation Blade', operatorIds: ['game'] },
-        { category: 'side_story', name: 'Story', operatorIds: ['story', 'low'] },
+        {
+          category: 'login',
+          name: 'Login Event: Gift',
+          operatorIds: ['login'],
+        },
+        {
+          category: 'crisis',
+          name: 'CC#2: Operation Blade',
+          operatorIds: ['game'],
+        },
+        {
+          category: 'side_story',
+          name: 'Story',
+          operatorIds: ['story', 'low'],
+        },
       ].map((event) => ({ ...event, server: 'cn', date: '2021-07-01' }))
       const option = buildReleaseDateOptions(
         { operators: ops, releaseEvents } as OperatorDataset,
@@ -448,7 +460,12 @@ describe('release bound previews', () => {
     const dataset = {
       operators: [launch, first, second, cnOnly],
       releaseEvents: [
-        { server: 'cn', date: '2019-06-01', name: 'First Event', operatorIds: ['first'] },
+        {
+          server: 'cn',
+          date: '2019-06-01',
+          name: 'First Event',
+          operatorIds: ['first'],
+        },
       ],
     } as OperatorDataset
     const release = {

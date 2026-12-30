@@ -12,10 +12,7 @@ export function currentDraftOwnershipCapacity(state: DraftState): number {
     : state.targetSize
 }
 
-export function maxAttainableDraftCapacity(
-  state: DraftState,
-  rules: DraftCapacityRules,
-): number {
+export function maxAttainableDraftCapacity(state: DraftState, rules: DraftCapacityRules): number {
   return rules.enabled
     ? Math.max(
         0,

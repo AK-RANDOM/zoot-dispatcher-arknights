@@ -17,7 +17,9 @@ vi.mock('../persistence/arknightsAccountState', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../persistence/arknightsAccountState')>()),
   useImportedArknightsAccount: () => account.snapshot,
 }))
-vi.mock('../components/artwork/ArtworkDownloadStatus', () => ({ default: () => null }))
+vi.mock('../components/artwork/ArtworkDownloadStatus', () => ({
+  default: () => null,
+}))
 vi.mock('../features/dispatch/draft/draftConfirmationPreferences', () => ({
   useDraftActionConfirmationPreference: () => 'action',
   setDraftActionConfirmationPreference: vi.fn(),
@@ -31,19 +33,35 @@ const operator: Operator = {
   subclass: { id: 'pioneer', name: 'Pioneer' },
   faction: { main: null, affiliations: [] },
   availableOn: { cn: true, global: true },
-  release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+  release: {
+    cn: { date: null, yearGroup: null },
+    global: { date: null, yearGroup: null },
+  },
   acquisition: { family: 'standard', group: null },
   collaboration: null,
   alterGroup: null,
   mandatoryExclusivityGroup: null,
   imageFile: 'test.png',
-  skins: [{ id: 'test-outfit', portraitId: 'test-outfit', names: { en: 'Test outfit' } }],
+  skins: [
+    {
+      id: 'test-outfit',
+      portraitId: 'test-outfit',
+      names: { en: 'Test outfit' },
+    },
+  ],
 }
 const snapshot: ImportedArknightsAccount = {
   schemaVersion: 1,
   server: 'en',
   fetchedAt: '2026-11-29T00:00:00.000Z',
-  operators: [{ operatorId: operator.id, level: 90, elite: 2, equippedSkinId: 'test-outfit' }],
+  operators: [
+    {
+      operatorId: operator.id,
+      level: 90,
+      elite: 2,
+      equippedSkinId: 'test-outfit',
+    },
+  ],
   ownedSkinIds: ['test-outfit'],
 }
 const preferences = {

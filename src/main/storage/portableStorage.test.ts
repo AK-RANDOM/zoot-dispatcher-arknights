@@ -26,7 +26,10 @@ describe('portable storage', () => {
 
   it('does not redirect development builds', () => {
     expect(
-      resolvePortableDataPath({ isPackaged: false, executablePath: '/dev/electron' }),
+      resolvePortableDataPath({
+        isPackaged: false,
+        executablePath: '/dev/electron',
+      }),
     ).toBeNull()
   })
 

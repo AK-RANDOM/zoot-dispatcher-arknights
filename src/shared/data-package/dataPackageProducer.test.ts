@@ -17,7 +17,10 @@ import { CN_RELEASE_DATES_API } from '../releaseMetadata'
 import { RELEASE_DATE_OVERRIDES, SUBCLASS_LABELS, MODE_ONLY_OPERATOR_IDS } from '../dataCorrections'
 import type { PreparedDataPackage } from '../dataPackage'
 
-const sources = { gamedataCommit: 'a'.repeat(40), releaseMetadataCommit: 'b'.repeat(40) }
+const sources = {
+  gamedataCommit: 'a'.repeat(40),
+  releaseMetadataCommit: 'b'.repeat(40),
+}
 const identity = 'c'.repeat(64)
 const generatedAt = '2026-11-20T00:00:00.000Z'
 const ids = Array.from({ length: 300 }, (_, index) => `char_fixture_${index}`)
@@ -95,7 +98,12 @@ function fixture(
       )
     let body: unknown = {}
     if (url.startsWith(CN_RELEASE_DATES_API)) {
-      const row = { title: { name: ids[0], releaseDate: options.cnDate ?? '2026-01-01 00:00:00' } }
+      const row = {
+        title: {
+          name: ids[0],
+          releaseDate: options.cnDate ?? '2026-01-01 00:00:00',
+        },
+      }
       body = options.malformedPrts
         ? { cargoquery: {} }
         : {
@@ -120,7 +128,11 @@ function fixture(
     else if (url.endsWith('/zone_table.json'))
       body = {
         zones: {
-          act1side_zone1: { type: 'ACTIVITY', zoneIndex: 0, zoneNameSecond: 'Fixture Zone' },
+          act1side_zone1: {
+            type: 'ACTIVITY',
+            zoneIndex: 0,
+            zoneNameSecond: 'Fixture Zone',
+          },
         },
       }
     else if (url.endsWith('/stage_table.json'))
@@ -154,7 +166,10 @@ function replacePayload(
   path: string,
   transform: (value: Record<string, unknown>) => void,
 ) {
-  const copy = structuredClone({ manifest: prepared.manifest, files: prepared.files })
+  const copy = structuredClone({
+    manifest: prepared.manifest,
+    files: prepared.files,
+  })
   const value = JSON.parse(copy.files[path]) as Record<string, unknown>
   transform(value)
   const body = canonicalPackageJson(value)

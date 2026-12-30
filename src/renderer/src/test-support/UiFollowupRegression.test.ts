@@ -43,8 +43,12 @@ describe('Standard and Draft UI follow-up', () => {
     expect(read('../components/operators/OperatorCard.css')).toContain('height: 120%;')
     expect(theme).toContain('.squad-panel .bound-grid--classes .bound-class-icon {')
     expect(theme).toContain('border: 1px solid transparent;')
-    expect(read('../features/dispatch/standard/StandardPage.css')).toContain('background: transparent;')
-    expect(read('../components/operators/LockedSlotCard.css')).toContain('.slot-locked-card .operator-card {')
+    expect(read('../features/dispatch/standard/StandardPage.css')).toContain(
+      'background: transparent;',
+    )
+    expect(read('../components/operators/LockedSlotCard.css')).toContain(
+      '.slot-locked-card .operator-card {',
+    )
     expect(theme).not.toContain(
       '.squad-grid .slot-locked-card .slot-class-constraint-indicator.is-left',
     )

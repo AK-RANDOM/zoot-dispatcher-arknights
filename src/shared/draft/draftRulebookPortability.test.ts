@@ -97,7 +97,10 @@ describe('Draft Rulebook portability', () => {
 
     expect(result.compatible).toBe(false)
     expect(result.rulebook).toBeNull()
-    expect(result.issues[0]).toMatchObject({ code: 'invalid-json', severity: 'error' })
+    expect(result.issues[0]).toMatchObject({
+      code: 'invalid-json',
+      severity: 'error',
+    })
   })
 
   it('reports a newer schema as incompatible instead of flattening it into validation noise', () => {
@@ -180,7 +183,10 @@ describe('Draft Rulebook portability', () => {
     const issues = inspectDraftRulebookCompatibility(rulebook, dataset)
 
     expect(issues).toHaveLength(1)
-    expect(issues[0]).toMatchObject({ severity: 'warning', code: 'unresolved-reference' })
+    expect(issues[0]).toMatchObject({
+      severity: 'warning',
+      code: 'unresolved-reference',
+    })
   })
 
   it('generates a stable filesystem-safe JSON export name', () => {

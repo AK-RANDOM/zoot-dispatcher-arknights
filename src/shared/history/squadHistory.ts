@@ -461,7 +461,10 @@ export function upsertNormalizedSquadHistory(
   history: SquadHistory,
   entry: SquadHistoryEntry,
 ): SquadHistory {
-  const incoming = normalizeSquadHistory({ version: SQUAD_HISTORY_VERSION, entries: [entry] })
+  const incoming = normalizeSquadHistory({
+    version: SQUAD_HISTORY_VERSION,
+    entries: [entry],
+  })
   return {
     version: SQUAD_HISTORY_VERSION,
     entries: selectHistoryEntries([

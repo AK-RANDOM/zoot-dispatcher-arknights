@@ -87,9 +87,15 @@ describe('Iteration 6 higher-level operator eligibility', () => {
         global: { date: '2023-01-13', yearGroup: 4 },
       },
     })
-    const cantabile = operator('char_497_ctable', { rarity: 5, release: pozyomka.release })
+    const cantabile = operator('char_497_ctable', {
+      rarity: 5,
+      release: pozyomka.release,
+    })
     const earlyFourStar = operator('early-four', { rarity: 4 })
-    const lateThreeStar = operator('late-three', { rarity: 3, release: pozyomka.release })
+    const lateThreeStar = operator('late-three', {
+      rarity: 3,
+      release: pozyomka.release,
+    })
     const roster = [dorothy, greyy, pozyomka, cantabile, earlyFourStar, lateThreeStar]
 
     for (const server of ['global', 'cn'] as const) {
@@ -119,7 +125,9 @@ describe('Iteration 6 higher-level operator eligibility', () => {
       [
         operator('lord', { subclass: { id: 'lord', name: 'Lord' } }),
         operator('fighter', { subclass: { id: 'fighter', name: 'Fighter' } }),
-        operator('future', { subclass: { id: 'future_branch', name: 'Future Branch' } }),
+        operator('future', {
+          subclass: { id: 'future_branch', name: 'Future Branch' },
+        }),
       ],
       constraints,
     )
@@ -182,7 +190,12 @@ describe('Iteration 6 higher-level operator eligibility', () => {
       constraints,
     )
 
-    expect(eligible.map(({ id }) => id)).toEqual(['char_4048_doroth', 'limited', 'welfare', 'collab'])
+    expect(eligible.map(({ id }) => id)).toEqual([
+      'char_4048_doroth',
+      'limited',
+      'welfare',
+      'collab',
+    ])
   })
 
   it('feeds the same higher-level eligibility into generation and feasibility', () => {

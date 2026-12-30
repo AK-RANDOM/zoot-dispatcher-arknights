@@ -70,9 +70,18 @@ export default function DailyChallengeStage({
     <section className="daily-challenge-stage" aria-label="Selected stage">
       <header className="daily-challenge-detail-heading">
         <time dateTime={challenge.date} className="daily-challenge-detail-date">
-          <span>{date.toLocaleDateString('en-US', { weekday: 'short', timeZone: 'UTC' })}</span>
+          <span>
+            {date.toLocaleDateString('en-US', {
+              weekday: 'short',
+              timeZone: 'UTC',
+            })}
+          </span>
           <b>
-            {date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' })}
+            {date.toLocaleDateString('en-GB', {
+              day: 'numeric',
+              month: 'short',
+              timeZone: 'UTC',
+            })}
           </b>
         </time>
         <div className="daily-challenge-detail-label">

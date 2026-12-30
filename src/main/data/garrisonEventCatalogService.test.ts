@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 const client = vi.hoisted(() => ({ getCatalog: vi.fn() }))
-vi.mock('./operatorDataService', () => ({ getOperatorDataClient: () => client }))
+vi.mock('./operatorDataService', () => ({
+  getOperatorDataClient: () => client,
+}))
 import { getGarrisonEventCatalog } from './garrisonEventCatalogService'
 
 describe('Garrison package catalog service', () => {

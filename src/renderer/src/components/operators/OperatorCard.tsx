@@ -3,7 +3,10 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Operator } from '../../../../shared/operator'
 import ClassIcon from '../common/ClassIcon'
 import { FactionIcon } from '../filters/FilterAssetIcon'
-import { useOperatorAppearanceAvatar, useOperatorAppearanceImage } from '../common/operatorAppearance'
+import {
+  useOperatorAppearanceAvatar,
+  useOperatorAppearanceImage,
+} from '../common/operatorAppearance'
 import useCompactDispatchViewport from '../../hooks/useCompactDispatchViewport'
 import { useImportedArknightsAccount } from '../../persistence/arknightsAccountState'
 import { importedAccountOperatorState } from '../../../../shared/account/arknightsAccountReconciliation'
@@ -41,7 +44,11 @@ function CompactOperatorCard(props: OperatorCardProps): React.JSX.Element {
     <OperatorCardBody
       {...props}
       compact
-      artwork={{ ...avatar, usingPortrait: false, loading: avatar.imageUrl === null }}
+      artwork={{
+        ...avatar,
+        usingPortrait: false,
+        loading: avatar.imageUrl === null,
+      }}
     />
   )
 }

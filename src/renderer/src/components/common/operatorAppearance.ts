@@ -4,7 +4,10 @@ import { importedAccountEquippedSkinId } from '../../../../shared/account/arknig
 import type { Operator, ReleaseServer } from '../../../../shared/operator'
 import { isTemporaryArtwork } from '../../../../shared/is-starter/isStarterTemporaryOperators'
 import { mirroredImage } from '../artwork/mirroredArtwork'
-import type { OperatorAppearanceChoice, OperatorPreferences } from '../../../../shared/operators/operatorPool'
+import type {
+  OperatorAppearanceChoice,
+  OperatorPreferences,
+} from '../../../../shared/operators/operatorPool'
 import { skinDisplayName, skinAvailableInRegion } from '../../../../shared/skinMetadata'
 import { loadOperatorArtwork } from '../../persistence/rendererPersistence'
 import { loadOperatorPreferences } from '../../persistence/operatorPreferencesStorage'
@@ -15,7 +18,10 @@ import {
 
 export const OPERATOR_APPEARANCE_EVENT = 'arknights-randomizer:operator-appearance-changed'
 
-export function skinAppearance(choice: string): { skinId: string; artVariant: 1 | 2 } {
+export function skinAppearance(choice: string): {
+  skinId: string
+  artVariant: 1 | 2
+} {
   const id = choice.startsWith('skin:') ? choice.slice(5) : choice
   return id.endsWith('::art:2')
     ? { skinId: id.slice(0, -7), artVariant: 2 }
@@ -226,7 +232,10 @@ function useAppearanceRevision(): number {
   return revision
 }
 
-type AppearanceOverride = { choice: OperatorAppearanceChoice; randomSeed: number }
+type AppearanceOverride = {
+  choice: OperatorAppearanceChoice
+  randomSeed: number
+}
 
 function useResolvedOperatorAppearance(operator: Operator, override?: AppearanceOverride) {
   const revision = useAppearanceRevision()
@@ -287,11 +296,22 @@ export function useOperatorAppearanceImage(operator: Operator, override?: Appear
       }
       if (!active) return
       if (portrait) {
-        setArtwork({ operator, resolved, imageUrl: portrait, usingPortrait: true })
+        setArtwork({
+          operator,
+          resolved,
+          imageUrl: portrait,
+          usingPortrait: true,
+        })
         return
       }
       const avatar = await window.desktop.getOperatorImage(operator.id).catch(() => null)
-      if (active) setArtwork({ operator, resolved, imageUrl: avatar, usingPortrait: false })
+      if (active)
+        setArtwork({
+          operator,
+          resolved,
+          imageUrl: avatar,
+          usingPortrait: false,
+        })
     }
 
     void load()

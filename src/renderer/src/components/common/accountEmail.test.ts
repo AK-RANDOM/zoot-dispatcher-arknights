@@ -1,7 +1,11 @@
 import { afterEach, expect, it, vi } from 'vitest'
 import { accountEmailFor, forgetAccountEmail, rememberAccountEmail } from './accountEmail'
 
-const account = { server: 'en', uid: '42', fetchedAt: '2026-12-28T00:00:00Z' } as const
+const account = {
+  server: 'en',
+  uid: '42',
+  fetchedAt: '2026-12-28T00:00:00Z',
+} as const
 afterEach(() => vi.unstubAllGlobals())
 
 it('only prefills the last synced account and removes the address on unlink', () => {

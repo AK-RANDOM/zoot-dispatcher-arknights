@@ -46,7 +46,10 @@ describe('Draft Rulebook foundation', () => {
 
   it('represents Standard Draft as a portable built-in Rulebook', () => {
     expect(DRAFT_RULEBOOK_SCHEMA_VERSION).toBe(4)
-    expect(validateDraftRulebook(STANDARD_DRAFT_RULEBOOK)).toEqual({ valid: true, errors: [] })
+    expect(validateDraftRulebook(STANDARD_DRAFT_RULEBOOK)).toEqual({
+      valid: true,
+      errors: [],
+    })
 
     const resolved = resolveDraftRulebook(STANDARD_DRAFT_RULEBOOK)
     expect(resolved.configuration).toEqual(STANDARD_DRAFT_CONFIGURATION)
@@ -57,7 +60,10 @@ describe('Draft Rulebook foundation', () => {
 
   it('ships valid #58 balance presets with their locked M2 runtime values', () => {
     for (const rulebook of BUILT_IN_DRAFT_RULEBOOKS) {
-      expect(validateDraftRulebook(rulebook)).toEqual({ valid: true, errors: [] })
+      expect(validateDraftRulebook(rulebook)).toEqual({
+        valid: true,
+        errors: [],
+      })
     }
 
     for (const rulebook of [
@@ -72,7 +78,11 @@ describe('Draft Rulebook foundation', () => {
     expect(strict).toMatchObject({
       offerSize: 3,
       maxRounds: 15,
-      capacityRules: { enabled: true, startingActiveSlots: 6, overflowSlots: 1 },
+      capacityRules: {
+        enabled: true,
+        startingActiveSlots: 6,
+        overflowSlots: 1,
+      },
       economyRules: { enabled: true, startingPoints: 45, forfeitRebate: 4 },
       actionRules: { reroll: { perDraftLimit: 3, cooldownRounds: 3 } },
     })
@@ -101,10 +111,17 @@ describe('Draft Rulebook foundation', () => {
     expect(arknights).toMatchObject({
       offerSize: 5,
       maxRounds: 15,
-      capacityRules: { enabled: true, startingActiveSlots: 6, overflowSlots: 1 },
+      capacityRules: {
+        enabled: true,
+        startingActiveSlots: 6,
+        overflowSlots: 1,
+      },
       economyRules: { enabled: true, startingPoints: 55, forfeitRebate: 4 },
       actionRules: { reroll: { perDraftLimit: 2, cooldownRounds: 3 } },
-      pullDistribution: { type: 'arknights', firstTenActualFiveStarGuarantee: true },
+      pullDistribution: {
+        type: 'arknights',
+        firstTenActualFiveStarGuarantee: true,
+      },
     })
 
     const lax = resolveDraftRulebook(DEV_LAX_DRAFT_RULEBOOK).configuration
@@ -113,7 +130,11 @@ describe('Draft Rulebook foundation', () => {
     expect(lax).toMatchObject({
       offerSize: 4,
       maxRounds: 15,
-      capacityRules: { enabled: true, startingActiveSlots: 6, overflowSlots: 1 },
+      capacityRules: {
+        enabled: true,
+        startingActiveSlots: 6,
+        overflowSlots: 1,
+      },
       economyRules: { enabled: true, startingPoints: 70, forfeitRebate: 4 },
       actionRules: { reroll: { perDraftLimit: 4, cooldownRounds: 2 } },
     })
@@ -129,7 +150,10 @@ describe('Draft Rulebook foundation', () => {
   })
 
   it('prices future unlisted 6★ at 55 without overriding established 6★ prices', () => {
-    const futureOperator = { id: 'char_future_six_star', rarity: 6 } as Operator
+    const futureOperator = {
+      id: 'char_future_six_star',
+      rarity: 6,
+    } as Operator
     const pricedOperator = { id: 'char_103_angel', rarity: 6 } as Operator
 
     for (const rulebook of [
@@ -166,7 +190,11 @@ describe('Draft Rulebook foundation', () => {
     rulebook.generalRules = {
       offerSize: 3,
       actionRules: { reroll: { enabled: true, perRoundLimit: 2 } },
-      capacityRules: { enabled: true, startingActiveSlots: 6, overflowSlots: 1 },
+      capacityRules: {
+        enabled: true,
+        startingActiveSlots: 6,
+        overflowSlots: 1,
+      },
       economyRules: { enabled: true, startingPoints: 20, rerollCost: -3 },
       pullDistribution: { type: 'arknights' },
     }
@@ -187,8 +215,12 @@ describe('Draft Rulebook foundation', () => {
       startingPoints: 20,
       rerollCost: -3,
     })
-    expect(resolved.configuration.economyRules.operatorCostOverrides).toEqual({ char_test: -17 })
-    expect(resolved.configuration.pullDistribution).toEqual({ type: 'arknights' })
+    expect(resolved.configuration.economyRules.operatorCostOverrides).toEqual({
+      char_test: -17,
+    })
+    expect(resolved.configuration.pullDistribution).toEqual({
+      type: 'arknights',
+    })
   })
 
   it('resolves static, escalating, and scheduled Hold upkeep as portable economy rules', () => {
@@ -254,17 +286,19 @@ describe('Draft Rulebook foundation', () => {
   })
 
   it('rejects unsupported schema/features and unknown executable-looking fields', () => {
-    const wrongSchema = cloneStandard() as unknown as { schemaVersion: number } & Record<
-      string,
-      unknown
-    >
+    const wrongSchema = cloneStandard() as unknown as {
+      schemaVersion: number
+    } & Record<string, unknown>
     wrongSchema.schemaVersion = 5
     expect(validateDraftRulebook(wrongSchema).valid).toBe(false)
 
     const variableOffer = cloneStandard()
     variableOffer.generalRules.offerSize = 4
     variableOffer.generalRules.maxRounds = 15
-    expect(validateDraftRulebook(variableOffer)).toEqual({ valid: true, errors: [] })
+    expect(validateDraftRulebook(variableOffer)).toEqual({
+      valid: true,
+      errors: [],
+    })
     expect(resolveDraftRulebook(variableOffer).configuration).toMatchObject({
       offerSize: 4,
       maxRounds: 15,

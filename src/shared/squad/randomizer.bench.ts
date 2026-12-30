@@ -112,9 +112,7 @@ const cases: PerformanceCase[] = [
   {
     name: 'impossible exclusivity',
     operators: broadPool.map((item) =>
-      item.class === 'Guard'
-        ? { ...item, mandatoryExclusivityGroup: 'benchmark-guards' }
-        : item,
+      item.class === 'Guard' ? { ...item, mandatoryExclusivityGroup: 'benchmark-guards' } : item,
     ),
     constraints: {
       ...DEFAULT_CONSTRAINTS,
@@ -179,5 +177,4 @@ describe('constraint solver performance', () => {
       })
     }
   }
-
 })

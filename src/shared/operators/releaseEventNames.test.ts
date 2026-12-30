@@ -11,7 +11,10 @@ describe('official release event names', () => {
     const op = (id: string, date: string) => ({
       id,
       availableOn: { cn: false, global: true },
-      release: { cn: { date: null, yearGroup: null }, global: { date, yearGroup: 10 } },
+      release: {
+        cn: { date: null, yearGroup: null },
+        global: { date, yearGroup: 10 },
+      },
     })
     const dataset = {
       operators: [op('mode', '2030-01-02'), op('april', '2030-04-01'), op('login', '2030-06-02')],
@@ -35,7 +38,11 @@ describe('official release event names', () => {
               endTime: Date.parse('2030-06-05') / 1000,
             },
           },
-          activity: { CHECKIN_ONLY: { act90sign: { itemList: [{ id: 'login', type: 'CHAR' }] } } },
+          activity: {
+            CHECKIN_ONLY: {
+              act90sign: { itemList: [{ id: 'login', type: 'CHAR' }] },
+            },
+          },
         },
       },
       { global: { dis_rogue_20: 'IS#21: New Topic' } },
@@ -64,8 +71,16 @@ describe('official release event names', () => {
       {
         cn: {
           basicInfo: {
-            act55side: { name: '时间啊，向前！', hasStage: true, startTime: 1793487600 },
-            act65sign: { name: 'Login', hasStage: false, startTime: 1793487600 },
+            act55side: {
+              name: '时间啊，向前！',
+              hasStage: true,
+              startTime: 1793487600,
+            },
+            act65sign: {
+              name: 'Login',
+              hasStage: false,
+              startTime: 1793487600,
+            },
           },
         },
       },
@@ -102,7 +117,9 @@ describe('official release event names', () => {
       releaseEventNameMap(
         {},
         { topics: { rogue_1: { name: 'Crimson Solitaire' } } },
-        { seasonInfo: [{ seasonId: 'rune_season_9_1', name: 'Operation Deepness' }] },
+        {
+          seasonInfo: [{ seasonId: 'rune_season_9_1', name: 'Operation Deepness' }],
+        },
         {},
         { basicInfo: { sandbox_1: { topicName: 'Tales Within the Sand' } } },
       ),

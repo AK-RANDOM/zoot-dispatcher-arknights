@@ -48,13 +48,28 @@ describe('Issue #78 M5 account appearance UI', () => {
   })
 })
 
-const poolPanelCss = readFileSync(new URL('../components/pool/PoolPanel.css', import.meta.url), 'utf8')
+const poolPanelCss = readFileSync(
+  new URL('../components/pool/PoolPanel.css', import.meta.url),
+  'utf8',
+)
 
-const optionsSource = readFileSync(new URL('../features/settings/SettingsPage.tsx', import.meta.url), 'utf8')
-const globalFilterSource = readFileSync(new URL('../features/operators/OperatorsPage.tsx', import.meta.url), 'utf8')
-const globalFilterCss = readFileSync(new URL('../features/operators/OperatorsPage.css', import.meta.url), 'utf8')
+const optionsSource = readFileSync(
+  new URL('../features/settings/SettingsPage.tsx', import.meta.url),
+  'utf8',
+)
+const globalFilterSource = readFileSync(
+  new URL('../features/operators/OperatorsPage.tsx', import.meta.url),
+  'utf8',
+)
+const globalFilterCss = readFileSync(
+  new URL('../features/operators/OperatorsPage.css', import.meta.url),
+  'utf8',
+)
 const appSource = readFileSync(new URL('../app/App.tsx', import.meta.url), 'utf8')
-const operatorCardSource = readFileSync(new URL('../components/operators/OperatorCard.tsx', import.meta.url), 'utf8')
+const operatorCardSource = readFileSync(
+  new URL('../components/operators/OperatorCard.tsx', import.meta.url),
+  'utf8',
+)
 
 describe('Issue #78 follow-up account UX', () => {
   it('places compact account management at the top of Options without an Account subtab', () => {

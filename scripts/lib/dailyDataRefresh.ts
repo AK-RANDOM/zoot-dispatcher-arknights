@@ -142,7 +142,9 @@ export async function publishedDatesChanged(
   for (let offset = 0; offset < 50_000; offset += 500) {
     const url = new URL(template)
     url.searchParams.set('offset', String(offset))
-    const response = await fetchImpl(url.href, { signal: AbortSignal.timeout(120_000) })
+    const response = await fetchImpl(url.href, {
+      signal: AbortSignal.timeout(120_000),
+    })
     if (!response.ok) throw new Error(`PRTS check failed (${response.status}).`)
     const bytes = new Uint8Array(await response.arrayBuffer())
     const body = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
@@ -181,7 +183,10 @@ export async function writeDataSelection(root: string, selection: DataSelection)
   if (next !== source) await fs.writeFile(path, next)
 }
 
-export function readArtworkSelection(source: string): { repository: string; revision: string } {
+export function readArtworkSelection(source: string): {
+  repository: string
+  revision: string
+} {
   const repositories = [
     ...source.matchAll(/^\s*repository: '([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)',\s*$/gm),
   ]
@@ -306,7 +311,10 @@ export async function waitForArtworkMirror(options: {
     // GitHub may retain stale queued entries. A retry has a new start but its original creation date.
     const runs = (body.workflow_runs ?? [])
       .filter((run) => run.head_branch === 'main')
-      .map((run) => ({ ...run, started: Date.parse(run.run_started_at ?? run.created_at) }))
+      .map((run) => ({
+        ...run,
+        started: Date.parse(run.run_started_at ?? run.created_at),
+      }))
       .filter((run) => run.started >= Date.parse(options.since))
       .sort((a, b) => b.started - a.started)
     const latest = runs[0]

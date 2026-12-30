@@ -108,7 +108,12 @@ describe('finalized Draft persistence', () => {
     expect(entries()[0].finalState.completionReason).toBe('round-limit-reached')
     expect(entries()[0].configuration.maxRounds).toBe(1)
     const overflow = resolveDraftConfiguration({
-      capacityRules: { enabled: true, startingActiveSlots: 1, maxActiveSlots: 2, overflowSlots: 1 },
+      capacityRules: {
+        enabled: true,
+        startingActiveSlots: 1,
+        maxActiveSlots: 2,
+        overflowSlots: 1,
+      },
     })
     recorder.begin(historyTestSetup(), historyTestPool, overflow)
     let state = startDraft(historyTestPool, 2, { configuration: overflow })
@@ -128,7 +133,12 @@ describe('finalized Draft persistence', () => {
   it('shares effective permanent capacity after Forfeit and keeps Overflow placement', () => {
     const { recorder, entries } = session()
     const configuration = resolveDraftConfiguration({
-      capacityRules: { enabled: true, startingActiveSlots: 2, maxActiveSlots: 3, overflowSlots: 1 },
+      capacityRules: {
+        enabled: true,
+        startingActiveSlots: 2,
+        maxActiveSlots: 3,
+        overflowSlots: 1,
+      },
       actionRules: { forfeit: { enabled: true } },
     })
     recorder.begin(historyTestSetup(), historyTestPool, configuration)
@@ -142,7 +152,11 @@ describe('finalized Draft persistence', () => {
         { configuration },
       )
     }
-    recorder.complete({ ...state, status: 'complete', completionReason: 'finalized' })
+    recorder.complete({
+      ...state,
+      status: 'complete',
+      completionReason: 'finalized',
+    })
     expect(entries()[0].finalState.forfeitedCapacityCount).toBe(1)
     expect(historyShareResult(entries()[0], historyTestPool).overflowStart).toBe(1)
     expect(historyShareResult(entries()[0], historyTestPool).members).toHaveLength(2)
@@ -203,11 +217,22 @@ describe('finalized Draft persistence', () => {
       {
         ...valid,
         id: 'bad-state',
-        finalState: { ...valid.finalState, history: [{ type: 'offer', operatorIds: null }] },
+        finalState: {
+          ...valid.finalState,
+          history: [{ type: 'offer', operatorIds: null }],
+        },
       },
       { ...valid, id: 'bad-rulebook', rulebook: null },
-      { ...valid, id: 'bad-config', configuration: { ...valid.configuration, economyRules: null } },
-      { ...valid, id: 'bad-capacity', finalState: { ...valid.finalState, activeCapacity: -1 } },
+      {
+        ...valid,
+        id: 'bad-config',
+        configuration: { ...valid.configuration, economyRules: null },
+      },
+      {
+        ...valid,
+        id: 'bad-capacity',
+        finalState: { ...valid.finalState, activeCapacity: -1 },
+      },
     ]
     storage.setItem(
       RENDERER_PERSISTENCE_KEY,
@@ -224,7 +249,10 @@ describe('finalized Draft persistence', () => {
     recorder.begin(historyTestSetup(), historyTestPool, resolveDraftConfiguration())
     recorder.complete(finishedDraft())
     const entry = entries()[0]
-    const current = historyTestPool.map((op) => ({ ...op, name: 'Renamed upstream' }))
+    const current = historyTestPool.map((op) => ({
+      ...op,
+      name: 'Renamed upstream',
+    }))
     const result = historyShareResult(entry, current)
     expect(formatSquadShareText(result)).toContain(entry.members[0].name)
     expect(formatSquadShareText(result)).not.toContain('Renamed upstream')

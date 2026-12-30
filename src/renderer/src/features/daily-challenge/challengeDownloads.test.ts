@@ -14,7 +14,10 @@ describe('published challenge months', () => {
     expect(() => validateMonth({ ...sample, is: sample.is.slice(1) })).toThrow()
     expect(() => validateMonth(sample, [])).toThrow('Required operators')
     expect(() =>
-      validateMonth({ ...sample, is: sample.is.map((d) => ({ ...d, themeId: 'missing' })) }),
+      validateMonth({
+        ...sample,
+        is: sample.is.map((d) => ({ ...d, themeId: 'missing' })),
+      }),
     ).toThrow()
   })
   it('blocks network downloads until the latest operator data is confirmed', async () => {
@@ -22,7 +25,11 @@ describe('published challenge months', () => {
     vi.stubGlobal('fetch', fetch)
     const checkOperatorUpdates = vi
       .fn()
-      .mockResolvedValueOnce({ online: true, latest: {}, updateAvailable: true })
+      .mockResolvedValueOnce({
+        online: true,
+        latest: {},
+        updateAvailable: true,
+      })
       .mockResolvedValueOnce({ online: false, message: 'offline' })
     vi.stubGlobal('window', { desktop: { checkOperatorUpdates } })
     await expect(downloadChallenges([])).rejects.toThrow('Update operator data first')
@@ -66,7 +73,10 @@ it('reopens expanded offline records and accepts older embedded names and stage 
 it('rejects unresolved compact references and duplicate squad members', () => {
   const first = sample.standard[0]
   const replace = (patch: object) =>
-    validateMonth({ ...sample, standard: [{ ...first, ...patch }, ...sample.standard.slice(1)] })
+    validateMonth({
+      ...sample,
+      standard: [{ ...first, ...patch }, ...sample.standard.slice(1)],
+    })
   expect(() => replace({ stageId: 'missing' })).toThrow('Unknown stage')
   expect(() => replace({ modifierIds: ['1a'] })).toThrow('Invalid modifier')
   expect(() => replace({ squad: ['same', 'same'] })).toThrow()

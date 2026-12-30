@@ -8,7 +8,9 @@ import useOverflowScroll from '../../hooks/useOverflowScroll'
 import useCompactDispatchViewport from '../../hooks/useCompactDispatchViewport'
 
 function constrainedCardStyle(rarities: readonly OperatorRarity[]): CSSProperties {
-  return { '--slot-rarity-strip': slotConstraintGradient(rarities, 90) } as CSSProperties
+  return {
+    '--slot-rarity-strip': slotConstraintGradient(rarities, 90),
+  } as CSSProperties
 }
 
 function RandomOperatorCardContent(): React.JSX.Element {

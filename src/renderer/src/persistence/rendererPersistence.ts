@@ -1,4 +1,7 @@
-import { normalizeDailyChallengeLog, type DailyChallengeLogEntry } from '../features/daily-challenge/dailyChallengeLog'
+import {
+  normalizeDailyChallengeLog,
+  type DailyChallengeLogEntry,
+} from '../features/daily-challenge/dailyChallengeLog'
 import {
   normalizeDraftConfirmationMode,
   type DraftConfirmationMode,
@@ -475,7 +478,10 @@ function readRendererPersistence(
     const migrated = migrateLegacyRendererPersistence(storage)
     const migratedJson = JSON.stringify(migrated)
     storage.setItem(RENDERER_PERSISTENCE_KEY, migratedJson)
-    rendererPersistenceCache.set(storage, { serialized: migratedJson, state: migrated })
+    rendererPersistenceCache.set(storage, {
+      serialized: migratedJson,
+      state: migrated,
+    })
     return migrated
   } catch {
     return createDefaultRendererPersistenceState()
@@ -565,7 +571,9 @@ export function loadAppTheme(): AppTheme {
 
 export function saveAppTheme(theme: AppTheme, storage?: StorageLike): void {
   updateNormalizedSections(
-    () => ({ theme: theme === 'zoot' || theme === 'stronghold' ? theme : 'rhodes' }),
+    () => ({
+      theme: theme === 'zoot' || theme === 'stronghold' ? theme : 'rhodes',
+    }),
     storage,
   )
 }
@@ -594,7 +602,9 @@ export function saveSquadHistoryEntry(entry: SquadHistoryEntry, storage?: Storag
 }
 
 export function saveUserSquadPresets(presets: readonly StoredSquadPreset[]): void {
-  updateNormalizedSections(() => ({ squadPresets: normalizeSquadPresets(presets) }))
+  updateNormalizedSections(() => ({
+    squadPresets: normalizeSquadPresets(presets),
+  }))
 }
 
 export function loadSavedGarrisons(): Garrison[] {
@@ -602,7 +612,9 @@ export function loadSavedGarrisons(): Garrison[] {
 }
 
 export function saveSavedGarrisons(garrisons: readonly Garrison[]): void {
-  updateNormalizedSections(() => ({ garrisons: normalizeGarrisons(garrisons) }))
+  updateNormalizedSections(() => ({
+    garrisons: normalizeGarrisons(garrisons),
+  }))
 }
 
 export function warningIsDismissed(key: string): boolean {
@@ -643,7 +655,9 @@ export function saveGenderExclusions(genderExcludedIds: readonly OperatorGender[
 }
 
 export function saveRaceExclusions(raceExcludedIds: readonly string[]): void {
-  updateNormalizedSections(() => ({ raceExcludedIds: stringList(raceExcludedIds) }))
+  updateNormalizedSections(() => ({
+    raceExcludedIds: stringList(raceExcludedIds),
+  }))
 }
 
 export function loadOperatorArtwork(): PromotionArt {
@@ -651,7 +665,9 @@ export function loadOperatorArtwork(): PromotionArt {
 }
 
 export function saveOperatorArtwork(operatorArtwork: PromotionArt): void {
-  updateNormalizedSections(() => ({ operatorArtwork: operatorArtwork === 'e1' ? 'e1' : 'e2' }))
+  updateNormalizedSections(() => ({
+    operatorArtwork: operatorArtwork === 'e1' ? 'e1' : 'e2',
+  }))
 }
 
 export function loadDraftConfirmationMode(): DraftConfirmationMode {
@@ -695,7 +711,9 @@ export function removeDailyChallengeLog(
   storage: StorageLike = window.localStorage,
 ): boolean {
   updateNormalizedSections(
-    (state) => ({ dailyChallengeLog: state.dailyChallengeLog.filter((e) => e.id !== id) }),
+    (state) => ({
+      dailyChallengeLog: state.dailyChallengeLog.filter((e) => e.id !== id),
+    }),
     storage,
   )
   try {

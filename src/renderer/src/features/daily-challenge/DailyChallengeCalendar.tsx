@@ -49,7 +49,10 @@ export function challengeWeek(viewedDate: string, today = challengeToday()) {
       day: date.getDate(),
       available: challengeAvailable(dateKey(date), today),
       weekday: date.toLocaleDateString('en-GB', { weekday: 'long' }),
-      label: date.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+      label: date.toLocaleDateString('en-GB', {
+        day: 'numeric',
+        month: 'short',
+      }),
     }
   })
 }

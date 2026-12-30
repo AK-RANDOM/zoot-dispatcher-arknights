@@ -52,11 +52,7 @@ function cloneJson<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
 }
 
-function issue(
-  code: string,
-  path: string,
-  message: string,
-): DraftRulebookMigrationIssue {
+function issue(code: string, path: string, message: string): DraftRulebookMigrationIssue {
   return { severity: 'error', code, path, message }
 }
 
@@ -76,11 +72,13 @@ export function migrateDraftRulebookDocument(value: unknown): DraftRulebookMigra
       document: value,
       sourceSchemaVersion: typeof rawVersion === 'number' ? rawVersion : null,
       migrated: false,
-      issues: [issue(
-        'invalid-schema-version',
-        'rulebook.schemaVersion',
-        'Draft Rulebook schemaVersion must be a positive integer.',
-      )],
+      issues: [
+        issue(
+          'invalid-schema-version',
+          'rulebook.schemaVersion',
+          'Draft Rulebook schemaVersion must be a positive integer.',
+        ),
+      ],
     }
   }
 
@@ -90,11 +88,13 @@ export function migrateDraftRulebookDocument(value: unknown): DraftRulebookMigra
       document: value,
       sourceSchemaVersion,
       migrated: false,
-      issues: [issue(
-        'newer-schema-version',
-        'rulebook.schemaVersion',
-        `This Draft Rulebook uses newer schema version ${sourceSchemaVersion}; this app supports up to version ${DRAFT_RULEBOOK_SCHEMA_VERSION}.`,
-      )],
+      issues: [
+        issue(
+          'newer-schema-version',
+          'rulebook.schemaVersion',
+          `This Draft Rulebook uses newer schema version ${sourceSchemaVersion}; this app supports up to version ${DRAFT_RULEBOOK_SCHEMA_VERSION}.`,
+        ),
+      ],
     }
   }
 
@@ -106,11 +106,13 @@ export function migrateDraftRulebookDocument(value: unknown): DraftRulebookMigra
   while (version < DRAFT_RULEBOOK_SCHEMA_VERSION) {
     const migration = DRAFT_RULEBOOK_MIGRATIONS[version]
     if (!migration) {
-      issues.push(issue(
-        'unsupported-older-schema',
-        'rulebook.schemaVersion',
-        `Draft Rulebook schema version ${version} cannot be migrated by this app.`,
-      ))
+      issues.push(
+        issue(
+          'unsupported-older-schema',
+          'rulebook.schemaVersion',
+          `Draft Rulebook schema version ${version} cannot be migrated by this app.`,
+        ),
+      )
       break
     }
     document = migration(document)

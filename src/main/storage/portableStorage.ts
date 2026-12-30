@@ -10,8 +10,7 @@ export function resolvePortableDataPath(options: {
   portableExecutableDir?: string
 }): string | null {
   const baseDirectory =
-    options.portableExecutableDir ||
-    (options.isPackaged ? dirname(options.executablePath) : null)
+    options.portableExecutableDir || (options.isPackaged ? dirname(options.executablePath) : null)
   return baseDirectory ? join(baseDirectory, PORTABLE_DATA_DIRECTORY) : null
 }
 

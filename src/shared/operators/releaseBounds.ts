@@ -57,10 +57,7 @@ export function releaseGroupLabel(yearGroup: number): string {
   return yearGroup === 0 ? 'Launch' : `Year ${yearGroup}`
 }
 
-export function releaseGroupSelectValue(
-  yearGroup: number | null,
-  date: string,
-): string {
+export function releaseGroupSelectValue(yearGroup: number | null, date: string): string {
   if (yearGroup !== null) return String(yearGroup)
   return date ? 'custom' : ''
 }

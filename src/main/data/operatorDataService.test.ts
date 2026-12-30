@@ -6,9 +6,15 @@ const client = vi.hoisted(() => ({
   installUpdate: vi.fn(),
 }))
 vi.mock('electron', () => ({
-  app: { isPackaged: false, getAppPath: () => '/application', getPath: () => '/portable-user' },
+  app: {
+    isPackaged: false,
+    getAppPath: () => '/application',
+    getPath: () => '/portable-user',
+  },
 }))
-vi.mock('./dataPackageRepository', () => ({ createDataPackageRepository: vi.fn(() => client) }))
+vi.mock('./dataPackageRepository', () => ({
+  createDataPackageRepository: vi.fn(() => client),
+}))
 import {
   getOperatorDataset,
   getOperatorDataInfo,
@@ -23,7 +29,11 @@ describe('desktop prepared metadata boundary', () => {
     client.getDataset.mockResolvedValue(dataset)
     client.getInfo.mockResolvedValue({ packageId: 'selected' })
     client.checkUpdates.mockResolvedValue({ updateAvailable: true })
-    client.installUpdate.mockResolvedValue({ updated: true, dataset, warnings: [] })
+    client.installUpdate.mockResolvedValue({
+      updated: true,
+      dataset,
+      warnings: [],
+    })
     const fetchImpl = vi.fn(() => {
       throw new Error('Unexpected direct source request')
     })

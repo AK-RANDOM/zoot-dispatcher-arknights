@@ -148,7 +148,12 @@ function arknightsBuckets(
   candidates: readonly Operator[],
   state: DraftPullState,
   rateUps: Record<string, DraftRateUpRule> = {},
-): Array<{ id: string; weight: number; candidates: Operator[]; rateUp?: DraftRateUpRule }> {
+): Array<{
+  id: string
+  weight: number
+  candidates: Operator[]
+  rateUp?: DraftRateUpRule
+}> {
   for (const [id, rateUp] of Object.entries(rateUps)) validateRateUp(rateUp, id)
   const sixRate = Math.min(100, 2 + Math.max(0, state.pullsSinceSixStar - 49) * 2)
   const remainingScale = (100 - sixRate) / 98

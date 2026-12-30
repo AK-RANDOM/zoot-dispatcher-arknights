@@ -135,7 +135,10 @@ async function main() {
       normalizationChanged,
       metadataChanged,
       artworkChanged,
-      artwork: { repository: ARTWORK_SOURCE.repository, revision: artworkRevision },
+      artwork: {
+        repository: ARTWORK_SOURCE.repository,
+        revision: artworkRevision,
+      },
       selection: readDataSelection(await fs.readFile(join(mainRoot, DATA_PIN_PATH), 'utf8')),
       parents: Object.fromEntries(targets.map(({ branch }, i) => [branch, parents[i]])),
       mode: args.includes('--push') ? 'publish' : 'dry-run',
@@ -200,7 +203,9 @@ async function main() {
     )
     if (Date.parse(artifact.manifest.generatedAt) < Date.parse(old.manifest.generatedAt))
       throw new Error('Refusing to replace a branch with older metadata.')
-    const reader = await import(pathToFileURL(join(root, 'src/shared/data-package/dataPackageReader.ts')).href)
+    const reader = await import(
+      pathToFileURL(join(root, 'src/shared/data-package/dataPackageReader.ts')).href
+    )
     await reader.readDataPackage(artifact)
     const validator = await import(
       pathToFileURL(join(root, 'src/shared/dataPackageValidationNode.ts')).href
@@ -226,7 +231,10 @@ async function main() {
     normalizationChanged,
     metadataChanged,
     artworkChanged,
-    artwork: { repository: ARTWORK_SOURCE.repository, revision: artworkRevision },
+    artwork: {
+      repository: ARTWORK_SOURCE.repository,
+      revision: artworkRevision,
+    },
     selection,
     operatorCount: JSON.parse(artifact.files['operators.json']).operators.length,
     parents: Object.fromEntries(targets.map(({ branch }, i) => [branch, parents[i]])),
@@ -261,7 +269,8 @@ async function main() {
         confirmProduction: channel === 'production' ? selection.packageId : undefined,
       })
     } else {
-      const { advanceDataChannel } = await import('../src/shared/data-package/dataPackageDistribution.ts')
+      const { advanceDataChannel } =
+        await import('../src/shared/data-package/dataPackageDistribution.ts')
       await advanceDataChannel({
         store,
         channel,

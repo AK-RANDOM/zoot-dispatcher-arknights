@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  cloneSlotConstraint,
-  createDefaultConstraints,
-  type SlotConstraint,
-} from './constraints'
+import { cloneSlotConstraint, createDefaultConstraints, type SlotConstraint } from './constraints'
 import type { Operator, OperatorClass } from '../operator'
 import {
   applySquadConfiguration,
@@ -94,7 +90,10 @@ describe('per-slot subclass constraints', () => {
   it('generates from the selected subclass allow-list', () => {
     const constraints = createDefaultConstraints()
     constraints.squadSize = 1
-    constraints.slots[0] = slot({ classes: ['Vanguard'], subclasses: ['subclass:charger'] })
+    constraints.slots[0] = slot({
+      classes: ['Vanguard'],
+      subclasses: ['subclass:charger'],
+    })
 
     expect(validateConstraints(constraints, pool).valid).toBe(true)
     expect(generateSquad(pool, constraints, seededRandom())[0].id).toBe('charger')
@@ -106,10 +105,14 @@ describe('per-slot subclass constraints', () => {
     const draft = slot({ classes: ['Vanguard'] })
 
     expect(
-      canSlotResolveTo(pool, constraints, 0, draft, { subclassId: 'subclass:pioneer' }),
+      canSlotResolveTo(pool, constraints, 0, draft, {
+        subclassId: 'subclass:pioneer',
+      }),
     ).toBe(true)
     expect(
-      canSlotResolveTo(pool, constraints, 0, draft, { subclassId: 'subclass:mystic' }),
+      canSlotResolveTo(pool, constraints, 0, draft, {
+        subclassId: 'subclass:mystic',
+      }),
     ).toBe(false)
   })
 

@@ -4,7 +4,10 @@ import { describe, expect, it } from 'vitest'
 const feature = readFileSync(new URL('./GarrisonPage.tsx', import.meta.url), 'utf8')
 const app = readFileSync(new URL('../../../app/App.tsx', import.meta.url), 'utf8')
 const options = readFileSync(new URL('../../settings/SettingsPage.tsx', import.meta.url), 'utf8')
-const loader = readFileSync(new URL('../../../../../shared/loadGarrisonEvents.ts', import.meta.url), 'utf8')
+const loader = readFileSync(
+  new URL('../../../../../shared/loadGarrisonEvents.ts', import.meta.url),
+  'utf8',
+)
 const main = readFileSync(new URL('../../../../../main/index.ts', import.meta.url), 'utf8')
 
 describe('Garrison event region vs App Localization integration', () => {

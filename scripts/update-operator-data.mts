@@ -33,7 +33,9 @@ const subclassIconDir = join(outputDir, 'subclass-icons')
 const factionIconDir = join(outputDir, 'faction-icons')
 const uiAssetsOnly = process.argv.includes('--ui-assets-only')
 const force = process.argv.includes('--force')
-const PIPELINE_FETCH_OPTIONS = { userAgent: 'arknights-randomizer-data-updater' } as const
+const PIPELINE_FETCH_OPTIONS = {
+  userAgent: 'arknights-randomizer-data-updater',
+} as const
 
 async function currentDatasetState(): Promise<{
   schemaVersion: unknown
@@ -97,7 +99,10 @@ async function downloadNamedAssets(
         )
           return { filename, ok: true }
         const response = await fetch(
-          mirroredArtworkUrl({ ...entry, mirrorRevision: manifest.mirrorRevision }),
+          mirroredArtworkUrl({
+            ...entry,
+            mirrorRevision: manifest.mirrorRevision,
+          }),
           {
             headers: { 'User-Agent': 'arknights-randomizer-data-updater' },
             signal: AbortSignal.timeout(60_000),

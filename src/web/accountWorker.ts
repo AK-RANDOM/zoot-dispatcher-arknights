@@ -4,7 +4,9 @@ import { ArknightsAccountProtocol } from '../main/account/protocol'
 import { requireArknightsAccountServer } from '../shared/platform/desktopIpc'
 
 interface AccountWorkerBindings {
-  ACCOUNT_LIMIT: { limit(options: { key: string }): Promise<{ success: boolean }> }
+  ACCOUNT_LIMIT: {
+    limit(options: { key: string }): Promise<{ success: boolean }>
+  }
   ACCOUNT_WEB_ORIGIN?: string
 }
 
@@ -50,7 +52,10 @@ const protocol = new ArknightsAccountProtocol({
 })
 
 function json(body: unknown, status = 200): Response {
-  return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+  return Response.json(body, {
+    status,
+    headers: { 'Cache-Control': 'no-store' },
+  })
 }
 
 async function readInput(request: Request): Promise<Record<string, unknown>> {
@@ -105,7 +110,9 @@ async function handleAccountRequest(
   }
 
   const emailHash = createHash('sha256').update(email.toLowerCase()).digest('hex')
-  const emailLimit = await env.ACCOUNT_LIMIT.limit({ key: `email:${emailHash}` })
+  const emailLimit = await env.ACCOUNT_LIMIT.limit({
+    key: `email:${emailHash}`,
+  })
   if (!emailLimit.success) return json({ error: 'Too many attempts. Try again in a minute.' }, 429)
   try {
     if (sendCode) {

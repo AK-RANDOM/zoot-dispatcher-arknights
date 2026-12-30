@@ -125,7 +125,7 @@ function parseAmiyaForms(
   const activeFormId =
     requestedActiveFormId && forms.some((form) => form.formId === requestedActiveFormId)
       ? requestedActiveFormId
-      : forms.find((form) => form.formId === operatorId)?.formId ?? forms[0]?.formId
+      : (forms.find((form) => form.formId === operatorId)?.formId ?? forms[0]?.formId)
   const activeForm = forms.find((form) => form.formId === activeFormId)
 
   return {
@@ -219,7 +219,10 @@ function parseAvatar(status: JsonRecord): ImportedArknightsAccountAvatar | undef
   if (!avatar) return undefined
 
   const rawType = avatar['type']
-  if (typeof rawType !== 'string' || !AVATAR_TYPES.has(rawType as ImportedArknightsAccountAvatar['type'])) {
+  if (
+    typeof rawType !== 'string' ||
+    !AVATAR_TYPES.has(rawType as ImportedArknightsAccountAvatar['type'])
+  ) {
     return undefined
   }
 
@@ -244,7 +247,9 @@ function parseAccountIdentity(
       : readAccountString(nickNumberRaw)
   const uidRaw = status['uid']
   const uid =
-    typeof uidRaw === 'number' && Number.isFinite(uidRaw) ? String(uidRaw) : readAccountString(uidRaw)
+    typeof uidRaw === 'number' && Number.isFinite(uidRaw)
+      ? String(uidRaw)
+      : readAccountString(uidRaw)
   const avatar = parseAvatar(status)
 
   return {

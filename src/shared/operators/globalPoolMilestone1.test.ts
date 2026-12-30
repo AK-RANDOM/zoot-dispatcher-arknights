@@ -149,7 +149,10 @@ describe('#57 milestone 1 Global Pool foundation', () => {
         operator('char_4219_yukari', notRecorded),
         operator('char_4220_kormr', perroKin),
         { ...operator('legacy', RACE_UNAVAILABLE_ID), raceIds: undefined },
-        { ...operator('multiple_races', COMMON_RACE), raceIds: [COMMON_RACE, notRecorded] },
+        {
+          ...operator('multiple_races', COMMON_RACE),
+          raceIds: [COMMON_RACE, notRecorded],
+        },
       )
       const localized = localizeOperatorDataset(source, locale)
       if (locale === 'en') {

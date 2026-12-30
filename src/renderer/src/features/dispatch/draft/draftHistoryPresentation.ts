@@ -2,7 +2,11 @@ import type { DraftActionType, DraftHistoryEvent } from '../../../../../shared/d
 
 export interface DraftHistoryRound {
   roundNumber: number
-  offers: Array<Extract<DraftHistoryEvent, { type: 'offer' }> & { sidecarOperatorId?: string }>
+  offers: Array<
+    Extract<DraftHistoryEvent, { type: 'offer' }> & {
+      sidecarOperatorId?: string
+    }
+  >
   actions: Array<Extract<DraftHistoryEvent, { type: 'action' }>>
 }
 

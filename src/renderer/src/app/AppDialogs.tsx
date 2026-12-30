@@ -127,7 +127,11 @@ export function AppDialogProvider({ children }: { children: ReactNode }): React.
         return Promise.resolve(true)
       }
       return new Promise((resolve) => {
-        const request = { ...resolveAppDialogCopy(copy), confirmation, resolve }
+        const request = {
+          ...resolveAppDialogCopy(copy),
+          confirmation,
+          resolve,
+        }
         pending.current.push(request)
         setActive(pending.current[0])
       })

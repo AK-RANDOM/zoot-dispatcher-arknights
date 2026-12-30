@@ -27,7 +27,9 @@ import {
 } from './PoolPanelPresentation'
 import './PoolPanel.css'
 import PoolSortControls from './PoolSortControls'
-import useCuratePresentation, { type CuratePresentation } from '../../features/operators/useCuratePresentation'
+import useCuratePresentation, {
+  type CuratePresentation,
+} from '../../features/operators/useCuratePresentation'
 
 const poolIcons = {
   view: slidersIconPath,

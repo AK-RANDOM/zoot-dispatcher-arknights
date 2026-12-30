@@ -29,7 +29,9 @@ async function scanArtworkStorage(): Promise<ArtworkStorageInfo> {
       let files = 0
       let bytes = 0
       try {
-        for (const entry of await readdir(join(root, name), { withFileTypes: true })) {
+        for (const entry of await readdir(join(root, name), {
+          withFileTypes: true,
+        })) {
           if (!entry.isFile() || !entry.name.endsWith('.png')) continue
           const size = await stat(join(root, name, entry.name))
           files++

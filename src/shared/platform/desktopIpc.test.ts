@@ -34,7 +34,9 @@ describe('desktop IPC contract', () => {
 
   it('validates native operator avatar asset IDs', () => {
     expect(requireAvatarAssetId('char_1001_amiya2_sale#16')).toBe('char_1001_amiya2_sale#16')
-    expect(() => requireAvatarAssetId('../../avatar.png')).toThrow('Invalid operator avatar asset ID.')
+    expect(() => requireAvatarAssetId('../../avatar.png')).toThrow(
+      'Invalid operator avatar asset ID.',
+    )
     expect(() => requireAvatarAssetId('https://example.com/avatar.png')).toThrow(
       'Invalid operator avatar asset ID.',
     )

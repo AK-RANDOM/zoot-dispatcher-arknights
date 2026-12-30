@@ -2,7 +2,10 @@ import * as fs from 'node:fs/promises'
 import { performance } from 'node:perf_hooks'
 import { resolve } from 'node:path'
 import { createDataPackageRepository } from '../../src/main/data/dataPackageRepository.ts'
-import { fetchDataChannel, fetchDataPackage } from '../../src/shared/data-package/dataPackageReader.ts'
+import {
+  fetchDataChannel,
+  fetchDataPackage,
+} from '../../src/shared/data-package/dataPackageReader.ts'
 import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin.ts'
 import { canonicalPackageJson } from '../../src/shared/dataPackageJson.ts'
 
@@ -34,7 +37,12 @@ const percentiles = Object.fromEntries(
     return [`P${p}`, +(sorted[lo] + (sorted[hi] - sorted[lo]) * (x - lo)).toFixed(3)]
   }),
 )
-const requests: Array<{ url: string; status: number; bodyBytes: number; elapsedMs: number }> = []
+const requests: Array<{
+  url: string
+  status: number
+  bodyBytes: number
+  elapsedMs: number
+}> = []
 const fetchImpl: typeof fetch = async (input, init) => {
   const start = performance.now(),
     response = await fetch(input, init)

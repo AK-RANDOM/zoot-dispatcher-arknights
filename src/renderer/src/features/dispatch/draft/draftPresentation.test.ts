@@ -57,12 +57,23 @@ describe('Draft renderer presentation seam', () => {
     const options: DraftEngineOptions = {
       random: () => 0,
       capacityRules: { enabled: true, startingActiveSlots: 3 },
-      actionRules: { slotExpansion: { enabled: true, perRoundLimit: 1, cooldownRounds: 2 } },
+      actionRules: {
+        slotExpansion: { enabled: true, perRoundLimit: 1, cooldownRounds: 2 },
+      },
     }
     const configuration = resolveDraftEngineConfiguration(options)
     const state = startDraft(pool, 6, options)
-    state.actionUsage['slot-expansion'] = { total: 1, round: 1, lastUsedRound: state.roundNumber }
-    const presentation = resolveDraftActionPresentation(state, pool, { type: 'slot-expansion' }, configuration)
+    state.actionUsage['slot-expansion'] = {
+      total: 1,
+      round: 1,
+      lastUsedRound: state.roundNumber,
+    }
+    const presentation = resolveDraftActionPresentation(
+      state,
+      pool,
+      { type: 'slot-expansion' },
+      configuration,
+    )
     expect(presentation.blockReason).toBe('per-round-limit')
     expect(capacityExpansionWaitLabel(state, configuration, presentation)).toBe('In 3 rounds')
   })
@@ -71,7 +82,12 @@ describe('Draft renderer presentation seam', () => {
     const options: DraftEngineOptions = {
       random: () => 0,
       actionRules: {
-        reroll: { enabled: true, perRoundLimit: 1, perDraftLimit: 4, cooldownRounds: 2 },
+        reroll: {
+          enabled: true,
+          perRoundLimit: 1,
+          perDraftLimit: 4,
+          cooldownRounds: 2,
+        },
       },
     }
     const configuration = resolveDraftEngineConfiguration(options)
@@ -83,8 +99,15 @@ describe('Draft renderer presentation seam', () => {
         resolveDraftActionPresentation(state, pool, { type: 'reroll' }, configuration),
       )
     expect(label().title).toBe('Reroll')
-    state.actionUsage.reroll = { total: 1, round: 1, lastUsedRound: state.roundNumber }
-    expect(label()).toEqual({ title: 'Reroll in 3 rounds', detail: '3 left this draft' })
+    state.actionUsage.reroll = {
+      total: 1,
+      round: 1,
+      lastUsedRound: state.roundNumber,
+    }
+    expect(label()).toEqual({
+      title: 'Reroll in 3 rounds',
+      detail: '3 left this draft',
+    })
     state.actionUsage.reroll.round = 0
     state.roundNumber += 2
     expect(label().title).toBe('Reroll next round')
@@ -93,9 +116,21 @@ describe('Draft renderer presentation seam', () => {
   })
 
   it('maps signed point changes to absolute semantic economy values', () => {
-    expect(draftEconomyValue(7)).toEqual({ pointDelta: 7, amount: 7, tone: 'rebate' })
-    expect(draftEconomyValue(0)).toEqual({ pointDelta: 0, amount: 0, tone: 'neutral' })
-    expect(draftEconomyValue(-12)).toEqual({ pointDelta: -12, amount: 12, tone: 'cost' })
+    expect(draftEconomyValue(7)).toEqual({
+      pointDelta: 7,
+      amount: 7,
+      tone: 'rebate',
+    })
+    expect(draftEconomyValue(0)).toEqual({
+      pointDelta: 0,
+      amount: 0,
+      tone: 'neutral',
+    })
+    expect(draftEconomyValue(-12)).toEqual({
+      pointDelta: -12,
+      amount: 12,
+      tone: 'cost',
+    })
   })
 
   it('keeps resolved operator price separate from Hold upkeep included in Pick delta', () => {
@@ -126,7 +161,11 @@ describe('Draft renderer presentation seam', () => {
     )
 
     expect(presentation.resolvedCost).toBe(-10)
-    expect(presentation.price).toEqual({ pointDelta: -10, amount: 10, tone: 'cost' })
+    expect(presentation.price).toEqual({
+      pointDelta: -10,
+      amount: 10,
+      tone: 'cost',
+    })
     expect(presentation.pick.economy.pointDelta).toBe(-13)
     expect(resolveDraftHoldPresentation(state, configuration)).toEqual({
       operatorId: heldId,
@@ -241,7 +280,10 @@ describe('Draft renderer presentation seam', () => {
         maxActiveSlots: 12,
       },
     }
-    const state = { ...startDraft(pool, 12, options), forfeitedCapacityCount: 2 }
+    const state = {
+      ...startDraft(pool, 12, options),
+      forfeitedCapacityCount: 2,
+    }
     const presentation = resolveDraftSquadPresentation(state)
 
     expect(presentation.permanentCapacity).toBe(6)

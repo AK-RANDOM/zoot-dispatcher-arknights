@@ -18,7 +18,9 @@ export default function useTouchCardActions<T extends HTMLElement>(
     return () => document.removeEventListener('pointerdown', closeOutside)
   }, [open])
 
-  const handlers: HTMLAttributes<T> & { 'data-touch-actions-open': true | undefined } = {
+  const handlers: HTMLAttributes<T> & {
+    'data-touch-actions-open': true | undefined
+  } = {
     'data-touch-actions-open': open || undefined,
     onPointerDownCapture: enabled
       ? (event) => {

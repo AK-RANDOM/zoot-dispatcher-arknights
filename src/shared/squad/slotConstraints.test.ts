@@ -169,13 +169,23 @@ describe('per-slot allowed sets', () => {
 
   it('reserves a mandatory-exclusive identity while allowing any eligible form', () => {
     const forms = [
-      operator('amiya-caster', 5, 'Caster', { mandatoryExclusivityGroup: 'amiya-forms' }),
-      operator('amiya-guard', 5, 'Guard', { mandatoryExclusivityGroup: 'amiya-forms' }),
-      operator('amiya-medic', 5, 'Medic', { mandatoryExclusivityGroup: 'amiya-forms' }),
+      operator('amiya-caster', 5, 'Caster', {
+        mandatoryExclusivityGroup: 'amiya-forms',
+      }),
+      operator('amiya-guard', 5, 'Guard', {
+        mandatoryExclusivityGroup: 'amiya-forms',
+      }),
+      operator('amiya-medic', 5, 'Medic', {
+        mandatoryExclusivityGroup: 'amiya-forms',
+      }),
       ...pool,
     ]
     const current = constraints(2, {
-      0: { rarities: [5], classes: [], mandatoryExclusivityGroup: 'amiya-forms' },
+      0: {
+        rarities: [5],
+        classes: [],
+        mandatoryExclusivityGroup: 'amiya-forms',
+      },
     })
 
     const squad = generateSquad(forms, current, seededRandom())
@@ -185,12 +195,20 @@ describe('per-slot allowed sets', () => {
 
   it('rejects conflicting exact/random reservations for the same mandatory-exclusive identity', () => {
     const forms = [
-      operator('amiya-caster', 5, 'Caster', { mandatoryExclusivityGroup: 'amiya-forms' }),
-      operator('amiya-guard', 5, 'Guard', { mandatoryExclusivityGroup: 'amiya-forms' }),
+      operator('amiya-caster', 5, 'Caster', {
+        mandatoryExclusivityGroup: 'amiya-forms',
+      }),
+      operator('amiya-guard', 5, 'Guard', {
+        mandatoryExclusivityGroup: 'amiya-forms',
+      }),
       ...pool,
     ]
     const current = constraints(2, {
-      0: { rarities: [], classes: [], mandatoryExclusivityGroup: 'amiya-forms' },
+      0: {
+        rarities: [],
+        classes: [],
+        mandatoryExclusivityGroup: 'amiya-forms',
+      },
       1: { rarities: [], classes: [], operatorId: 'amiya-guard' },
     })
 
@@ -201,13 +219,21 @@ describe('per-slot allowed sets', () => {
 
   it('reports mandatory-exclusive identities already reserved by other slots', () => {
     const forms = [
-      operator('amiya-caster', 5, 'Caster', { mandatoryExclusivityGroup: 'amiya-forms' }),
-      operator('amiya-guard', 5, 'Guard', { mandatoryExclusivityGroup: 'amiya-forms' }),
+      operator('amiya-caster', 5, 'Caster', {
+        mandatoryExclusivityGroup: 'amiya-forms',
+      }),
+      operator('amiya-guard', 5, 'Guard', {
+        mandatoryExclusivityGroup: 'amiya-forms',
+      }),
       ...pool,
     ]
     const current = constraints(3, {
       0: { rarities: [], classes: [], operatorId: 'amiya-caster' },
-      1: { rarities: [], classes: [], mandatoryExclusivityGroup: 'other-forms' },
+      1: {
+        rarities: [],
+        classes: [],
+        mandatoryExclusivityGroup: 'other-forms',
+      },
     })
 
     expect([...reservedMandatoryGroupsFromSlotConstraints(forms, current, 2)].sort()).toEqual([

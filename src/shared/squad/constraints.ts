@@ -135,10 +135,9 @@ export function createDefaultConstraints(): RandomizerConstraints {
         LimitedAcquisitionGroup,
         boolean
       >,
-      standard: Object.fromEntries(standardAcquisitionGroups.map((group) => [group, true])) as Record<
-        StandardAcquisitionGroup,
-        boolean
-      >,
+      standard: Object.fromEntries(
+        standardAcquisitionGroups.map((group) => [group, true]),
+      ) as Record<StandardAcquisitionGroup, boolean>,
       welfare: Object.fromEntries(welfareAcquisitionGroups.map((group) => [group, true])) as Record<
         WelfareAcquisitionGroup,
         boolean
@@ -316,8 +315,8 @@ export function validateConstraintShape(constraints: RandomizerConstraints): str
       }
       if (
         slot.subclasses !== undefined &&
-        (slot.subclasses.some((subclassId) =>
-          typeof subclassId !== 'string' || subclassId.trim().length === 0,
+        (slot.subclasses.some(
+          (subclassId) => typeof subclassId !== 'string' || subclassId.trim().length === 0,
         ) ||
           new Set(slot.subclasses).size !== slot.subclasses.length)
       ) {

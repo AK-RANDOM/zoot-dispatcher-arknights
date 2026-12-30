@@ -3,7 +3,11 @@ import ModalLayer from '../../../components/common/ModalLayer'
 import { useAppDialogs } from '../../../app/AppDialogs'
 import { useMemo, useState } from 'react'
 import type { Operator } from '../../../../../shared/operator'
-import { cloneGarrison, getGarrisonOperatorConflicts, type Garrison } from '../../../../../shared/garrison/garrison'
+import {
+  cloneGarrison,
+  getGarrisonOperatorConflicts,
+  type Garrison,
+} from '../../../../../shared/garrison/garrison'
 import { useOperatorAppearanceAvatar } from '../../../components/common/operatorAppearance'
 
 function ConflictOperatorIcon({ operator }: { operator: Operator | undefined }): React.JSX.Element {
@@ -63,7 +67,10 @@ export default function GarrisonConflictDialog({
   const conflicts = useMemo(() => getGarrisonOperatorConflicts(garrison), [garrison])
   const conflictIds = new Set(conflicts.map((c) => c.operatorId))
   const conflictStages = garrison.stages
-    .map((stage) => ({ stage, operatorIds: stage.operatorIds.filter((id) => conflictIds.has(id)) }))
+    .map((stage) => ({
+      stage,
+      operatorIds: stage.operatorIds.filter((id) => conflictIds.has(id)),
+    }))
     .filter((row) => row.operatorIds.length)
   const assignments = new Map<string, string[]>()
   for (const stage of garrison.stages) {

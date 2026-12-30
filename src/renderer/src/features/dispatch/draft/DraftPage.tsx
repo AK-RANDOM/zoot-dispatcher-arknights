@@ -17,7 +17,10 @@ import {
 import DraftSessionView from './DraftSessionView'
 import GarrisonDispatchRibbon from '../garrison/GarrisonDispatchRibbon'
 import type { GarrisonDispatchControls } from '../garrison/garrisonDispatch'
-import { loadSelectedDraftRulebookId, saveSelectedDraftRulebookId } from '../../../persistence/rendererPersistence'
+import {
+  loadSelectedDraftRulebookId,
+  saveSelectedDraftRulebookId,
+} from '../../../persistence/rendererPersistence'
 import useDraftSession from './useDraftSession'
 import { createHistoryContext } from '../../../../../shared/history/squadHistory'
 import type { OperatorPreferences } from '../../../../../shared/operators/operatorPool'
@@ -82,7 +85,11 @@ function ConfiguredRulebookDraft({
       const pool = allowedOperatorIds
         ? resolved.pool.filter((operator) => allowedOperatorIds.has(operator.id))
         : resolved.pool
-      return { ...resolved, pool, limitedByGarrison: pool.length < resolved.pool.length }
+      return {
+        ...resolved,
+        pool,
+        limitedByGarrison: pool.length < resolved.pool.length,
+      }
     },
     [dataset, globalPool, pricingProfiles, allowedOperatorIds],
   )

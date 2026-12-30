@@ -1,5 +1,8 @@
 import { resolve } from 'node:path'
-import { advanceDataChannel, publishPreparedData } from '../src/shared/data-package/dataPackageDistribution.ts'
+import {
+  advanceDataChannel,
+  publishPreparedData,
+} from '../src/shared/data-package/dataPackageDistribution.ts'
 
 const args = process.argv.slice(2)
 function option(name: string, fallback?: string): string | undefined {
@@ -26,7 +29,12 @@ async function main() {
   if (!!prepared === !!rollback)
     throw new Error('Choose one prepared build or an existing rollback version.')
   const result = rollback
-    ? await advanceDataChannel({ store, channel, packageId: rollback, confirmProduction })
+    ? await advanceDataChannel({
+        store,
+        channel,
+        packageId: rollback,
+        confirmProduction,
+      })
     : await publishPreparedData({
         preparedRoot: resolve(prepared!),
         store,

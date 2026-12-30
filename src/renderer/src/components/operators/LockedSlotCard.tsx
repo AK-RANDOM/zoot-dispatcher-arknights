@@ -36,7 +36,11 @@ export function lockedSlotPresentation(
   if (constraint.operatorId) {
     const operator = operators.find((candidate) => candidate.id === constraint.operatorId)
     return operator && operatorMatchesSlotConstraint(operator, constraint)
-      ? { operator, classes: [operator.class], rarities: [...constraint.rarities] }
+      ? {
+          operator,
+          classes: [operator.class],
+          rarities: [...constraint.rarities],
+        }
       : null
   }
 
@@ -68,7 +72,11 @@ export function lockedSlotPresentation(
     return { operator, classes, rarities: [...constraint.rarities] }
   }
 
-  return { operator: candidates[0], classes, rarities: [...constraint.rarities] }
+  return {
+    operator: candidates[0],
+    classes,
+    rarities: [...constraint.rarities],
+  }
 }
 
 export default function LockedSlotCard({
@@ -115,9 +123,7 @@ export default function LockedSlotCard({
         responsiveCompact
         operator={presentation.operator}
         animationKey={animationKey}
-        topRightAdornment={
-          <OperatorPadlock constrained />
-        }
+        topRightAdornment={<OperatorPadlock constrained />}
         overlay={
           <div
             className="draft-operator-actions"

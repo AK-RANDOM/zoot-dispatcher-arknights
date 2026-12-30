@@ -29,7 +29,10 @@ export const IS_TEMPORARY_OPERATORS: Operator[] = entries
     subclass: { id: branch, name: branchName },
     faction: { main: null, affiliations: [] },
     availableOn: { cn: true, global: true },
-    release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+    release: {
+      cn: { date: null, yearGroup: null },
+      global: { date: null, yearGroup: null },
+    },
     acquisition: { family: 'welfare', group: 'isRa' },
     collaboration: null,
     alterGroup: null,

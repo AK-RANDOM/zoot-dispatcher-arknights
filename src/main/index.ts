@@ -33,7 +33,11 @@ import {
   getOperatorSkinPortrait,
 } from './artwork/operatorPortraitService'
 import { getOperatorAvatarAsset, getOperatorPromotionAvatar } from './artwork/operatorAvatarService'
-import { getBundledClassIcon, getFactionIcon, getSubclassIcon } from './artwork/operatorUiAssetService'
+import {
+  getBundledClassIcon,
+  getFactionIcon,
+  getSubclassIcon,
+} from './artwork/operatorUiAssetService'
 import { ArknightsAccountService } from './account/service'
 import { AccountSnapshotStore } from './account/snapshotStore'
 import { getArknightsProfileAvatar } from './account/avatarService'

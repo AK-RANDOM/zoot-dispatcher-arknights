@@ -15,7 +15,9 @@ describe('fetchLatestOperatorDatasetSources', () => {
     expect(operatorDatasetNeedsPipelineRefresh({})).toBe(true)
     expect(operatorDatasetNeedsPipelineRefresh({ dataPipelineVersion: 0 })).toBe(true)
     expect(
-      operatorDatasetNeedsPipelineRefresh({ dataPipelineVersion: OPERATOR_DATA_PIPELINE_VERSION }),
+      operatorDatasetNeedsPipelineRefresh({
+        dataPipelineVersion: OPERATOR_DATA_PIPELINE_VERSION,
+      }),
     ).toBe(false)
   })
   it('uses one branch-head lookup per upstream repository', async () => {
@@ -157,7 +159,10 @@ describe('operator updates with newly released branches', () => {
       if (url.endsWith('/uniequip_data.json'))
         body = {
           subProfDict: {
-            dispatcher: { subProfessionId: 'dispatcher', subProfessionName: '调度员' },
+            dispatcher: {
+              subProfessionId: 'dispatcher',
+              subProfessionName: '调度员',
+            },
           },
         }
       if (url.endsWith(UPSTREAM.releaseInfoPath)) {

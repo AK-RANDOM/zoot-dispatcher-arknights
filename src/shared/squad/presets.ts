@@ -87,12 +87,18 @@ export function createNoConstraintConfiguration(squadSize = 12): SquadConfigurat
   }
 }
 
-const exact = (value: number): NumericConstraint => ({ min: value, max: value })
+const exact = (value: number): NumericConstraint => ({
+  min: value,
+  max: value,
+})
 const classMinimums = (minimum: number): Partial<Record<OperatorClass, NumericConstraint>> =>
   Object.fromEntries(
     operatorClasses.map((operatorClass) => [operatorClass, { min: minimum, max: 12 }]),
   ) as Partial<Record<OperatorClass, NumericConstraint>>
-const slot = (rarities: OperatorRarity[]): SlotConstraint => ({ rarities, classes: [] })
+const slot = (rarities: OperatorRarity[]): SlotConstraint => ({
+  rarities,
+  classes: [],
+})
 
 function mappedSlots(rarities: OperatorRarity[][]): SlotConstraint[] {
   return Array.from({ length: 12 }, (_, index) =>

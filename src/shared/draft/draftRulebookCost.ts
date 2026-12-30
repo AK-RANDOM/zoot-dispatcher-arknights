@@ -280,7 +280,10 @@ function getInteractionCostRange(
       candidate.id,
       { interactions: resolved },
     )
-    return { minimumModifier: emptyStateModifier, maximumModifier: emptyStateModifier }
+    return {
+      minimumModifier: emptyStateModifier,
+      maximumModifier: emptyStateModifier,
+    }
   }
 
   return { minimumModifier, maximumModifier }

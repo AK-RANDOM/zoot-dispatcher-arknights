@@ -2,7 +2,11 @@ import { describe, expect, it, vi } from 'vitest'
 import { createDefaultConstraints } from '../../../../shared/squad/constraints'
 import { createDefaultOperatorPreferences } from '../../../../shared/operators/operatorPool'
 import type { Operator } from '../../../../shared/operator'
-import { createSquadRerollPlanner, generateSquad, rollSquadReroll } from '../../../../shared/squad/randomizer'
+import {
+  createSquadRerollPlanner,
+  generateSquad,
+  rollSquadReroll,
+} from '../../../../shared/squad/randomizer'
 import {
   historyClone,
   normalizeSquadHistory,
@@ -37,7 +41,10 @@ function operator(id: string): Operator {
     subclass: { id: 'fighter', name: 'Fighter' },
     faction: { main: null, affiliations: [] },
     availableOn: { cn: true, global: true },
-    release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+    release: {
+      cn: { date: null, yearGroup: null },
+      global: { date: null, yearGroup: null },
+    },
     acquisition: { family: 'standard', group: null },
     collaboration: null,
     alterGroup: null,
@@ -115,7 +122,11 @@ describe('persistent Standard history', () => {
       recorder.capture(input, 'reroll')
     }
     expect(entries()).toHaveLength(1)
-    expect(entries()[0]).toMatchObject({ id: first.id, createdAt: first.createdAt, rerollCount: 2 })
+    expect(entries()[0]).toMatchObject({
+      id: first.id,
+      createdAt: first.createdAt,
+      rerollCount: 2,
+    })
     expect(entries()[0].updatedAt).not.toBe(first.updatedAt)
     expect(entries()[0].members.map((op) => op.id)).toEqual(input.members.map((op) => op.id))
     expect(entries()[0].constraints.slots.every((slot) => !slot.operatorId)).toBe(true)
@@ -193,7 +204,10 @@ describe('persistent Standard history', () => {
     input.members = [operator('c'), operator('d')]
     input.chain.exhaustedOperatorIds = ['a', 'b']
     recorder.capture(input, 'reroll')
-    expect(entries()[0].chain).toEqual({ enabled: true, exhaustedOperatorIds: ['a', 'b'] })
+    expect(entries()[0].chain).toEqual({
+      enabled: true,
+      exhaustedOperatorIds: ['a', 'b'],
+    })
     expect(entries()[0].eligibleOperatorIds).toEqual(snapshot().eligibleOperatorIds)
   })
 
@@ -214,7 +228,10 @@ describe('persistent Standard history', () => {
     const recorder = new StandardSquadHistoryRecorder(save)
     expect(() => recorder.capture(snapshot(), 'generate')).not.toThrow()
     recorder.capture(snapshot(), 'reroll')
-    expect(save.mock.calls[1][0]).toMatchObject({ id: save.mock.calls[0][0].id, rerollCount: 1 })
+    expect(save.mock.calls[1][0]).toMatchObject({
+      id: save.mock.calls[0][0].id,
+      rerollCount: 1,
+    })
   })
 })
 
@@ -253,7 +270,10 @@ describe('history validation and persistence compatibility', () => {
       RENDERER_PERSISTENCE_KEY,
       JSON.stringify({
         ...root,
-        squadHistory: { version: 1, entries: [...corrupt, valid, historyClone(valid)] },
+        squadHistory: {
+          version: 1,
+          entries: [...corrupt, valid, historyClone(valid)],
+        },
       }),
     )
     expect(loadSquadHistory(storage).entries).toEqual([valid])

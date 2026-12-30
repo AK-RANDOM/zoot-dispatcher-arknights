@@ -1,5 +1,9 @@
 import type { CSSProperties } from 'react'
-import type { DraftAction, DraftState, ResolvedDraftConfiguration } from '../../../../../shared/draft/draft'
+import type {
+  DraftAction,
+  DraftState,
+  ResolvedDraftConfiguration,
+} from '../../../../../shared/draft/draft'
 import type { Operator, OperatorDataset } from '../../../../../shared/operator'
 import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
 import DraftOperatorCard from './DraftOperatorCard'
@@ -102,8 +106,12 @@ export default function DraftDecisionPlane({
   const offerCardCount = Math.max(1, offeredOperators.length)
   const stripCardCount = offerCardCount + sideCardCount
   const planeStyle = { '--draft-strip-count': stripCardCount } as CSSProperties
-  const offersGroupStyle = { '--draft-group-count': offerCardCount } as CSSProperties
-  const sideRailStyle = { '--draft-group-count': sideCardCount } as CSSProperties
+  const offersGroupStyle = {
+    '--draft-group-count': offerCardCount,
+  } as CSSProperties
+  const sideRailStyle = {
+    '--draft-group-count': sideCardCount,
+  } as CSSProperties
 
   return (
     <div className="draft-decision-plane" style={planeStyle} aria-label="Current Draft decision">

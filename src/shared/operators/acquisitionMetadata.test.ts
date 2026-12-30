@@ -88,7 +88,10 @@ describe('acquisition metadata', () => {
         limitedIds,
       })
 
-    expect(classify('cny', '2024-02-01')).toEqual({ family: 'limited', group: 'cny' })
+    expect(classify('cny', '2024-02-01')).toEqual({
+      family: 'limited',
+      group: 'cny',
+    })
     expect(classify('anniv', '2024-05-01')).toEqual({
       family: 'limited',
       group: 'anniversary',

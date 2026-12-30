@@ -71,7 +71,10 @@ describe('complete data package reader and activation', () => {
     }
     rehashDataPackage(next)
     const feed = fixtureFeed(next)
-    const client = new DataPackageClient({ ...base.options, fetchImpl: feed.fetchImpl })
+    const client = new DataPackageClient({
+      ...base.options,
+      fetchImpl: feed.fetchImpl,
+    })
     expect((await client.checkUpdates()).updateAvailable).toBe(true)
     expect((await client.getCatalog('global', 'en'))[0].name).toBe('Fixture en')
     const results = await Promise.all([client.installUpdate(), client.installUpdate()])
@@ -146,7 +149,13 @@ describe('complete data package reader and activation', () => {
     const newer = dataPackageFixture('2026-01-03T00:00:00.000Z').artifact
     const base = setup(newer)
     const older = dataPackageFixture().artifact
-    base.replace(canonicalPackageJson({ formatVersion: 1, current: saved(older), previous: null }))
+    base.replace(
+      canonicalPackageJson({
+        formatVersion: 1,
+        current: saved(older),
+        previous: null,
+      }),
+    )
     expect((await new DataPackageClient(base.options).getInfo()).packageId).toBe(
       newer.manifest.packageId,
     )
@@ -204,7 +213,10 @@ describe('complete data package reader and activation', () => {
     const base = setup()
     const feed = fixtureFeed(dataPackageFixture('2026-01-02T00:00:00.000Z').artifact)
     feed.pointer.minimumReaderVersion = 2
-    const client = new DataPackageClient({ ...base.options, fetchImpl: feed.fetchImpl })
+    const client = new DataPackageClient({
+      ...base.options,
+      fetchImpl: feed.fetchImpl,
+    })
     expect((await client.checkUpdates()).message).toContain('newer version of the app')
     await expect(client.installUpdate()).rejects.toThrow(/newer version/)
     expect(feed.requests.every((url) => url.endsWith('preview.json'))).toBe(true)
@@ -218,7 +230,10 @@ describe('complete data package reader and activation', () => {
 
   it('uses persistent browser data offline and remains usable when browser storage is blocked', async () => {
     const base = setup()
-    await new DataPackageClient({ ...base.options, cacheBundled: true }).getDataset()
+    await new DataPackageClient({
+      ...base.options,
+      cacheBundled: true,
+    }).getDataset()
     const loadBundled = async () => {
       throw new Error('Offline')
     }
@@ -228,7 +243,12 @@ describe('complete data package reader and activation', () => {
     vi.mocked(base.storage.load).mockRejectedValue(new Error('Blocked'))
     vi.mocked(base.storage.save).mockRejectedValue(new Error('Quota exceeded'))
     expect(
-      (await new DataPackageClient({ ...base.options, cacheBundled: true }).getDataset()).operators,
+      (
+        await new DataPackageClient({
+          ...base.options,
+          cacheBundled: true,
+        }).getDataset()
+      ).operators,
     ).toHaveLength(300)
   })
 

@@ -1,5 +1,9 @@
 import { useMemo, useRef } from 'react'
-import type { DraftAction, DraftState, ResolvedDraftConfiguration } from '../../../../../shared/draft/draft'
+import type {
+  DraftAction,
+  DraftState,
+  ResolvedDraftConfiguration,
+} from '../../../../../shared/draft/draft'
 import type { Operator } from '../../../../../shared/operator'
 import ClassIcon from '../../../components/common/ClassIcon'
 import { FactionIcon } from '../../../components/filters/FilterAssetIcon'
@@ -9,7 +13,9 @@ import { useOperatorAppearanceAvatar } from '../../../components/common/operator
 import { useImportedArknightsAccount } from '../../../persistence/arknightsAccountState'
 import { importedAccountOperatorState } from '../../../../../shared/account/arknightsAccountReconciliation'
 import { loadOperatorPreferences } from '../../../persistence/operatorPreferencesStorage'
-import OperatorEliteLevel, { UnownedOperatorIndicator } from '../../../components/operators/OperatorEliteLevel'
+import OperatorEliteLevel, {
+  UnownedOperatorIndicator,
+} from '../../../components/operators/OperatorEliteLevel'
 import {
   resolveDraftActionPresentation,
   capacityExpansionWaitLabel,
@@ -23,8 +29,10 @@ import useWrappedOperatorName from '../../../hooks/useWrappedOperatorName'
 import MiniOperatorCard from '../../../components/operators/MiniOperatorCard'
 
 const openSlotIconUrl = new URL('../../../assets/draft/open-slot-icon.png', import.meta.url).href
-const overflowSlotIconUrl = new URL('../../../assets/draft/overflow-slot-icon.png', import.meta.url).href
-const lockedSlotIconUrl = new URL('../../../assets/draft/locked-slot-icon.png', import.meta.url).href
+const overflowSlotIconUrl = new URL('../../../assets/draft/overflow-slot-icon.png', import.meta.url)
+  .href
+const lockedSlotIconUrl = new URL('../../../assets/draft/locked-slot-icon.png', import.meta.url)
+  .href
 
 interface DraftSquadGridProps {
   state: DraftState

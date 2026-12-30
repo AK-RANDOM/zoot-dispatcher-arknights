@@ -24,7 +24,10 @@ import useCuratePresentation from '../features/operators/useCuratePresentation'
 import SettingsPage from '../features/settings/SettingsPage'
 import StandardPage from '../features/dispatch/standard/StandardPage'
 import useOperatorDataset from '../hooks/useOperatorDataset'
-import { createDefaultConstraints, type RandomizerConstraints } from '../../../shared/squad/constraints'
+import {
+  createDefaultConstraints,
+  type RandomizerConstraints,
+} from '../../../shared/squad/constraints'
 import type { GameLocale, Operator, ReleaseServer } from '../../../shared/operator'
 import {
   accountProgressionRank,
@@ -33,8 +36,14 @@ import {
   type OperatorAppearanceChoice,
   type OperatorPreferences,
 } from '../../../shared/operators/operatorPool'
-import { releaseRangeIsValid, remapReleaseConstraintServer } from '../../../shared/operators/releaseBounds'
-import { loadOperatorPreferences, saveOperatorPreferences } from '../persistence/operatorPreferencesStorage'
+import {
+  releaseRangeIsValid,
+  remapReleaseConstraintServer,
+} from '../../../shared/operators/releaseBounds'
+import {
+  loadOperatorPreferences,
+  saveOperatorPreferences,
+} from '../persistence/operatorPreferencesStorage'
 import type { StoredSquadPreset } from '../../../shared/squad/presets'
 import {
   dismissWarning,
@@ -48,7 +57,10 @@ import {
   warningIsDismissed,
   type AppTheme,
 } from '../persistence/rendererPersistence'
-import { notifyOperatorAppearanceChanged, changeAppearanceRegion } from '../components/common/operatorAppearance'
+import {
+  notifyOperatorAppearanceChanged,
+  changeAppearanceRegion,
+} from '../components/common/operatorAppearance'
 import { useImportedArknightsAccount } from '../persistence/arknightsAccountState'
 import { importedAccountOwnedOperatorIds } from '../../../shared/account/arknightsAccountReconciliation'
 
@@ -149,7 +161,10 @@ export default function App(): React.JSX.Element {
   const importedAccount = useImportedArknightsAccount()
   useEffect(() => {
     if (importedAccount !== null || operatorPreferences.accountFilterMode === 'ignore') return
-    setOperatorPreferences((current) => ({ ...current, accountFilterMode: 'ignore' }))
+    setOperatorPreferences((current) => ({
+      ...current,
+      accountFilterMode: 'ignore',
+    }))
     markPoolChanged()
     setMessage('Account filtering was disabled because imported account data was cleared.')
   }, [importedAccount, operatorPreferences.accountFilterMode, markPoolChanged])

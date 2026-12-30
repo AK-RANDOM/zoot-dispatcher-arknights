@@ -275,7 +275,10 @@ describe('daily PRTS detection', () => {
     return {
       formatVersion: 1,
       generatedAt: '2026-12-01T00:00:00Z',
-      sources: { gamedataCommit: 'a'.repeat(40), releaseMetadataCommit: 'b'.repeat(40) },
+      sources: {
+        gamedataCommit: 'a'.repeat(40),
+        releaseMetadataCommit: 'b'.repeat(40),
+      },
       inputs: [
         {
           url,
@@ -302,7 +305,9 @@ describe('daily PRTS detection', () => {
       await publishedDatesChanged(snapshot(body), async (input) => {
         requests.push(String(input))
         return new Response(
-          JSON.stringify({ cargoquery: requests.length === 1 ? Array(500).fill(row) : [row] }),
+          JSON.stringify({
+            cargoquery: requests.length === 1 ? Array(500).fill(row) : [row],
+          }),
         )
       }),
     ).toBe(true)
@@ -339,7 +344,9 @@ describe('protected-main CI gate', () => {
         if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
         if (url.includes('/statuses/')) return Response.json({}, { status: 201 })
         if (url.endsWith('/jobs'))
-          return Response.json({ jobs: [{ name: 'validate', conclusion: 'success' }] })
+          return Response.json({
+            jobs: [{ name: 'validate', conclusion: 'success' }],
+          })
         polls++
         return Response.json({
           workflow_runs: [
@@ -408,7 +415,9 @@ describe('protected-main CI gate', () => {
           const url = String(input)
           if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
           if (url.endsWith('/jobs'))
-            return Response.json({ jobs: [{ name: 'validate', conclusion: 'success' }] })
+            return Response.json({
+              jobs: [{ name: 'validate', conclusion: 'success' }],
+            })
           if (url.includes('/statuses/')) return new Response('', { status: 403 })
           return Response.json({
             workflow_runs: [
@@ -507,7 +516,10 @@ describe('artwork prerequisite for daily metadata', () => {
   it('fails closed when sync status cannot be verified', async () => {
     await expect(waitForArtworkMirror({ since, timeoutMs: 0 })).rejects.toThrow(/Timed out/)
     await expect(
-      waitForArtworkMirror({ since, fetchImpl: async () => new Response('', { status: 403 }) }),
+      waitForArtworkMirror({
+        since,
+        fetchImpl: async () => new Response('', { status: 403 }),
+      }),
     ).rejects.toThrow(/403/)
   })
 })

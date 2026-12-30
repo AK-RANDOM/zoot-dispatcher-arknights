@@ -18,9 +18,14 @@ import GarrisonDispatchRibbon from '../garrison/GarrisonDispatchRibbon'
 import type { GarrisonDispatchControls } from '../garrison/garrisonDispatch'
 import BoundPill from '../../../components/common/BoundPill'
 import SimpleSquadConstraints from '../../../components/constraints/SimpleSquadConstraints'
-import { squadBoundsAreSimple, toSimpleSquadBounds } from '../../../components/constraints/squadConstraintModes'
+import {
+  squadBoundsAreSimple,
+  toSimpleSquadBounds,
+} from '../../../components/constraints/squadConstraintModes'
 import ClassIcon from '../../../components/common/ClassIcon'
-import LockedSlotCard, { lockedSlotPresentation } from '../../../components/operators/LockedSlotCard'
+import LockedSlotCard, {
+  lockedSlotPresentation,
+} from '../../../components/operators/LockedSlotCard'
 import OperatorCard from '../../../components/operators/OperatorCard'
 import OperatorPadlock from '../../../components/operators/OperatorPadlock'
 import RandomOperatorCard from '../../../components/operators/RandomOperatorCard'
@@ -28,14 +33,22 @@ import UnavailableOperatorCard from '../../../components/operators/UnavailableOp
 import SquadConstraintEditor from '../../../components/constraints/SquadConstraintEditor'
 import SlotClassConstraintIndicator from '../../../components/constraints/SlotClassConstraintIndicator'
 import TextInputDialog from '../../../components/common/TextInputDialog'
-import { comparePoolGroups, comparePoolOperators, groupLabel } from '../../../components/pool/PoolPanelPresentation'
+import {
+  comparePoolGroups,
+  comparePoolOperators,
+  groupLabel,
+} from '../../../components/pool/PoolPanelPresentation'
 import PoolSortControls from '../../../components/pool/PoolSortControls'
 import { useImportedArknightsAccount } from '../../../persistence/arknightsAccountState'
 import CurateOperatorList from '../../operators/CurateOperatorList'
 import SquadShareButton from '../../../components/sharing/SquadShareButton'
 import ClearSquadButton from '../../../components/dispatch/ClearSquadButton'
 import { StandardSquadHistoryRecorder } from '../../history/standardSquadHistory'
-import { createHistoryContext, historyClone, type HistoryContext } from '../../../../../shared/history/squadHistory'
+import {
+  createHistoryContext,
+  historyClone,
+  type HistoryContext,
+} from '../../../../../shared/history/squadHistory'
 import type { OperatorPreferences } from '../../../../../shared/operators/operatorPool'
 import useOverflowScroll from '../../../hooks/useOverflowScroll'
 import { checkStandardRerolls } from './standardRerollChecks'
@@ -384,7 +397,10 @@ export default function StandardPage({
       }))
     )
       return
-    onConstraintsChange((current) => ({ ...update(current), slots: createEmptySlotConstraints() }))
+    onConstraintsChange((current) => ({
+      ...update(current),
+      slots: createEmptySlotConstraints(),
+    }))
     markCustom()
     onMessage(`${label} bound saved. Slot constraints were reset.`)
   }
@@ -462,7 +478,10 @@ export default function StandardPage({
     setUserPresets((current) =>
       current.map((preset) =>
         preset.id === selectedPreset.id
-          ? { ...preset, configuration: cloneSquadConfiguration(currentSquadConfiguration) }
+          ? {
+              ...preset,
+              configuration: cloneSquadConfiguration(currentSquadConfiguration),
+            }
           : preset,
       ),
     )
@@ -474,7 +493,10 @@ export default function StandardPage({
   }
   const duplicateSelectedPreset = (): void => {
     if (!selectedPreset) return
-    setPresetNameDialog({ mode: 'duplicate', initialValue: `${selectedPreset.name} copy` })
+    setPresetNameDialog({
+      mode: 'duplicate',
+      initialValue: `${selectedPreset.name} copy`,
+    })
   }
   const confirmPresetName = (name: string): void => {
     const action = presetNameDialog

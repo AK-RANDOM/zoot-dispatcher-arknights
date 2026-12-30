@@ -280,7 +280,9 @@ describe('Iteration 6 Pool persistence model', () => {
   it('applies stable Race exclusions to the same final pool used by Standard and Draft', () => {
     const raceRoster = [
       operator('char_oni', '2024-01-01', { raceIds: ['race:cn:%E9%AC%BC'] }),
-      operator('char_sankta', '2024-01-01', { raceIds: ['race:cn:%E8%90%A8%E7%A7%91%E5%A1%94'] }),
+      operator('char_sankta', '2024-01-01', {
+        raceIds: ['race:cn:%E8%90%A8%E7%A7%91%E5%A1%94'],
+      }),
       operator('char_legacy', '2024-01-01'),
     ]
     const excludedRaceIds = ['race:cn:%E9%AC%BC', RACE_UNAVAILABLE_ID]

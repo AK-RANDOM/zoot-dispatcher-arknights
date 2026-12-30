@@ -101,7 +101,12 @@ async function main(): Promise<void> {
     const report = JSON.parse(await readFile(join(baselineRoot, 'report.json'), 'utf8')) as {
       capturedAt: string
       provenance: { detectedSources: OperatorDatasetSources }
-      requests: Array<{ url: string; bodySha256: string; decodedBytes: number; status: number }>
+      requests: Array<{
+        url: string
+        bodySha256: string
+        decodedBytes: number
+        status: number
+      }>
     }
     const unique = new Map<string, DataPackageInput>()
     for (const request of report.requests) {
@@ -160,7 +165,10 @@ async function main(): Promise<void> {
     return githubApiFetch(process.env['GH_TOKEN'])(resource, init)
   }
   const result = snapshot
-    ? await rebuildDataPackage(snapshot, readInput!, { producerSourceSha256, previousDataset })
+    ? await rebuildDataPackage(snapshot, readInput!, {
+        producerSourceSha256,
+        previousDataset,
+      })
     : await captureDataPackage({
         producerSourceSha256,
         previousDataset,
@@ -186,7 +194,10 @@ async function main(): Promise<void> {
       const body = await readFile(join(compareRoot, path))
       if (dataSha256(body) !== expected.sha256)
         throw new Error(`Baseline snapshot checksum mismatch: ${path}`)
-      comparisons.push({ path, ...compareJson(JSON.parse(body.toString('utf8')), value) })
+      comparisons.push({
+        path,
+        ...compareJson(JSON.parse(body.toString('utf8')), value),
+      })
     }
     await compare('rebuilt-operator-behavior.json', operatorBehaviorSnapshot(prepared.dataset))
     for (const catalog of prepared.catalogs)

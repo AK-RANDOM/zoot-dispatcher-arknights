@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { getGarrisonOperatorConflicts, type Garrison } from '../../../../../shared/garrison/garrison'
+import {
+  getGarrisonOperatorConflicts,
+  type Garrison,
+} from '../../../../../shared/garrison/garrison'
 import { setConflictAssignments } from './garrisonConflictAssignments'
 const original: Garrison = {
   id: 'g',
@@ -37,7 +40,10 @@ describe('Garrison conflict assignments', () => {
     expect(restored.stages[1].operatorIds).toEqual(original.stages[1].operatorIds)
   })
   it('preserves a stage clear and never adds an operator to an unrelated stage', () => {
-    const pending = { ...original, stages: original.stages.map((s) => ({ ...s, operatorIds: [] })) }
+    const pending = {
+      ...original,
+      stages: original.stages.map((s) => ({ ...s, operatorIds: [] })),
+    }
     const result = setConflictAssignments(original, pending, 'only0', ['0', '1'])
     expect(result.stages[0].operatorIds).toEqual(['only0'])
     expect(result.stages[1].operatorIds).toEqual([])

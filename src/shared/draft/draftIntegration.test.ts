@@ -28,7 +28,9 @@ function operator(id: string, date = '2024-01-01'): Operator {
 function finishDraft(state: DraftState, pool: readonly Operator[]): DraftState {
   let current = state
   while (current.status === 'active') {
-    current = pickDraftOperator(current, pool, current.currentOfferIds[0], { random: () => 0 })
+    current = pickDraftOperator(current, pool, current.currentOfferIds[0], {
+      random: () => 0,
+    })
   }
   return current
 }

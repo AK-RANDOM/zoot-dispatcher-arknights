@@ -4,7 +4,12 @@ import {
   type NumericConstraint,
   type RandomizerConstraints,
 } from '../../../../../shared/squad/constraints'
-import { operatorClasses, operatorRarities, type Operator, type OperatorRarity } from '../../../../../shared/operator'
+import {
+  operatorClasses,
+  operatorRarities,
+  type Operator,
+  type OperatorRarity,
+} from '../../../../../shared/operator'
 
 type Composition = Pick<Operator, 'class' | 'rarity'>
 
@@ -35,7 +40,9 @@ export function singleRerollReason(
     (rarity) =>
       (slotRarities.length === 0 || slotRarities.includes(rarity)) &&
       requiredRarities.every((required) => required === rarity) &&
-      requiredGroups.every(({ rarities }) => (rarities as readonly OperatorRarity[]).includes(rarity)),
+      requiredGroups.every(({ rarities }) =>
+        (rarities as readonly OperatorRarity[]).includes(rarity),
+      ),
   )
 
   const requiredClass = requiredClasses[0]
@@ -49,8 +56,8 @@ export function singleRerollReason(
     const rarityLabel =
       allowedRarities.length === operatorRarities.length
         ? ''
-        : (requiredGroups.find(({ rarities }) => rarities.length === allowedRarities.length)?.label ??
-          allowedRarities.map((rarity) => `${rarity}★`).join('/'))
+        : (requiredGroups.find(({ rarities }) => rarities.length === allowedRarities.length)
+            ?.label ?? allowedRarities.map((rarity) => `${rarity}★`).join('/'))
     const replacement = [rarityLabel, requiredClass].filter(Boolean).join(' ')
     if (replacement) return `No ${replacement}${requiredClass ? '' : ' replacement'} left`
   }

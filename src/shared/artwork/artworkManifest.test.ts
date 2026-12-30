@@ -88,7 +88,10 @@ describe('owned runtime artwork manifest', () => {
     forged.assets['avatar/char_test.png'].path = 'https://unowned.invalid/test.png'
     await expect(validateArtworkManifest(forged)).rejects.toThrow(/entry/)
     await expect(
-      validateArtworkManifest({ ...manifest, manifestId: 'sha256:' + '0'.repeat(64) }),
+      validateArtworkManifest({
+        ...manifest,
+        manifestId: 'sha256:' + '0'.repeat(64),
+      }),
     ).rejects.toThrow(/checksum/)
   })
   it('encodes skin identifiers and rejects traversal or foreign reference URLs', () => {
@@ -117,7 +120,9 @@ describe('owned runtime artwork manifest', () => {
   it('activates artwork-only additions without reinstalling metadata and retains cache identities', async () => {
     const original = await fixture('2026-12-01T00:00:00Z'),
       next = await fixture()
-    next.assets['is/squad/new_squad.png'] = { ...next.assets['avatar/char_test.png'] }
+    next.assets['is/squad/new_squad.png'] = {
+      ...next.assets['avatar/char_test.png'],
+    }
     next.manifestId =
       'sha256:' + (await artworkHash(canonicalArtwork({ schemaVersion: 1, assets: next.assets })))
     let remote = original
@@ -126,7 +131,11 @@ describe('owned runtime artwork manifest', () => {
     const client = new ArtworkManifestClient({
       fetchImpl: async (url) =>
         String(url).endsWith('/current.json')
-          ? Response.json({ schemaVersion: 1, revision, manifestId: remote.manifestId })
+          ? Response.json({
+              schemaVersion: 1,
+              revision,
+              manifestId: remote.manifestId,
+            })
           : Response.json(remote),
       save,
     })

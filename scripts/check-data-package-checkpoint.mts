@@ -65,7 +65,9 @@ const config = {
   expected: await expected(bundled),
   next: await expected(next),
   marker,
-  sourceFiles: execFileSync('git', ['status', '--short'], { encoding: 'utf8' }).trim(),
+  sourceFiles: execFileSync('git', ['status', '--short'], {
+    encoding: 'utf8',
+  }).trim(),
 }
 await fs.writeFile(join(directory, 'config.json'), canonicalPackageJson(config))
 await fs.writeFile(join(directory, 'legacy-operators.json'), next.files['operators.json'])
@@ -185,7 +187,10 @@ async function checkpointMain() {
           return
         }
         body = Buffer.from(
-          JSON.stringify({ ...pointer, minimumReaderVersion: mode === 'incompatible' ? 2 : 1 }),
+          JSON.stringify({
+            ...pointer,
+            minimumReaderVersion: mode === 'incompatible' ? 2 : 1,
+          }),
         )
       } else if (url.pathname === `/feed/${pointer.artifactPath}`) {
         body = await fs.readFile(path.join(directory, 'package.json.gz'))
@@ -249,7 +254,9 @@ async function checkpointMain() {
   await app.whenReady()
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
     if (details.url.startsWith(config.pin.baseUrl)) {
-      callback({ redirectURL: `${origin}/feed/${details.url.slice(config.pin.baseUrl.length)}` })
+      callback({
+        redirectURL: `${origin}/feed/${details.url.slice(config.pin.baseUrl.length)}`,
+      })
       return
     }
     const cancel = /^https?:/.test(details.url) && new URL(details.url).hostname !== '127.0.0.1'
@@ -281,7 +288,11 @@ async function checkpointMain() {
     return window.checkpoint.checkpointDataSnapshot(window.desktop)
   })()`)
   const matches = (
-    actual: { info: { packageId?: string }; files: unknown; localized: unknown },
+    actual: {
+      info: { packageId?: string }
+      files: unknown
+      localized: unknown
+    },
     expected: typeof config.expected,
   ) => {
     assert.equal(actual.info.packageId, expected.info.packageId)

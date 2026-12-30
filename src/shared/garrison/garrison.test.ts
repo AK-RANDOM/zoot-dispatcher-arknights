@@ -68,10 +68,26 @@ describe('Garrison model', () => {
   it('orders participants by usage, then stage order, then slot order', () => {
     const doc = sampleGarrison()
     doc.stages = [
-      { id: 'early', name: 'First', operatorIds: ['first-single', 'second-tie', 'first-tie'] },
-      { id: 'middle', name: 'Second', operatorIds: ['first-tie', 'second-tie', 'other'] },
-      { id: 'late', name: 'Third', operatorIds: ['most', 'most-tail', 'most-tail-2'] },
-      { id: 'last', name: 'Last', operatorIds: ['most', 'second-tie', 'first-tie'] },
+      {
+        id: 'early',
+        name: 'First',
+        operatorIds: ['first-single', 'second-tie', 'first-tie'],
+      },
+      {
+        id: 'middle',
+        name: 'Second',
+        operatorIds: ['first-tie', 'second-tie', 'other'],
+      },
+      {
+        id: 'late',
+        name: 'Third',
+        operatorIds: ['most', 'most-tail', 'most-tail-2'],
+      },
+      {
+        id: 'last',
+        name: 'Last',
+        operatorIds: ['most', 'second-tie', 'first-tie'],
+      },
       { id: 'end', name: 'End', operatorIds: ['most', 'most-tail'] },
     ]
     expect(getGarrisonParticipation(doc)).toEqual([
@@ -116,7 +132,11 @@ describe('Garrison model', () => {
 
   it('clones documents without sharing mutable stage arrays', () => {
     const original = createGarrison('Clone')
-    original.stages.push({ id: 'stage:a', name: 'Stage A', operatorIds: ['char_a'] })
+    original.stages.push({
+      id: 'stage:a',
+      name: 'Stage A',
+      operatorIds: ['char_a'],
+    })
     const cloned = cloneGarrison(original)
     cloned.stages[0]?.operatorIds.push('char_b')
     expect(original.stages[0]?.operatorIds).toEqual(['char_a'])

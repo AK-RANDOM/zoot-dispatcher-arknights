@@ -344,7 +344,11 @@ export class ArknightsAccountProtocol {
       platform: 1,
       channelId: '3',
       subChannel: '3',
-      extension: JSON.stringify({ type: 1, uid: channelUid, token: channelToken }),
+      extension: JSON.stringify({
+        type: 1,
+        uid: channelUid,
+        token: channelToken,
+      }),
       worldId: '3',
       deviceId: deviceIds.deviceId,
       deviceId2: deviceIds.deviceId2,

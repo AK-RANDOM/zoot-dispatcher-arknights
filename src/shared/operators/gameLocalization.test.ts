@@ -1,11 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { GAME_LOCALE_FALLBACKS, localizeOperatorDataset } from '../gameLocalization'
-import type {
-  GameStringCatalog,
-  Operator,
-  OperatorClass,
-  OperatorDataset,
-} from '../operator'
+import type { GameStringCatalog, Operator, OperatorClass, OperatorDataset } from '../operator'
 import { RACE_UNAVAILABLE_ID } from '../raceMetadata'
 
 const englishClassLabels: Record<OperatorClass, string> = {
@@ -142,8 +137,7 @@ describe('game localization', () => {
       )
     }
     expect(
-      localizeOperatorDataset(source, 'cn').operators.find(({ id }) => id === 'char_future')
-        ?.name,
+      localizeOperatorDataset(source, 'cn').operators.find(({ id }) => id === 'char_future')?.name,
     ).toBe('未来干员')
   })
 

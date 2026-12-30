@@ -16,7 +16,11 @@ const dateLabel = (date: string): string =>
     timeStyle: 'short',
   })
 
-const historyLabels = { standard: 'Standard', draft: 'Draft', 'is-opening': isStarterTabLabel }
+const historyLabels = {
+  standard: 'Standard',
+  draft: 'Draft',
+  'is-opening': isStarterTabLabel,
+}
 const emptyHistory = {
   standard: ['No Standard squads yet', 'Generate a squad to save it here.'],
   draft: ['No Drafts yet', 'Finish or finalize a Draft to save it here.'],

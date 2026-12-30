@@ -1,6 +1,10 @@
 import { app } from 'electron'
 import { join } from 'node:path'
-import type { OperatorDataInfo, OperatorUpdateCheck, OperatorUpdateResult } from '../../shared/platform/desktop'
+import type {
+  OperatorDataInfo,
+  OperatorUpdateCheck,
+  OperatorUpdateResult,
+} from '../../shared/platform/desktop'
 import type { OperatorDataset } from '../../shared/operator'
 import { operatorAvatarAsset } from '../../shared/artwork/artwork'
 import { operatorArtworkCache, artworkManifestClient } from '../artwork/operatorArtwork'

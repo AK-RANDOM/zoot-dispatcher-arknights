@@ -2,7 +2,10 @@ import { useAppDialogs } from '../../app/AppDialogs'
 import { useEffect, useMemo, useState } from 'react'
 import { TreeGroup, TriStateCheckbox } from '../../components/filters/FilterTreeGroup'
 import SquadValidationBox from '../../components/dispatch/SquadValidationBox'
-import { createDefaultConstraints, type RandomizerConstraints } from '../../../../shared/squad/constraints'
+import {
+  createDefaultConstraints,
+  type RandomizerConstraints,
+} from '../../../../shared/squad/constraints'
 import {
   limitedAcquisitionGroups,
   standardAcquisitionGroups,
@@ -426,7 +429,10 @@ export default function OperatorsPage({
                   ...current,
                   acquisition: {
                     ...current.acquisition,
-                    standard: { ...current.acquisition.standard, [group]: checked },
+                    standard: {
+                      ...current.acquisition.standard,
+                      [group]: checked,
+                    },
                   },
                 }))
               }
@@ -448,7 +454,10 @@ export default function OperatorsPage({
                   ...current,
                   acquisition: {
                     ...current.acquisition,
-                    limited: { ...current.acquisition.limited, [group]: checked },
+                    limited: {
+                      ...current.acquisition.limited,
+                      [group]: checked,
+                    },
                   },
                 }))
               }
@@ -470,7 +479,10 @@ export default function OperatorsPage({
                   ...current,
                   acquisition: {
                     ...current.acquisition,
-                    welfare: { ...current.acquisition.welfare, [group]: checked },
+                    welfare: {
+                      ...current.acquisition.welfare,
+                      [group]: checked,
+                    },
                   },
                 }))
               }
@@ -487,7 +499,10 @@ export default function OperatorsPage({
             onChange={(checked) =>
               mutateFilters((current) => ({
                 ...current,
-                collaboration: { ...current.collaboration, includeNonCollab: checked },
+                collaboration: {
+                  ...current.collaboration,
+                  includeNonCollab: checked,
+                },
               }))
             }
           />
@@ -509,7 +524,10 @@ export default function OperatorsPage({
                   ...current,
                   collaboration: {
                     ...current.collaboration,
-                    sources: { ...current.collaboration.sources, [source]: checked },
+                    sources: {
+                      ...current.collaboration.sources,
+                      [source]: checked,
+                    },
                   },
                 }))
               }
@@ -737,7 +755,10 @@ export default function OperatorsPage({
                   side="min"
                   server={constraints.release.server}
                   onChange={(date) =>
-                    commitReleaseChange({ ...constraints.release, minDate: date })
+                    commitReleaseChange({
+                      ...constraints.release,
+                      minDate: date,
+                    })
                   }
                 />
                 <ReleasePreviewStrip label="Starts at event" preview={minReleasePreview} />
@@ -772,7 +793,10 @@ export default function OperatorsPage({
                   side="max"
                   server={constraints.release.server}
                   onChange={(date) =>
-                    commitReleaseChange({ ...constraints.release, maxDate: date })
+                    commitReleaseChange({
+                      ...constraints.release,
+                      maxDate: date,
+                    })
                   }
                 />
                 <ReleasePreviewStrip label="Ends at event" preview={maxReleasePreview} />

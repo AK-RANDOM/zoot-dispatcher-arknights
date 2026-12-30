@@ -37,7 +37,12 @@ function roster(size: number): Operator[] {
 
 const advancedOptions: DraftEngineOptions = {
   random: () => 0,
-  capacityRules: { enabled: true, startingActiveSlots: 6, overflowSlots: 1, maxActiveSlots: 12 },
+  capacityRules: {
+    enabled: true,
+    startingActiveSlots: 6,
+    overflowSlots: 1,
+    maxActiveSlots: 12,
+  },
   actionRules: {
     hold: { enabled: true },
     forfeit: { enabled: true, discardOffer: true },
@@ -225,8 +230,16 @@ describe('Draft advanced execution mechanics', () => {
     let state = startDraft(pool, 12, advancedOptions)
     state = applyDraftAction(state, pool, { type: 'reroll' }, advancedOptions)
     state = applyDraftAction(state, pool, { type: 'forfeit' }, advancedOptions)
-    expect(state.actionUsage.reroll).toMatchObject({ total: 1, round: 0, lastUsedRound: 1 })
-    expect(state.actionUsage.forfeit).toMatchObject({ total: 1, round: 0, lastUsedRound: 1 })
+    expect(state.actionUsage.reroll).toMatchObject({
+      total: 1,
+      round: 0,
+      lastUsedRound: 1,
+    })
+    expect(state.actionUsage.forfeit).toMatchObject({
+      total: 1,
+      round: 0,
+      lastUsedRound: 1,
+    })
   })
 
   it('enforces cooldown and per-draft limits deterministically', () => {
@@ -286,7 +299,10 @@ describe('Draft advanced execution mechanics', () => {
       options,
     )
 
-    const terminalPick = { type: 'pick', operatorId: state.currentOfferIds[0] } as const
+    const terminalPick = {
+      type: 'pick',
+      operatorId: state.currentOfferIds[0],
+    } as const
     expect(evaluateDraftActionPreflight(state, pool, terminalPick, options)).toMatchObject({
       available: true,
       terminalAfterAction: true,
@@ -330,7 +346,10 @@ describe('Draft advanced execution mechanics', () => {
       { type: 'pick', operatorId: state.currentOfferIds[0] },
       options,
     )
-    const pick = { type: 'pick', operatorId: state.currentOfferIds[0] } as const
+    const pick = {
+      type: 'pick',
+      operatorId: state.currentOfferIds[0],
+    } as const
     expect(evaluateDraftActionPreflight(state, pool, pick, options).terminalAfterAction).toBe(false)
 
     state = applyDraftAction(state, pool, pick, options)

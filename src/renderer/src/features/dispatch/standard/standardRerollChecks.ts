@@ -1,11 +1,24 @@
 import type { RandomizerConstraints } from '../../../../../shared/squad/constraints'
 import { rarityGroupDefinitions, rarityGroupKeys } from '../../../../../shared/squad/constraints'
-import { operatorClasses, operatorRarities, type Operator, type OperatorClass, type OperatorRarity } from '../../../../../shared/operator'
+import {
+  operatorClasses,
+  operatorRarities,
+  type Operator,
+  type OperatorClass,
+  type OperatorRarity,
+} from '../../../../../shared/operator'
 import { createSquadRerollPlanner } from '../../../../../shared/squad/randomizer'
 import { rarityShortageMessage, slotsWithReplacementShortages } from './chainRerollShortages'
 import { singleRerollReason } from './chainRerollReason'
 
-export function checkStandardRerolls({ current, squad, pool, exhausted, keptSlots, chainMode }: {
+export function checkStandardRerolls({
+  current,
+  squad,
+  pool,
+  exhausted,
+  keptSlots,
+  chainMode,
+}: {
   current: RandomizerConstraints
   squad: Operator[]
   pool: Operator[]
@@ -14,20 +27,14 @@ export function checkStandardRerolls({ current, squad, pool, exhausted, keptSlot
   chainMode: boolean
 }) {
   const deadline = performance.now() + 100
-  const planner = createSquadRerollPlanner(
-    current,
-    squad,
-    pool,
-    exhausted,
-    deadline,
-  )
+  const planner = createSquadRerollPlanner(current, squad, pool, exhausted, deadline)
   const { available, candidatesBySlot } = planner
   const protectedSlots = squad.map(
     (_, index) => keptSlots.includes(index) || Boolean(current.slots[index]?.operatorId),
   )
   const rerollableSlots = squad.flatMap((_, index) => (protectedSlots[index] ? [] : [index]))
 
-  const bySlot = squad.map((_, index) => protectedSlots[index] ? null : planner.plan([index]))
+  const bySlot = squad.map((_, index) => (protectedSlots[index] ? null : planner.plan([index])))
   const batch = chainMode || keptSlots.length > 0 ? planner.plan(rerollableSlots) : null
   const batchLimited = planner.wasLimited(rerollableSlots)
   const singleWarnings = new Map<number, string>()
@@ -37,26 +44,33 @@ export function checkStandardRerolls({ current, squad, pool, exhausted, keptSlot
       if (bySlot[index]) continue
       singleWarnings.set(
         index,
-        planner.wasLimited([index]) ? 'Reroll check took too long' : singleRerollReason(
-          candidatesBySlot[index],
-          squad.filter((_, slot) => slot !== index),
-          current,
-          current.slots[index].rarities,
-        ),
+        planner.wasLimited([index])
+          ? 'Reroll check took too long'
+          : singleRerollReason(
+              candidatesBySlot[index],
+              squad.filter((_, slot) => slot !== index),
+              current,
+              current.slots[index].rarities,
+            ),
       )
     }
 
     if (!batch) {
       const retainedMembers = squad.filter((_, index) => protectedSlots[index])
-      const batchCandidates = [...new Set(rerollableSlots.flatMap((index) => candidatesBySlot[index]))]
+      const batchCandidates = [
+        ...new Set(rerollableSlots.flatMap((index) => candidatesBySlot[index])),
+      ]
       const classWarnings = new Map<OperatorClass, string>()
       for (const operatorClass of operatorClasses) {
         const minimum = current.class[operatorClass]?.min ?? 0
-        const retained = retainedMembers.filter((operator) => operator.class === operatorClass).length
+        const retained = retainedMembers.filter(
+          (operator) => operator.class === operatorClass,
+        ).length
         const needed = minimum - retained
         if (needed <= 0) continue
         const left = batchCandidates.filter((operator) => operator.class === operatorClass).length
-        if (left < needed) classWarnings.set(operatorClass, `${operatorClass}: ${needed} needed, ${left} left`)
+        if (left < needed)
+          classWarnings.set(operatorClass, `${operatorClass}: ${needed} needed, ${left} left`)
       }
       const retained = retainedMembers.map(({ rarity }) => rarity)
       const openSlots = rerollableSlots.map((index) => current.slots[index].rarities)
@@ -92,10 +106,7 @@ export function checkStandardRerolls({ current, squad, pool, exhausted, keptSlot
       }
       const shortages = slotsWithReplacementShortages(
         new Map(
-          rerollableSlots.map((index) => [
-            index,
-            candidatesBySlot[index].map(({ id }) => id),
-          ]),
+          rerollableSlots.map((index) => [index, candidatesBySlot[index].map(({ id }) => id)]),
         ),
       )
       for (const index of rerollableSlots) {
@@ -117,10 +128,21 @@ export function checkStandardRerolls({ current, squad, pool, exhausted, keptSlot
       }
       if (batchWarnings.size === 0) {
         for (const index of rerollableSlots) {
-          batchWarnings.set(index, batchLimited ? 'Batch check took too long' : 'No valid batch reroll')
+          batchWarnings.set(
+            index,
+            batchLimited ? 'Batch check took too long' : 'No valid batch reroll',
+          )
         }
       }
     }
   }
-  return { available, batch, bySlot, batchWarnings, singleWarnings, rerollableSlots, batchLimited }
+  return {
+    available,
+    batch,
+    bySlot,
+    batchWarnings,
+    singleWarnings,
+    rerollableSlots,
+    batchLimited,
+  }
 }

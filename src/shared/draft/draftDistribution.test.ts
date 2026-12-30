@@ -232,7 +232,10 @@ describe('Draft pull distributions', () => {
       configuration: {
         offerSize: 2,
         pullDistribution: { type: 'arknights' },
-        actionRules: { forfeit: { enabled: true }, reroll: { enabled: true, discardOffer: true } },
+        actionRules: {
+          forfeit: { enabled: true },
+          reroll: { enabled: true, discardOffer: true },
+        },
       },
     }
     let state = startDraft(pool, 3, options)

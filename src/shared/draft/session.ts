@@ -105,7 +105,9 @@ function resolveUnpickedOffer(state: DraftState, keptId: string | null, banish =
   const unpickedIds = state.currentOfferIds.filter((id) => id !== keptId)
   return banish
     ? { discardedOperatorIds: [...state.discardedOperatorIds, ...unpickedIds] }
-    : { discardPileOperatorIds: [...(state.discardPileOperatorIds ?? []), ...unpickedIds] }
+    : {
+        discardPileOperatorIds: [...(state.discardPileOperatorIds ?? []), ...unpickedIds],
+      }
 }
 
 function beginNextRound(

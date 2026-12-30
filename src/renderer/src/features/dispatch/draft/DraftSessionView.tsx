@@ -36,7 +36,8 @@ import { draftConfirmationCopy, type DraftConfirmationIntent } from './draftConf
 import { useDraftActionConfirmationPreference } from './draftConfirmationPreferences'
 import CompactOperatorAvatar from '../../../components/operators/CompactOperatorAvatar'
 
-const historyForfeitIconUrl = new URL('../../../assets/draft/forfeit-icon.png', import.meta.url).href
+const historyForfeitIconUrl = new URL('../../../assets/draft/forfeit-icon.png', import.meta.url)
+  .href
 
 export function DraftHistoryTable({
   state,
@@ -255,7 +256,9 @@ export default function DraftSessionView({
   const requestAction = (action: DraftAction, execute: () => void): void => {
     const preflight =
       state && configuration
-        ? evaluateDraftActionPreflight(state, operators, action, { configuration })
+        ? evaluateDraftActionPreflight(state, operators, action, {
+            configuration,
+          })
         : null
     const mandatory = preflight?.terminalAfterAction === true
     if (!needsConfirmation()) {
@@ -303,7 +306,11 @@ export default function DraftSessionView({
       onStart()
       return
     }
-    setPendingConfirmation({ intent: { type: 'new-draft' }, execute: onStart, mandatory: false })
+    setPendingConfirmation({
+      intent: { type: 'new-draft' },
+      execute: onStart,
+      mandatory: false,
+    })
   }
 
   const requestFinalize = (): void => {

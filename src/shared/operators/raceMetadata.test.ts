@@ -162,7 +162,12 @@ describe('M6 race metadata', () => {
       ['char_002_amiya', 'Amiya'],
       ['char_1001_amiya2', 'Amiya (Guard)'],
       ['char_1037_amiya3', 'Amiya (Medic)'],
-    ].map(([id, name]) => ({ ...template, id, name, raceIds: [RACE_UNAVAILABLE_ID] }))
+    ].map(([id, name]) => ({
+      ...template,
+      id,
+      name,
+      raceIds: [RACE_UNAVAILABLE_ID],
+    }))
 
     const result = applyOperatorRaceOverrides(source)
 

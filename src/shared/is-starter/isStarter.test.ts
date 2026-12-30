@@ -37,7 +37,10 @@ function operator(
     subclass: { id: 'test', name: 'Test' },
     faction: { main: null, affiliations: [] },
     availableOn: { cn: true, global: true },
-    release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+    release: {
+      cn: { date: null, yearGroup: null },
+      global: { date: null, yearGroup: null },
+    },
     acquisition: { family: 'standard', group: null },
     collaboration: null,
     alterGroup: null,
@@ -64,9 +67,15 @@ const pool = [
 
 describe('Amiya IS recruitment', () => {
   const forms = [
-    operator('char_002_amiya', 'Caster', 5, { mandatoryExclusivityGroup: 'amiya-forms' }),
-    operator('char_1001_amiya2', 'Guard', 5, { mandatoryExclusivityGroup: 'amiya-forms' }),
-    operator('char_1037_amiya3', 'Medic', 5, { mandatoryExclusivityGroup: 'amiya-forms' }),
+    operator('char_002_amiya', 'Caster', 5, {
+      mandatoryExclusivityGroup: 'amiya-forms',
+    }),
+    operator('char_1001_amiya2', 'Guard', 5, {
+      mandatoryExclusivityGroup: 'amiya-forms',
+    }),
+    operator('char_1037_amiya3', 'Medic', 5, {
+      mandatoryExclusivityGroup: 'amiya-forms',
+    }),
   ]
   const classes: OperatorClass[] = ['Caster', 'Guard', 'Medic']
 
@@ -234,8 +243,11 @@ describe('IS opening selection', () => {
     expect(selected.operators[0].id).toBe('g6')
     expect(selected.totalHopeCost).toBe(4)
     expect(
-      generateISOpening({ ...strategyOptions, operators: [], strategy: 'prioritize-squad' })
-        .operators,
+      generateISOpening({
+        ...strategyOptions,
+        operators: [],
+        strategy: 'prioritize-squad',
+      }).operators,
     ).toHaveLength(3)
   })
 
@@ -374,7 +386,11 @@ describe('IS opening selection', () => {
       operator('g5', 'Guard', 5),
       operator('g4', 'Guard', 4),
     ]
-    const options = { ...strategyOptions, operators, strategy: 'prioritize-squad' as const }
+    const options = {
+      ...strategyOptions,
+      operators,
+      strategy: 'prioritize-squad' as const,
+    }
     expect(generateISOpening({ ...options, startingHope: 4 }).operators[0].id).toBe('g6')
     expect(generateISOpening({ ...options, startingHope: 1 }).operators[0].id).toBe('g5')
     expect(generateISOpening({ ...options, startingHope: 0 }).operators[0].id).toBe('g4')
@@ -405,7 +421,11 @@ describe('IS opening selection', () => {
         fixedOperatorIds: ['char_504_rguard', null, null],
       }
       const plain = generateISOpening({ ...options, random: () => 0 })
-      const upgraded = generateISOpening({ ...options, upscaleZeroHope: true, random: () => 0 })
+      const upgraded = generateISOpening({
+        ...options,
+        upscaleZeroHope: true,
+        random: () => 0,
+      })
       expect(plain.operators.slice(1).some(isISTemporaryOperator)).toBe(true)
       expect(upgraded.operators.map((op) => op.id)).toEqual(['char_504_rguard', 's4', 'm4'])
       expect(upgraded.hopeCosts).toEqual([0, 0, 0])
@@ -485,7 +505,12 @@ describe('IS opening selection', () => {
     expect(blueprint.hopeBonus).toBe(1)
     expect(collection.effectId).toBe('rogue_4_band_29')
     expect(collection.hopeBonus).toBe(1)
-    const result = generateISOpening({ ...base, squad: blueprint, operators: [], startingHope: 6 })
+    const result = generateISOpening({
+      ...base,
+      squad: blueprint,
+      operators: [],
+      startingHope: 6,
+    })
     expect(result.availableHope).toBe(7)
     const is6 = IS_OPENING_THEMES.find((theme) => theme.number === 6)!
     expect(is6.squads.find((squad) => squad.name === 'Special Squad')?.description).toContain(
@@ -797,8 +822,10 @@ describe('IS opening selection', () => {
 
   it('falls back when the preferred six star is filtered out', () => {
     expect(
-      generateISOpening({ ...base, operators: pool.filter((op) => op.rarity !== 6) }).operators[0]
-        .id,
+      generateISOpening({
+        ...base,
+        operators: pool.filter((op) => op.rarity !== 6),
+      }).operators[0].id,
     ).toBe('guard3')
   })
 
@@ -840,17 +867,29 @@ describe('IS opening selection', () => {
       'guard3',
     )
     expect(
-      generateISOpening({ ...base, operators, fixedOperatorIds, alterExclusivity: false })
-        .operators[0].id,
+      generateISOpening({
+        ...base,
+        operators,
+        fixedOperatorIds,
+        alterExclusivity: false,
+      }).operators[0].id,
     ).toBe('guard6')
   })
 
   it('keeps IS recruits available even when Setup excludes every regular operator', () => {
-    const result = generateISOpening({ ...base, operators: [], startingHope: 0 })
+    const result = generateISOpening({
+      ...base,
+      operators: [],
+      startingHope: 0,
+    })
     expect(result.operators.every(isISTemporaryOperator)).toBe(true)
     expect(result.totalHopeCost).toBe(0)
     expect(() =>
-      generateISOpening({ ...base, operators: [], fixedOperatorIds: ['missing'] }),
+      generateISOpening({
+        ...base,
+        operators: [],
+        fixedOperatorIds: ['missing'],
+      }),
     ).toThrow('No squad fits these vouchers')
   })
 
@@ -911,12 +950,20 @@ describe('IS opening selection', () => {
     expect(result.hopeCosts).toEqual([6, 2, 0])
     expect(result.totalHopeCost).toBe(8)
     expect(() =>
-      generateISOpening({ ...base, operators, fixedOperatorIds: operators.map((op) => op.id) }),
+      generateISOpening({
+        ...base,
+        operators,
+        fixedOperatorIds: operators.map((op) => op.id),
+      }),
     ).toThrow('these vouchers and 6 Hope')
   })
 
   it('falls back from a prioritized six star when it exceeds the Hope budget', () => {
-    const result = generateISOpening({ ...base, operators: pool, startingHope: 4 })
+    const result = generateISOpening({
+      ...base,
+      operators: pool,
+      startingHope: 4,
+    })
     expect(result.operators[0].id).toBe('guard3')
     expect(result.totalHopeCost).toBeLessThanOrEqual(4)
   })
@@ -956,7 +1003,13 @@ describe('IS opening selection', () => {
     )
     for (const theme of IS_OPENING_THEMES)
       for (const squad of theme.squads) {
-        const result = generateISOpening({ ...base, squad, operators, startingHope, random })
+        const result = generateISOpening({
+          ...base,
+          squad,
+          operators,
+          startingHope,
+          random,
+        })
         expect(result.totalHopeCost).toBe(result.hopeCosts.reduce((sum, cost) => sum + cost, 0))
         expect(result.totalHopeCost).toBeLessThanOrEqual(startingHope + squad.hopeBonus)
       }

@@ -28,7 +28,10 @@ describe('Simple squad constraints', () => {
   it('preserves exclusions and eligibility while clearing numeric composition limits', () => {
     const constraints = createDefaultConstraints()
     constraints.rarity = { 6: { min: 0, max: 2 }, 1: { min: 0, max: 0 } }
-    constraints.class = { Guard: { min: 2, max: 4 }, Caster: { min: 0, max: 0 } }
+    constraints.class = {
+      Guard: { min: 2, max: 4 },
+      Caster: { min: 0, max: 0 },
+    }
     constraints.rarityGroups.gte5 = { min: 1, max: 3 }
     constraints.squadSize = 8
     constraints.subclass.excludedIds = ['pioneer']

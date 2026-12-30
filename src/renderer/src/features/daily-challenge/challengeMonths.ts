@@ -31,10 +31,17 @@ export function readBundledMonth(path: string, value: unknown) {
     entries.every((entry, i) => entry.date === month + '-' + String(first + i).padStart(2, '0'))
   if (path !== './months/' + month + '.json' || !ordered(standard, 1) || !ordered(is, firstIS))
     throw Error('Invalid bundled calendar: ' + path)
-  return { month, standard: standard.map((entry) => expandStandard(entry)), is }
+  return {
+    month,
+    standard: standard.map((entry) => expandStandard(entry)),
+    is,
+  }
 }
 
-const files = import.meta.glob('./months/*.json', { eager: true, import: 'default' })
+const files = import.meta.glob('./months/*.json', {
+  eager: true,
+  import: 'default',
+})
 export const bundledMonths = Object.keys(files)
   .sort()
   .map((path) => readBundledMonth(path, files[path]))

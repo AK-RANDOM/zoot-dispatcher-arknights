@@ -67,7 +67,11 @@ describe('slot subclass catalog under Global Filter exclusions', () => {
     constraints.subclass.excludedIds = ['pioneer', 'bearer', 'agent', 'counsellor']
     const pool = buildGlobalFilterOperatorPool(operators, constraints)
     expect(pool.map((operator) => operator.subclass.id)).toEqual(['charger', 'tactician'])
-    const value = { classes: ['Vanguard'] as const, rarities: [], subclasses: ['charger'] }
+    const value = {
+      classes: ['Vanguard'] as const,
+      rarities: [],
+      subclasses: ['charger'],
+    }
     const html = renderToStaticMarkup(
       createElement(SquadConstraintEditor, {
         slotIndex: 0,

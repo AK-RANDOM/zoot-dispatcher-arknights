@@ -72,7 +72,12 @@ export type ISOpeningStrategy = (typeof IS_OPENING_STRATEGIES)[number]['id']
 interface ISOpeningDifficulty {
   name: string
   maximum: number
-  modifiers: { minimum: number; rarities: number[]; delta: number; label: string }[]
+  modifiers: {
+    minimum: number
+    rarities: number[]
+    delta: number
+    label: string
+  }[]
 }
 
 // Recruitment surcharges that apply during opening recruitment. IS2's level-9
@@ -279,7 +284,9 @@ function temporaryRecruitIndex(
   return temporaryIndex
 }
 
-type ISOpeningOperator = Operator & { mandatoryExclusivityGroup?: string | null }
+type ISOpeningOperator = Operator & {
+  mandatoryExclusivityGroup?: string | null
+}
 
 export function isOpeningConflicts(
   candidate: ISOpeningOperator,

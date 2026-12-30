@@ -56,7 +56,10 @@ describe('Curate operator appearance picker', () => {
   })
 })
 
-const globalFilterSource = readFileSync(new URL('../../features/operators/OperatorsPage.tsx', import.meta.url), 'utf8')
+const globalFilterSource = readFileSync(
+  new URL('../../features/operators/OperatorsPage.tsx', import.meta.url),
+  'utf8',
+)
 
 describe('Account-aware Global Filter', () => {
   it('moves active account ownership filtering into Global Filter', () => {

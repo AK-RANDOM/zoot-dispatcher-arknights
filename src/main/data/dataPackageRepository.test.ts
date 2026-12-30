@@ -25,7 +25,12 @@ async function fixture() {
   return {
     directory,
     artifact,
-    options: { bundledRoot, userDataRoot, pin: null, baseUrl: 'https://feed.invalid/' },
+    options: {
+      bundledRoot,
+      userDataRoot,
+      pin: null,
+      baseUrl: 'https://feed.invalid/',
+    },
   }
 }
 afterEach(async () => {
@@ -41,7 +46,10 @@ describe('Windows complete package storage and migration', () => {
     const base = await fixture()
     const next = dataPackageFixture('2026-01-02T00:00:00.000Z').artifact
     const feed = fixtureFeed(next)
-    const repository = createDataPackageRepository({ ...base.options, fetchImpl: feed.fetchImpl })
+    const repository = createDataPackageRepository({
+      ...base.options,
+      fetchImpl: feed.fetchImpl,
+    })
     expect((await repository.getInfo()).origin).toBe('bundled')
     await repository.installUpdate()
     const root = join(base.options.userDataRoot, 'data-packages')
@@ -91,7 +99,11 @@ describe('Windows complete package storage and migration', () => {
     const eventBody = JSON.stringify({
       version: 14,
       events: [
-        { id: 'cached', name: 'Cached event', stages: { standard: ['C-1'], h: [], ex: [], s: [] } },
+        {
+          id: 'cached',
+          name: 'Cached event',
+          stages: { standard: ['C-1'], h: [], ex: [], s: [] },
+        },
       ],
     })
     const eventFile = join(base.options.userDataRoot, 'garrison-event-catalog-global-en.json')

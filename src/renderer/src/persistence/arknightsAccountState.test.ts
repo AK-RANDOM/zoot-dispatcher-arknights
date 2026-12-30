@@ -18,7 +18,10 @@ describe('manual imported account state', () => {
   it('publishes changed equipped operator and form skins even with the same account timestamp', async () => {
     vi.resetModules()
     vi.stubGlobal('window', {
-      desktop: { platform: 'win32', getImportedArknightsAccount: async () => null },
+      desktop: {
+        platform: 'win32',
+        getImportedArknightsAccount: async () => null,
+      },
     })
     const state = await import('./arknightsAccountState')
     const listener = vi.fn()
@@ -27,7 +30,12 @@ describe('manual imported account state', () => {
     const first = snapshot(90)
     first.operators[0].equippedSkinId = 'char_test#one'
     first.operators[0].forms = [
-      { formId: 'char_form', level: 80, elite: 2, equippedSkinId: 'char_form#one' },
+      {
+        formId: 'char_form',
+        level: 80,
+        elite: 2,
+        equippedSkinId: 'char_form#one',
+      },
     ]
     state.notifyImportedArknightsAccountChanged(first)
     const next = structuredClone(first)
@@ -43,7 +51,9 @@ describe('manual imported account state', () => {
     vi.resetModules()
     vi.useFakeTimers()
     const get = vi.fn(async () => snapshot(50))
-    vi.stubGlobal('window', { desktop: { platform: 'win32', getImportedArknightsAccount: get } })
+    vi.stubGlobal('window', {
+      desktop: { platform: 'win32', getImportedArknightsAccount: get },
+    })
     const state = await import('./arknightsAccountState')
     const stop = state.subscribeImportedArknightsAccount(vi.fn())
     await state.loadImportedArknightsAccount()

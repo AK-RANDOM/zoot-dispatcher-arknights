@@ -8,7 +8,10 @@ import { AccountSnapshotStore } from './snapshotStore'
 
 const temporaryDirectories: string[] = []
 
-async function createStore(): Promise<{ store: AccountSnapshotStore; path: string }> {
+async function createStore(): Promise<{
+  store: AccountSnapshotStore
+  path: string
+}> {
   const directory = await mkdtemp(join(tmpdir(), 'zoot-account-test-'))
   temporaryDirectories.push(directory)
   const path = join(directory, 'account.json')
@@ -55,7 +58,10 @@ describe('Arknights account snapshot store', () => {
     const unsafe = {
       ...sampleSnapshot(),
       token: 'must-not-persist',
-      avatar: { ...sampleSnapshot().avatar, secret: 'must-not-persist-avatar-secret' },
+      avatar: {
+        ...sampleSnapshot().avatar,
+        secret: 'must-not-persist-avatar-secret',
+      },
       operators: [
         {
           ...sampleSnapshot().operators[0],

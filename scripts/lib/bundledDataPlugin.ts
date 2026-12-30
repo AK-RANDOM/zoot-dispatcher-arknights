@@ -34,7 +34,9 @@ export function bundledDataPlugin(output: string): Plugin {
       const info = JSON.parse(
         readFileSync(resolve(bundled, 'data-package-build.json'), 'utf8'),
       ) as DataBuildInfo
-      const revision = execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
+      const revision = execFileSync('git', ['rev-parse', 'HEAD'], {
+        encoding: 'utf8',
+      }).trim()
       if (
         info.applicationCommit !== revision ||
         info.packageId !== DATA_PACKAGE_PIN.packageId ||

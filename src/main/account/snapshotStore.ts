@@ -42,7 +42,10 @@ function normalizeAvatar(value: unknown): ImportedArknightsAccountAvatar | undef
   if (!isRecord(value)) return undefined
 
   const type = value['type']
-  if (typeof type !== 'string' || !AVATAR_TYPES.has(type as ImportedArknightsAccountAvatar['type'])) {
+  if (
+    typeof type !== 'string' ||
+    !AVATAR_TYPES.has(type as ImportedArknightsAccountAvatar['type'])
+  ) {
     return undefined
   }
 

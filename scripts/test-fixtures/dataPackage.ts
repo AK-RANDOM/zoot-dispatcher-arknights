@@ -100,7 +100,9 @@ export function dataPackageFixture(date = '2026-01-01T00:00:00.000Z'): {
     sources: { gamedataCommit: game, releaseMetadataCommit: release },
     inputs: [input],
   }
-  const files: Record<string, string> = { 'operators.json': canonicalPackageJson(dataset) }
+  const files: Record<string, string> = {
+    'operators.json': canonicalPackageJson(dataset),
+  }
   const descriptors: DataPackageManifest['files'] = [
     {
       path: 'operators.json',
@@ -155,8 +157,14 @@ export function dataPackageFixture(date = '2026-01-01T00:00:00.000Z'): {
       correctionsSha256: 'e'.repeat(64),
     },
     sources: {
-      gamedata: { repository: 'ArknightsAssets/ArknightsGamedata', commit: game },
-      releaseMetadata: { repository: 'nadering/arknights-toolbox', commit: release },
+      gamedata: {
+        repository: 'ArknightsAssets/ArknightsGamedata',
+        commit: game,
+      },
+      releaseMetadata: {
+        repository: 'nadering/arknights-toolbox',
+        commit: release,
+      },
       publishedCnDates: {
         endpoint: 'https://prts.wiki/api.php',
         inputSha256: dataSha256(canonicalPackageJson([input])),
@@ -165,7 +173,10 @@ export function dataPackageFixture(date = '2026-01-01T00:00:00.000Z'): {
     files: descriptors,
   }
   return {
-    artifact: { manifest: { ...unsigned, packageId: dataPackageId(unsigned) }, files },
+    artifact: {
+      manifest: { ...unsigned, packageId: dataPackageId(unsigned) },
+      files,
+    },
     snapshot,
   }
 }

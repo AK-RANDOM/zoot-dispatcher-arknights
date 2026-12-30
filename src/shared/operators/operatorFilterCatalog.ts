@@ -205,7 +205,10 @@ export function buildRaceFilterGroups(dataset: OperatorDataset): RaceFilterGroup
 
 export function buildFactionTree(
   dataset: OperatorDataset,
-  filter: RandomizerConstraints['faction'] = { matchMode: 'main', excludedIds: [] },
+  filter: RandomizerConstraints['faction'] = {
+    matchMode: 'main',
+    excludedIds: [],
+  },
   activeIds?: ReadonlySet<string>,
 ): FactionNode[] {
   const parents = new Map<string, Set<string>>()

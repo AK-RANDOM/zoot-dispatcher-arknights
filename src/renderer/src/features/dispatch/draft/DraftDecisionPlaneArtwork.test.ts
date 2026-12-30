@@ -15,11 +15,7 @@ describe('Draft Hold and Forfeit artwork', () => {
     expect(source).toContain('aria-hidden="true"')
     expect(styles).toContain('.draft-action-artwork {')
     expect(styles).toContain('pointer-events: none;')
-    expect(styles).toContain(
-      '.draft-forfeit-surface__body {\n  position: relative;\n  z-index: 2;',
-    )
-    expect(styles).toContain(
-      '.draft-hold-surface__body {\n  position: relative;\n  z-index: 2;',
-    )
+    expect(styles).toContain('.draft-forfeit-surface__body {\n  position: relative;\n  z-index: 2;')
+    expect(styles).toContain('.draft-hold-surface__body {\n  position: relative;\n  z-index: 2;')
   })
 })

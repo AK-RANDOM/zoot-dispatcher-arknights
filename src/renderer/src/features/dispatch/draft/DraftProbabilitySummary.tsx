@@ -5,7 +5,10 @@ import {
 } from '../../../../../shared/draft/draftDistribution'
 import { operatorRarities } from '../../../../../shared/operator'
 
-const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 })
+const percent = new Intl.NumberFormat(undefined, {
+  style: 'percent',
+  maximumFractionDigits: 1,
+})
 
 export default function DraftProbabilitySummary({
   distribution,

@@ -30,8 +30,12 @@ describe('Draft and Standard slot icon assets', () => {
     const source = read('../standard/StandardPage.tsx')
     const styles = read('../../../components/operators/RandomOperatorCard.css')
     expect(source).toContain('<UnavailableOperatorCard slot={slot} />')
-    expect(read('../../../components/operators/UnavailableOperatorCard.tsx')).toContain('<DraftEmptySlotFrame')
-    expect(read('../../../components/operators/UnavailableOperatorCard.tsx')).toContain('variant="expandable"')
+    expect(read('../../../components/operators/UnavailableOperatorCard.tsx')).toContain(
+      '<DraftEmptySlotFrame',
+    )
+    expect(read('../../../components/operators/UnavailableOperatorCard.tsx')).toContain(
+      'variant="expandable"',
+    )
     expect(styles).toContain("url('../../assets/draft/open-slot-icon.png')")
   })
 })

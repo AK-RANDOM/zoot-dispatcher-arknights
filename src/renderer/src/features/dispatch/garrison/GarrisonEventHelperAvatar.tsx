@@ -7,7 +7,10 @@ export default function GarrisonEventHelperAvatar({
 }: {
   operator: Operator | null
 }): React.JSX.Element {
-  const [avatar, setAvatar] = useState<{ operatorId: string; url: string | null } | null>(null)
+  const [avatar, setAvatar] = useState<{
+    operatorId: string
+    url: string | null
+  } | null>(null)
   useEffect(() => {
     let active = true
     if (operator) {

@@ -18,7 +18,12 @@ const makeCatalog = (
   const activityTable: {
     basicInfo: Record<
       string,
-      { name: string; startTime?: number; displayType?: string; isReplicate?: boolean }
+      {
+        name: string
+        startTime?: number
+        displayType?: string
+        isReplicate?: boolean
+      }
     >
   } = { basicInfo: { ...extraActivities } }
   const zoneTable: {
@@ -66,7 +71,12 @@ describe('real game-data-style original/rerun event identities', () => {
   it('recognizes actNNside/actNNsre original and rerun even when their map codes and names differ', () => {
     // Dorothy IDs/map zones are sourced from EN game data; the other named
     // cases use synthetic IDs/zones to exercise the same structural failure.
-    const eventPairs: Array<{ id: string; name: string; map: string[]; prefix: string }> = [
+    const eventPairs: Array<{
+      id: string
+      name: string
+      map: string[]
+      prefix: string
+    }> = [
       {
         id: '19',
         name: "Dorothy's Vision",
@@ -153,7 +163,11 @@ describe('real game-data-style original/rerun event identities', () => {
         },
       ],
       {
-        act5d0: { name: 'Original Crossover', startTime: 100, displayType: 'TYPE_ACT9D0' },
+        act5d0: {
+          name: 'Original Crossover',
+          startTime: 100,
+          displayType: 'TYPE_ACT9D0',
+        },
       },
       { act5d0: ['Downtown', 'Eastern Suburbs'] },
     )
@@ -172,12 +186,21 @@ describe('real game-data-style original/rerun event identities', () => {
           codes: ['DV-1'],
         },
       ],
-      { act19side: { name: "Dorothy's Vision", startTime: 200, displayType: 'SIDESTORY' } },
+      {
+        act19side: {
+          name: "Dorothy's Vision",
+          startTime: 200,
+          displayType: 'SIDESTORY',
+        },
+      },
     )
     const localized = localizeGarrisonEventNames(
       fallback,
       {
-        basicInfo: { act19side: { name: '绿野幻梦' }, act19sre: { name: '绿野幻梦·复刻' } },
+        basicInfo: {
+          act19side: { name: '绿野幻梦' },
+          act19sre: { name: '绿野幻梦·复刻' },
+        },
       },
       { zones: {} },
     )
@@ -188,7 +211,13 @@ describe('real game-data-style original/rerun event identities', () => {
 
   it('does not conflate independent one-zone stories sharing an ordinary map name', () => {
     const result = makeCatalog([
-      { id: 'act60side', name: 'A New Story', time: 200, zones: ['Main Stage'], codes: ['AN-1'] },
+      {
+        id: 'act60side',
+        name: 'A New Story',
+        time: 200,
+        zones: ['Main Stage'],
+        codes: ['AN-1'],
+      },
       {
         id: 'act61side',
         name: 'An Unrelated Story',
@@ -211,7 +240,13 @@ describe('real game-data-style original/rerun event identities', () => {
           codes: ['DV-1', 'DV-2'],
         },
       ],
-      { act19side: { name: "Dorothy's Vision", startTime: 100, displayType: 'SIDESTORY' } },
+      {
+        act19side: {
+          name: "Dorothy's Vision",
+          startTime: 100,
+          displayType: 'SIDESTORY',
+        },
+      },
     )
     expect(result).toHaveLength(1)
     expect(result[0].name).toBe("Dorothy's Vision")

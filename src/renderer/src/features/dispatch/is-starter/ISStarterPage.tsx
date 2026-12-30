@@ -40,7 +40,9 @@ import {
   isISTemporaryOperator,
   matchesISRecruitmentClass,
 } from '../../../../../shared/is-starter/isStarterTemporaryOperators'
-import OperatorSelector, { type OperatorSelectorOption } from '../../../components/operators/OperatorSelector'
+import OperatorSelector, {
+  type OperatorSelectorOption,
+} from '../../../components/operators/OperatorSelector'
 import ClassIcon from '../../../components/common/ClassIcon'
 import ClassPickerOption from '../../../components/common/ClassPickerOption'
 import EventSelectorDropdown from '../../../components/common/EventSelectorDropdown'
@@ -113,7 +115,8 @@ function KeepButton({
       aria-pressed={kept}
       onClick={onClick}
     >
-      {kept && <img className="is-opening__padlock" src={lockIcon} alt="" />}Keep
+      {kept && <img className="is-opening__padlock" src={lockIcon} alt="" />}
+      Keep
     </button>
   )
 }
@@ -163,7 +166,10 @@ export default function ISStarterPage({
   const [generatedAt, setGeneratedAt] = useState<Date | null>(null)
   const history = useRef<ISOpeningSquadHistoryRecorder | null>(null)
   if (!history.current) history.current = new ISOpeningSquadHistoryRecorder(saveSquadHistoryEntry)
-  const [picker, setPicker] = useState<{ kind: 'class' | 'operator'; slot: number } | null>(null)
+  const [picker, setPicker] = useState<{
+    kind: 'class' | 'operator'
+    slot: number
+  } | null>(null)
   const squad = theme.squads.find((value) => value.id === squadId) ?? leader
   const pool = isOpeningPool(operators)
   const current = selected.map((op) =>
@@ -180,7 +186,12 @@ export default function ISStarterPage({
   const keptOperatorIds = current.map((op, index) => (keptSlots[index] ? (op?.id ?? null) : null))
   const fixedOperatorIds = keptOperatorIds
 
-  const [pending, setPending] = useState({ themeId, difficultyLevel, strategy, upscaleZeroHope })
+  const [pending, setPending] = useState({
+    themeId,
+    difficultyLevel,
+    strategy,
+    upscaleZeroHope,
+  })
   const [setupError, setSetupError] = useState('')
   const pendingHope = Number(hopeInput)
   const validHope = Number.isInteger(pendingHope) && pendingHope >= 4 && pendingHope <= 12
@@ -246,7 +257,10 @@ export default function ISStarterPage({
     return true
   }
   const reportError = (area: Area, reason: unknown): void =>
-    setError({ area, message: reason instanceof Error ? reason.message : String(reason) })
+    setError({
+      area,
+      message: reason instanceof Error ? reason.message : String(reason),
+    })
   const captureOpening = (
     members: (Operator | null)[],
     action: 'generate' | 'update',
@@ -481,7 +495,12 @@ export default function ISStarterPage({
     <section className="panel squad-panel is-opening" aria-label="IS Starter">
       <DispatchSetupPanel
         mode="is-opening"
-        setup={{ onOpen: openSetup, onApply: applySetup, onCancel: openSetup, error: setupError }}
+        setup={{
+          onOpen: openSetup,
+          onApply: applySetup,
+          onCancel: openSetup,
+          error: setupError,
+        }}
         summary={{
           heading: `IS${theme.number}: ${theme.name}`,
           detail: `${isOpeningDifficultyLabel(themeId, difficultyLevel)} · ${selectedStrategy.name} · Starting Hope: ${startingHope}${upscaleZeroHope ? ' · Upscale on' : ''}`,
@@ -592,7 +611,10 @@ export default function ISStarterPage({
               aria-label="Difficulty Level"
               value={pending.difficultyLevel}
               onChange={(event) => {
-                setPending({ ...pending, difficultyLevel: Number(event.target.value) })
+                setPending({
+                  ...pending,
+                  difficultyLevel: Number(event.target.value),
+                })
                 setSetupError('')
               }}
             >
@@ -659,7 +681,10 @@ export default function ISStarterPage({
                 aria-describedby={upscaleHelpId}
                 checked={pending.upscaleZeroHope}
                 onChange={(event) =>
-                  setPending({ ...pending, upscaleZeroHope: event.target.checked })
+                  setPending({
+                    ...pending,
+                    upscaleZeroHope: event.target.checked,
+                  })
                 }
               />
               <span>Upscale 0 Hope options</span>

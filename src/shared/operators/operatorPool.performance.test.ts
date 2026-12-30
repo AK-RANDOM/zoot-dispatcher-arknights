@@ -28,7 +28,10 @@ function operator(index: number): Operator {
     name: `Performance Operator ${index}`,
     rarity,
     class: operatorClass,
-    subclass: { id: `subclass_${operatorClass.toLowerCase()}`, name: `${operatorClass} branch` },
+    subclass: {
+      id: `subclass_${operatorClass.toLowerCase()}`,
+      name: `${operatorClass} branch`,
+    },
     faction: {
       main: `faction_${index % 12}`,
       affiliations: [`faction_${index % 12}`],
@@ -60,30 +63,18 @@ describe('Pool behavior with a growing roster', () => {
     expect(higherLevel.length).toBeLessThan(600)
     expect(new Set(higherLevel.map(({ id }) => id)).size).toBe(higherLevel.length)
 
-    const initiallyExcluded = higherLevel
-      .filter((_, index) => index % 7 === 0)
-      .map(({ id }) => id)
+    const initiallyExcluded = higherLevel.filter((_, index) => index % 7 === 0).map(({ id }) => id)
     const finalPool = buildFinalOperatorPool(roster, constraints, initiallyExcluded)
 
-    expect(finalPool).toEqual(
-      applyManualOperatorExclusions(higherLevel, initiallyExcluded),
-    )
+    expect(finalPool).toEqual(applyManualOperatorExclusions(higherLevel, initiallyExcluded))
     expect(finalPool.every(({ id }) => !initiallyExcluded.includes(id))).toBe(true)
 
     const displayed = higherLevel.slice(25, 175).map(({ id }) => id)
-    const afterBulkRemove = setDisplayedOperatorsExcluded(
-      initiallyExcluded,
-      displayed,
-      true,
-    )
+    const afterBulkRemove = setDisplayedOperatorsExcluded(initiallyExcluded, displayed, true)
     expect(displayed.every((id) => afterBulkRemove.includes(id))).toBe(true)
 
     const unrelatedBefore = initiallyExcluded.filter((id) => !displayed.includes(id))
-    const afterBulkAdd = setDisplayedOperatorsExcluded(
-      afterBulkRemove,
-      displayed,
-      false,
-    )
+    const afterBulkAdd = setDisplayedOperatorsExcluded(afterBulkRemove, displayed, false)
     expect(afterBulkAdd).toEqual(unrelatedBefore)
   })
 
@@ -95,11 +86,7 @@ describe('Pool behavior with a growing roster', () => {
       .filter((_, index) => index % 10 === 0)
       .map(({ id }) => id)
 
-    const expandedPool = buildFinalOperatorPool(
-      expandedRoster,
-      constraints,
-      explicitExclusions,
-    )
+    const expandedPool = buildFinalOperatorPool(expandedRoster, constraints, explicitExclusions)
 
     const newIds = new Set(expandedRoster.slice(500).map(({ id }) => id))
     expect(expandedPool.filter(({ id }) => newIds.has(id))).toHaveLength(150)

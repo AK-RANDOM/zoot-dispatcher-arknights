@@ -152,8 +152,20 @@ describe('release bound state synchronization', () => {
 
   it('accepts equal dates and rejects reversed ranges', () => {
     const base = createDefaultConstraints().release
-    expect(releaseRangeIsValid({ ...base, minDate: '2025-01-01', maxDate: '2025-01-01' })).toBe(true)
-    expect(releaseRangeIsValid({ ...base, minDate: '2025-01-02', maxDate: '2025-01-01' })).toBe(false)
+    expect(
+      releaseRangeIsValid({
+        ...base,
+        minDate: '2025-01-01',
+        maxDate: '2025-01-01',
+      }),
+    ).toBe(true)
+    expect(
+      releaseRangeIsValid({
+        ...base,
+        minDate: '2025-01-02',
+        maxDate: '2025-01-01',
+      }),
+    ).toBe(false)
     expect(releaseRangeIsValid({ ...base, minDate: '', maxDate: '2025-01-01' })).toBe(true)
   })
 })

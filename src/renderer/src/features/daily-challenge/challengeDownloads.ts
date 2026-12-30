@@ -18,7 +18,10 @@ const id = z.string().min(1).max(256)
 const file = z.string().regex(/^[\w.-]+\.(webp|png)$/)
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/)
 const listing = z.object({ month, revision: z.number().int().positive() })
-const catalog = z.object({ version: z.literal(1), months: z.array(listing).max(240) })
+const catalog = z.object({
+  version: z.literal(1),
+  months: z.array(listing).max(240),
+})
 // Old downloads embed the full stage. Keep expanded records readable after an offline restart.
 const expandedEntry = z.object({
   day: z.number().int(),

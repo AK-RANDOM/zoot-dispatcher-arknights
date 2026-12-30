@@ -115,7 +115,9 @@ export function resolveDraftActionPresentation(
   action: DraftAction,
   configuration: ResolvedDraftConfiguration,
 ): DraftActionPresentation {
-  const availability = evaluateDraftAction(state, pool, action, { configuration })
+  const availability = evaluateDraftAction(state, pool, action, {
+    configuration,
+  })
   const pointDelta = getDraftActionPointDelta(pool, action, { configuration }, state)
 
   return {

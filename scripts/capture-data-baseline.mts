@@ -64,7 +64,11 @@ interface CachedInput {
 async function input(
   url: string,
   init?: RequestInit,
-): Promise<{ metadata: CachedInput; bytes: Uint8Array; source: 'network' | 'cache' }> {
+): Promise<{
+  metadata: CachedInput
+  bytes: Uint8Array
+  source: 'network' | 'cache'
+}> {
   const parsedUrl = new URL(url)
   if (
     parsedUrl.protocol !== 'https:' ||
@@ -88,7 +92,10 @@ async function input(
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
   }
   if (!online) throw new Error(`Offline baseline input is missing: ${url}`)
-  const response = await fetch(url, { ...init, signal: AbortSignal.timeout(120_000) })
+  const response = await fetch(url, {
+    ...init,
+    signal: AbortSignal.timeout(120_000),
+  })
   const bytes = new Uint8Array(await response.arrayBuffer())
   const length = response.headers.get('content-length')
   const metadata: CachedInput = {
@@ -121,7 +128,11 @@ function measuredFetch(phase: string): typeof fetch {
     try {
       result = await input(url, init)
     } catch (error) {
-      failures.push({ phase, url, error: error instanceof Error ? error.message : String(error) })
+      failures.push({
+        phase,
+        url,
+        error: error instanceof Error ? error.message : String(error),
+      })
       throw error
     }
     const { metadata, bytes, source } = result
@@ -167,7 +178,9 @@ async function main(): Promise<void> {
   const dataset = JSON.parse(originalBytes.toString('utf8')) as OperatorDataset
   const readParseMs = performance.now() - readStarted
   const validationStarted = performance.now()
-  const validation = validateOperatorDataset(dataset, { requireSourceCommits: true })
+  const validation = validateOperatorDataset(dataset, {
+    requireSourceCommits: true,
+  })
   const validationMs = performance.now() - validationStarted
   if (!validation.valid) throw new Error(`Local dataset invalid: ${validation.errors.join('; ')}`)
 
@@ -270,7 +283,11 @@ async function main(): Promise<void> {
       }))
       const elapsedMs = performance.now() - catalogStarted
       snapshots.push(
-        await saveJson(`catalogs/${region}-${locale}.json`, { region, locale, events }),
+        await saveJson(`catalogs/${region}-${locale}.json`, {
+          region,
+          locale,
+          events,
+        }),
       )
       const summary = {
         region,

@@ -125,7 +125,10 @@ describe('Draft Rulebook static cost model', () => {
 
   it('includes stacked Anchor interactions in the exact maximum possible cost', () => {
     const rulebook = cloneStandard()
-    rulebook.generalRules.economyRules = { enabled: true, rarityCosts: { 6: 30 } }
+    rulebook.generalRules.economyRules = {
+      enabled: true,
+      rarityCosts: { 6: 30 },
+    }
     rulebook.overrides.operatorCosts = { char_ulpianus: 36 }
     rulebook.interactions = [
       {
@@ -157,12 +160,18 @@ describe('Draft Rulebook static cost model', () => {
 
   it('does not arithmetically sum mutually exclusive Threshold outcomes', () => {
     const rulebook = cloneStandard()
-    rulebook.generalRules.economyRules = { enabled: true, rarityCosts: { 6: 30 } }
+    rulebook.generalRules.economyRules = {
+      enabled: true,
+      rarityCosts: { 6: 30 },
+    }
     rulebook.interactions = [
       {
         id: 'candidate-completes-group',
         type: 'threshold',
-        group: { type: 'operators', operatorIds: ['char_candidate', 'char_other'] },
+        group: {
+          type: 'operators',
+          operatorIds: ['char_candidate', 'char_other'],
+        },
         threshold: 1,
         modifier: 10,
       },
@@ -186,12 +195,18 @@ describe('Draft Rulebook static cost model', () => {
 
   it('finds a lower reachable Progressive cost when later authored steps decrease', () => {
     const rulebook = cloneStandard()
-    rulebook.generalRules.economyRules = { enabled: true, rarityCosts: { 6: 30 } }
+    rulebook.generalRules.economyRules = {
+      enabled: true,
+      rarityCosts: { 6: 30 },
+    }
     rulebook.interactions = [
       {
         id: 'progressive-range',
         type: 'progressive',
-        group: { type: 'operators', operatorIds: ['char_candidate', 'char_other'] },
+        group: {
+          type: 'operators',
+          operatorIds: ['char_candidate', 'char_other'],
+        },
         steps: [
           { memberCount: 1, modifier: 10 },
           { memberCount: 2, modifier: 0 },
@@ -208,12 +223,18 @@ describe('Draft Rulebook static cost model', () => {
 
   it('does not count one prior operator twice when a capped DP state merges', () => {
     const rulebook = cloneStandard()
-    rulebook.generalRules.economyRules = { enabled: true, rarityCosts: { 6: 30 } }
+    rulebook.generalRules.economyRules = {
+      enabled: true,
+      rarityCosts: { 6: 30 },
+    }
     rulebook.interactions = [
       {
         id: 'candidate-progressive',
         type: 'progressive',
-        group: { type: 'operators', operatorIds: ['char_candidate', 'char_a', 'char_b'] },
+        group: {
+          type: 'operators',
+          operatorIds: ['char_candidate', 'char_a', 'char_b'],
+        },
         steps: [{ memberCount: 2, modifier: 0 }],
       },
       {

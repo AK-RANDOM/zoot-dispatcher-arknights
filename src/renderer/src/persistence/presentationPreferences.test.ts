@@ -60,7 +60,10 @@ describe('operator artwork preference', () => {
   })
 
   it('keeps artwork preference storage isolated from squad/randomizer preferences', () => {
-    const squadPresets = JSON.stringify({ version: 1, presets: [{ id: 'user:test' }] })
+    const squadPresets = JSON.stringify({
+      version: 1,
+      presets: [{ id: 'user:test' }],
+    })
     const storage = createStorage({
       'arknights-randomizer:squad-presets:v1': squadPresets,
       'arknights-randomizer:dismiss-bound-reset-warning': '1',

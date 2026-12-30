@@ -1,7 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import {
-  buildGarrisonEventCatalog,
-} from '../garrisonEventCatalog'
+import { buildGarrisonEventCatalog } from '../garrisonEventCatalog'
 import {
   clearAllGarrisonSquads,
   clearGarrisonStageSquad,
@@ -45,20 +43,35 @@ describe('Garrison review: clear squads without deleting stages', () => {
 describe('Garrison Side Story deduplication by operation family', () => {
   const series = [
     { name: "Dorothy's Vision", rerun: "Dorothy's Vision Revival", code: 'DV' },
-    { name: 'What the Firelight Casts', rerun: 'What the Firelight Cast', code: 'FC' },
-    { name: 'Operation Originium Dust', rerun: 'Originium Dust Returns', code: 'OD' },
-    { name: 'Hortus de Escapismo', rerun: 'Hortus de Escapismo Encore', code: 'HE' },
+    {
+      name: 'What the Firelight Casts',
+      rerun: 'What the Firelight Cast',
+      code: 'FC',
+    },
+    {
+      name: 'Operation Originium Dust',
+      rerun: 'Originium Dust Returns',
+      code: 'OD',
+    },
+    {
+      name: 'Hortus de Escapismo',
+      rerun: 'Hortus de Escapismo Encore',
+      code: 'HE',
+    },
   ]
 
   it('keeps every original, drops only the duplicate rerun record even if its title and id differ', () => {
     const activities: Record<string, { name: string; startTime: number; displayType: string }> = {}
     const zones: Record<string, { type: string; zoneIndex: number }> = {}
-    const stages: Record<string, {
-      code: string
-      zoneId: string
-      stageType: string
-      difficulty: string
-    }> = {}
+    const stages: Record<
+      string,
+      {
+        code: string
+        zoneId: string
+        stageType: string
+        difficulty: string
+      }
+    > = {}
     let id = 0
     for (const [i, item] of series.entries()) {
       const original = `act${i + 1}side`
@@ -93,17 +106,20 @@ describe('Garrison Side Story deduplication by operation family', () => {
         }
       }
     }
-    activities.act99mini = { name: 'Vignette', startTime: 1, displayType: 'BRANCHLINE' }
+    activities.act99mini = {
+      name: 'Vignette',
+      startTime: 1,
+      displayType: 'BRANCHLINE',
+    }
     zones.act99mini_zone1 = { type: 'ACTIVITY', zoneIndex: 0 }
     stages[String(id)] = {
-      code: 'SV-1', zoneId: 'act99mini_zone1', stageType: 'ACTIVITY', difficulty: 'NORMAL',
+      code: 'SV-1',
+      zoneId: 'act99mini_zone1',
+      stageType: 'ACTIVITY',
+      difficulty: 'NORMAL',
     }
 
-    const events = buildGarrisonEventCatalog(
-      { basicInfo: activities },
-      { zones },
-      { stages },
-    )
+    const events = buildGarrisonEventCatalog({ basicInfo: activities }, { zones }, { stages })
     expect(events).toHaveLength(series.length)
     expect(events.map((event) => event.name)).toEqual(series.map((item) => item.name))
     expect(events.map((event) => event.releaseTime)).toEqual([100, 110, 120, 130])

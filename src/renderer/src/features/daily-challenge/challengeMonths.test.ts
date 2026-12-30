@@ -17,7 +17,10 @@ it('pairs Standard and IS Starter by month, including the December launch except
   expect(() => readBundledMonth(path, december)).toThrow('Invalid bundled calendar')
   expect(() => readBundledMonth(path, { ...january, is: january.is.slice(1) })).toThrow()
   expect(() =>
-    readBundledMonth(path, { ...january, standard: [...january.standard].reverse() }),
+    readBundledMonth(path, {
+      ...january,
+      standard: [...january.standard].reverse(),
+    }),
   ).toThrow()
 })
 

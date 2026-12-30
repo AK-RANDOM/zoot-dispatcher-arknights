@@ -273,7 +273,10 @@ export default memo(function GarrisonPage({
     : (availableStageTypes[0] ?? 'standard')
   const selectedEventStages = selectedEvent?.stages[selectedStageType] ?? []
 
-  const loadedEventCatalog = useRef<{ key: string; operators: readonly Operator[] } | null>(null)
+  const loadedEventCatalog = useRef<{
+    key: string
+    operators: readonly Operator[]
+  } | null>(null)
   useEffect(() => {
     const catalogKey = JSON.stringify([metadataRegion, gameLocale])
     if (
@@ -554,7 +557,10 @@ export default memo(function GarrisonPage({
     if (stageEditor || conflictDraft || allowDuplicates === working.duplicateOperatorsAllowed)
       return
 
-    const next = cloneGarrison({ ...working, duplicateOperatorsAllowed: allowDuplicates })
+    const next = cloneGarrison({
+      ...working,
+      duplicateOperatorsAllowed: allowDuplicates,
+    })
     if (!allowDuplicates && garrisonHasOperatorConflicts(next)) {
       setConflictDraft(next)
       setConflictPurpose('disable-cross-stage-duplicates')
@@ -649,7 +655,10 @@ export default memo(function GarrisonPage({
           onMessage('This squad cannot be assigned to the Garrison stage. Generate a new squad.')
           return false
         }
-        const committed = cloneGarrisonStage({ ...pending.stage, operatorIds: normalized })
+        const committed = cloneGarrisonStage({
+          ...pending.stage,
+          operatorIds: normalized,
+        })
         committed.name = committed.name.trim() || 'Untitled Stage'
         const next = cloneGarrison(working)
         next.stages =
@@ -934,7 +943,10 @@ export default memo(function GarrisonPage({
                             name: stage.name,
                             members: stage.operatorIds.map(
                               (id) =>
-                                operatorById.get(id) ?? { id, name: `Unknown operator (${id})` },
+                                operatorById.get(id) ?? {
+                                  id,
+                                  name: `Unknown operator (${id})`,
+                                },
                             ),
                           })),
                         },
@@ -1000,7 +1012,10 @@ export default memo(function GarrisonPage({
                 title="Duplicate Garrison"
                 disabled={stageEditor !== null || conflictDraft !== null}
                 onClick={() =>
-                  setNameDialog({ mode: 'duplicate', initialValue: `${working.name} copy` })
+                  setNameDialog({
+                    mode: 'duplicate',
+                    initialValue: `${working.name} copy`,
+                  })
                 }
               >
                 <GarrisonActionIcon action="duplicate" />
@@ -1431,7 +1446,10 @@ export default memo(function GarrisonPage({
           stage={squadMethod.stage}
           includeManual={squadMethod.mode === 'new' && stageEditor === null}
           onNameChange={(name) =>
-            setSquadMethod({ ...squadMethod, stage: { ...squadMethod.stage, name } })
+            setSquadMethod({
+              ...squadMethod,
+              stage: { ...squadMethod.stage, name },
+            })
           }
           onSelect={selectSquadMethod}
           onCancel={() => setSquadMethod(null)}
@@ -1489,7 +1507,10 @@ export default memo(function GarrisonPage({
             setConflictPurpose(null)
             if (purpose === 'disable-cross-stage-duplicates') {
               const stillConflicted = garrisonHasOperatorConflicts(resolved)
-              applyWorkingEdit({ ...resolved, duplicateOperatorsAllowed: stillConflicted })
+              applyWorkingEdit({
+                ...resolved,
+                duplicateOperatorsAllowed: stillConflicted,
+              })
               onMessage(
                 stillConflicted
                   ? 'Changes applied; duplicates remain allowed because conflicts still exist. Save Garrison to keep the change.'

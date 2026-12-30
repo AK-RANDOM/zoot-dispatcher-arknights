@@ -126,7 +126,14 @@ export function getDraftActionAvailability(
   action: DraftAction,
   options: Pick<
     DraftEngineOptions,
-    'configuration' | 'offerSize' | 'maxRounds' | 'actionRules' | 'capacityRules' | 'economyRules' | 'pullDistribution' | 'interactions'
+    | 'configuration'
+    | 'offerSize'
+    | 'maxRounds'
+    | 'actionRules'
+    | 'capacityRules'
+    | 'economyRules'
+    | 'pullDistribution'
+    | 'interactions'
   > = {},
   pool?: readonly Operator[],
 ): DraftActionAvailability {
@@ -207,13 +214,26 @@ function projectedStateAfterAction(
         actionUsage: recordedUsage,
       })
     case 'release-hold':
-      return { ...state, heldOperatorId: null, holdUpkeepCharges: 0, points, actionUsage: recordedUsage }
+      return {
+        ...state,
+        heldOperatorId: null,
+        holdUpkeepCharges: 0,
+        points,
+        actionUsage: recordedUsage,
+      }
     case 'reroll':
-      return { ...state, currentOfferIds: [], points, actionUsage: recordedUsage }
+      return {
+        ...state,
+        currentOfferIds: [],
+        points,
+        actionUsage: recordedUsage,
+      }
     case 'slot-expansion':
       return {
         ...state,
-        activeCapacity: configuration.capacityRules.enabled ? state.activeCapacity + 1 : state.activeCapacity,
+        activeCapacity: configuration.capacityRules.enabled
+          ? state.activeCapacity + 1
+          : state.activeCapacity,
         capacityExpansionCount: state.capacityExpansionCount + 1,
         points,
         actionUsage: recordedUsage,
@@ -233,7 +253,8 @@ function hasAvailableCandidateAction(
       : state.currentOfferIds
   return candidateIds.some(
     (operatorId) =>
-      evaluateDraftActionWithConfiguration(state, pool, { type, operatorId }, configuration).available,
+      evaluateDraftActionWithConfiguration(state, pool, { type, operatorId }, configuration)
+        .available,
   )
 }
 
@@ -244,16 +265,30 @@ export function hasDraftValidContinuationWithConfiguration(
 ): boolean {
   if (state.status !== 'active') return false
   if (hasAvailableCandidateAction(state, pool, configuration, 'pick')) return true
-  if (evaluateDraftActionWithConfiguration(state, pool, { type: 'forfeit' }, configuration).available) return true
-  if (evaluateDraftActionWithConfiguration(state, pool, { type: 'slot-expansion' }, configuration).available) return true
+  if (
+    evaluateDraftActionWithConfiguration(state, pool, { type: 'forfeit' }, configuration).available
+  )
+    return true
+  if (
+    evaluateDraftActionWithConfiguration(state, pool, { type: 'slot-expansion' }, configuration)
+      .available
+  )
+    return true
 
   const ownershipFull =
     configuration.capacityRules.enabled &&
     state.draftedOperatorIds.length >= currentDraftOwnershipCapacity(state)
   if (ownershipFull) return false
   if (hasAvailableCandidateAction(state, pool, configuration, 'hold')) return true
-  if (evaluateDraftActionWithConfiguration(state, pool, { type: 'reroll' }, configuration).available) return true
-  if (evaluateDraftActionWithConfiguration(state, pool, { type: 'release-hold' }, configuration).available) return true
+  if (
+    evaluateDraftActionWithConfiguration(state, pool, { type: 'reroll' }, configuration).available
+  )
+    return true
+  if (
+    evaluateDraftActionWithConfiguration(state, pool, { type: 'release-hold' }, configuration)
+      .available
+  )
+    return true
   return false
 }
 
@@ -281,11 +316,14 @@ function isGuaranteedNoValidMoveAfterAction(
     configuration.maxRounds !== null &&
     (action.type === 'pick' || action.type === 'hold' || action.type === 'forfeit') &&
     state.roundNumber >= configuration.maxRounds
-  ) return false
+  )
+    return false
   if (
     configuration.capacityRules.enabled &&
-    projected.draftedOperatorIds.length >= maxAttainableDraftCapacity(projected, configuration.capacityRules)
-  ) return false
+    projected.draftedOperatorIds.length >=
+      maxAttainableDraftCapacity(projected, configuration.capacityRules)
+  )
+    return false
 
   const roundEnding = action.type === 'pick' || action.type === 'hold' || action.type === 'forfeit'
   if (!roundEnding && action.type !== 'reroll') {
@@ -320,7 +358,11 @@ export function evaluateDraftActionPreflightWithConfiguration(
 ): DraftActionPreflight {
   const availability = evaluateDraftActionWithConfiguration(state, pool, action, configuration)
   if (!availability.available) {
-    return { ...availability, terminalAfterAction: false, terminalReason: null }
+    return {
+      ...availability,
+      terminalAfterAction: false,
+      terminalReason: null,
+    }
   }
   const terminalAfterAction = isGuaranteedNoValidMoveAfterAction(state, pool, action, configuration)
   return {

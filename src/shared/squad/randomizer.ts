@@ -327,7 +327,9 @@ function minimumsStillReachable(
     const possible = remainingSlots.reduce(
       (total, slot) =>
         total +
-        (candidatesBySlot[slot].some((candidate) => candidate.operator.class === operatorClass && candidateIsViable(candidate))
+        (candidatesBySlot[slot].some(
+          (candidate) => candidate.operator.class === operatorClass && candidateIsViable(candidate),
+        )
           ? 1
           : 0),
       0,
@@ -341,7 +343,11 @@ function minimumsStillReachable(
     const possible = remainingSlots.reduce(
       (total, slot) =>
         total +
-        (candidatesBySlot[slot].some((candidate) => candidate.operator.rarity === rarity && candidateIsViable(candidate)) ? 1 : 0),
+        (candidatesBySlot[slot].some(
+          (candidate) => candidate.operator.rarity === rarity && candidateIsViable(candidate),
+        )
+          ? 1
+          : 0),
       0,
     )
     if (countFor(rarityCounts, rarity) + possible < minimum) return false
@@ -353,7 +359,9 @@ function minimumsStillReachable(
     const possible = remainingSlots.reduce(
       (total, slot) =>
         total +
-        (candidatesBySlot[slot].some((candidate) => candidate.rarityGroups.includes(group) && candidateIsViable(candidate))
+        (candidatesBySlot[slot].some(
+          (candidate) => candidate.rarityGroups.includes(group) && candidateIsViable(candidate),
+        )
           ? 1
           : 0),
       0,
@@ -825,7 +833,10 @@ interface SquadRerollPlan {
   constraints: RandomizerConstraints
 }
 
-export function rollSquadReroll(plan: SquadRerollPlan, random: RandomSource = Math.random): Operator[] {
+export function rollSquadReroll(
+  plan: SquadRerollPlan,
+  random: RandomSource = Math.random,
+): Operator[] {
   return drawChainSquad(plan.pool, plan.constraints, random)
 }
 
@@ -842,7 +853,14 @@ export function drawChainSquad(
   const deadline = performance.now() + 750
   let result: SearchResult
   do {
-    result = solveAssignment(eligible, constraints, random, 'dynamic', 'deficit', Math.min(deadline, performance.now() + 125))
+    result = solveAssignment(
+      eligible,
+      constraints,
+      random,
+      'dynamic',
+      'deficit',
+      Math.min(deadline, performance.now() + 125),
+    )
   } while (result.exhausted && performance.now() < deadline)
   if (!result.squad) {
     throw new Error(
@@ -866,7 +884,9 @@ export function createSquadRerollPlanner(
   const unavailable = new Set([...squad, ...exhausted].map(({ id }) => id))
   const available = eligible.filter(({ id }) => !unavailable.has(id))
   const candidatesBySlot = squad.map((_, index) =>
-    available.filter((operator) => operatorMatchesSlotConstraint(operator, constraints.slots[index])),
+    available.filter((operator) =>
+      operatorMatchesSlotConstraint(operator, constraints.slots[index]),
+    ),
   )
   const plans = new Map<number, SquadRerollPlan | null>()
   const limited = new Set<number>()
@@ -883,16 +903,28 @@ export function createSquadRerollPlanner(
     const candidates = new Set(targets.flatMap((index) => candidatesBySlot[index]))
     const slots = constraints.slots.map((slot, index) => {
       const member = squad[index]
-      if (!member || (mask & (1 << index))) return slot
+      if (!member || mask & (1 << index)) return slot
       const retained = eligibleById.get(member.id)
       if (retained && operatorMatchesSlotConstraint(retained, slot)) candidates.add(retained)
-      return { ...slot, operatorId: member.id, mandatoryExclusivityGroup: null }
+      return {
+        ...slot,
+        operatorId: member.id,
+        mandatoryExclusivityGroup: null,
+      }
     })
     const pool = [...candidates]
     const rerollConstraints = { ...constraints, slots }
-    const result = pool.length >= constraints.squadSize
-      ? solveAssignment(pool, rerollConstraints, validationRandom(), 'dynamic', 'deficit', deadline)
-      : null
+    const result =
+      pool.length >= constraints.squadSize
+        ? solveAssignment(
+            pool,
+            rerollConstraints,
+            validationRandom(),
+            'dynamic',
+            'deficit',
+            deadline,
+          )
+        : null
     if (result?.exhausted) limited.add(mask)
     const plan = result?.squad ? { pool, constraints: rerollConstraints } : null
     plans.set(mask, plan)

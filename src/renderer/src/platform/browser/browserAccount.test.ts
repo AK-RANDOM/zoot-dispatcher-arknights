@@ -1,7 +1,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const service = 'https://account.example'
-const snapshot = { schemaVersion: 1, operators: [], ownedSkinIds: [], server: 'en' }
+const snapshot = {
+  schemaVersion: 1,
+  operators: [],
+  ownedSkinIds: [],
+  server: 'en',
+}
 
 beforeEach(() => {
   vi.resetModules()

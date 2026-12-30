@@ -84,7 +84,9 @@ describe('Draft pricing CSV', () => {
       char_a: -7,
       char_b: -45,
     })
-    expect(applyDraftPricingCsv({ char_a: -7 }, analysis, 'replace')).toEqual({ char_b: -45 })
+    expect(applyDraftPricingCsv({ char_a: -7 }, analysis, 'replace')).toEqual({
+      char_b: -45,
+    })
   })
 
   it('exports stable two-column CSV', () => {

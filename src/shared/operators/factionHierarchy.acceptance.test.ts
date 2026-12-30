@@ -27,7 +27,8 @@ function factionPath(name: string): string[] {
 function hierarchyEdges(): Map<string, Set<string>> {
   const edges = new Map<string, Set<string>>()
   for (const operator of dataset.operators) {
-    const primary = operator.faction.primary ?? (operator.faction.main ? [operator.faction.main] : [])
+    const primary =
+      operator.faction.primary ?? (operator.faction.main ? [operator.faction.main] : [])
     const labels = primary.map((id) => dataset.factionLabels[id] ?? id)
     for (let index = 0; index < labels.length - 1; index += 1) {
       const parent = labels[index]
@@ -50,12 +51,8 @@ const lockedChildren: Record<string, string[]> = {
     'Reserve Op Team A6',
   ],
   Yan: ['Yan-Sui'],
-  'Yan-Lungmen': [
-    'Lungmen Guard Department',
-    'Penguin Logistics',
-    "Lee's Detective Agency",
-  ],
-  'Ægir': ['Abyssal Hunters'],
+  'Yan-Lungmen': ['Lungmen Guard Department', 'Penguin Logistics', "Lee's Detective Agency"],
+  Ægir: ['Abyssal Hunters'],
   Columbia: ['Blacksteel Worldwide', 'Rhine Lab', 'Siesta'],
   Kazimierz: ['Pinus Sylvestris'],
   Kjerag: ['Karlan Trade CO., LTD'],
@@ -124,7 +121,8 @@ describe('polish pass faction hierarchy', () => {
 
   it('has display labels for every used primary faction node', () => {
     for (const operator of dataset.operators) {
-      const primary = operator.faction.primary ?? (operator.faction.main ? [operator.faction.main] : [])
+      const primary =
+        operator.faction.primary ?? (operator.faction.main ? [operator.faction.main] : [])
       for (const id of primary) {
         expect(dataset.factionLabels[id], `${operator.name}: ${id}`).toBeTruthy()
       }

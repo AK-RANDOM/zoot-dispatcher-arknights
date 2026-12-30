@@ -110,7 +110,12 @@ export function compareJson(
       })
   }
   visit(before, after, '')
-  return { equal: changeCount === 0, changeCount, changes, truncated: changeCount > changes.length }
+  return {
+    equal: changeCount === 0,
+    changeCount,
+    changes,
+    truncated: changeCount > changes.length,
+  }
 }
 
 export interface BaselineRequest {

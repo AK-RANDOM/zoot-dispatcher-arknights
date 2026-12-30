@@ -23,8 +23,12 @@ describe('Garrison operator picker and overview review refinements', () => {
     expect(garrison).toContain("? 'Already in squad'")
     expect(garrison).toContain("? 'Alter in squad'")
     expect(garrison).toContain('`Assigned to ${stageNames.join(')
-    expect(source('../../../components/operators/OperatorSelector.tsx')).toContain("? 'Already in squad'")
-    expect(source('../../../components/operators/OperatorSelector.tsx')).toContain("'Alter in squad'")
+    expect(source('../../../components/operators/OperatorSelector.tsx')).toContain(
+      "? 'Already in squad'",
+    )
+    expect(source('../../../components/operators/OperatorSelector.tsx')).toContain(
+      "'Alter in squad'",
+    )
   })
 
   it('uses the current accent for duplicate toggle and standard Delete font sizing', () => {

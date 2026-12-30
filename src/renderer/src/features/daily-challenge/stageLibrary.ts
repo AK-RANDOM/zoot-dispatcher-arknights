@@ -23,11 +23,17 @@ function parseLibrary(text: string) {
     if (availableFrom) archiveDates.set(key, availableFrom)
     definitions.set(key, stage)
   }
-  return { stages: definitions, images: new Map(Object.entries(images)), sources, archiveDates }
+  return {
+    stages: definitions,
+    images: new Map(Object.entries(images)),
+    sources,
+    archiveDates,
+  }
 }
 
 export async function loadStageLibrary() {
-  if (!cached) cached = parseLibrary((await import('../../../../shared/stages/library.json?raw')).default)
+  if (!cached)
+    cached = parseLibrary((await import('../../../../shared/stages/library.json?raw')).default)
   return cached
 }
 

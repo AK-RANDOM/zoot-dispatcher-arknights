@@ -3,7 +3,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { IS_OPENING_STRATEGIES } from '../../../../../shared/is-starter/isStarter'
 import ISStarterPage from './ISStarterPage'
 
-vi.mock('../../../components/sharing/SquadShareButton', () => ({ default: () => null }))
+vi.mock('../../../components/sharing/SquadShareButton', () => ({
+  default: () => null,
+}))
 
 function renderOpening(ready: boolean, region: 'cn' | 'global' = 'cn'): string {
   return renderToStaticMarkup(

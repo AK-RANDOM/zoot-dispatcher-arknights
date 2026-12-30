@@ -2,14 +2,8 @@
 // Internals live under ./rulebook so future schema growth does not recreate a monolith.
 export * from '../rulebook/types'
 export * from '../rulebook/defaults'
-export {
-  assertValidDraftRulebook,
-  validateDraftRulebook,
-} from '../rulebook/validation'
-export {
-  deserializeDraftRulebook,
-  serializeDraftRulebook,
-} from '../rulebook/serialization'
+export { assertValidDraftRulebook, validateDraftRulebook } from '../rulebook/validation'
+export { deserializeDraftRulebook, serializeDraftRulebook } from '../rulebook/serialization'
 export { resolveDraftRulebook } from '../rulebook/resolution'
 export {
   DRAFT_RULEBOOK_SELECTOR_TYPE_OPTIONS,

@@ -143,8 +143,16 @@ describe('squad presets', () => {
 
   it('round-trips specific operator and mandatory identity slot constraints', () => {
     const exact = createDefaultConstraints()
-    exact.slots[0] = { rarities: [5], classes: ['Guard'], operatorId: 'char_1001_amiya2' }
-    exact.slots[1] = { rarities: [5], classes: [], mandatoryExclusivityGroup: 'amiya-forms' }
+    exact.slots[0] = {
+      rarities: [5],
+      classes: ['Guard'],
+      operatorId: 'char_1001_amiya2',
+    }
+    exact.slots[1] = {
+      rarities: [5],
+      classes: [],
+      mandatoryExclusivityGroup: 'amiya-forms',
+    }
 
     const saved = createUserPreset(
       'Specific operators',

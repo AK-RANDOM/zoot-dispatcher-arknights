@@ -97,7 +97,10 @@ describe('squad sharing', () => {
         '2. 5* Amiya',
       ].join('\n'),
     )
-    const dated = { ...result, opening: { ...result.opening!, challengeDate: '2026-12-24' } }
+    const dated = {
+      ...result,
+      opening: { ...result.opening!, challengeDate: '2026-12-24' },
+    }
     expect(squadShareLabel(result)).toBe('IS Starter')
     expect(formatSquadShareText(dated)).not.toContain('Generated on')
     expect(squadShareLabel(dated)).toBe('Daily IS Run')
@@ -169,7 +172,13 @@ it('shares the selected Daily Challenge date, encounter, modifiers and members w
       mode: 'Adverse',
       event: 'Chapter 15',
       condition: 'Enemies have greatly increased DEF.',
-      modifiers: [{ id: '1a', label: 'Level 1 A', text: 'Guard Operators cannot be deployed' }],
+      modifiers: [
+        {
+          id: '1a',
+          label: 'Level 1 A',
+          text: 'Guard Operators cannot be deployed',
+        },
+      ],
       mapUrl: 'map.png',
       bosses: ['Boss name'],
     },

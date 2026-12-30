@@ -6,7 +6,10 @@ import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
 import { ARKNIGHTS_BUCKET_RATES } from '../../../../../shared/draft/draftDistribution'
 import type { Operator } from '../../../../../shared/operator'
 
-const percent = new Intl.NumberFormat(undefined, { style: 'percent', maximumFractionDigits: 1 })
+const percent = new Intl.NumberFormat(undefined, {
+  style: 'percent',
+  maximumFractionDigits: 1,
+})
 
 /** Summarize preset base odds, rather than the changing odds from pity or depleted pools. */
 export function draftSetupSummary(

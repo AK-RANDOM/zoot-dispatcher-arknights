@@ -42,7 +42,9 @@ function finishDraft(
 ): DraftState {
   let state = initialState
   while (state.status === 'active') {
-    state = pickDraftOperator(state, pool, state.currentOfferIds[0], { random: () => 0 })
+    state = pickDraftOperator(state, pool, state.currentOfferIds[0], {
+      random: () => 0,
+    })
   }
   expect(state.targetSize).toBe(targetSize)
   return state
@@ -106,11 +108,15 @@ describe('Draft milestone 1 engine', () => {
   it('draws fresh operators before recycling unpicked cards', () => {
     const pool = roster(6)
     const initial = startDraft(pool, 4, { random: () => 0 })
-    const next = pickDraftOperator(initial, pool, 'char_2', { random: () => 0 })
+    const next = pickDraftOperator(initial, pool, 'char_2', {
+      random: () => 0,
+    })
 
     expect(next.draftedOperatorIds).toEqual(['char_2'])
     expect(next.currentOfferIds).toEqual(['char_4', 'char_5', 'char_6'])
-    const recycled = pickDraftOperator(next, pool, 'char_4', { random: () => 0 })
+    const recycled = pickDraftOperator(next, pool, 'char_4', {
+      random: () => 0,
+    })
     expect(recycled.currentOfferIds).toEqual(['char_1', 'char_3', 'char_5'])
   })
 
@@ -159,7 +165,9 @@ describe('Draft milestone 1 engine', () => {
     const initial = startDraft(pool, 4, { candidateGenerator: generator })
     expect(initial.currentOfferIds).toEqual(['char_4', 'char_5', 'char_6'])
 
-    const next = pickDraftOperator(initial, pool, 'char_5', { candidateGenerator: generator })
+    const next = pickDraftOperator(initial, pool, 'char_5', {
+      candidateGenerator: generator,
+    })
     expect(next.draftedOperatorIds).toEqual(['char_5'])
     expect(observedCandidateIds).toEqual([
       ['char_1', 'char_2', 'char_3', 'char_4', 'char_5', 'char_6'],
@@ -187,9 +195,7 @@ describe('Draft milestone 1 engine', () => {
     expect(() => pickDraftOperator(state, pool, 'char_6', { random: () => 0 })).toThrow(
       'invalid-offer-selection',
     )
-    expect(() => generateEqualOpportunityCandidates(pool, 3, () => 1)).toThrow(
-      'range [0, 1)',
-    )
+    expect(() => generateEqualOpportunityCandidates(pool, 3, () => 1)).toThrow('range [0, 1)')
   })
 
   it('keeps every active offer valid across a full multi-round draft', () => {
@@ -201,9 +207,7 @@ describe('Draft milestone 1 engine', () => {
       expect(state.currentOfferIds).toHaveLength(DRAFT_OFFER_SIZE)
       expect(new Set(state.currentOfferIds).size).toBe(DRAFT_OFFER_SIZE)
       expect(state.currentOfferIds.every((id) => poolIds.has(id))).toBe(true)
-      expect(
-        state.currentOfferIds.some((id) => state.draftedOperatorIds.includes(id)),
-      ).toBe(false)
+      expect(state.currentOfferIds.some((id) => state.draftedOperatorIds.includes(id))).toBe(false)
 
       state = pickDraftOperator(state, pool, state.currentOfferIds[1], {
         random: () => 0.37,
@@ -225,7 +229,9 @@ describe('Draft milestone 1 engine', () => {
 
     const changedPool = pool.slice(0, 5)
     expect(() =>
-      pickDraftOperator(state, changedPool, state.currentOfferIds[0], { random: () => 0 }),
+      pickDraftOperator(state, changedPool, state.currentOfferIds[0], {
+        random: () => 0,
+      }),
     ).toThrow('Draft pool or target size changed')
   })
 })

@@ -10,17 +10,33 @@ import {
 describe('Garrison event stage catalog', () => {
   const activities = {
     basicInfo: {
-      act13side: { name: 'Example Side Story - ', startTime: 100, displayType: 'SIDESTORY' },
+      act13side: {
+        name: 'Example Side Story - ',
+        startTime: 100,
+        displayType: 'SIDESTORY',
+      },
       act13side_rerun: {
         name: 'Example Side Story (Rerun) -',
         startTime: 400,
         isReplicate: true,
         displayType: 'SIDESTORY',
       },
-      act4mini: { name: 'Example Vignette —', startTime: 250, displayType: 'BRANCHLINE' },
+      act4mini: {
+        name: 'Example Vignette —',
+        startTime: 250,
+        displayType: 'BRANCHLINE',
+      },
       actmisc: { name: 'Game Mode', displayType: 'ACTIVITY' },
-      act8side: { name: 'A Newer Side Story', startTime: 180, displayType: 'SIDESTORY' },
-      act0side: { name: 'An Earlier Side Story', startTime: 30, displayType: 'SIDESTORY' },
+      act8side: {
+        name: 'A Newer Side Story',
+        startTime: 180,
+        displayType: 'SIDESTORY',
+      },
+      act0side: {
+        name: 'An Earlier Side Story',
+        startTime: 30,
+        displayType: 'SIDESTORY',
+      },
     },
   }
   const zones = {
@@ -93,16 +109,32 @@ describe('Garrison event stage catalog', () => {
     const events = buildGarrisonEventCatalog(
       {
         basicInfo: {
-          act40side: { name: 'Later Original', startTime: 400, displayType: 'SIDESTORY' },
-          act11side: { name: 'Earlier Original', startTime: 100, displayType: 'SIDESTORY' },
+          act40side: {
+            name: 'Later Original',
+            startTime: 400,
+            displayType: 'SIDESTORY',
+          },
+          act11side: {
+            name: 'Earlier Original',
+            startTime: 100,
+            displayType: 'SIDESTORY',
+          },
           act11side_rerun: {
             name: 'Earlier Original',
             startTime: 900,
             displayType: 'SIDESTORY',
             isReplicate: true,
           },
-          act9mini: { name: 'Mini Vignette', startTime: 50, displayType: 'BRANCHLINE' },
-          act8sre: { name: 'Branchline Vignette', startTime: 60, displayType: 'BRANCHLINE' },
+          act9mini: {
+            name: 'Mini Vignette',
+            startTime: 50,
+            displayType: 'BRANCHLINE',
+          },
+          act8sre: {
+            name: 'Branchline Vignette',
+            startTime: 60,
+            displayType: 'BRANCHLINE',
+          },
         },
       },
       {
@@ -139,7 +171,11 @@ describe('Garrison event stage catalog', () => {
     const events = buildGarrisonEventCatalog(
       {
         basicInfo: {
-          act45side: { name: 'Somniloquium Serenum', displayType: 'ACTIVITY', startTime: 200 },
+          act45side: {
+            name: 'Somniloquium Serenum',
+            displayType: 'ACTIVITY',
+            startTime: 200,
+          },
           act45side_re: {
             name: 'Somniloquium Serenum Rerun',
             displayType: 'ACTIVITY',
@@ -218,21 +254,57 @@ describe('Garrison event stage catalog', () => {
     const events = buildGarrisonEventCatalog(
       {
         basicInfo: {
-          act5d0: { name: 'Code of Brawl', startTime: 100, displayType: 'TYPE_ACT5D0' },
-          act14d7: { name: 'Code of Brawl (Rerun)', startTime: 500, displayType: 'TYPE_ACT5D0' },
-          act9d0: { name: 'Darknights Memoir', startTime: 200, displayType: 'TYPE_ACT9D0' },
+          act5d0: {
+            name: 'Code of Brawl',
+            startTime: 100,
+            displayType: 'TYPE_ACT5D0',
+          },
+          act14d7: {
+            name: 'Code of Brawl (Rerun)',
+            startTime: 500,
+            displayType: 'TYPE_ACT5D0',
+          },
+          act9d0: {
+            name: 'Darknights Memoir',
+            startTime: 200,
+            displayType: 'TYPE_ACT9D0',
+          },
           act17d5: {
             name: 'Darknights Memoir - Rerun',
             startTime: 600,
             displayType: 'TYPE_ACT9D0',
           },
-          act12d0: { name: 'The Great Chief Returns', startTime: 300, displayType: 'TYPE_ACT9D0' },
-          act45side: { name: 'Somniloquium Serenum', startTime: 900, displayType: 'TYPE_ACT9D0' },
+          act12d0: {
+            name: 'The Great Chief Returns',
+            startTime: 300,
+            displayType: 'TYPE_ACT9D0',
+          },
+          act45side: {
+            name: 'Somniloquium Serenum',
+            startTime: 900,
+            displayType: 'TYPE_ACT9D0',
+          },
           // The rerun may not have a rerun label in its translated name.
-          act45sre: { name: 'Somniloquium Serenum', startTime: 1100, displayType: 'TYPE_ACT9D0' },
-          act50side: { name: 'A New Event', startTime: 1200, displayType: 'TYPE_ACT24SIDE' },
-          act13d0: { name: 'Rewinding Breeze', startTime: 250, displayType: 'MINISTORY' },
-          act10mini: { name: 'Mini Vignette', startTime: 350, displayType: 'MINISTORY' },
+          act45sre: {
+            name: 'Somniloquium Serenum',
+            startTime: 1100,
+            displayType: 'TYPE_ACT9D0',
+          },
+          act50side: {
+            name: 'A New Event',
+            startTime: 1200,
+            displayType: 'TYPE_ACT24SIDE',
+          },
+          act13d0: {
+            name: 'Rewinding Breeze',
+            startTime: 250,
+            displayType: 'MINISTORY',
+          },
+          act10mini: {
+            name: 'Mini Vignette',
+            startTime: 350,
+            displayType: 'MINISTORY',
+          },
           act8sre: {
             name: 'Rerun-only Original - Rerun',
             startTime: 700,
@@ -299,13 +371,21 @@ describe('Garrison event stage catalog', () => {
     const events = buildGarrisonEventCatalog(
       {
         basicInfo: {
-          act3d0: { name: 'Heart of Surging Flame', startTime: 100, displayType: 'TYPE_ACT3D0' },
+          act3d0: {
+            name: 'Heart of Surging Flame',
+            startTime: 100,
+            displayType: 'TYPE_ACT3D0',
+          },
           act11d7: {
             name: 'Heart of Surging Flame - Rerun',
             startTime: 500,
             displayType: 'TYPE_ACT3D0',
           },
-          act9d0: { name: 'Darknights Memoir', startTime: 300, displayType: 'TYPE_ACT9D0' },
+          act9d0: {
+            name: 'Darknights Memoir',
+            startTime: 300,
+            displayType: 'TYPE_ACT9D0',
+          },
         },
       },
       {
@@ -330,9 +410,21 @@ describe('Garrison event stage catalog', () => {
     const events = buildGarrisonEventCatalog(
       {
         basicInfo: {
-          act21side: { name: 'Under Tides', displayType: 'TYPE_ACT9D0', startTime: 100 },
-          act21sre: { name: 'Under the Tides', displayType: 'TYPE_ACT9D0', startTime: 400 },
-          act22side: { name: 'Other Story', displayType: 'TYPE_ACT9D0', startTime: 300 },
+          act21side: {
+            name: 'Under Tides',
+            displayType: 'TYPE_ACT9D0',
+            startTime: 100,
+          },
+          act21sre: {
+            name: 'Under the Tides',
+            displayType: 'TYPE_ACT9D0',
+            startTime: 400,
+          },
+          act22side: {
+            name: 'Other Story',
+            displayType: 'TYPE_ACT9D0',
+            startTime: 300,
+          },
         },
       },
       {
@@ -358,15 +450,35 @@ describe('Garrison event stage catalog', () => {
   it('groups Main Story chapters by episode with chapter titles in release order', () => {
     const activity = {
       basicInfo: {
-        act2mainss: { name: 'Mainline launch', startTime: 500, displayType: 'ACTIVITY' },
-        act0side: { name: 'Side Story', startTime: 1, displayType: 'SIDESTORY' },
+        act2mainss: {
+          name: 'Mainline launch',
+          startTime: 500,
+          displayType: 'ACTIVITY',
+        },
+        act0side: {
+          name: 'Side Story',
+          startTime: 1,
+          displayType: 'SIDESTORY',
+        },
       },
     }
     const zone = {
       zones: {
-        main_2: { type: 'MAINLINE', zoneNameSecond: 'Separated Hearts', zoneIndex: 0 },
-        main_0: { type: 'MAINLINE', zoneNameSecond: 'Evil Time Part 1', zoneIndex: 0 },
-        main_1: { type: 'MAINLINE', zoneNameSecond: 'Evil Time Part 2', zoneIndex: 0 },
+        main_2: {
+          type: 'MAINLINE',
+          zoneNameSecond: 'Separated Hearts',
+          zoneIndex: 0,
+        },
+        main_0: {
+          type: 'MAINLINE',
+          zoneNameSecond: 'Evil Time Part 1',
+          zoneIndex: 0,
+        },
+        main_1: {
+          type: 'MAINLINE',
+          zoneNameSecond: 'Evil Time Part 2',
+          zoneIndex: 0,
+        },
         act2mainss_zone1: {
           type: 'MAINLINE_ACTIVITY',
           zoneNameThird: 'EPISODE 15',
@@ -384,9 +496,24 @@ describe('Garrison event stage catalog', () => {
     }
     const catalog = buildGarrisonEventCatalog(activity, zone, {
       stages: {
-        chapter2: { code: '2-1', zoneId: 'main_2', stageType: 'MAIN', difficulty: 'NORMAL' },
-        chapter0: { code: '0-1', zoneId: 'main_0', stageType: 'MAIN', difficulty: 'NORMAL' },
-        chapter1: { code: '1-1', zoneId: 'main_1', stageType: 'MAIN', difficulty: 'NORMAL' },
+        chapter2: {
+          code: '2-1',
+          zoneId: 'main_2',
+          stageType: 'MAIN',
+          difficulty: 'NORMAL',
+        },
+        chapter0: {
+          code: '0-1',
+          zoneId: 'main_0',
+          stageType: 'MAIN',
+          difficulty: 'NORMAL',
+        },
+        chapter1: {
+          code: '1-1',
+          zoneId: 'main_1',
+          stageType: 'MAIN',
+          difficulty: 'NORMAL',
+        },
         chapter15: {
           code: '15-1',
           zoneId: 'act2mainss_zone1',
@@ -439,11 +566,20 @@ describe('Garrison event stage catalog', () => {
       }
     }
     for (const code of ['TR-15', 'AF-2', 'SA-2', 'S2-8', '4-1', 'TR-21']) {
-      stages[`other${code}`] = { code, zoneId: 'main_3', stageType: 'MAIN', difficulty: 'NORMAL' }
+      stages[`other${code}`] = {
+        code,
+        zoneId: 'main_3',
+        stageType: 'MAIN',
+        difficulty: 'NORMAL',
+      }
     }
     const catalog = buildGarrisonEventCatalog(
       { basicInfo: {} },
-      { zones: { main_3: { type: 'MAINLINE', zoneNameSecond: 'Stinging Shock' } } },
+      {
+        zones: {
+          main_3: { type: 'MAINLINE', zoneNameSecond: 'Stinging Shock' },
+        },
+      },
       { stages },
     )
     expect(catalog).toHaveLength(1)
@@ -468,7 +604,11 @@ describe('Garrison event stage catalog', () => {
 
   it('offers Main Story Standard/H only and Side Story Standard/EX/S only when populated', () => {
     const catalog = buildGarrisonEventCatalog(
-      { basicInfo: { act8side: { name: 'Event Eight', displayType: 'SIDESTORY' } } },
+      {
+        basicInfo: {
+          act8side: { name: 'Event Eight', displayType: 'SIDESTORY' },
+        },
+      },
       {
         zones: {
           main_5: { type: 'MAINLINE', zoneNameSecond: 'Necessary Solutions' },
@@ -477,10 +617,30 @@ describe('Garrison event stage catalog', () => {
       },
       {
         stages: {
-          main: { code: '5-1', zoneId: 'main_5', stageType: 'MAIN', difficulty: 'NORMAL' },
-          sub: { code: 'S5-1', zoneId: 'main_5', stageType: 'SUB', difficulty: 'NORMAL' },
-          hard: { code: 'H5-1', zoneId: 'main_5', stageType: 'MAIN', difficulty: 'NORMAL' },
-          tutorial: { code: 'TR-11', zoneId: 'main_5', stageType: 'MAIN', difficulty: 'NORMAL' },
+          main: {
+            code: '5-1',
+            zoneId: 'main_5',
+            stageType: 'MAIN',
+            difficulty: 'NORMAL',
+          },
+          sub: {
+            code: 'S5-1',
+            zoneId: 'main_5',
+            stageType: 'SUB',
+            difficulty: 'NORMAL',
+          },
+          hard: {
+            code: 'H5-1',
+            zoneId: 'main_5',
+            stageType: 'MAIN',
+            difficulty: 'NORMAL',
+          },
+          tutorial: {
+            code: 'TR-11',
+            zoneId: 'main_5',
+            stageType: 'MAIN',
+            difficulty: 'NORMAL',
+          },
           side: {
             code: 'EF-1',
             zoneId: 'act8side_zone1',
@@ -543,7 +703,12 @@ describe('Garrison event stage catalog', () => {
       name: 'Example Side Story',
       group: 'side' as const,
       releaseTime: 100,
-      stages: { standard: ['GA-1', 'GA-2', 'GA-3'], h: [], ex: [], s: ['GA-S-1'] },
+      stages: {
+        standard: ['GA-1', 'GA-2', 'GA-3'],
+        h: [],
+        ex: [],
+        s: ['GA-S-1'],
+      },
     }
     expect(appendEventStages([{ name: 'ga-2' }, { name: 'Elsewhere' }], event, 'standard')).toEqual(
       ['GA-1', 'GA-3'],

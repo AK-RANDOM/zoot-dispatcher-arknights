@@ -32,7 +32,10 @@ export interface SquadShareResult {
   garrison?: {
     name: string
     duplicateOperatorsAllowed: boolean
-    stages: { name: string; members: { id: string; name: string; rarity?: number }[] }[]
+    stages: {
+      name: string
+      members: { id: string; name: string; rarity?: number }[]
+    }[]
   }
   opening?: {
     display?: OpeningDisplay

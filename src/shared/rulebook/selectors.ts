@@ -93,15 +93,24 @@ export function createDefaultDraftRulebookSelector(
   const catalog = createDraftRulebookSelectorCatalog(dataset)
   switch (type) {
     case 'operators':
-      return { type, operatorIds: [catalog.operators[0]?.id ?? 'missing:operator'] }
+      return {
+        type,
+        operatorIds: [catalog.operators[0]?.id ?? 'missing:operator'],
+      }
     case 'rarities':
       return { type, rarities: [6] }
     case 'classes':
       return { type, classes: ['Guard'] }
     case 'subclasses':
-      return { type, subclassIds: [catalog.subclasses[0]?.id ?? 'missing:subclass'] }
+      return {
+        type,
+        subclassIds: [catalog.subclasses[0]?.id ?? 'missing:subclass'],
+      }
     case 'factions':
-      return { type, factionIds: [catalog.factions[0]?.id ?? 'missing:faction'] }
+      return {
+        type,
+        factionIds: [catalog.factions[0]?.id ?? 'missing:faction'],
+      }
     case 'races':
       return { type, raceIds: [catalog.races[0]?.id ?? 'missing:race'] }
   }

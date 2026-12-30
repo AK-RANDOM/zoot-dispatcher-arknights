@@ -75,7 +75,11 @@ async function atomicWrite(path: string, body: string) {
 
 export async function bundleSelectedData(
   projectRoot: string,
-  options: { store?: string; fetchImpl?: typeof fetch; producerSnapshotPath?: string } = {},
+  options: {
+    store?: string
+    fetchImpl?: typeof fetch
+    producerSnapshotPath?: string
+  } = {},
 ): Promise<DataBuildInfo> {
   const body = await selectedBody(projectRoot, 'package', options)
   const artifact = parseDataPackageArtifact(body, DATA_PACKAGE_PIN.packageId)
@@ -94,7 +98,10 @@ export async function bundleSelectedData(
   }).trim()
   const ref =
     process.env['GITHUB_REF_NAME'] ??
-    execFileSync('git', ['branch', '--show-current'], { cwd: projectRoot, encoding: 'utf8' }).trim()
+    execFileSync('git', ['branch', '--show-current'], {
+      cwd: projectRoot,
+      encoding: 'utf8',
+    }).trim()
   const requestedChannel =
     process.env['AKR_DATA_CHANNEL'] ?? (ref === 'main' && !sourceDirty ? 'production' : 'preview')
   if (requestedChannel !== 'preview' && requestedChannel !== 'production')

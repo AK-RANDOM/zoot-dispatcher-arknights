@@ -9,7 +9,14 @@ describe('Chain Mode replacement shortages', () => {
     const lowRarities = [1, 2, 3] as const
     const available = [6, 6, 5, 5, 3] as const
     expect(
-      rarityShortageMessage(lowRarities, 2, [], [lowRarities, lowRarities], available, '3★ or lower'),
+      rarityShortageMessage(
+        lowRarities,
+        2,
+        [],
+        [lowRarities, lowRarities],
+        available,
+        '3★ or lower',
+      ),
     ).toBe('3★ or lower: 2 needed, 1 left')
     expect(
       rarityShortageMessage(lowRarities, 2, [3], [lowRarities], available, '3★ or lower'),
@@ -19,7 +26,10 @@ describe('Chain Mode replacement shortages', () => {
   it('flags both low-rarity slots while four-star slots also lack replacements', () => {
     const preset = BUILT_IN_SQUAD_PRESETS.find(({ id }) => id === 'builtin:dev-recommended')!
     const rarities: OperatorRarity[] = [6, 5, 5, 5, 5, 5, 4, 4, 4, 3]
-    const replacements = rarities.map((rarity, index) => ({ id: String(index), rarity }))
+    const replacements = rarities.map((rarity, index) => ({
+      id: String(index),
+      rarity,
+    }))
     const candidates = new Map(
       preset.configuration.slots.map((constraint, slot) => [
         slot,

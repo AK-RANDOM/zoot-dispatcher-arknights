@@ -1,4 +1,8 @@
-import { accountEmailFor, forgetAccountEmail, rememberAccountEmail } from '../../components/common/accountEmail'
+import {
+  accountEmailFor,
+  forgetAccountEmail,
+  rememberAccountEmail,
+} from '../../components/common/accountEmail'
 import { useEffect, useState } from 'react'
 import type {
   ArknightsAccountServer,

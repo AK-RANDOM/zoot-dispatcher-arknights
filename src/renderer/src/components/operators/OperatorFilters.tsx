@@ -243,13 +243,18 @@ export default function OperatorFilters({
         if (enabled) next.delete(id)
         else next.add(id)
       }
-      return { ...current, faction: { ...current.faction, excludedIds: [...next] } }
+      return {
+        ...current,
+        faction: { ...current.faction, excludedIds: [...next] },
+      }
     })
   }
   const toggleRace = (raceId: string, enabled: boolean): void => {
     onChange((current) => ({
       ...current,
-      race: { excludedIds: withExclusion(current.race?.excludedIds ?? [], raceId, enabled) },
+      race: {
+        excludedIds: withExclusion(current.race?.excludedIds ?? [], raceId, enabled),
+      },
     }))
   }
 

@@ -14,7 +14,14 @@ describe('offline artwork controls', () => {
     'shows one action for %s with %i failed and %i unavailable',
     (status, failed, unavailable, label) => {
       expect(
-        artworkAction({ status, failed, unavailable, completed: 60, total: 100, message: '' }),
+        artworkAction({
+          status,
+          failed,
+          unavailable,
+          completed: 60,
+          total: 100,
+          message: '',
+        }),
       ).toBe(label)
     },
   )

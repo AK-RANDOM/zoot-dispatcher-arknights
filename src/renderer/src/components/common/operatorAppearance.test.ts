@@ -26,7 +26,13 @@ it('preserves the base skin and region availability for a second-art choice', ()
   })
   const withSkin = {
     ...operator,
-    skins: [{ id: 'char_test@skin#1', portraitId: 'portrait', names: { en: 'Test Skin' } }],
+    skins: [
+      {
+        id: 'char_test@skin#1',
+        portraitId: 'portrait',
+        names: { en: 'Test Skin' },
+      },
+    ],
   }
   expect(appearanceAvailableInRegion(withSkin, 'skin:char_test@skin#1::art:2', 'cn')).toBe(true)
   expect(appearanceLabel(withSkin, 'skin:char_test@skin#1::art:2', 'en', 0)).toBe('Test Skin #2')
@@ -40,7 +46,10 @@ const operator: Operator = {
   subclass: { id: 'pioneer', name: 'Pioneer' },
   faction: { main: null, affiliations: [] },
   availableOn: { cn: true, global: true },
-  release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+  release: {
+    cn: { date: null, yearGroup: null },
+    global: { date: null, yearGroup: null },
+  },
   acquisition: { family: 'standard', group: null },
   collaboration: null,
   alterGroup: null,
@@ -153,8 +162,15 @@ describe('operator appearance resolution', () => {
   })
 })
 
-const cnOnly = { id: 'cn-only', portraitId: 'cn-only', names: { cn: 'CN exclusive' } }
-const regionalOperator: Operator = { ...operator, skins: [...operator.skins!, cnOnly] }
+const cnOnly = {
+  id: 'cn-only',
+  portraitId: 'cn-only',
+  names: { cn: 'CN exclusive' },
+}
+const regionalOperator: Operator = {
+  ...operator,
+  skins: [...operator.skins!, cnOnly],
+}
 const enOutfit = 'skin:char_222_bpipe@race#1' as const
 
 function regionalPreferences(
@@ -208,7 +224,10 @@ describe('regional outfit selection', () => {
 
   it('uses only EN outfits for random fallbacks and both random selection actions', () => {
     for (let seed = 0; seed < 100; seed++) {
-      const preferences = { ...regionalPreferences('random'), appearanceRandomSeed: seed }
+      const preferences = {
+        ...regionalPreferences('random'),
+        appearanceRandomSeed: seed,
+      }
       const next = changeAppearanceRegion(preferences, [regionalOperator], 'global')
       expect(
         appearanceAvailableInRegion(

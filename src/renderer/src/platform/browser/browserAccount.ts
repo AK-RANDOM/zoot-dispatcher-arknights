@@ -45,7 +45,11 @@ export async function syncBrowserAccount(
   email: string,
   code: string,
 ) {
-  const result = await accountRequest<ArknightsAccountSyncResult>('sync', { server, email, code })
+  const result = await accountRequest<ArknightsAccountSyncResult>('sync', {
+    server,
+    email,
+    code,
+  })
   localStorage.setItem(snapshotKey, JSON.stringify(result.snapshot))
   return result
 }

@@ -1,5 +1,9 @@
 import type { DesktopApi } from '../../../../shared/platform/desktop'
-import { CLASS_ICON_FILES, factionIconFile, subclassIconFile } from '../../../../shared/operatorAssets'
+import {
+  CLASS_ICON_FILES,
+  factionIconFile,
+  subclassIconFile,
+} from '../../../../shared/operatorAssets'
 import { operatorAvatarSourceFilename } from '../../../../shared/artwork/operatorAvatar'
 import { artworkBaseUrl } from '../../../../shared/artworkSources'
 import { artworkReference } from '../../../../shared/artworkManifest'

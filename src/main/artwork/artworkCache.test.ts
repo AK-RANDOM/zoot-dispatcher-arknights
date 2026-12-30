@@ -45,11 +45,18 @@ describe('shared artwork policy', () => {
         })
       })
     })
-    const cache = new ArtworkCache({ root: await root(), fetchImpl: fetchImpl as typeof fetch })
-    const download = cache.download(assets, { signal: new AbortController().signal })
+    const cache = new ArtworkCache({
+      root: await root(),
+      fetchImpl: fetchImpl as typeof fetch,
+    })
+    const download = cache.download(assets, {
+      signal: new AbortController().signal,
+    })
     await vi.waitFor(() => expect(waiting.size).toBe(6), { interval: 5 })
     waiting.get(assets[1].url)!(new Response(png))
-    await vi.waitFor(() => expect(waiting.has(assets[6].url)).toBe(true), { interval: 5 })
+    await vi.waitFor(() => expect(waiting.has(assets[6].url)).toBe(true), {
+      interval: 5,
+    })
     expect(active).toBe(6)
     for (let index = 2; index < assets.length; index++) {
       await vi.waitFor(() => expect(waiting.has(assets[index].url)).toBe(true), { interval: 5 })
@@ -84,7 +91,9 @@ describe('shared artwork policy', () => {
     await cache.image(asset)
     cache.clearMemory()
     const read = vi.spyOn(
-      cache as unknown as { local: (asset: unknown) => Promise<Uint8Array | null> },
+      cache as unknown as {
+        local: (asset: unknown) => Promise<Uint8Array | null>
+      },
       'local',
     )
     try {
@@ -123,7 +132,10 @@ describe('shared artwork policy', () => {
     expect(
       (await fs.readdir(join(directory, 'shared-artwork'))).filter((file) => file.endsWith('.png')),
     ).toHaveLength(1)
-    const resumed = new ArtworkCache({ root: directory, fetchImpl: async () => new Response(png) })
+    const resumed = new ArtworkCache({
+      root: directory,
+      fetchImpl: async () => new Response(png),
+    })
     expect(await resumed.download(assets, { signal: new AbortController().signal })).toMatchObject({
       completed: 6,
       cached: 1,
@@ -205,9 +217,13 @@ describe('shared artwork policy', () => {
         throw Error('Offline')
       }),
     })
-    expect((await offline.download([asset], { signal: new AbortController().signal })).cached).toBe(
-      1,
-    )
+    expect(
+      (
+        await offline.download([asset], {
+          signal: new AbortController().signal,
+        })
+      ).cached,
+    ).toBe(1)
   })
   it('retries transient/invalid responses but classifies missing assets without retries', async () => {
     const fetchImpl = vi
@@ -279,7 +295,10 @@ describe('shared artwork policy', () => {
     controller.abort()
     await rejected
     expect(await fs.readdir(directory)).toEqual([])
-    const resumed = new ArtworkCache({ root: directory, fetchImpl: async () => new Response(png) })
+    const resumed = new ArtworkCache({
+      root: directory,
+      fetchImpl: async () => new Response(png),
+    })
     expect((await resumed.acquire(asset)).status).toBe('downloaded')
   })
   it('reports unavailable and failed assets separately while preserving completed files for resume', async () => {
@@ -292,8 +311,14 @@ describe('shared artwork policy', () => {
           ? new Response('', { status: 404 })
           : new Response('corrupt'),
     )
-    const cache = new ArtworkCache({ root: directory, fetchImpl, retryDelayMs: 0 })
-    const result = await cache.download(assets, { signal: new AbortController().signal })
+    const cache = new ArtworkCache({
+      root: directory,
+      fetchImpl,
+      retryDelayMs: 0,
+    })
+    const result = await cache.download(assets, {
+      signal: new AbortController().signal,
+    })
     expect(result).toMatchObject({
       completed: 3,
       total: 3,
@@ -303,13 +328,20 @@ describe('shared artwork policy', () => {
       failed: 1,
     })
     expect(
-      (await cache.download([assets[0]], { signal: new AbortController().signal })).cached,
+      (
+        await cache.download([assets[0]], {
+          signal: new AbortController().signal,
+        })
+      ).cached,
     ).toBe(1)
   })
   it('keeps storage failures out of the completed cache and retains valid legacy files', async () => {
     const directory = await root()
     await fs.writeFile(join(directory, 'shared-artwork'), 'blocked')
-    const cache = new ArtworkCache({ root: directory, fetchImpl: async () => new Response(png) })
+    const cache = new ArtworkCache({
+      root: directory,
+      fetchImpl: async () => new Response(png),
+    })
     expect((await cache.acquire(operatorAvatarAsset('char_test'))).status).toBe('failed')
     expect(await fs.readFile(join(directory, 'shared-artwork'), 'utf8')).toBe('blocked')
   })

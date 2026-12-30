@@ -1,10 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SlotConstraint } from '../../../../shared/squad/constraints'
-import {
-  operatorClasses,
-  type Operator,
-  type OperatorClass,
-} from '../../../../shared/operator'
+import { operatorClasses, type Operator, type OperatorClass } from '../../../../shared/operator'
 import {
   buildSlotClassIndicatorItems,
   splitSlotClassIndicatorItems,
@@ -64,24 +60,32 @@ describe('generic slot class indicator model', () => {
       operators,
     )
     expect(items).toEqual([
-      { operatorClass: 'Vanguard', subclassNames: ['Charger'], subclassCount: 1 },
+      {
+        operatorClass: 'Vanguard',
+        subclassNames: ['Charger'],
+        subclassCount: 1,
+      },
       { operatorClass: 'Guard', subclassNames: [], subclassCount: null },
     ])
   })
 
   it('groups subclass subfilters under their parent class', () => {
     const items = buildSlotClassIndicatorItems(
-      constraint({ classes: ['Vanguard'], subclasses: ['tactician', 'charger'] }),
+      constraint({
+        classes: ['Vanguard'],
+        subclasses: ['tactician', 'charger'],
+      }),
       operators,
     )
-    expect(items).toEqual([
-      { operatorClass: 'Vanguard', subclassNames: [], subclassCount: null },
-    ])
+    expect(items).toEqual([{ operatorClass: 'Vanguard', subclassNames: [], subclassCount: null }])
   })
 
   it('shows subclass counts only for classes with a partial subclass set', () => {
     const items = buildSlotClassIndicatorItems(
-      constraint({ classes: ['Vanguard', 'Guard'], subclasses: ['charger', 'tactician'] }),
+      constraint({
+        classes: ['Vanguard', 'Guard'],
+        subclasses: ['charger', 'tactician'],
+      }),
       operators,
     )
     expect(items).toEqual([
@@ -91,11 +95,11 @@ describe('generic slot class indicator model', () => {
   })
 
   it('preserves the locked-slot class override order used by Amiya and other multi-form identities', () => {
-    const items = buildSlotClassIndicatorItems(
-      constraint(),
-      operators,
-      ['Caster', 'Guard', 'Medic'],
-    )
+    const items = buildSlotClassIndicatorItems(constraint(), operators, [
+      'Caster',
+      'Guard',
+      'Medic',
+    ])
     expect(items.map(({ operatorClass }) => operatorClass)).toEqual(['Caster', 'Guard', 'Medic'])
   })
 

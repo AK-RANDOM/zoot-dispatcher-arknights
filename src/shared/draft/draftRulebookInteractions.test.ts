@@ -113,7 +113,10 @@ function interactionRulebook(): DraftRulebook {
     {
       id: 'abyssal-progressive',
       type: 'progressive',
-      group: { type: 'operators', operatorIds: [gladiia.id, ulpianus.id, specter.id] },
+      group: {
+        type: 'operators',
+        operatorIds: [gladiia.id, ulpianus.id, specter.id],
+      },
       steps: [
         { memberCount: 2, modifier: -3 },
         { memberCount: 3, modifier: -7 },
@@ -190,12 +193,19 @@ describe('Draft Rulebook interaction execution', () => {
     ).toEqual([
       { interactionId: 'abyssal-anchor', type: 'anchor', modifier: -6 },
       { interactionId: 'gladiia-ulpianus-pair', type: 'anchor', modifier: -2 },
-      { interactionId: 'abyssal-progressive', type: 'progressive', modifier: -3 },
+      {
+        interactionId: 'abyssal-progressive',
+        type: 'progressive',
+        modifier: -3,
+      },
     ])
   })
 
   it('uses the configured progressive surcharge for the resulting group size', () => {
-    const interactions = resolveDraftRulebookInteractions(interactionRulebook().interactions, dataset)
+    const interactions = resolveDraftRulebookInteractions(
+      interactionRulebook().interactions,
+      dataset,
+    )
     const configuration = resolveDraftConfiguration({ interactions })
 
     expect(
@@ -215,7 +225,10 @@ describe('Draft Rulebook interaction execution', () => {
   })
 
   it('charges a Threshold exactly when the candidate completes it, including when the anchor arrives last', () => {
-    const interactions = resolveDraftRulebookInteractions(interactionRulebook().interactions, dataset)
+    const interactions = resolveDraftRulebookInteractions(
+      interactionRulebook().interactions,
+      dataset,
+    )
     const configuration = resolveDraftConfiguration({ interactions })
 
     expect(
@@ -261,16 +274,24 @@ describe('Draft Rulebook interaction execution', () => {
     state.currentOfferIds = [ulpianus.id, filler.id, nian.id]
     state.points = 39
 
+    expect(getDraftOperatorCostForStateWithConfiguration(ulpianus, state, configuration)).toBe(-40)
     expect(
-      getDraftOperatorCostForStateWithConfiguration(ulpianus, state, configuration),
-    ).toBe(-40)
-    expect(
-      evaluateDraftAction(state, pool, { type: 'pick', operatorId: ulpianus.id }, { configuration }),
+      evaluateDraftAction(
+        state,
+        pool,
+        { type: 'pick', operatorId: ulpianus.id },
+        { configuration },
+      ),
     ).toEqual({ available: false, reason: 'insufficient-points' })
 
     state.points = 40
     expect(
-      evaluateDraftAction(state, pool, { type: 'pick', operatorId: ulpianus.id }, { configuration }),
+      evaluateDraftAction(
+        state,
+        pool,
+        { type: 'pick', operatorId: ulpianus.id },
+        { configuration },
+      ),
     ).toEqual({ available: true, reason: null })
 
     const next = applyDraftAction(

@@ -2,7 +2,11 @@ import { mkdir, readFile, open, rename, unlink, stat } from 'node:fs/promises'
 import { createHash, randomUUID } from 'node:crypto'
 import { join } from 'node:path'
 import type { ArtworkAsset } from '../../shared/artwork/artwork.ts'
-import { fetchArtworkBytes, validArtworkPng, MAX_ARTWORK_BYTES } from '../../shared/artworkDownload.ts'
+import {
+  fetchArtworkBytes,
+  validArtworkPng,
+  MAX_ARTWORK_BYTES,
+} from '../../shared/artworkDownload.ts'
 
 export interface ArtworkCounts {
   completed: number
@@ -15,7 +19,11 @@ export interface ArtworkCounts {
 type Result =
   | { status: 'cached' | 'downloaded'; bytes: Uint8Array }
   | { status: 'unavailable' | 'failed'; message: string }
-type Job = { controller: AbortController; promise: Promise<Result>; subscribers: Set<symbol> }
+type Job = {
+  controller: AbortController
+  promise: Promise<Result>
+  subscribers: Set<symbol>
+}
 
 export class ArtworkCache {
   private readonly jobs = new Map<string, Job>()
@@ -170,7 +178,10 @@ export class ArtworkCache {
     if (this.options.resolveAsset && !asset.expectedSha256) {
       const resolved = await this.options.resolveAsset(asset)
       if (!resolved)
-        return { status: 'unavailable', message: 'Artwork is not in the owned manifest' }
+        return {
+          status: 'unavailable',
+          message: 'Artwork is not in the owned manifest',
+        }
       asset = resolved
     }
     signal?.throwIfAborted()
@@ -252,7 +263,10 @@ export class ArtworkCache {
   }
   async download(
     assets: readonly ArtworkAsset[],
-    options: { signal: AbortSignal; onProgress?: (counts: ArtworkCounts) => void },
+    options: {
+      signal: AbortSignal
+      onProgress?: (counts: ArtworkCounts) => void
+    },
   ): Promise<ArtworkCounts & { warnings: string[] }> {
     const unique = [...new Map(assets.map((asset) => [asset.key, asset])).values()]
     const counts: ArtworkCounts = {

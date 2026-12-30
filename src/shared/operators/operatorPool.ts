@@ -279,7 +279,10 @@ export function applyAccountFilter(
     const state = importedAccountOperatorState(snapshot, operator.id)
     if (!state) return false
     if (mode === 'owned') return true
-    const rank = accountProgressionRank({ elite: state.elite, level: state.level })
+    const rank = accountProgressionRank({
+      elite: state.elite,
+      level: state.level,
+    })
     const bypassMinimum =
       includeCappedLowRarity &&
       operator.rarity <= 3 &&

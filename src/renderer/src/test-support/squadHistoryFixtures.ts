@@ -30,7 +30,10 @@ export const historyTestPool: Operator[] = Array.from({ length: 8 }, (_, index) 
   subclass: { id: 'fighter', name: 'Fighter' },
   faction: { main: null, affiliations: [] },
   availableOn: { cn: true, global: true },
-  release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+  release: {
+    cn: { date: null, yearGroup: null },
+    global: { date: null, yearGroup: null },
+  },
   acquisition: { family: 'standard', group: null },
   collaboration: null,
   alterGroup: null,

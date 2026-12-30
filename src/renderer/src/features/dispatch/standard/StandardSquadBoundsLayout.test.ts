@@ -7,7 +7,10 @@ const constraintStyles = readFileSync(
   new URL('../../../components/constraints/SquadConstraintEditor.css', import.meta.url),
   'utf8',
 )
-const boundPillSource = readFileSync(new URL('../../../components/common/BoundPill.tsx', import.meta.url), 'utf8')
+const boundPillSource = readFileSync(
+  new URL('../../../components/common/BoundPill.tsx', import.meta.url),
+  'utf8',
+)
 
 describe('Standard Squad bounds layout structure', () => {
   it('keeps rarity, aggregate rarity, and class bounds as three sibling fieldsets', () => {

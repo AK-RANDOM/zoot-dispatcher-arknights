@@ -141,7 +141,9 @@ async function advance(
 ): Promise<DataPackageChannel> {
   const directory = join(store, 'packages', packageDigest(packageId))
   const compressed = await fs.readFile(join(directory, 'package.json.gz'))
-  const body = gunzipSync(compressed, { maxOutputLength: DATA_ARTIFACT_LIMIT }).toString('utf8')
+  const body = gunzipSync(compressed, {
+    maxOutputLength: DATA_ARTIFACT_LIMIT,
+  }).toString('utf8')
   const artifact = parseDataPackageArtifact(body, packageId)
   const snapshotBody = await fs.readFile(join(directory, 'snapshot.json'), 'utf8')
   validatePublishedSnapshot(JSON.parse(snapshotBody) as DataPackageInputSnapshot, artifact)

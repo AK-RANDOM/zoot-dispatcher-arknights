@@ -46,7 +46,12 @@ const pool = [
 
 const options: DraftEngineOptions = {
   random: () => 0,
-  capacityRules: { enabled: true, startingActiveSlots: 6, overflowSlots: 1, maxActiveSlots: 12 },
+  capacityRules: {
+    enabled: true,
+    startingActiveSlots: 6,
+    overflowSlots: 1,
+    maxActiveSlots: 12,
+  },
   actionRules: {
     forfeit: { enabled: true },
     reroll: { enabled: true, discardOffer: false },
@@ -64,7 +69,9 @@ describe('Draft point economy', () => {
       8, 6, 4, 0, -12, -32,
     ])
     expect(
-      getDraftOperatorCost(pool[5], { economyRules: { operatorCostOverrides: { six: -25 } } }),
+      getDraftOperatorCost(pool[5], {
+        economyRules: { operatorCostOverrides: { six: -25 } },
+      }),
     ).toBe(-25)
   })
 
@@ -79,16 +86,25 @@ describe('Draft point economy', () => {
         holdUpkeep: { mode: 'static', cost: -0.6 },
       },
     }
-    const costOnly = getDraftActionPointDelta(pool, { type: 'pick', operatorId: 'four' }, roundingOptions)
-    const refund = getDraftActionPointDelta(pool, { type: 'pick', operatorId: 'one' }, roundingOptions)
-    expect(costOnly).toBe(-5)
-    expect(refund).toBe(6)
-    expect(getDraftActionPointDelta(
+    const costOnly = getDraftActionPointDelta(
       pool,
       { type: 'pick', operatorId: 'four' },
       roundingOptions,
-      { draftedOperatorIds: [], heldOperatorId: 'two', holdUpkeepCharges: 0 },
-    )).toBe(-6)
+    )
+    const refund = getDraftActionPointDelta(
+      pool,
+      { type: 'pick', operatorId: 'one' },
+      roundingOptions,
+    )
+    expect(costOnly).toBe(-5)
+    expect(refund).toBe(6)
+    expect(
+      getDraftActionPointDelta(pool, { type: 'pick', operatorId: 'four' }, roundingOptions, {
+        draftedOperatorIds: [],
+        heldOperatorId: 'two',
+        holdUpkeepCharges: 0,
+      }),
+    ).toBe(-6)
   })
 
   it('charges negative-cost picks and lets positive refunds generate budget', () => {
@@ -105,7 +121,10 @@ describe('Draft point economy', () => {
 
   it('reports and enforces an unaffordable offered pick without hiding it', () => {
     const costlyPool = [pool[5], pool[0], pool[1], ...pool.slice(6)]
-    const zeroBudget = { ...options, economyRules: { enabled: true, startingPoints: 0 } }
+    const zeroBudget = {
+      ...options,
+      economyRules: { enabled: true, startingPoints: 0 },
+    }
     const state = startDraft(costlyPool, 6, zeroBudget)
     expect(state.currentOfferIds).toContain('six')
     expect(
@@ -220,7 +239,11 @@ describe('Draft point economy', () => {
     const priced: DraftEngineOptions = {
       economyRules: {
         enabled: true,
-        holdUpkeep: { mode: 'schedule', costs: [-2, -2, -3, -5, -6], repeatLast: true },
+        holdUpkeep: {
+          mode: 'schedule',
+          costs: [-2, -2, -3, -5, -6],
+          repeatLast: true,
+        },
       },
     }
     const base = startDraft(pool, 6, { random: () => 0 })
@@ -250,7 +273,10 @@ describe('Draft point economy', () => {
     const heldId = state.currentOfferIds[0]
     state = applyDraftAction(state, pool, { type: 'hold', operatorId: heldId }, priced)
 
-    const pick = { type: 'pick', operatorId: state.currentOfferIds[0] } as const
+    const pick = {
+      type: 'pick',
+      operatorId: state.currentOfferIds[0],
+    } as const
     expect(getDraftActionAvailability(state, pick, priced, pool).reason).toBe('insufficient-points')
     expect(getDraftActionAvailability(state, { type: 'forfeit' }, priced, pool).available).toBe(
       true,

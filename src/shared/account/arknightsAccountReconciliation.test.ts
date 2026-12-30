@@ -28,7 +28,10 @@ const dataset = {
       subclass: { id: 'fastshot', name: 'Marksman' },
       faction: { main: null, affiliations: [] },
       availableOn: { cn: true, global: true },
-      release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+      release: {
+        cn: { date: null, yearGroup: null },
+        global: { date: null, yearGroup: null },
+      },
       acquisition: { family: 'standard', group: null },
       collaboration: null,
       alterGroup: null,
@@ -66,7 +69,10 @@ const dataset = {
       subclass: { id: 'corecaster', name: 'Core Caster' },
       faction: { main: null, affiliations: [] },
       availableOn: { cn: true, global: true },
-      release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+      release: {
+        cn: { date: null, yearGroup: null },
+        global: { date: null, yearGroup: null },
+      },
       acquisition: { family: 'standard', group: null },
       collaboration: null,
       alterGroup: null,
@@ -89,7 +95,10 @@ const dataset = {
       subclass: { id: 'physician', name: 'Medic' },
       faction: { main: null, affiliations: [] },
       availableOn: { cn: true, global: true },
-      release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+      release: {
+        cn: { date: null, yearGroup: null },
+        global: { date: null, yearGroup: null },
+      },
       acquisition: { family: 'standard', group: null },
       collaboration: null,
       alterGroup: null,
@@ -125,7 +134,12 @@ const snapshot = {
       activeFormId: 'char_1037_amiya3',
       equippedSkinId: 'char_1037_amiya3#2',
       forms: [
-        { formId: 'char_002_amiya', level: 80, elite: 2, equippedSkinId: 'char_002_amiya#2' },
+        {
+          formId: 'char_002_amiya',
+          level: 80,
+          elite: 2,
+          equippedSkinId: 'char_002_amiya#2',
+        },
         {
           formId: 'char_1037_amiya3',
           level: 80,

@@ -2,7 +2,10 @@ import { describe, expect, it } from 'vitest'
 import type { Operator } from '../operator'
 import type { GarrisonEvent } from '../garrisonEventCatalog'
 import { garrisonEventHelperOperator, GARRISON_CHAPTER_HELPER_IDS } from '../garrisonEventHelper'
-import { withGarrisonEventBannerMetadata, localizeGarrisonEventNames } from '../garrisonEventCatalog'
+import {
+  withGarrisonEventBannerMetadata,
+  localizeGarrisonEventNames,
+} from '../garrisonEventCatalog'
 
 const example = (
   id: string,
@@ -21,7 +24,10 @@ const example = (
       cn: { date: cn, yearGroup: null },
       global: { date: global, yearGroup: null },
     },
-    acquisition: { family: limited ? 'limited' : 'standard', group: limited ? 'collab' : null },
+    acquisition: {
+      family: limited ? 'limited' : 'standard',
+      group: limited ? 'collab' : null,
+    },
   }) as Operator
 
 const event = (
@@ -54,7 +60,10 @@ describe('Garrison event helper icon selection', () => {
     const source = event('act55side', '2026-11-01')
     const [enriched] = withGarrisonEventBannerMetadata([source], {
       gachaPoolClient: {
-        limited: { openTime: source.releaseTime!, limitParam: { limitedCharId: talulah.id } },
+        limited: {
+          openTime: source.releaseTime!,
+          limitParam: { limitedCharId: talulah.id },
+        },
         unrelated: {
           openTime: source.releaseTime! - 86400 * 10,
           limitParam: { limitedCharId: standard.id },

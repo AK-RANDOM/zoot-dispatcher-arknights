@@ -6,7 +6,9 @@ import {
   normalizeGarrisonStageOperatorIds,
   type GarrisonStage,
 } from '../../../../../shared/garrison/garrison'
-import OperatorSelector, { type OperatorSelectorOption } from '../../../components/operators/OperatorSelector'
+import OperatorSelector, {
+  type OperatorSelectorOption,
+} from '../../../components/operators/OperatorSelector'
 import { DraftEmptySlotFrame, DraftRosterAvatar } from '../draft/DraftSquadGrid'
 import ModalLayer from '../../../components/common/ModalLayer'
 import GarrisonActionIcon from './GarrisonActionIcon'
@@ -126,7 +128,10 @@ export default function GarrisonStageEditor({
     const next = [...stage.operatorIds]
     if (slotIndex < next.length) next[slotIndex] = operatorId
     else next.push(operatorId)
-    onChange({ ...stage, operatorIds: normalizeGarrisonStageOperatorIds(next) })
+    onChange({
+      ...stage,
+      operatorIds: normalizeGarrisonStageOperatorIds(next),
+    })
   }
 
   const clearSlot = (slotIndex: number): void => {

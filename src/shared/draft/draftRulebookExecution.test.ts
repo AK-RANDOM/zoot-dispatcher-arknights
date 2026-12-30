@@ -59,9 +59,15 @@ describe('Draft Rulebook execution resolution', () => {
 
   it('keeps Standard Draft behavior locked to the declarative Rulebook', () => {
     expect(STANDARD_DRAFT_RULEBOOK.generalRules.offerSize).toBe(3)
-    expect(STANDARD_DRAFT_RULEBOOK.generalRules.pullDistribution).toEqual({ type: 'equal' })
-    expect(STANDARD_DRAFT_RULEBOOK.generalRules.economyRules).toEqual({ enabled: false })
-    expect(STANDARD_DRAFT_RULEBOOK.generalRules.capacityRules).toEqual({ enabled: false })
+    expect(STANDARD_DRAFT_RULEBOOK.generalRules.pullDistribution).toEqual({
+      type: 'equal',
+    })
+    expect(STANDARD_DRAFT_RULEBOOK.generalRules.economyRules).toEqual({
+      enabled: false,
+    })
+    expect(STANDARD_DRAFT_RULEBOOK.generalRules.capacityRules).toEqual({
+      enabled: false,
+    })
     expect(STANDARD_DRAFT_RULEBOOK.generalRules.actionRules).toEqual({
       hold: { enabled: false },
       forfeit: { enabled: false },
@@ -135,7 +141,10 @@ describe('Draft Rulebook execution resolution', () => {
 
   it('layers pricing-profile base costs below Rulebook operator overrides', () => {
     const rulebook = cloneStandard()
-    rulebook.generalRules.economyRules = { enabled: true, rarityCosts: { 6: 21 } }
+    rulebook.generalRules.economyRules = {
+      enabled: true,
+      rarityCosts: { 6: 21 },
+    }
     rulebook.generalRules.pricingProfileId = 'local:pricing:test'
     rulebook.overrides.operatorCosts = { char_excluded: 50 }
     const profile: DraftPricingProfile = {

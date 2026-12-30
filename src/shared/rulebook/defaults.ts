@@ -2,10 +2,7 @@ import { DRAFT_OFFER_SIZE, type DraftActionRules, type DraftEconomyRules } from 
 import { arknightsBucketForRarity, type DraftPullDistribution } from '../draft/draftDistribution'
 import { SHARED_BALANCE_PRICING_PROFILE_ID } from '../draft/draftPricingProfile'
 import { operatorRarities } from '../operator'
-import {
-  DRAFT_RULEBOOK_SCHEMA_VERSION,
-  type DraftRulebook,
-} from './types'
+import { DRAFT_RULEBOOK_SCHEMA_VERSION, type DraftRulebook } from './types'
 
 export const STANDARD_DRAFT_RULEBOOK_ID = 'builtin:standard-draft' as const
 export const SIMPLE_WEIGHTED_DRAFT_RULEBOOK_ID = 'builtin:simple-weighted' as const
@@ -129,7 +126,12 @@ export const SIMPLE_WEIGHTED_DRAFT_RULEBOOK: DraftRulebook = {
   generalRules: {
     ...STANDARD_DRAFT_RULEBOOK.generalRules,
     offerSize: 4,
-    pullDistribution: weightedHeadhuntingBuckets({ '3': 38, '4': 32, '5': 24, '6': 6 }),
+    pullDistribution: weightedHeadhuntingBuckets({
+      '3': 38,
+      '4': 32,
+      '5': 24,
+      '6': 6,
+    }),
   },
 }
 
@@ -154,7 +156,12 @@ export const DEV_STRICT_DRAFT_RULEBOOK: DraftRulebook = {
       maxActiveSlots: 12,
     },
     economyRules: balanceEconomy(45),
-    pullDistribution: weightedHeadhuntingBuckets({ '3': 20, '4': 45, '5': 25, '6': 10 }),
+    pullDistribution: weightedHeadhuntingBuckets({
+      '3': 20,
+      '4': 45,
+      '5': 25,
+      '6': 10,
+    }),
   },
   pool: { source: 'inherit-global' },
   overrides: { operatorCosts: {} },
@@ -227,4 +234,3 @@ export const BUILT_IN_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
   DEV_LAX_DRAFT_RULEBOOK,
   DEV_STRICT_DRAFT_RULEBOOK,
 ]
-

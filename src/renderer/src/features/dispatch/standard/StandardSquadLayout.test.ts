@@ -30,7 +30,9 @@ describe('Standard Squad defaults', () => {
 
   it('keeps exact-operator and Amiya constraints on the shared indicator', () => {
     expect(feature).toContain('<SlotClassConstraintIndicator')
-    expect(read('../../../components/operators/LockedSlotCard.tsx')).toContain('<SlotClassConstraintIndicator')
+    expect(read('../../../components/operators/LockedSlotCard.tsx')).toContain(
+      '<SlotClassConstraintIndicator',
+    )
     expect(read('../../../components/operators/LockedSlotCard.tsx')).toContain(
       "const AMIYA_CLASS_ORDER: readonly OperatorClass[] = ['Caster', 'Guard', 'Medic']",
     )

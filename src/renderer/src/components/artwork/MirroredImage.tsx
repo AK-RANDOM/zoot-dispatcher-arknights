@@ -2,7 +2,10 @@ import { useEffect, useState, type ImgHTMLAttributes } from 'react'
 import { mirroredImage } from './mirroredArtwork'
 
 export default function MirroredImage({ src, ...props }: ImgHTMLAttributes<HTMLImageElement>) {
-  const [resolved, setResolved] = useState<{ source: string; url: string | null }>()
+  const [resolved, setResolved] = useState<{
+    source: string
+    url: string | null
+  }>()
   const remote = typeof src === 'string' && src.startsWith('https://raw.githubusercontent.com/')
   useEffect(() => {
     if (!src || !remote) return

@@ -30,7 +30,9 @@ describe('operator availability without a confirmed release date', () => {
       '2026-11-02T00:00:00Z',
     )
     dataset.dataPipelineVersion = OPERATOR_DATA_PIPELINE_VERSION
-    const validation = validateOperatorDataset(dataset, { minimumOperators: 1 })
+    const validation = validateOperatorDataset(dataset, {
+      minimumOperators: 1,
+    })
     expect(validation.valid, validation.errors.join('\n')).toBe(true)
     expect(validation.warnings).toContain('Operator char_new has no confirmed CN release date.')
     expect(dataset.operators.map((operator) => operator.id)).toEqual(['char_new'])

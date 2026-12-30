@@ -51,7 +51,12 @@ function fullHistory(): SquadHistoryEntry[] {
     const createdAt = new Date(Date.UTC(2026, 10, 29, 0, index)).toISOString()
     return [
       { ...standard('old-standard-' + index), createdAt, updatedAt: createdAt },
-      { ...historyClone(draftEntry), id: 'old-draft-' + index, createdAt, updatedAt: createdAt },
+      {
+        ...historyClone(draftEntry),
+        id: 'old-draft-' + index,
+        createdAt,
+        updatedAt: createdAt,
+      },
       {
         id: 'old-is-' + index,
         mode: 'is-opening' as const,

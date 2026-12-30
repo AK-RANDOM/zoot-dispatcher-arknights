@@ -6,7 +6,11 @@ import type {
 } from '../operator.ts'
 import type { GarrisonEvent } from '../garrisonEventCatalog.ts'
 import type { DataPackageArtifact, DataPackageChannelName } from '../dataPackage.ts'
-import type { OperatorDataInfo, OperatorUpdateCheck, OperatorUpdateResult } from '../platform/desktop.ts'
+import type {
+  OperatorDataInfo,
+  OperatorUpdateCheck,
+  OperatorUpdateResult,
+} from '../platform/desktop.ts'
 import { canonicalPackageJson } from '../dataPackageFormat.ts'
 import { confirmedDateRegressions } from '../dataPackageValidation.ts'
 import {
@@ -65,7 +69,11 @@ export class DataPackageClient {
   constructor(
     private readonly options: {
       loadBundled(): Promise<string>
-      bundledPin?: { packageId: string; artifactSha256: string; artifactBytes: number }
+      bundledPin?: {
+        packageId: string
+        artifactSha256: string
+        artifactBytes: number
+      }
       storage: DataPackageStorage
       baseUrl: string
       channel: DataPackageChannelName | (() => Promise<DataPackageChannelName>)
@@ -120,7 +128,12 @@ export class DataPackageClient {
               )
                 continue
               const read = await readDataPackage(record.artifact)
-              candidates.push({ read, dataset: read.dataset, origin: record.origin, saved: record })
+              candidates.push({
+                read,
+                dataset: read.dataset,
+                origin: record.origin,
+                saved: record,
+              })
             } catch {
               /* Try the previous complete package before bundled data. */
             }
@@ -302,7 +315,12 @@ export class DataPackageClient {
     const saved: SavedPackages = { formatVersion: 1, current, previous }
     // A failed write leaves both the previous on-disk record and the active in-memory data usable.
     await this.options.storage.save(canonicalPackageJson(saved))
-    this.active = { read: next, dataset: next.dataset, origin: 'downloaded', saved: current }
+    this.active = {
+      read: next,
+      dataset: next.dataset,
+      origin: 'downloaded',
+      saved: current,
+    }
     return { updated: true, dataset: next.dataset, warnings: next.warnings }
   }
 }

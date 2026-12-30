@@ -64,7 +64,9 @@ export const DEFAULT_DRAFT_ECONOMY_RULES: DraftEconomyRules = {
   slotExpansionCost: -2,
 }
 
-const DEFAULT_DRAFT_PULL_DISTRIBUTION: DraftPullDistribution = { type: 'equal' }
+const DEFAULT_DRAFT_PULL_DISTRIBUTION: DraftPullDistribution = {
+  type: 'equal',
+}
 
 function cloneRateUp(rateUp: DraftRateUpRule): DraftRateUpRule {
   return { ...rateUp, featuredOperatorIds: [...rateUp.featuredOperatorIds] }
@@ -93,7 +95,9 @@ function clonePullDistribution(distribution: DraftPullDistribution): DraftPullDi
   }
 }
 
-function cloneInteractions(interactions: readonly ResolvedDraftInteraction[]): ResolvedDraftInteraction[] {
+function cloneInteractions(
+  interactions: readonly ResolvedDraftInteraction[],
+): ResolvedDraftInteraction[] {
   return interactions.map((interaction) => {
     switch (interaction.type) {
       case 'anchor':
@@ -166,7 +170,10 @@ export function resolveDraftConfiguration(
     maxRounds: input.maxRounds ?? DEFAULT_DRAFT_MAX_ROUNDS,
     actionRules: {
       hold: { ...DEFAULT_DRAFT_ACTION_RULES.hold, ...actionRules.hold },
-      forfeit: { ...DEFAULT_DRAFT_ACTION_RULES.forfeit, ...actionRules.forfeit },
+      forfeit: {
+        ...DEFAULT_DRAFT_ACTION_RULES.forfeit,
+        ...actionRules.forfeit,
+      },
       reroll: { ...DEFAULT_DRAFT_ACTION_RULES.reroll, ...actionRules.reroll },
       slotExpansion: {
         ...DEFAULT_DRAFT_ACTION_RULES.slotExpansion,
@@ -177,7 +184,10 @@ export function resolveDraftConfiguration(
     economyRules: {
       ...DEFAULT_DRAFT_ECONOMY_RULES,
       ...economyRules,
-      rarityCosts: { ...DEFAULT_DRAFT_ECONOMY_RULES.rarityCosts, ...economyRules.rarityCosts },
+      rarityCosts: {
+        ...DEFAULT_DRAFT_ECONOMY_RULES.rarityCosts,
+        ...economyRules.rarityCosts,
+      },
       operatorCostOverrides: {
         ...DEFAULT_DRAFT_ECONOMY_RULES.operatorCostOverrides,
         ...economyRules.operatorCostOverrides,
@@ -363,5 +373,4 @@ export function draftPullDistributionLabel(distribution: DraftPullDistribution):
 }
 
 /** The simplest built-in Rulebook-equivalent configuration: plain pick 1 of 3. */
-export const STANDARD_DRAFT_CONFIGURATION: ResolvedDraftConfiguration =
-  resolveDraftConfiguration()
+export const STANDARD_DRAFT_CONFIGURATION: ResolvedDraftConfiguration = resolveDraftConfiguration()

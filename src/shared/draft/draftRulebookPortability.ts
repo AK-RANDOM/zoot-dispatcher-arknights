@@ -4,9 +4,7 @@ import {
   type DraftRulebook,
   type DraftRulebookSelector,
 } from './draftRulebook'
-import {
-  migrateDraftRulebookDocument,
-} from '../rulebook/migrations'
+import { migrateDraftRulebookDocument } from '../rulebook/migrations'
 import {
   createDraftRulebookDatasetReferences,
   inspectDraftRulebookSelectorReferences,
@@ -49,7 +47,11 @@ function issue(
   return { severity, code, path, message }
 }
 
-function unresolvedReferenceIssue(path: string, kind: string, value: string): DraftRulebookCompatibilityIssue {
+function unresolvedReferenceIssue(
+  path: string,
+  kind: string,
+  value: string,
+): DraftRulebookCompatibilityIssue {
   return issue(
     'warning',
     'unresolved-reference',
@@ -66,11 +68,9 @@ function inspectSelector(
 ): void {
   for (const reference of inspectDraftRulebookSelectorReferences(selector, references)) {
     if (!reference.resolved) {
-      issues.push(unresolvedReferenceIssue(
-        `${path}.${reference.pathSuffix}`,
-        reference.kind,
-        reference.id,
-      ))
+      issues.push(
+        unresolvedReferenceIssue(`${path}.${reference.pathSuffix}`, reference.kind, reference.id),
+      )
     }
   }
 }
@@ -98,17 +98,20 @@ export function inspectDraftRulebookCompatibility(
   if (rulebook.pool.source !== 'inherit-global') {
     for (const key of ['allOf', 'anyOf', 'noneOf'] as const) {
       rulebook.pool.eligibility[key].forEach((selector, index) =>
-        inspectSelector(selector, `rulebook.pool.eligibility.${key}[${index}]`, references, issues))
+        inspectSelector(selector, `rulebook.pool.eligibility.${key}[${index}]`, references, issues),
+      )
     }
   }
 
   for (const operatorId of Object.keys(rulebook.overrides.operatorCosts)) {
     if (!references.operatorIds.has(operatorId)) {
-      issues.push(unresolvedReferenceIssue(
-        `rulebook.overrides.operatorCosts.${operatorId}`,
-        'Operator override',
-        operatorId,
-      ))
+      issues.push(
+        unresolvedReferenceIssue(
+          `rulebook.overrides.operatorCosts.${operatorId}`,
+          'Operator override',
+          operatorId,
+        ),
+      )
     }
   }
 
@@ -121,21 +124,26 @@ export function inspectDraftRulebookCompatibility(
       inspectSelector(interaction.group, `${path}.group`, references, issues)
     } else {
       inspectSelector(interaction.group, `${path}.group`, references, issues)
-      if (interaction.anchor) inspectSelector(interaction.anchor, `${path}.anchor`, references, issues)
+      if (interaction.anchor)
+        inspectSelector(interaction.anchor, `${path}.anchor`, references, issues)
     }
   })
 
   const distribution = rulebook.generalRules.pullDistribution
   if (distribution?.type === 'arknights' && distribution.rateUps) {
     const supportedBuckets = new Set(['3', '4', '5', '6'])
-    for (const [bucketId, rateUp] of Object.entries(distribution.rateUps) as Array<[string, { featuredOperatorIds: string[] }]>) {
+    for (const [bucketId, rateUp] of Object.entries(distribution.rateUps) as Array<
+      [string, { featuredOperatorIds: string[] }]
+    >) {
       if (!supportedBuckets.has(bucketId)) {
-        issues.push(issue(
-          'error',
-          'unsupported-arknights-bucket',
-          `rulebook.generalRules.pullDistribution.rateUps.${bucketId}`,
-          `Arknights Headhunting rate-up bucket “${bucketId}” is not supported by this app.`,
-        ))
+        issues.push(
+          issue(
+            'error',
+            'unsupported-arknights-bucket',
+            `rulebook.generalRules.pullDistribution.rateUps.${bucketId}`,
+            `Arknights Headhunting rate-up bucket “${bucketId}” is not supported by this app.`,
+          ),
+        )
       }
       inspectFeaturedOperators(
         rateUp.featuredOperatorIds,
@@ -167,7 +175,12 @@ export function analyzeDraftRulebookImport(
   try {
     parsed = JSON.parse(serialized) as unknown
   } catch {
-    const parseIssue = issue('error', 'invalid-json', 'rulebook', 'Draft Rulebook file is not valid JSON.')
+    const parseIssue = issue(
+      'error',
+      'invalid-json',
+      'rulebook',
+      'Draft Rulebook file is not valid JSON.',
+    )
     return {
       compatible: false,
       migrated: false,
@@ -195,7 +208,9 @@ export function analyzeDraftRulebookImport(
   }
 
   const errors = issues.filter((entry) => entry.severity === 'error').map((entry) => entry.message)
-  const warnings = issues.filter((entry) => entry.severity === 'warning').map((entry) => entry.message)
+  const warnings = issues
+    .filter((entry) => entry.severity === 'warning')
+    .map((entry) => entry.message)
   if (errors.length > 0) rulebook = null
 
   return {

@@ -19,7 +19,12 @@ it('lists only prices different from rarity defaults and ignores squad interacti
     economyRules: {
       enabled: true,
       rarityCosts: { 4: -7 },
-      operatorCostOverrides: { [discounted.id]: -4, [same.id]: -7, [free.id]: 0, [rebate.id]: 3 },
+      operatorCostOverrides: {
+        [discounted.id]: -4,
+        [same.id]: -7,
+        [free.id]: 0,
+        [rebate.id]: 3,
+      },
     },
     interactions: [
       {
@@ -81,7 +86,10 @@ it.each([ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, DEV_LAX_DRAFT_RULEBOOK, DEV_STRIC
 
 it('filters six-stars against the displayed 14-point price without changing their costs', () => {
   const [first, second, third] = historyTestPool
-  const sixStars = [first, second, third].map((op) => ({ ...op, rarity: 6 as const }))
+  const sixStars = [first, second, third].map((op) => ({
+    ...op,
+    rarity: 6 as const,
+  }))
   const rules = resolveDraftConfiguration({
     economyRules: {
       enabled: true,

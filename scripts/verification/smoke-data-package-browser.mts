@@ -32,7 +32,12 @@ await writeFile(join(directory, 'package.json.gz'), feed.gzip)
 await writeFile(join(directory, 'channel.json'), canonicalPackageJson(feed.pointer))
 await writeFile(
   join(directory, 'config.json'),
-  JSON.stringify({ project, pin: DATA_PACKAGE_PIN, nextId: next.manifest.packageId, bundledOperatorCount: JSON.parse(bundled.files['operators.json']).operators.length }),
+  JSON.stringify({
+    project,
+    pin: DATA_PACKAGE_PIN,
+    nextId: next.manifest.packageId,
+    bundledOperatorCount: JSON.parse(bundled.files['operators.json']).operators.length,
+  }),
 )
 const entry = join(directory, 'entry.ts')
 const source = project.replaceAll('\\', '/')

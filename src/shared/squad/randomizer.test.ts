@@ -1,9 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { classifyAcquisition } from '../acquisitionMetadata'
-import {
-  DEFAULT_CONSTRAINTS,
-  type RandomizerConstraints,
-} from './constraints'
+import { DEFAULT_CONSTRAINTS, type RandomizerConstraints } from './constraints'
 import type { Operator } from '../operator'
 import { operatorClasses, operatorRarities } from '../operator'
 import { BUILT_IN_SQUAD_PRESETS, applySquadConfiguration } from './presets'
@@ -96,26 +93,72 @@ describe('shared reroll planning', () => {
     const preset = BUILT_IN_SQUAD_PRESETS.find(({ id }) => id === 'builtin:dev-recommended')!
     const constraints = applySquadConfiguration(DEFAULT_CONSTRAINTS, preset.configuration)
     const squad = [
-      operator('Phantom', 6, 'Specialist'), operator('Ceylon', 5, 'Medic'),
-      operator('Specter', 5, 'Guard'), operator('Blue Poison', 5, 'Sniper'),
-      operator('Hung', 5, 'Defender'), operator('Glaucus', 5, 'Supporter'),
-      operator('Dobermann', 4, 'Guard'), operator('Perfumer', 4, 'Medic'),
-      operator('Haze', 4, 'Caster'), operator('Shirayuki', 4, 'Sniper'),
-      operator('Lava', 3, 'Caster'), operator('Fang', 3, 'Vanguard'),
+      operator('Phantom', 6, 'Specialist'),
+      operator('Ceylon', 5, 'Medic'),
+      operator('Specter', 5, 'Guard'),
+      operator('Blue Poison', 5, 'Sniper'),
+      operator('Hung', 5, 'Defender'),
+      operator('Glaucus', 5, 'Supporter'),
+      operator('Dobermann', 4, 'Guard'),
+      operator('Perfumer', 4, 'Medic'),
+      operator('Haze', 4, 'Caster'),
+      operator('Shirayuki', 4, 'Sniper'),
+      operator('Lava', 3, 'Caster'),
+      operator('Fang', 3, 'Vanguard'),
     ]
     const byRarity: [Operator['rarity'], Operator['class'][]][] = [
-      [6, ['Guard', 'Guard', 'Guard', 'Defender', 'Defender', 'Defender', 'Sniper', 'Sniper', 'Sniper', 'Caster', 'Caster', 'Medic', 'Medic', 'Supporter', 'Specialist']],
-      [5, ['Guard', 'Guard', 'Guard', 'Guard', 'Guard', 'Guard', 'Sniper', 'Sniper', 'Caster', 'Caster', 'Caster', 'Supporter', 'Supporter']],
+      [
+        6,
+        [
+          'Guard',
+          'Guard',
+          'Guard',
+          'Defender',
+          'Defender',
+          'Defender',
+          'Sniper',
+          'Sniper',
+          'Sniper',
+          'Caster',
+          'Caster',
+          'Medic',
+          'Medic',
+          'Supporter',
+          'Specialist',
+        ],
+      ],
+      [
+        5,
+        [
+          'Guard',
+          'Guard',
+          'Guard',
+          'Guard',
+          'Guard',
+          'Guard',
+          'Sniper',
+          'Sniper',
+          'Caster',
+          'Caster',
+          'Caster',
+          'Supporter',
+          'Supporter',
+        ],
+      ],
       [4, ['Medic']],
       [3, ['Guard', 'Defender', 'Sniper', 'Medic']],
       [2, ['Vanguard', 'Sniper']],
     ]
     const available = byRarity.flatMap(([rarity, classes]) =>
-      classes.map((operatorClass, index) => operator(`draw-${rarity}-${index}`, rarity, operatorClass)),
+      classes.map((operatorClass, index) =>
+        operator(`draw-${rarity}-${index}`, rarity, operatorClass),
+      ),
     )
     const kept = [6, 8, 9]
-    const targets = squad.flatMap((_, index) => kept.includes(index) ? [] : [index])
-    const plan = createSquadRerollPlanner(constraints, squad, [...squad, ...available], []).plan(targets)
+    const targets = squad.flatMap((_, index) => (kept.includes(index) ? [] : [index]))
+    const plan = createSquadRerollPlanner(constraints, squad, [...squad, ...available], []).plan(
+      targets,
+    )
     if (!plan) throw new Error('Expected a feasible nine-slot reroll')
 
     const outcomes = new Set<string>()
@@ -128,7 +171,12 @@ describe('shared reroll planning', () => {
       const result = rollSquadReroll(plan, random)
       expect(kept.map((index) => result[index])).toEqual(kept.map((index) => squad[index]))
       expect(result[7].id).toBe('draw-4-0')
-      expect(result.slice(10).map(({ id }) => id).sort()).toEqual(['draw-2-0', 'draw-3-1'])
+      expect(
+        result
+          .slice(10)
+          .map(({ id }) => id)
+          .sort(),
+      ).toEqual(['draw-2-0', 'draw-3-1'])
       outcomes.add(result.map(({ id }) => id).join(','))
     }
     expect(outcomes.size).toBeGreaterThan(1)
@@ -196,10 +244,22 @@ describe('constraints', () => {
       ...Array.from({ length: 40 }, (_, index) => operator(`guard-${index}`, 5, 'Guard')),
     ]
 
-    const result = measureConstraintSearch(replacements, constraints, undefined, 'dynamic', 'deficit')
+    const result = measureConstraintSearch(
+      replacements,
+      constraints,
+      undefined,
+      'dynamic',
+      'deficit',
+    )
     expect(result.solved).toBe(false)
-    expect(result.stats).toMatchObject({ visits: 0, backtracks: 0, exhausted: false })
-    expect(validateConstraints(constraints, [...replacements, operator('medic-5', 5, 'Medic')]).valid).toBe(true)
+    expect(result.stats).toMatchObject({
+      visits: 0,
+      backtracks: 0,
+      exhausted: false,
+    })
+    expect(
+      validateConstraints(constraints, [...replacements, operator('medic-5', 5, 'Medic')]).valid,
+    ).toBe(true)
   })
 
   it('rejects a four-Medic squad before search when only three distinct Medics fit', () => {
@@ -214,9 +274,19 @@ describe('constraints', () => {
     const others = Array.from({ length: 40 }, (_, index) => operator(`guard-${index}`, 5, 'Guard'))
     const exhaustedPool = [...medics.slice(0, 3), ...others]
 
-    const result = measureConstraintSearch(exhaustedPool, constraints, undefined, 'dynamic', 'deficit')
+    const result = measureConstraintSearch(
+      exhaustedPool,
+      constraints,
+      undefined,
+      'dynamic',
+      'deficit',
+    )
     expect(result.solved).toBe(false)
-    expect(result.stats).toMatchObject({ visits: 0, backtracks: 0, exhausted: false })
+    expect(result.stats).toMatchObject({
+      visits: 0,
+      backtracks: 0,
+      exhausted: false,
+    })
     expect(validateConstraints(constraints, exhaustedPool).valid).toBe(false)
     expect(validateConstraints(constraints, [...medics, ...others]).valid).toBe(true)
   })
@@ -364,7 +434,10 @@ describe('constraints', () => {
         ...DEFAULT_CONSTRAINTS,
         acquisition: {
           ...DEFAULT_CONSTRAINTS.acquisition,
-          welfare: { ...DEFAULT_CONSTRAINTS.acquisition.welfare, recruitment: false },
+          welfare: {
+            ...DEFAULT_CONSTRAINTS.acquisition.welfare,
+            recruitment: false,
+          },
         },
       }),
     ).toEqual([standard, story])
@@ -571,7 +644,9 @@ describe('constraints', () => {
     const items = operatorRarities.flatMap((rarity) =>
       operatorClasses.flatMap((operatorClass) =>
         Array.from(
-          { length: rarity === 3 && ['Guard', 'Specialist'].includes(operatorClass) ? 0 : 4 },
+          {
+            length: rarity === 3 && ['Guard', 'Specialist'].includes(operatorClass) ? 0 : 4,
+          },
           (_, index) => operator(`${rarity}-${operatorClass}-${index}`, rarity, operatorClass),
         ),
       ),
@@ -586,20 +661,27 @@ describe('constraints', () => {
     for (let slotIndex = 0; slotIndex < 12; slotIndex += 1) {
       const constraints = applySquadConfiguration(
         DEFAULT_CONSTRAINTS,
-        BUILT_IN_SQUAD_PRESETS.find((preset) => preset.id === 'builtin:operation-6-7')!.configuration,
+        BUILT_IN_SQUAD_PRESETS.find((preset) => preset.id === 'builtin:operation-6-7')!
+          .configuration,
       )
       const draft = { rarities: [], classes: [] }
       constraints.slots[slotIndex] = draft
       expect(validateConstraints(constraints, items).valid).toBe(true)
       for (const operatorClass of operatorClasses) {
-        expect(canSlotResolveTo(items, constraints, slotIndex, draft, { operatorClass })).toBe(
+        expect(
+          canSlotResolveTo(items, constraints, slotIndex, draft, {
+            operatorClass,
+          }),
+        ).toBe(
           operatorClass !== 'Supporter' &&
             !(slotIndex >= 9 && ['Guard', 'Specialist'].includes(operatorClass)),
         )
       }
       for (const rarity of operatorRarities) {
         expect(canSlotResolveTo(items, constraints, slotIndex, draft, { rarity })).toBe(
-          rarity === BUILT_IN_SQUAD_PRESETS.find((preset) => preset.id === 'builtin:operation-6-7')!.configuration.slots[slotIndex].rarities[0],
+          rarity ===
+            BUILT_IN_SQUAD_PRESETS.find((preset) => preset.id === 'builtin:operation-6-7')!
+              .configuration.slots[slotIndex].rarities[0],
         )
       }
     }

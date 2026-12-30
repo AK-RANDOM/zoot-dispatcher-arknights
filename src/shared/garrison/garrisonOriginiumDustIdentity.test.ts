@@ -20,17 +20,45 @@ function fixture(originalStages: boolean) {
         displayType: 'TYPE_ACT17D0',
         isReplicate: true,
       },
-      act42side: { name: 'Unrelated Side Story', startTime: 200, displayType: 'SIDESTORY' },
+      act42side: {
+        name: 'Unrelated Side Story',
+        startTime: 200,
+        displayType: 'SIDESTORY',
+      },
     },
   }
   const zones = {
     zones: {
-      act17d0_zone1: { type: 'ACTIVITY', zoneIndex: 0, zoneNameSecond: 'Task Records' },
-      act17d0_zone2: { type: 'ACTIVITY', zoneIndex: 1, zoneNameSecond: 'Para Bellum' },
-      act1r6sre_zone1: { type: 'ACTIVITY', zoneIndex: 0, zoneNameSecond: 'Task Record' },
-      act1r6sre_zone2: { type: 'ACTIVITY', zoneIndex: 1, zoneNameSecond: 'Para Bellum' },
-      act42side_zone1: { type: 'ACTIVITY', zoneIndex: 0, zoneNameSecond: 'Generic Test Map' },
-      act42side_zone2: { type: 'ACTIVITY', zoneIndex: 1, zoneNameSecond: 'Different Map' },
+      act17d0_zone1: {
+        type: 'ACTIVITY',
+        zoneIndex: 0,
+        zoneNameSecond: 'Task Records',
+      },
+      act17d0_zone2: {
+        type: 'ACTIVITY',
+        zoneIndex: 1,
+        zoneNameSecond: 'Para Bellum',
+      },
+      act1r6sre_zone1: {
+        type: 'ACTIVITY',
+        zoneIndex: 0,
+        zoneNameSecond: 'Task Record',
+      },
+      act1r6sre_zone2: {
+        type: 'ACTIVITY',
+        zoneIndex: 1,
+        zoneNameSecond: 'Para Bellum',
+      },
+      act42side_zone1: {
+        type: 'ACTIVITY',
+        zoneIndex: 0,
+        zoneNameSecond: 'Generic Test Map',
+      },
+      act42side_zone2: {
+        type: 'ACTIVITY',
+        zoneIndex: 1,
+        zoneNameSecond: 'Different Map',
+      },
     },
   }
   const stage = (code: string, zoneId: string) => ({

@@ -52,7 +52,9 @@ describe('Draft resolved configuration foundation', () => {
     expect(STANDARD_DRAFT_CONFIGURATION.actionRules.slotExpansion.enabled).toBe(false)
     expect(STANDARD_DRAFT_CONFIGURATION.capacityRules.enabled).toBe(false)
     expect(STANDARD_DRAFT_CONFIGURATION.economyRules.enabled).toBe(false)
-    expect(STANDARD_DRAFT_CONFIGURATION.pullDistribution).toEqual({ type: 'equal' })
+    expect(STANDARD_DRAFT_CONFIGURATION.pullDistribution).toEqual({
+      type: 'equal',
+    })
     expect(draftPullDistributionLabel(STANDARD_DRAFT_CONFIGURATION.pullDistribution)).toBe(
       'Equal Opportunity',
     )
@@ -68,7 +70,11 @@ describe('Draft resolved configuration foundation', () => {
   it('merges nested configuration with legacy top-level overrides during migration', () => {
     const resolved = resolveDraftEngineConfiguration({
       configuration: {
-        economyRules: { enabled: true, startingPoints: 10, rarityCosts: { 6: 20 } },
+        economyRules: {
+          enabled: true,
+          startingPoints: 10,
+          rarityCosts: { 6: 20 },
+        },
         pullDistribution: { type: 'arknights' },
       },
       economyRules: {

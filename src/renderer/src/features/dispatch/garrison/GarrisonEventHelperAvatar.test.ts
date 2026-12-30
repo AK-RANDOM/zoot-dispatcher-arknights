@@ -7,7 +7,10 @@ const avatar = readFileSync(new URL('./GarrisonEventHelperAvatar.tsx', import.me
 describe('Garrison quick-add helper portrait', () => {
   it('uses the shared dropdown with a regional helper for each event', () => {
     expect(feature).toContain('<EventSelectorDropdown')
-    const dropdown = readFileSync(new URL('../../../components/common/EventSelectorDropdown.tsx', import.meta.url), 'utf8')
+    const dropdown = readFileSync(
+      new URL('../../../components/common/EventSelectorDropdown.tsx', import.meta.url),
+      'utf8',
+    )
     expect(dropdown).toContain('<GarrisonEventHelperAvatar operator={option.representative}')
     expect(feature).toContain('garrisonEventHelperOperator(event, operators, metadataRegion)')
   })

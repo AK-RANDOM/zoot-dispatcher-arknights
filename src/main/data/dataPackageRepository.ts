@@ -1,7 +1,10 @@
 import { mkdir, readFile, open, rename, unlink } from 'node:fs/promises'
 import { randomUUID } from 'node:crypto'
 import { join } from 'node:path'
-import { DataPackageClient, type DataPackageStorage } from '../../shared/data-package/dataPackageClient.ts'
+import {
+  DataPackageClient,
+  type DataPackageStorage,
+} from '../../shared/data-package/dataPackageClient.ts'
 import { DATA_PACKAGE_PIN } from '../../shared/dataPackagePin.ts'
 import type { DataPackageChannelName } from '../../shared/dataPackage.ts'
 import { OPERATOR_DATA_PIPELINE_VERSION, type OperatorDataset } from '../../shared/operator.ts'
@@ -62,7 +65,10 @@ export async function readLegacyOperatorData(
           ? {
               ...operator.release,
               cn: operator.availableOn.cn
-                ? (confirmed.get(operator.id) ?? { date: null, yearGroup: null })
+                ? (confirmed.get(operator.id) ?? {
+                    date: null,
+                    yearGroup: null,
+                  })
                 : { date: null, yearGroup: null },
             }
           : operator.release,

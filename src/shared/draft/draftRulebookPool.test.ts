@@ -89,30 +89,42 @@ const allOperators = [exusiai, gladiia, noirCorne]
 
 describe('Draft Rulebook selector resolution', () => {
   it('matches every supported selector kind using stable metadata IDs', () => {
-    expect(matchesDraftRulebookSelector(exusiai, {
-      type: 'operators',
-      operatorIds: ['char_exusiai'],
-    })).toBe(true)
-    expect(matchesDraftRulebookSelector(exusiai, {
-      type: 'rarities',
-      rarities: [5, 6],
-    })).toBe(true)
-    expect(matchesDraftRulebookSelector(exusiai, {
-      type: 'classes',
-      classes: ['Sniper'],
-    })).toBe(true)
-    expect(matchesDraftRulebookSelector(exusiai, {
-      type: 'subclasses',
-      subclassIds: ['sub_marksman'],
-    })).toBe(true)
-    expect(matchesDraftRulebookSelector(gladiia, {
-      type: 'factions',
-      factionIds: ['team_abyssal'],
-    })).toBe(true)
-    expect(matchesDraftRulebookSelector(gladiia, {
-      type: 'races',
-      raceIds: ['race:cn:aegir'],
-    })).toBe(true)
+    expect(
+      matchesDraftRulebookSelector(exusiai, {
+        type: 'operators',
+        operatorIds: ['char_exusiai'],
+      }),
+    ).toBe(true)
+    expect(
+      matchesDraftRulebookSelector(exusiai, {
+        type: 'rarities',
+        rarities: [5, 6],
+      }),
+    ).toBe(true)
+    expect(
+      matchesDraftRulebookSelector(exusiai, {
+        type: 'classes',
+        classes: ['Sniper'],
+      }),
+    ).toBe(true)
+    expect(
+      matchesDraftRulebookSelector(exusiai, {
+        type: 'subclasses',
+        subclassIds: ['sub_marksman'],
+      }),
+    ).toBe(true)
+    expect(
+      matchesDraftRulebookSelector(gladiia, {
+        type: 'factions',
+        factionIds: ['team_abyssal'],
+      }),
+    ).toBe(true)
+    expect(
+      matchesDraftRulebookSelector(gladiia, {
+        type: 'races',
+        raceIds: ['race:cn:aegir'],
+      }),
+    ).toBe(true)
   })
 
   it('composes allOf, anyOf and noneOf predictably', () => {
@@ -131,17 +143,23 @@ describe('Draft Rulebook selector resolution', () => {
   })
 
   it('treats an empty eligibility document as unrestricted', () => {
-    const eligibility: DraftRulebookEligibility = { allOf: [], anyOf: [], noneOf: [] }
-    expect(allOperators.filter((item) => matchesDraftRulebookEligibility(item, eligibility))).toEqual(
-      allOperators,
-    )
+    const eligibility: DraftRulebookEligibility = {
+      allOf: [],
+      anyOf: [],
+      noneOf: [],
+    }
+    expect(
+      allOperators.filter((item) => matchesDraftRulebookEligibility(item, eligibility)),
+    ).toEqual(allOperators)
   })
 
   it('resolves selectors without expanding them in the Rulebook document', () => {
-    expect(resolveDraftRulebookSelector(allOperators, {
-      type: 'factions',
-      factionIds: ['group_penguin'],
-    }).map((item) => item.id)).toEqual(['char_exusiai'])
+    expect(
+      resolveDraftRulebookSelector(allOperators, {
+        type: 'factions',
+        factionIds: ['group_penguin'],
+      }).map((item) => item.id),
+    ).toEqual(['char_exusiai'])
   })
 })
 
@@ -149,9 +167,9 @@ describe('Draft Rulebook Pool Source resolution', () => {
   const globalPool = [exusiai, noirCorne]
 
   it('inherits the already-resolved Global Pool unchanged', () => {
-    expect(resolveDraftRulebookPool({ source: 'inherit-global' }, allOperators, globalPool)).toEqual(
-      globalPool,
-    )
+    expect(
+      resolveDraftRulebookPool({ source: 'inherit-global' }, allOperators, globalPool),
+    ).toEqual(globalPool)
   })
 
   it('applies Rulebook restrictions only inside the Global Pool', () => {

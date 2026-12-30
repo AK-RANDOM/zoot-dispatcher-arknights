@@ -1,12 +1,6 @@
-import {
-  resolveDraftConfiguration,
-  validateDraftConfiguration,
-} from '../draft/draft'
+import { resolveDraftConfiguration, validateDraftConfiguration } from '../draft/draft'
 import type { DraftPricingProfile } from '../draft/draftPricingProfile'
-import type {
-  DraftRulebook,
-  ResolvedDraftRulebook,
-} from './types'
+import type { DraftRulebook, ResolvedDraftRulebook } from './types'
 import { assertValidDraftRulebook } from './validation'
 
 function cloneJson<T>(value: T): T {

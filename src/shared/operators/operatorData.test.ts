@@ -104,8 +104,16 @@ describe('operator data normalization', () => {
 
   it('uses CN powerCode as the English fallback and lets EN localized names override it', () => {
     const cn = {
-      sees: { powerId: 'sees', powerName: '特别课外活动部', powerCode: 'S.E.E.S.' },
-      rhodes: { powerId: 'rhodes', powerName: '罗德岛', powerCode: 'Rhodes Island' },
+      sees: {
+        powerId: 'sees',
+        powerName: '特别课外活动部',
+        powerCode: 'S.E.E.S.',
+      },
+      rhodes: {
+        powerId: 'rhodes',
+        powerName: '罗德岛',
+        powerCode: 'Rhodes Island',
+      },
     }
     const en = {
       rhodes: {
@@ -282,10 +290,18 @@ describe('operator data normalization', () => {
     }
     const dataset = normalizeCharacterTables(
       {
-        char_002_amiya: { ...base, profession: 'CASTER', subProfessionId: 'corecaster' },
+        char_002_amiya: {
+          ...base,
+          profession: 'CASTER',
+          subProfessionId: 'corecaster',
+        },
       },
       {
-        char_002_amiya: { ...base, profession: 'CASTER', subProfessionId: 'corecaster' },
+        char_002_amiya: {
+          ...base,
+          profession: 'CASTER',
+          subProfessionId: 'corecaster',
+        },
       },
       sources,
       '2026-10-02T00:00:00.000Z',
@@ -445,7 +461,10 @@ describe('operator data normalization', () => {
     expect(validation.errors).toEqual([])
     expect(validation.valid).toBe(true)
     expect(validation.warnings).toEqual([expect.stringContaining('New subclass future_branch')])
-    expect(dataset.operators[0].subclass).toEqual({ id: 'future_branch', name })
+    expect(dataset.operators[0].subclass).toEqual({
+      id: 'future_branch',
+      name,
+    })
 
     for (const invalidSubclass of [
       { id: '', name },

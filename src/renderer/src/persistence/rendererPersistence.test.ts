@@ -56,7 +56,10 @@ describe('renderer persistence', () => {
       expect(getItem).toHaveBeenCalledTimes(1)
       storage.setItem(RENDERER_PERSISTENCE_KEY, JSON.stringify({ ...initial, theme: 'zoot' }))
       const changed = new Event('storage')
-      Object.assign(changed, { key: RENDERER_PERSISTENCE_KEY, storageArea: storage })
+      Object.assign(changed, {
+        key: RENDERER_PERSISTENCE_KEY,
+        storageArea: storage,
+      })
       events.dispatchEvent(changed)
       expect(loadRendererPersistence().theme).toBe('zoot')
       expect(getItem).toHaveBeenCalledTimes(2)
@@ -113,7 +116,10 @@ describe('renderer persistence', () => {
     storage.setItem('arknights-randomizer:operator-artwork:v1', 'e1')
     storage.setItem(
       'arknights-randomizer:race-filter:v1',
-      JSON.stringify({ version: 1, excludedIds: ['race_a', 'race_a', '', 7, ' race_b '] }),
+      JSON.stringify({
+        version: 1,
+        excludedIds: ['race_a', 'race_a', '', 7, ' race_b '],
+      }),
     )
     storage.setItem(
       'arknights-randomizer:draft-rulebooks:v1',
@@ -121,7 +127,10 @@ describe('renderer persistence', () => {
         version: 1,
         rulebooks: [
           imported,
-          { ...imported, identifier: { ...imported.identifier, name: 'Duplicate' } },
+          {
+            ...imported,
+            identifier: { ...imported.identifier, name: 'Duplicate' },
+          },
           STANDARD_DRAFT_RULEBOOK,
           null,
         ],
@@ -139,7 +148,10 @@ describe('renderer persistence', () => {
     expect(migrated.operatorArtwork).toBe('e1')
     expect(migrated.raceExcludedIds).toEqual(['race_a', 'race_b'])
     expect(migrated.rulebookLibrary).toHaveLength(1)
-    expect(migrated.rulebookLibrary[0]).toMatchObject({ document: imported, origin: 'imported' })
+    expect(migrated.rulebookLibrary[0]).toMatchObject({
+      document: imported,
+      origin: 'imported',
+    })
   })
 
   it('ignores unsupported legacy envelopes', () => {
@@ -190,7 +202,11 @@ describe('renderer persistence', () => {
           name: 'Annihilation',
           duplicateOperatorsAllowed: true,
           stages: [
-            { id: 'stage:2', name: 'Second', operatorIds: ['char_b', 'char_b'] },
+            {
+              id: 'stage:2',
+              name: 'Second',
+              operatorIds: ['char_b', 'char_b'],
+            },
             { id: 'stage:1', name: 'First', operatorIds: ['char_a'] },
           ],
         },
@@ -307,7 +323,11 @@ describe('renderer persistence', () => {
       ...loadRendererPersistence(new MemoryStorage()),
       rulebookLibrary: [
         { document: local, origin: 'local', editor: { lastEditedAt: null } },
-        { document: imported, origin: 'imported', editor: { lastEditedAt: null } },
+        {
+          document: imported,
+          origin: 'imported',
+          editor: { lastEditedAt: null },
+        },
       ],
     })
 

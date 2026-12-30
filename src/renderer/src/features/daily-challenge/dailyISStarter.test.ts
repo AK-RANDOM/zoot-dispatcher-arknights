@@ -26,11 +26,16 @@ it('resolves the reserve in the reshuffled opening and shares the date without s
   const date = '2027-01-19'
   const team = calendar.find((d) => d.date === date)!.operators
   expect(team[0]).toBe('char_504_rguard')
-  const operators = team
-    .slice(1)
-    .map(
-      (id) => ({ id, name: id, rarity: 4, class: 'Medic', subclass: { id: 'test' } }) as Operator,
-    )
+  const operators = team.slice(1).map(
+    (id) =>
+      ({
+        id,
+        name: id,
+        rarity: 4,
+        class: 'Medic',
+        subclass: { id: 'test' },
+      }) as Operator,
+  )
   const opening = dailyOpening(date, operators)!
   expect(opening.members[0]?.name).toBe('Reserve Operator - Melee')
   expect(opening.costs[0]).toBe(0)

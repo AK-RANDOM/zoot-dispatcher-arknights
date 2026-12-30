@@ -278,7 +278,11 @@ function validateEconomyRules(value: unknown, errors: string[]): void {
     'slotExpansionCost',
   ] as const) {
     const amount = value[key]
-    if (amount !== undefined && (!finiteNumber(amount) || (key === 'startingPoints' || key === 'forfeitRebate' ? amount < 0 : amount > 0))) {
+    if (
+      amount !== undefined &&
+      (!finiteNumber(amount) ||
+        (key === 'startingPoints' || key === 'forfeitRebate' ? amount < 0 : amount > 0))
+    ) {
       errors.push(`${path}.${key} has an invalid signed Budget value.`)
     }
   }

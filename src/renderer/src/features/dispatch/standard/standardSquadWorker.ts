@@ -1,4 +1,8 @@
-import { drawChainSquad, rollSquadReroll, validateConstraints } from '../../../../../shared/squad/randomizer'
+import {
+  drawChainSquad,
+  rollSquadReroll,
+  validateConstraints,
+} from '../../../../../shared/squad/randomizer'
 import { checkStandardRerolls } from './standardRerollChecks'
 import type { StandardSquadRequest } from './useStandardSquadWorker'
 
@@ -22,6 +26,9 @@ globalThis.onmessage = (event: MessageEvent<{ id: number; request: StandardSquad
     }
     globalThis.postMessage({ id, result })
   } catch (error) {
-    globalThis.postMessage({ id, error: error instanceof Error ? error.message : String(error) })
+    globalThis.postMessage({
+      id,
+      error: error instanceof Error ? error.message : String(error),
+    })
   }
 }

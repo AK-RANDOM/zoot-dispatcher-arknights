@@ -13,7 +13,10 @@ export function resolveHistoryOperator(saved: HistoryOperator, current?: Operato
         subclass: { id: '', name: 'Unavailable in current data' },
         faction: { main: null, affiliations: [] },
         availableOn: { cn: false, global: false },
-        release: { cn: { date: null, yearGroup: null }, global: { date: null, yearGroup: null } },
+        release: {
+          cn: { date: null, yearGroup: null },
+          global: { date: null, yearGroup: null },
+        },
         acquisition: { family: 'standard', group: null },
         collaboration: null,
         alterGroup: null,
