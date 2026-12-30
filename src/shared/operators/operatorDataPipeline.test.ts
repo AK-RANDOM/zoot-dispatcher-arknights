@@ -1,14 +1,14 @@
 import { describe, expect, it, vi } from 'vitest'
-import { UPSTREAM } from '../operatorData'
-import { CN_RELEASE_DATES_API } from '../releaseMetadata'
+import { UPSTREAM } from './operatorData'
+import { CN_RELEASE_DATES_API } from './releaseMetadata'
 import {
   fetchAndBuildOperatorDataset,
   fetchLatestOperatorDatasetSources,
   operatorDatasetNeedsPipelineRefresh,
-} from '../operatorDataPipeline'
+} from '../data-pipeline/operatorDataPipeline'
 import { buildSubclassFilterGroups } from './operatorFilterCatalog'
-import { localizeOperatorDataset } from '../gameLocalization'
-import { OPERATOR_DATA_PIPELINE_VERSION } from '../operator'
+import { localizeOperatorDataset } from './gameLocalization'
+import { OPERATOR_DATA_PIPELINE_VERSION } from './operator'
 
 describe('fetchLatestOperatorDatasetSources', () => {
   it('requires normalization refresh for cached data from an older importer', () => {

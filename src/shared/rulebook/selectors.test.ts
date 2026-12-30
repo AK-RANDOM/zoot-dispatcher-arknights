@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { OperatorDataset } from '../operator'
+import type { OperatorDataset } from '../operators/operator'
 import {
   createDefaultDraftRulebookSelector,
   createDraftRulebookDatasetReferences,

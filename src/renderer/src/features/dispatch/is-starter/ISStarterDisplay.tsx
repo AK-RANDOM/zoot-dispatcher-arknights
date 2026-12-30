@@ -7,7 +7,7 @@ import {
   type ISOpeningTheme,
 } from '../../../../../shared/is-starter/isStarter'
 import { isISTemporaryOperator } from '../../../../../shared/is-starter/isStarterTemporaryOperators'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import MirroredImage from '../../../components/artwork/MirroredImage'
 import OperatorCard from '../../../components/operators/OperatorCard'
 import OperatorPadlock from '../../../components/operators/OperatorPadlock'

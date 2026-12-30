@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Operator, OperatorClass } from '../../../../shared/operator'
+import type { Operator, OperatorClass } from '../../../../shared/operators/operator'
 import ClassIcon from '../common/ClassIcon'
 import OperatorAvatar from './CompactOperatorAvatar'
 import './OperatorSelector.css'

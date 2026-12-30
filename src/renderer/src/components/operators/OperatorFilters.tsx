@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { genderLabels } from '../../../../shared/genderMetadata'
+import { genderLabels } from '../../../../shared/operators/genderMetadata'
 import type { RandomizerConstraints } from '../../../../shared/squad/constraints'
 import {
   operatorGenders,
   type Operator,
   type OperatorClass,
   type OperatorDataset,
-} from '../../../../shared/operator'
+} from '../../../../shared/operators/operator'
 import {
   buildFactionTree,
   buildRaceFilterGroups,

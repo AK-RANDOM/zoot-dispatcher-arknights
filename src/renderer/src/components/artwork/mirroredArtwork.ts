@@ -3,7 +3,7 @@ import {
   ArtworkManifestClient,
   validMirroredBytes,
   mirroredArtworkUrl,
-} from '../../../../shared/artworkManifest'
+} from '../../../../shared/artwork/artworkManifest'
 
 const manifest = new ArtworkManifestClient({
   load: async () => JSON.parse(localStorage.getItem('zoot-artwork-manifest-v1') ?? 'null'),

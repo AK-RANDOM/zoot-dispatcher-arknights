@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../squad/constraints'
 import { pickDraftOperator, startDraft, type DraftState } from './draft'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import { buildFinalOperatorPool } from '../operators/operatorPool'
 
 function operator(id: string, date = '2024-01-01'): Operator {

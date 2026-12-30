@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it } from 'vitest'
 import ReleaseDateDropdown from './ReleaseDateDropdown'
 import type { ReleaseDateOption } from '../../../../shared/operators/releasePreview'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 
 describe('release dropdown representative', () => {
   it('defaults empty bounds to the earliest floor and latest ceiling without an Any choice', () => {

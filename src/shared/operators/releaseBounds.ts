@@ -1,6 +1,6 @@
 import type { ReleaseConstraint } from '../squad/constraints'
-import type { Operator, ReleaseServer } from '../operator'
-import { ANNIVERSARY_BOUNDARIES, SERVER_LAUNCH_DATES } from '../releaseMetadata'
+import type { Operator, ReleaseServer } from './operator'
+import { ANNIVERSARY_BOUNDARIES, SERVER_LAUNCH_DATES } from './releaseMetadata'
 
 export type ReleaseBoundSide = 'min' | 'max'
 

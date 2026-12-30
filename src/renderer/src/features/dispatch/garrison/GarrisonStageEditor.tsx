@@ -1,6 +1,6 @@
 import useCompactDispatchViewport from '../../../hooks/useCompactDispatchViewport'
 import { useMemo, useState } from 'react'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import {
   GARRISON_STAGE_CAPACITY,
   normalizeGarrisonStageOperatorIds,

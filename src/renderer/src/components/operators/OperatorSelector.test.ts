@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Operator, OperatorClass } from '../../../../shared/operator'
+import type { Operator, OperatorClass } from '../../../../shared/operators/operator'
 import { filterOperatorSelectorOptions, type OperatorSelectorOption } from './OperatorSelector'
 
 function operator(

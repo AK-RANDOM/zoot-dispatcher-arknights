@@ -9,7 +9,7 @@ import type {
   ImportedArknightsAccount,
 } from '../../../../shared/account/arknightsAccount'
 import { resolveArknightsSkinIdentity } from '../../../../shared/account/arknightsAccountReconciliation'
-import type { OperatorDataset } from '../../../../shared/operator'
+import type { OperatorDataset } from '../../../../shared/operators/operator'
 import {
   notifyImportedArknightsAccountChanged,
   loadImportedArknightsAccount,

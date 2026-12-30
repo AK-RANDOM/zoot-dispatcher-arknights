@@ -1,4 +1,4 @@
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import type { dailyChallenges } from './dailyChallenges'
 import OperatorCard from '../../components/operators/OperatorCard'
 import { DraftEmptySlotFrame } from '../dispatch/draft/DraftSquadGrid'

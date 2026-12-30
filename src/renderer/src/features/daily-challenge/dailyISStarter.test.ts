@@ -2,7 +2,7 @@ import { it, expect } from 'vitest'
 import { dailyOpening, isDailyDates } from './dailyISStarter'
 import { bundledMonths } from './challengeMonths'
 import { formatSquadShareText } from '../../components/sharing/squadShare'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import { shiftChallengeDate } from './dailyChallenges'
 
 const calendar = bundledMonths.flatMap((month) => month.is)

@@ -5,7 +5,7 @@ import {
   type ResolvedDraftProgressiveInteraction,
   type ResolvedDraftThresholdInteraction,
 } from './draft'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import type { DraftRulebook } from './draftRulebook'
 import { resolveDraftRulebookInteractions } from './draftRulebookInteractions'
 

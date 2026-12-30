@@ -1,4 +1,4 @@
-import { operatorClasses, type OperatorClass } from '../../../../shared/operator'
+import { operatorClasses, type OperatorClass } from '../../../../shared/operators/operator'
 import type { SubclassFilterGroup } from '../../../../shared/operators/operatorFilterCatalog'
 import ClassIcon from './ClassIcon'
 import '../constraints/SquadConstraintEditor.css'

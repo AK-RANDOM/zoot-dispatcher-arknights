@@ -1,7 +1,7 @@
 import { createDefaultConstraints } from '../../../shared/squad/constraints'
 import { STANDARD_DRAFT_RULEBOOK } from '../../../shared/draft/draftRulebook'
 import { resolveDraftConfiguration, type DraftState } from '../../../shared/draft/draft'
-import type { Operator, OperatorDataset } from '../../../shared/operator'
+import type { Operator, OperatorDataset } from '../../../shared/operators/operator'
 import { createDefaultOperatorPreferences } from '../../../shared/operators/operatorPool'
 import {
   createHistoryContext,

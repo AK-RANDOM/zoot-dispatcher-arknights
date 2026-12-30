@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { subclassIconFile } from '../../../../shared/operatorAssets'
+import { subclassIconFile } from '../../../../shared/operators/operatorAssets'
 import { bundledIconUrl } from '../artwork/bundledIcons'
 
 type AssetKind = 'subclass' | 'faction'

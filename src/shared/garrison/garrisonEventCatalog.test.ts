@@ -5,7 +5,7 @@ import {
   buildGarrisonEventCatalog,
   classifyGarrisonEventStage,
   classifyMainStoryStage,
-} from '../garrisonEventCatalog'
+} from './garrisonEventCatalog'
 
 describe('Garrison event stage catalog', () => {
   const activities = {

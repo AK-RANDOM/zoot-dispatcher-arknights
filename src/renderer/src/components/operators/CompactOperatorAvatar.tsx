@@ -1,4 +1,4 @@
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import { useOperatorAppearanceAvatar } from '../common/operatorAppearance'
 import useArtworkVisibility from '../../hooks/useArtworkVisibility'
 

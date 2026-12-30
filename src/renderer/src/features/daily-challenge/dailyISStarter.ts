@@ -8,7 +8,7 @@ import {
   isVoucherSetArtUrl,
 } from '../../../../shared/is-starter/isStarter'
 import { isOpeningPool } from '../../../../shared/is-starter/isStarterTemporaryOperators'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import type { SquadShareResult } from '../../components/sharing/squadShare'
 
 const calendar = bundledMonths.flatMap((month) => month.is)

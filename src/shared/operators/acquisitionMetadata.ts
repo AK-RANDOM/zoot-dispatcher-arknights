@@ -5,8 +5,11 @@ import {
   RECRUITMENT_WELFARE_OPERATOR_IDS,
   CREDIT_SHOP_WELFARE_OPERATOR_IDS,
   MODE_ONLY_OPERATOR_IDS,
-} from './dataCorrections.ts'
-export { LIMITED_SERIES_BY_OPERATOR_ID, MODE_ONLY_OPERATOR_IDS } from './dataCorrections.ts'
+} from '../data-pipeline/dataCorrections.ts'
+export {
+  LIMITED_SERIES_BY_OPERATOR_ID,
+  MODE_ONLY_OPERATOR_IDS,
+} from '../data-pipeline/dataCorrections.ts'
 import type { LimitedAcquisitionGroup, OperatorAcquisition } from './operator'
 import type { OperatorReleaseCategory } from './releaseMetadata'
 

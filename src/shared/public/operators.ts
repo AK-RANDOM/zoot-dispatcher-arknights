@@ -1,3 +1,3 @@
-export * from '../operator'
-export { AMIYA_FORM_IDS } from '../dataCorrections'
+export * from '../operators/operator'
+export { AMIYA_FORM_IDS } from '../data-pipeline/dataCorrections'
 export const operatorDatasetRelativePath = 'resources/bundled-data/operators/operators.json'

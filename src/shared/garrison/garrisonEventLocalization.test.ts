@@ -3,7 +3,7 @@ import {
   buildGarrisonEventCatalog,
   localizeGarrisonEventNames,
   type GarrisonEvent,
-} from '../garrisonEventCatalog'
+} from './garrisonEventCatalog'
 
 const event = (
   id: string,

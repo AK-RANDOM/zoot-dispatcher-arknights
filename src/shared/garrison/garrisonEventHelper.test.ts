@@ -1,11 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import type { Operator } from '../operator'
-import type { GarrisonEvent } from '../garrisonEventCatalog'
-import { garrisonEventHelperOperator, GARRISON_CHAPTER_HELPER_IDS } from '../garrisonEventHelper'
-import {
-  withGarrisonEventBannerMetadata,
-  localizeGarrisonEventNames,
-} from '../garrisonEventCatalog'
+import type { Operator } from '../operators/operator'
+import type { GarrisonEvent } from './garrisonEventCatalog'
+import { garrisonEventHelperOperator, GARRISON_CHAPTER_HELPER_IDS } from './garrisonEventHelper'
+import { withGarrisonEventBannerMetadata, localizeGarrisonEventNames } from './garrisonEventCatalog'
 
 const example = (
   id: string,
@@ -54,6 +51,45 @@ const operators = [
 ]
 
 describe('Garrison event helper icon selection', () => {
+  it('keys memoized selection by every event input, region and dataset identity', () => {
+    const first = example('a', 'Original', 6, '2024-01-01', '2024-02-01')
+    const second = example('b', 'Second', 6, '2024-01-02', '2024-02-02')
+    const roster = [first, second]
+    const source = event('test', '2024-01-01')
+    expect(garrisonEventHelperOperator(source, roster, 'cn')).toBe(first)
+    expect(garrisonEventHelperOperator(source, roster, 'global')).toBeNull()
+    source.releaseTime = event('test', '2024-01-03').releaseTime
+    expect(garrisonEventHelperOperator(source, roster, 'cn')).toBe(second)
+    source.limitedOperatorIds = ['a', 'b']
+    expect(garrisonEventHelperOperator(source, roster, 'cn')).toBe(first)
+    source.limitedOperatorIds.reverse()
+    expect(garrisonEventHelperOperator(source, roster, 'cn')).toBe(second)
+    const localized = roster.map((operator) => ({
+      ...operator,
+      name: operator.name + ' localized',
+    }))
+    expect(garrisonEventHelperOperator(source, localized, 'cn')).toBe(localized[1])
+    const replacement = [first]
+    expect(garrisonEventHelperOperator(source, replacement, 'cn')).toBe(first)
+    replacement.push(second)
+    expect(garrisonEventHelperOperator(source, replacement, 'cn')).toBe(second)
+    source.group = 'main'
+    source.id = 'main:6'
+    expect(garrisonEventHelperOperator(source, roster, 'cn')).toBeNull()
+    source.id = 'act17d0'
+    source.group = 'side'
+    expect(garrisonEventHelperOperator(source, roster, 'cn')).toBeNull()
+  })
+
+  it('preserves first eligible duplicate and stable date ties across adjacent days', () => {
+    const first = example('same', 'Earlier in dataset', 6, '2024-01-03', null)
+    const second = example('same', 'Later in dataset', 6, '2024-01-01', null)
+    const source = event('test', '2024-01-02')
+    expect(garrisonEventHelperOperator(source, [first, second], 'cn')).toBe(first)
+    const unavailable = example('same', 'Unavailable', 5, '2024-01-01', null)
+    source.limitedOperatorIds = ['same']
+    expect(garrisonEventHelperOperator(source, [unavailable, second], 'cn')).toBe(second)
+  })
   it('uses a limited banner identity despite preload dates and stale Standard classification', () => {
     const talulah = example('char_4247_oxi', 'Talulah', 6, '2026-10-29', null)
     const standard = example('char_4244_tocka', 'Tocka', 6, '2026-11-01', null)

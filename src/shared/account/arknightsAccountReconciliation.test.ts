@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { ImportedArknightsAccount } from './arknightsAccount'
-import type { OperatorDataset } from '../operator'
+import type { OperatorDataset } from '../operators/operator'
 import {
   importedAccountEquippedSkinId,
   importedAccountOperatorState,

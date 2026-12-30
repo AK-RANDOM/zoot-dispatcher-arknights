@@ -4,7 +4,7 @@ import type {
   DraftState,
   ResolvedDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import ClassIcon from '../../../components/common/ClassIcon'
 import { FactionIcon } from '../../../components/filters/FilterAssetIcon'
 import SquadResultGrid from '../../../components/dispatch/SquadResultGrid'

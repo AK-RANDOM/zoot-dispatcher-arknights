@@ -9,7 +9,7 @@ import {
   type RandomizerConstraints,
 } from '../../../../../shared/squad/constraints'
 
-import { type Operator } from '../../../../../shared/operator'
+import { type Operator } from '../../../../../shared/operators/operator'
 
 export const slots = Array.from({ length: 12 }, (_, index) => index + 1)
 

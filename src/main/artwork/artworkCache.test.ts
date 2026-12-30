@@ -3,9 +3,9 @@ import * as fs from 'node:fs/promises'
 import { join, resolve, sep } from 'node:path'
 import { ArtworkCache } from './artworkCache'
 import { artworkAsset, operatorAvatarAsset, enumerateArtwork } from '../../shared/artwork/artwork'
-import { validArtworkPng, fetchArtworkBytes } from '../../shared/artworkDownload'
+import { validArtworkPng, fetchArtworkBytes } from '../../shared/artwork/artworkDownload'
 import { buildArtworkInventory } from '../../shared/artwork/artworkInventory'
-import type { OperatorDataset } from '../../shared/operator'
+import type { OperatorDataset } from '../../shared/operators/operator'
 
 const png = Buffer.from(
   'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=',

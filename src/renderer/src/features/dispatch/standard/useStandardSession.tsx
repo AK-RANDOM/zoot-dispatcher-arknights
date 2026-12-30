@@ -40,7 +40,7 @@ import {
   squadConfigurationFromConstraints,
   type StoredSquadPreset,
 } from '../../../../../shared/squad/presets'
-import { type Operator, type OperatorDataset } from '../../../../../shared/operator'
+import { type Operator, type OperatorDataset } from '../../../../../shared/operators/operator'
 import {
   filterEligibleOperators,
   generateSquad,

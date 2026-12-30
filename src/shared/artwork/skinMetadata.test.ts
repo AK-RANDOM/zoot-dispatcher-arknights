@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import type { Operator, OperatorDataset } from '../operator'
-import { applySkinMetadata, skinDisplayName } from '../skinMetadata'
+import type { Operator, OperatorDataset } from '../operators/operator'
+import { applySkinMetadata, skinDisplayName } from './skinMetadata'
 
 function operator(id: string, name: string, rarity: Operator['rarity'] = 6): Operator {
   return {

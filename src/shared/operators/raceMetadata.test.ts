@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { GameLocale, OperatorDataset } from '../operator'
+import type { GameLocale, OperatorDataset } from './operator'
 import {
   AMIYA_RACE_ID,
   AMIYA_RACE_LABEL,
@@ -11,7 +11,7 @@ import {
   raceValueFromHandbookRecord,
   raceValuesFromHandbook,
   type RawHandbookInfoRecord,
-} from '../raceMetadata'
+} from './raceMetadata'
 
 function handbook(text: string): RawHandbookInfoRecord {
   return { storyTextAudio: [{ stories: [{ storyText: text }] }] }

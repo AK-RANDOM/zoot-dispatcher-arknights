@@ -5,9 +5,9 @@ import {
   type OperatorClass,
   type OperatorDataset,
   type ReleaseServer,
-} from '../operator'
-import { SUBCLASS_LABELS } from '../operatorMetadata'
-import { operatorRaceIds } from '../raceMetadata'
+} from './operator'
+import { SUBCLASS_LABELS } from './operatorMetadata'
+import { operatorRaceIds } from './raceMetadata'
 
 /** Filter visibility follows server availability, independently of user exclusions. */
 export function regionalFilterDataset(

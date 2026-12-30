@@ -5,7 +5,7 @@ import {
   type RandomizerConstraints,
   type SlotConstraint,
 } from './constraints'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import {
   canSlotResolveTo,
   constraintsWithSlotDraft,

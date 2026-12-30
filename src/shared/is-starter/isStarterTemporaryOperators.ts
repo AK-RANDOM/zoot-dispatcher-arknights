@@ -1,6 +1,6 @@
-import type { Operator, OperatorClass } from '../operator'
-import { AMIYA_FORM_IDS } from '../dataCorrections'
-import { artworkReference } from '../artworkManifest'
+import type { Operator, OperatorClass } from '../operators/operator'
+import { AMIYA_FORM_IDS } from '../data-pipeline/dataCorrections'
+import { artworkReference } from '../artwork/artworkManifest'
 
 // IS-only predefined recruits from the EN character/roguelike tables. The unused
 // char_512_aprot variant is deliberately excluded; regular Shalem is not an Elite.

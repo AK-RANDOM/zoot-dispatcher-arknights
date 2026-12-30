@@ -3,7 +3,7 @@ import { createDefaultConstraints } from '../../../../../shared/squad/constraint
 import { createGarrison, type Garrison } from '../../../../../shared/garrison/garrison'
 import { startDraft, pickDraftOperator } from '../../../../../shared/draft/draft'
 import { generateSquad } from '../../../../../shared/squad/randomizer'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import { garrisonDispatchExclusions, garrisonDispatchPool } from './garrisonDispatch'
 
 const operators: Operator[] = Array.from({ length: 16 }, (_, index) => ({

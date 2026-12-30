@@ -1,4 +1,4 @@
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import {
   arknightsBucketForRarity,
   pullDraftCandidate,

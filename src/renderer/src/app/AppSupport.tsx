@@ -5,7 +5,7 @@ import { slidersIconPath } from '../components/common/slidersIcon'
 import { type GarrisonDispatchRequest } from '../features/dispatch/garrison/garrisonDispatch'
 
 import { type RandomizerConstraints } from '../../../shared/squad/constraints'
-import type { Operator } from '../../../shared/operator'
+import type { Operator } from '../../../shared/operators/operator'
 
 export const INVALID_RELEASE_RANGE_MESSAGE =
   'Invalid operator release range\n\nThe maximum release bound cannot be earlier than the minimum release bound.\nPlease adjust one of the release bounds.'

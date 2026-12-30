@@ -6,7 +6,7 @@ import {
   type Operator,
   type OperatorClass,
   type OperatorRarity,
-} from '../../../../../shared/operator'
+} from '../../../../../shared/operators/operator'
 import { createSquadRerollPlanner } from '../../../../../shared/squad/randomizer'
 import { rarityShortageMessage, slotsWithReplacementShortages } from './chain/chainRerollShortages'
 import { singleRerollReason } from './chain/chainRerollReason'

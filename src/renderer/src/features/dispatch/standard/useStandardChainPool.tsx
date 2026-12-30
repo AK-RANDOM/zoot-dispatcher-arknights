@@ -6,7 +6,7 @@ import {
   groupLabel,
 } from '../../../components/pool/PoolPanelPresentation'
 
-import { type Operator } from '../../../../../shared/operator'
+import { type Operator } from '../../../../../shared/operators/operator'
 import { filterEligibleOperators } from '../../../../../shared/squad/randomizer'
 
 type Dependencies = {
@@ -16,14 +16,14 @@ type Dependencies = {
   chainPoolSort: string
   chainPoolView: 'available' | 'exhausted'
   constraints: import('../../../../../shared/squad/constraints').RandomizerConstraints
-  dataset: import('../../../../../shared/operator').OperatorDataset | null
-  finalOperatorPool: import('../../../../../shared/operator').Operator[]
+  dataset: import('../../../../../shared/operators/operator').OperatorDataset | null
+  finalOperatorPool: import('../../../../../shared/operators/operator').Operator[]
   importedAccount:
     | import('../../../../../shared/account/arknightsAccount').ImportedArknightsAccount
     | null
     | undefined
   showChainHistory: boolean
-  squad: import('../../../../../shared/operator').Operator[]
+  squad: import('../../../../../shared/operators/operator').Operator[]
 }
 export default function useStandardChainPool({
   chain,

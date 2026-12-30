@@ -1,17 +1,17 @@
-import { normalizeCharacterTables } from '../../src/shared/operatorData.ts'
-import { gameLocales, OPERATOR_DATA_PIPELINE_VERSION } from '../../src/shared/operator.ts'
-import { OPERATOR_SKIN_METADATA_VERSION } from '../../src/shared/skinMetadata.ts'
+import { normalizeCharacterTables } from '../../src/shared/operators/operatorData.ts'
+import { gameLocales, OPERATOR_DATA_PIPELINE_VERSION } from '../../src/shared/operators/operator.ts'
+import { OPERATOR_SKIN_METADATA_VERSION } from '../../src/shared/artwork/skinMetadata.ts'
 import {
   canonicalPackageJson,
   dataPackageId,
   dataSha256,
-} from '../../src/shared/dataPackageJson.ts'
+} from '../../src/shared/data-package/dataPackageJson.ts'
 import type {
   DataPackageArtifact,
   DataPackageInputSnapshot,
   DataPackageManifest,
   DataPackageChannel,
-} from '../../src/shared/dataPackage.ts'
+} from '../../src/shared/data-package/dataPackage.ts'
 import { gzipSync } from 'node:zlib'
 
 export function rehashDataPackage(artifact: DataPackageArtifact): DataPackageArtifact {

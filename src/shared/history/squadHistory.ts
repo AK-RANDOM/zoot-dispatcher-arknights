@@ -3,7 +3,12 @@ import {
   validateConstraintShape,
   type RandomizerConstraints,
 } from '../squad/constraints'
-import { operatorClasses, operatorRarities, type Operator, type OperatorDataset } from '../operator'
+import {
+  operatorClasses,
+  operatorRarities,
+  type Operator,
+  type OperatorDataset,
+} from '../operators/operator'
 import type { OperatorPreferences } from '../operators/operatorPool'
 import type { DraftState, ResolvedDraftConfiguration } from '../draft/types'
 import { STANDARD_DRAFT_CONFIGURATION, validateDraftConfiguration } from '../draft/config'

@@ -3,16 +3,17 @@ import type {
   OperatorDataset,
   OperatorDatasetSources,
   ReleaseServer,
-} from '../operator.ts'
-import type { GarrisonEvent } from '../garrisonEventCatalog.ts'
-import type { DataPackageArtifact, DataPackageChannelName } from '../dataPackage.ts'
+} from '../operators/operator.ts'
+import type { GarrisonEvent } from '../garrison/garrisonEventCatalog.ts'
+import type { DataPackageArtifact, DataPackageChannelName } from './dataPackage.ts'
 import type {
   OperatorDataInfo,
   OperatorUpdateCheck,
   OperatorUpdateResult,
 } from '../platform/desktop.ts'
-import { canonicalPackageJson } from '../dataPackageFormat.ts'
-import { confirmedDateRegressions } from '../dataPackageValidation.ts'
+import { canonicalPackageJson } from './dataPackageFormat.ts'
+import { confirmedDateRegressions } from './dataPackageValidation.ts'
+import { operatorIndex } from '../operators/operatorIndex.ts'
 import {
   digestData,
   fetchDataChannel,
@@ -97,6 +98,9 @@ export class DataPackageClient {
   }
 
   private async initialize(): Promise<ActiveData> {
+    // Reuse only complete identical content validated during this initialization.
+    // This scope avoids sharing mutable API results across client instances.
+    const validated = new Map<string, ReadDataPackage>()
     try {
       const body = await this.options.loadBundled()
       const pin = this.options.bundledPin
@@ -109,10 +113,20 @@ export class DataPackageClient {
       this.bundled = await readDataPackage(body)
       if (pin && this.bundled.artifact.manifest.packageId !== pin.packageId)
         throw new Error('Bundled package identity differs from its build selection.')
+      validated.set(canonicalPackageJson(this.bundled.artifact), this.bundled)
     } catch {
       this.bundled = null
     }
 
+    const bundle = this.bundled
+    const qualifies = (candidate: ActiveData) =>
+      !bundle ||
+      candidate.saved?.installedAgainst === bundle.artifact.manifest.packageId ||
+      Date.parse(candidate.dataset.generatedAt ?? '') >
+        Date.parse(bundle.dataset.generatedAt ?? '') ||
+      candidate.dataset.operators.some(
+        (operator) => !operatorIndex(bundle.dataset.operators).byId.has(operator.id),
+      )
     const candidates: ActiveData[] = []
     try {
       const body = await this.options.storage.load()
@@ -127,13 +141,18 @@ export class DataPackageClient {
                 !['bundled', 'downloaded'].includes(record.origin)
               )
                 continue
-              const read = await readDataPackage(record.artifact)
-              candidates.push({
+              const key = canonicalPackageJson(record.artifact)
+              const read = validated.get(key) ?? (await readDataPackage(record.artifact))
+              validated.set(key, read)
+              const candidate: ActiveData = {
                 read,
                 dataset: read.dataset,
                 origin: record.origin,
                 saved: record,
-              })
+              }
+              candidates.push(candidate)
+              // A previous record cannot outrank the first usable current record.
+              if (qualifies(candidate)) break
             } catch {
               /* Try the previous complete package before bundled data. */
             }
@@ -143,17 +162,7 @@ export class DataPackageClient {
       /* Missing, corrupt or unavailable cache does not prevent bundled startup. */
     }
 
-    const bundle = this.bundled
-    const selected = candidates.find(
-      (candidate) =>
-        !bundle ||
-        candidate.saved?.installedAgainst === bundle.artifact.manifest.packageId ||
-        Date.parse(candidate.dataset.generatedAt ?? '') >
-          Date.parse(bundle.dataset.generatedAt ?? '') ||
-        candidate.dataset.operators.some(
-          (operator) => !bundle.dataset.operators.some((item) => item.id === operator.id),
-        ),
-    )
+    const selected = candidates.find(qualifies)
     let active: ActiveData | null =
       selected ??
       (bundle
@@ -169,7 +178,7 @@ export class DataPackageClient {
         (!active ||
           Date.parse(legacy.generatedAt ?? '') > Date.parse(active.dataset.generatedAt ?? '') ||
           legacy.operators.some(
-            (operator) => !active!.dataset.operators.some((item) => item.id === operator.id),
+            (operator) => !operatorIndex(active!.dataset.operators).byId.has(operator.id),
           ))
       ) {
         active = {
@@ -294,7 +303,7 @@ export class DataPackageClient {
       return { updated: false, dataset: active.dataset, warnings: [] }
     const next = await fetchDataPackage(this.options.baseUrl, pointer, this.options.fetchImpl)
     const regressions = confirmedDateRegressions(active.dataset, next.dataset)
-    const known = new Set(next.dataset.operators.map((operator) => operator.id))
+    const known = operatorIndex(next.dataset.operators).byId
     if (regressions.length || active.dataset.operators.some((operator) => !known.has(operator.id)))
       throw new Error(
         'This update would lose existing operator data. Your current data has been kept.',

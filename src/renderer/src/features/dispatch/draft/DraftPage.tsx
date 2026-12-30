@@ -3,7 +3,7 @@ import type { SetupActions } from '../../../components/dispatch/DispatchSetupPan
 import { useAppDialogs } from '../../../app/AppDialogs'
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { DraftConfigurationInput } from '../../../../../shared/draft/draft'
-import type { Operator, OperatorDataset } from '../../../../../shared/operator'
+import type { Operator, OperatorDataset } from '../../../../../shared/operators/operator'
 import {
   BUILT_IN_DRAFT_RULEBOOKS,
   STANDARD_DRAFT_RULEBOOK,

@@ -9,7 +9,7 @@ import {
   type DraftState,
   type ResolvedDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 
 // Display reference only. A pick always uses its resolved operator cost.
 export const sixStarStartingPrice = -14

@@ -1,4 +1,4 @@
-import type { OperatorDataset } from '../operator'
+import type { OperatorDataset } from '../operators/operator'
 import {
   validateDraftRulebook,
   type DraftRulebook,

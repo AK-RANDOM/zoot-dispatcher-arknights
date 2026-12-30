@@ -1,5 +1,5 @@
 import type { ComponentPropsWithoutRef, ReactNode } from 'react'
-import type { OperatorClass } from '../../../../shared/operator'
+import type { OperatorClass } from '../../../../shared/operators/operator'
 import ClassIcon from './ClassIcon'
 import './ClassPickerOption.css'
 

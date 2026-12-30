@@ -1,5 +1,5 @@
 import { recordActionUsage, advanceDraftRound } from './actionUsage'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import {
   evaluateDraftActionWithConfiguration,
   hasDraftValidContinuationWithConfiguration,

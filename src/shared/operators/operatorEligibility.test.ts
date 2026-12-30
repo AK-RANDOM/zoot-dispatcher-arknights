@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints, validateConstraintShape } from '../squad/constraints'
-import type { Operator, StandardAcquisitionGroup } from '../operator'
+import type { Operator, StandardAcquisitionGroup } from './operator'
 import {
   filterEligibleOperators,
   filterHigherLevelEligibleOperators,

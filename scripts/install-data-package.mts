@@ -2,12 +2,12 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
 import { bundleSelectedData } from './lib/dataPackageBundling.ts'
-import { ARTWORK_SOURCE } from '../src/shared/artworkSources.ts'
+import { ARTWORK_SOURCE } from '../src/shared/artwork/artworkSources.ts'
 import {
   ARTWORK_MIRROR_BASE,
   validateArtworkManifest,
   validateArtworkPointer,
-} from '../src/shared/artworkManifest.ts'
+} from '../src/shared/artwork/artworkManifest.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')

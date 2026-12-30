@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildGarrisonEventCatalog, localizeGarrisonEventNames } from '../garrisonEventCatalog'
+import { buildGarrisonEventCatalog, localizeGarrisonEventNames } from './garrisonEventCatalog'
 
 /** Actual EN activity-zone IDs and titles from ArknightsAssets zone_table.json. */
 const ORIGINAL = 'act17d0'

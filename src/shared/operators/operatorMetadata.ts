@@ -1,5 +1,5 @@
-import { SHARED_KERNEL_OPERATOR_IDS } from './dataCorrections.ts'
-export { SUBCLASS_LABELS } from './dataCorrections.ts'
+import { SHARED_KERNEL_OPERATOR_IDS } from '../data-pipeline/dataCorrections.ts'
+export { SUBCLASS_LABELS } from '../data-pipeline/dataCorrections.ts'
 import type { Operator, ReleaseServer, StandardAcquisitionGroup } from './operator'
 
 const KERNEL_OPERATOR_IDS_BY_SERVER: Record<ReleaseServer, ReadonlySet<string>> = {

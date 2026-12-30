@@ -4,8 +4,8 @@ import {
   buildReleaseDateMap,
   releaseYearGroup,
   buildReleaseEventNames,
-} from '../releaseMetadata'
-import type { Operator } from '../operator'
+} from './releaseMetadata'
+import type { Operator } from './operator'
 
 describe('release metadata fallbacks', () => {
   it('uses the exact official EN event for a newly released operator when the secondary feed lags', () => {

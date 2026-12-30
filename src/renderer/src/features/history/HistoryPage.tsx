@@ -2,7 +2,7 @@ import DispatchModeIcon, { isStarterTabLabel } from '../../components/dispatch/D
 import { useEffect, useState } from 'react'
 import ScrollText from '../../components/common/ScrollText'
 import MirroredImage from '../../components/artwork/MirroredImage'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import type { SquadHistoryEntry, SquadHistoryMode } from '../../../../shared/history/squadHistory'
 import { loadSquadHistory } from '../../persistence/rendererPersistence'
 import { historyShareResult } from './squadHistoryPresentation'

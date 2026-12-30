@@ -1,7 +1,7 @@
 import type { DesktopApi } from '../../src/shared/platform/desktop.ts'
-import { gameLocales } from '../../src/shared/operator.ts'
-import { localizeOperatorDataset } from '../../src/shared/gameLocalization.ts'
-import { canonicalPackageJson } from '../../src/shared/dataPackageFormat.ts'
+import { gameLocales } from '../../src/shared/operators/operator.ts'
+import { localizeOperatorDataset } from '../../src/shared/operators/gameLocalization.ts'
+import { canonicalPackageJson } from '../../src/shared/data-package/dataPackageFormat.ts'
 import { digestData } from '../../src/shared/data-package/dataPackageReader.ts'
 
 /** Fingerprint actual API results, preserving every field and array order. */

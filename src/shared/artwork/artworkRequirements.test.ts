@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { requiredOperatorArtwork } from './artworkRequirements'
-import type { OperatorDataset } from '../operator'
+import type { OperatorDataset } from '../operators/operator'
 
 it('requires actual roster appearances without speculative promotions or NPCs', () => {
   const dataset = {

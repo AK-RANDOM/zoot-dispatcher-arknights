@@ -1,8 +1,12 @@
 import { app } from 'electron'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { OperatorClass } from '../../shared/operator'
-import { CLASS_ICON_FILES, factionIconFile, subclassIconFile } from '../../shared/operatorAssets'
+import type { OperatorClass } from '../../shared/operators/operator'
+import {
+  CLASS_ICON_FILES,
+  factionIconFile,
+  subclassIconFile,
+} from '../../shared/operators/operatorAssets'
 import { getOperatorDataset } from '../data/operatorDataService'
 
 const cache = new Map<string, string | null>()

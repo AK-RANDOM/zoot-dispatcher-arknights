@@ -1,19 +1,19 @@
 import { buildArtworkInventory } from '../../src/shared/artwork/artworkInventory.ts'
-import type { OperatorDataset } from '../../src/shared/operator.ts'
+import type { OperatorDataset } from '../../src/shared/operators/operator.ts'
 import * as fs from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
-import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin.ts'
-import type { DataPackageInputSnapshot } from '../../src/shared/dataPackage.ts'
-import type { DataPackageChannelName } from '../../src/shared/dataPackage.ts'
+import { DATA_PACKAGE_PIN } from '../../src/shared/data-package/dataPackagePin.ts'
+import type { DataPackageInputSnapshot } from '../../src/shared/data-package/dataPackage.ts'
+import type { DataPackageChannelName } from '../../src/shared/data-package/dataPackage.ts'
 import {
   packageDigest,
   parseDataPackageArtifact,
   validatePublishedSnapshot,
 } from '../../src/shared/data-package/dataPackageDistribution.ts'
-import { canonicalPackageJson, dataSha256 } from '../../src/shared/dataPackageJson.ts'
+import { canonicalPackageJson, dataSha256 } from '../../src/shared/data-package/dataPackageJson.ts'
 
 export interface DataBuildInfo {
   schemaVersion: 1
@@ -25,14 +25,21 @@ export interface DataBuildInfo {
   artworkId: string
 }
 
+export interface DataPackageBuildOptions {
+  store?: string
+  fetchImpl?: typeof fetch
+  producerSnapshotPath?: string
+  pin?: typeof DATA_PACKAGE_PIN
+}
+
 async function selectedBody(
   projectRoot: string,
   kind: 'package' | 'snapshot',
-  options: { store?: string; fetchImpl?: typeof fetch },
+  options: DataPackageBuildOptions,
 ) {
-  const digest = packageDigest(DATA_PACKAGE_PIN.packageId)
-  const expectedHash =
-    kind === 'package' ? DATA_PACKAGE_PIN.artifactSha256 : DATA_PACKAGE_PIN.snapshotSha256
+  const pin = options.pin ?? DATA_PACKAGE_PIN
+  const digest = packageDigest(pin.packageId)
+  const expectedHash = kind === 'package' ? pin.artifactSha256 : pin.snapshotSha256
   const filename = kind === 'package' ? 'package.json.gz' : 'snapshot.json'
   const relativePath = `packages/${digest}/${filename}`
   const verify = (bytes: Uint8Array) => {
@@ -42,7 +49,7 @@ async function selectedBody(
         : Buffer.from(bytes).toString('utf8')
     if (
       dataSha256(body) !== expectedHash ||
-      (kind === 'package' && Buffer.byteLength(body) !== DATA_PACKAGE_PIN.artifactBytes)
+      (kind === 'package' && Buffer.byteLength(body) !== pin.artifactBytes)
     )
       throw new Error(`Pinned ${kind} checksum/size mismatch.`)
     return body
@@ -54,10 +61,9 @@ async function selectedBody(
   } catch {
     /* Re-fetch this exact version; never select another version. */
   }
-  const response = await (options.fetchImpl ?? fetch)(
-    new URL(relativePath, DATA_PACKAGE_PIN.baseUrl),
-    { signal: AbortSignal.timeout(120_000) },
-  )
+  const response = await (options.fetchImpl ?? fetch)(new URL(relativePath, pin.baseUrl), {
+    signal: AbortSignal.timeout(120_000),
+  })
   if (!response.ok) throw new Error(`Pinned ${kind} download failed (${response.status}).`)
   const bytes = new Uint8Array(await response.arrayBuffer())
   const body = verify(bytes)
@@ -75,14 +81,11 @@ async function atomicWrite(path: string, body: string) {
 
 export async function bundleSelectedData(
   projectRoot: string,
-  options: {
-    store?: string
-    fetchImpl?: typeof fetch
-    producerSnapshotPath?: string
-  } = {},
+  options: DataPackageBuildOptions = {},
 ): Promise<DataBuildInfo> {
+  const pin = options.pin ?? DATA_PACKAGE_PIN
   const body = await selectedBody(projectRoot, 'package', options)
-  const artifact = parseDataPackageArtifact(body, DATA_PACKAGE_PIN.packageId)
+  const artifact = parseDataPackageArtifact(body, pin.packageId)
   let snapshotBody: string | undefined
   if (options.producerSnapshotPath) {
     snapshotBody = await selectedBody(projectRoot, 'snapshot', options)
@@ -110,12 +113,12 @@ export async function bundleSelectedData(
     schemaVersion: 1,
     applicationCommit,
     sourceDirty,
-    packageId: DATA_PACKAGE_PIN.packageId,
-    artifactSha256: DATA_PACKAGE_PIN.artifactSha256,
+    packageId: pin.packageId,
+    artifactSha256: pin.artifactSha256,
     channel: requestedChannel,
     artworkId: buildArtworkInventory(
       JSON.parse(artifact.files['operators.json']) as OperatorDataset,
-      DATA_PACKAGE_PIN.packageId,
+      pin.packageId,
     ).artworkId,
   }
   const bundled = join(projectRoot, 'resources', 'bundled-data')
@@ -125,7 +128,7 @@ export async function bundleSelectedData(
     canonicalPackageJson(
       buildArtworkInventory(
         JSON.parse(artifact.files['operators.json']) as OperatorDataset,
-        DATA_PACKAGE_PIN.packageId,
+        pin.packageId,
       ),
     ),
   )

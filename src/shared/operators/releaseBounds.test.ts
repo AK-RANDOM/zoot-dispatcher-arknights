@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../squad/constraints'
-import type { Operator } from '../operator'
+import type { Operator } from './operator'
 import {
   applyCustomReleaseDate,
   applyReleaseGroupSelection,
@@ -10,7 +10,7 @@ import {
   releaseRangeIsValid,
   remapReleaseConstraintServer,
 } from './releaseBounds'
-import { releaseYearGroup } from '../releaseMetadata'
+import { releaseYearGroup } from './releaseMetadata'
 
 function operator(
   id: string,

@@ -1,7 +1,7 @@
 import type { ReleaseDateOption } from '../../../../shared/operators/releasePreview'
-import type { ReleaseServer } from '../../../../shared/operator'
+import type { ReleaseServer } from '../../../../shared/operators/operator'
 import { releaseGroupLabel } from '../../../../shared/operators/releaseBounds'
-import { releaseYearGroup } from '../../../../shared/releaseMetadata'
+import { releaseYearGroup } from '../../../../shared/operators/releaseMetadata'
 import EventSelectorDropdown from '../common/EventSelectorDropdown'
 
 export default function ReleaseDateDropdown({

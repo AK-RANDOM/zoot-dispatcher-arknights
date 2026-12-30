@@ -6,7 +6,7 @@ import {
   fetchArtworkBytes,
   validArtworkPng,
   MAX_ARTWORK_BYTES,
-} from '../../shared/artworkDownload.ts'
+} from '../../shared/artwork/artworkDownload.ts'
 
 export interface ArtworkCounts {
   completed: number

@@ -2,7 +2,7 @@ import {
   OPERATOR_DATA_PIPELINE_VERSION,
   type OperatorDataset,
   type OperatorDatasetSources,
-} from './operator.ts'
+} from '../operators/operator.ts'
 import {
   GAME_DATA_LOCALES,
   UPSTREAM,
@@ -21,22 +21,22 @@ import {
   type RawHandbookTeamTable,
   type RawMainTextTable,
   type RawUniEquipData,
-} from './operatorData.ts'
-import { applyRaceMetadata, type RawHandbookInfoTable } from './raceMetadata.ts'
-import { genderFromHandbooks } from './genderMetadata.ts'
-import { applySkinMetadata, type RawSkinTable } from './skinMetadata.ts'
+} from '../operators/operatorData.ts'
+import { applyRaceMetadata, type RawHandbookInfoTable } from '../operators/raceMetadata.ts'
+import { genderFromHandbooks } from '../operators/genderMetadata.ts'
+import { applySkinMetadata, type RawSkinTable } from '../artwork/skinMetadata.ts'
 import {
   releaseEventNameMap,
   appendUnregisteredActivityReleases,
   gameplayReleaseCandidates,
-} from './releaseEventNames.ts'
+} from '../operators/releaseEventNames.ts'
 import {
   buildReleaseDateMap,
   buildReleaseEventNames,
   CN_RELEASE_DATES_API,
   publishedCnReleaseDates,
   type PublishedCnReleaseRow,
-} from './releaseMetadata.ts'
+} from '../operators/releaseMetadata.ts'
 
 const GAMEDATA_BRANCH = 'master'
 const RESOURCES_BRANCH = 'main'

@@ -15,7 +15,7 @@ import {
   normalizeOperatorPreferences,
 } from '../../../shared/operators/operatorPool'
 
-import { operatorGenders } from '../../../shared/operator'
+import { operatorGenders } from '../../../shared/operators/operator'
 import { normalizeSquadHistory } from '../../../shared/history/squadHistory'
 import {
   RENDERER_PERSISTENCE_VERSION,

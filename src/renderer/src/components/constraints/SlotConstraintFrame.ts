@@ -1,4 +1,4 @@
-import type { OperatorRarity } from '../../../../shared/operator'
+import type { OperatorRarity } from '../../../../shared/operators/operator'
 
 export const NEUTRAL_SLOT_CONSTRAINT_GRADIENT = 'linear-gradient(135deg, #66666e, #66666e)'
 

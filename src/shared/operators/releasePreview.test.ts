@@ -1,12 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import type { ReleaseConstraint } from '../squad/constraints'
-import type { Operator, OperatorDataset } from '../operator'
+import type { Operator, OperatorDataset } from './operator'
 import {
   getReleaseBoundPreview,
   buildReleaseDateOptions,
   buildBoundaryRepresentatives,
 } from './releasePreview'
-import type { GarrisonEvent } from '../garrisonEventCatalog'
+import type { GarrisonEvent } from '../garrison/garrisonEventCatalog'
 
 function operator(
   id: string,

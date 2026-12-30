@@ -1,6 +1,6 @@
 import type { DragEvent, KeyboardEvent } from 'react'
 
-import { appendEventStages } from '../../../../../shared/garrisonEventCatalog'
+import { appendEventStages } from '../../../../../shared/garrison/garrisonEventCatalog'
 import {
   cloneGarrison,
   cloneGarrisonStage,
@@ -23,14 +23,15 @@ type Dependencies = {
   confirmAction: ReturnType<typeof import('../../../app/AppDialogs').useAppDialogs>['confirmAction']
   conflictDraft: import('../../../../../shared/garrison/garrison').Garrison | null
   draggedStageId: string | null
-  eligibleOperators: readonly import('../../../../../shared/operator').Operator[]
+  eligibleOperators: readonly import('../../../../../shared/operators/operator').Operator[]
   eventDialog: React.RefObject<HTMLDialogElement | null>
   onDispatch: (request: import('./garrisonDispatch').GarrisonDispatchRequest) => void
   onMessage: (message: string) => void
   redoWorking: import('../../../../../shared/garrison/garrison').Garrison | null
-  selectedEvent: import('../../../../../shared/garrisonEventCatalog').GarrisonEvent | undefined
+  selectedEvent:
+    import('../../../../../shared/garrison/garrisonEventCatalog').GarrisonEvent | undefined
   selectedEventStages: string[]
-  selectedStageType: import('../../../../../shared/garrisonEventCatalog').GarrisonEventStageType
+  selectedStageType: import('../../../../../shared/garrison/garrisonEventCatalog').GarrisonEventStageType
   setConflictDraft: React.Dispatch<
     React.SetStateAction<import('../../../../../shared/garrison/garrison').Garrison | null>
   >

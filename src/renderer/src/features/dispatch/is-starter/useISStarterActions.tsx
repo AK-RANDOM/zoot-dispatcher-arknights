@@ -1,4 +1,4 @@
-import { type Operator, type OperatorClass } from '../../../../../shared/operator'
+import { type Operator, type OperatorClass } from '../../../../../shared/operators/operator'
 import {
   generateISOpening,
   randomChoice,
@@ -43,24 +43,24 @@ type Dependencies = {
         | 'Specialist'
       )[]
   clearError: () => void
-  current: (import('../../../../../shared/operator').Operator | null)[]
+  current: (import('../../../../../shared/operators/operator').Operator | null)[]
   difficultyLevel: number
   fixedOperatorIds: (string | null)[]
   history: React.RefObject<import('./isStarterHistory').ISOpeningSquadHistoryRecorder | null>
   historyContext:
     import('../../../../../shared/history/squadHistory').HistoryContext | null | undefined
   keptSlots: boolean[]
-  metadataRegion: import('../../../../../shared/operator').ReleaseServer
+  metadataRegion: import('../../../../../shared/operators/operator').ReleaseServer
   onMessage: (message: string) => void
-  operators: readonly import('../../../../../shared/operator').Operator[]
+  operators: readonly import('../../../../../shared/operators/operator').Operator[]
   picker: { kind: 'class' | 'operator'; slot: number } | null
-  pool: import('../../../../../shared/operator').Operator[]
+  pool: import('../../../../../shared/operators/operator').Operator[]
   setError: React.Dispatch<React.SetStateAction<{ area: Area; message: string } | null>>
   setGeneratedAt: React.Dispatch<React.SetStateAction<Date | null>>
   setKeptSlots: React.Dispatch<React.SetStateAction<boolean[]>>
   setRevision: React.Dispatch<React.SetStateAction<number>>
   setSelected: React.Dispatch<
-    React.SetStateAction<(import('../../../../../shared/operator').Operator | null)[]>
+    React.SetStateAction<(import('../../../../../shared/operators/operator').Operator | null)[]>
   >
   setSquadId: React.Dispatch<React.SetStateAction<string>>
   setVoucherChoices: React.Dispatch<

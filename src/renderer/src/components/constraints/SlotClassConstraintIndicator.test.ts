@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import type { SlotConstraint } from '../../../../shared/squad/constraints'
-import { operatorClasses, type Operator, type OperatorClass } from '../../../../shared/operator'
+import {
+  operatorClasses,
+  type Operator,
+  type OperatorClass,
+} from '../../../../shared/operators/operator'
 import {
   buildSlotClassIndicatorItems,
   splitSlotClassIndicatorItems,

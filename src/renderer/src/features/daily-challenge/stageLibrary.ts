@@ -1,4 +1,4 @@
-import { artworkHash } from '../../../../shared/artworkManifest'
+import { artworkHash } from '../../../../shared/artwork/artworkManifest'
 import type { StageDefinition } from '../../../../shared/stages/stageCatalog'
 
 interface ImageReference {

@@ -11,7 +11,7 @@ import {
   type ReleaseServer,
   type StandardAcquisitionGroup,
   type WelfareAcquisitionGroup,
-} from '../operator'
+} from '../operators/operator'
 
 export interface NumericConstraint {
   min: number

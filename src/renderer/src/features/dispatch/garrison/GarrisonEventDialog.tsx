@@ -1,4 +1,4 @@
-import { type GarrisonEventStageType } from '../../../../../shared/garrisonEventCatalog'
+import { type GarrisonEventStageType } from '../../../../../shared/garrison/garrisonEventCatalog'
 
 import EventSelectorDropdown from '../../../components/common/EventSelectorDropdown'
 

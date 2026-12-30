@@ -1,5 +1,5 @@
-import type { GameLocale, ReleaseServer } from '../../shared/operator'
-import type { GarrisonEvent } from '../../shared/garrisonEventCatalog'
+import type { GameLocale, ReleaseServer } from '../../shared/operators/operator'
+import type { GarrisonEvent } from '../../shared/garrison/garrisonEventCatalog'
 import { getOperatorDataClient } from './operatorDataService'
 
 /** Catalogs belong to the active package; no separate network/cache revision exists. */

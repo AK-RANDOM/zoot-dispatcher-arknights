@@ -1,4 +1,4 @@
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import OperatorCard from '../../../components/operators/OperatorCard'
 import DraftCostButton from './DraftCostButton'
 import type { LiveDraftCost } from './draftInteractionPresentation'

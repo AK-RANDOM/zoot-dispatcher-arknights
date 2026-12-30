@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
-import { normalizeCharacterTables, validateOperatorDataset } from '../operatorData'
+import { normalizeCharacterTables, validateOperatorDataset } from './operatorData'
 import { createDefaultConstraints } from '../squad/constraints'
 import { buildGlobalFilterOperatorPool } from './operatorPool'
-import { operatorDatasetNeedsPipelineRefresh } from '../operatorDataPipeline'
-import { OPERATOR_DATA_PIPELINE_VERSION } from '../operator'
-import { buildReleaseEventNames } from '../releaseMetadata'
+import { operatorDatasetNeedsPipelineRefresh } from '../data-pipeline/operatorDataPipeline'
+import { OPERATOR_DATA_PIPELINE_VERSION } from './operator'
+import { buildReleaseEventNames } from './releaseMetadata'
 
 describe('operator availability without a confirmed release date', () => {
   it('retains obtainable operators, reports unknown dates and retries date refresh', () => {

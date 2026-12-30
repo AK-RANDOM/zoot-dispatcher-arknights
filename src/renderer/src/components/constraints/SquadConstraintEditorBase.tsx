@@ -15,7 +15,7 @@ import {
   type Operator,
   type OperatorClass,
   type OperatorRarity,
-} from '../../../../shared/operator'
+} from '../../../../shared/operators/operator'
 import {
   canSlotResolveTo,
   constraintsWithSlotDraft,

@@ -1,14 +1,14 @@
 import { useEffect, useMemo, useState } from 'react'
 import type { ImportedArknightsAccount } from '../../../../shared/account/arknightsAccount'
 import { importedAccountEquippedSkinId } from '../../../../shared/account/arknightsAccountReconciliation'
-import type { Operator, ReleaseServer } from '../../../../shared/operator'
+import type { Operator, ReleaseServer } from '../../../../shared/operators/operator'
 import { isTemporaryArtwork } from '../../../../shared/is-starter/isStarterTemporaryOperators'
 import { mirroredImage } from '../artwork/mirroredArtwork'
 import type {
   OperatorAppearanceChoice,
   OperatorPreferences,
 } from '../../../../shared/operators/operatorPool'
-import { skinDisplayName, skinAvailableInRegion } from '../../../../shared/skinMetadata'
+import { skinDisplayName, skinAvailableInRegion } from '../../../../shared/artwork/skinMetadata'
 import { loadOperatorArtwork } from '../../persistence/rendererPersistence'
 import { loadOperatorPreferences } from '../../persistence/operatorPreferencesStorage'
 import {

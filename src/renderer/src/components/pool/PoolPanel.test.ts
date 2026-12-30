@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../../../../shared/squad/constraints'
-import type { Operator, OperatorClass, OperatorRarity } from '../../../../shared/operator'
+import type { Operator, OperatorClass, OperatorRarity } from '../../../../shared/operators/operator'
 import type { ImportedArknightsAccount } from '../../../../shared/account/arknightsAccount'
 import { groupLabel } from './PoolPanelPresentation'
 import { togglePoolGroup, comparePoolGroups, comparePoolOperators } from './PoolPanel'

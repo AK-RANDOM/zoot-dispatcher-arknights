@@ -19,7 +19,7 @@ import {
   createDefaultConstraints,
   type RandomizerConstraints,
 } from '../../../shared/squad/constraints'
-import type { GameLocale, Operator, ReleaseServer } from '../../../shared/operator'
+import type { GameLocale, Operator, ReleaseServer } from '../../../shared/operators/operator'
 import {
   buildFinalOperatorPool,
   reconcileOperatorPreferences,

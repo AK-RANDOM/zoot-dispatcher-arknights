@@ -7,11 +7,11 @@ import useCompactDispatchViewport from '../../../hooks/useCompactDispatchViewpor
 import { useAppDialogs } from '../../../app/AppDialogs'
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from 'react'
 
-import type { GameLocale, Operator, ReleaseServer } from '../../../../../shared/operator'
+import type { GameLocale, Operator, ReleaseServer } from '../../../../../shared/operators/operator'
 import {
   type GarrisonEvent,
   type GarrisonEventStageType,
-} from '../../../../../shared/garrisonEventCatalog'
+} from '../../../../../shared/garrison/garrisonEventCatalog'
 import {
   garrisonEquals,
   getGarrisonParticipation,

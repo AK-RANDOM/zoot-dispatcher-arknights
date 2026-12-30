@@ -7,11 +7,14 @@ import type {
   DataPackageChannel,
   DataPackageChannelName,
   DataPackageInputSnapshot,
-} from '../dataPackage.ts'
-import { validatePreparedDataPackage } from '../dataPackageValidationNode.ts'
-import { canonicalPackageJson, dataSha256 } from '../dataPackageJson.ts'
-import { validatePackageInputUrl, validatePackageSources } from '../dataPackageInputs.ts'
-import { CN_RELEASE_DATES_API } from '../releaseMetadata.ts'
+} from './dataPackage.ts'
+import { validatePreparedDataPackage } from './dataPackageValidationNode.ts'
+import { canonicalPackageJson, dataSha256 } from './dataPackageJson.ts'
+import {
+  validatePackageInputUrl,
+  validatePackageSources,
+} from '../data-pipeline/dataPackageInputs.ts'
+import { CN_RELEASE_DATES_API } from '../operators/releaseMetadata.ts'
 
 export const DATA_ARTIFACT_LIMIT = 16 * 1024 * 1024
 

@@ -33,7 +33,7 @@ const factionIconSlugByLabel: Readonly<Record<string, string>> = {
   'Penguin Logistics': 'penguin',
   "Lee's Detective Agency": 'lee',
   'Lee’s Detective Agency': 'lee',
-  'Ægir': 'egir',
+  Ægir: 'egir',
   Aegir: 'egir',
   'Abyssal Hunters': 'abyssal',
   Columbia: 'columbia',

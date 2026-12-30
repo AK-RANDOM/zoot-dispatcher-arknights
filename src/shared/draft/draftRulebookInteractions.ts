@@ -1,4 +1,4 @@
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import type { ResolvedDraftInteraction } from './draft'
 import type { DraftRulebookInteraction, DraftRulebookSelector } from './draftRulebook'
 import { resolveDraftRulebookSelector } from './draftRulebookPool'

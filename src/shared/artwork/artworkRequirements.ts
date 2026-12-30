@@ -1,4 +1,4 @@
-import type { OperatorDataset } from '../operator.ts'
+import type { OperatorDataset } from '../operators/operator.ts'
 import { operatorAvatarSourceFilename } from './operatorAvatar.ts'
 
 /** Required images, excluding speculative legacy promotion fallbacks. */

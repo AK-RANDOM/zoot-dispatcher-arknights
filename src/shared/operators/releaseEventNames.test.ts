@@ -3,8 +3,8 @@ import {
   releaseEventNameMap,
   appendUnregisteredActivityReleases,
   gameplayReleaseCandidates,
-} from '../releaseEventNames'
-import type { OperatorDataset } from '../operator'
+} from './releaseEventNames'
+import type { OperatorDataset } from './operator'
 
 describe('official release event names', () => {
   it('discovers future mode launches, April Fools, and explicitly rewarded login operators', () => {

@@ -1,5 +1,9 @@
-import { AMIYA_RACE_ID, AMIYA_RACE_LABEL, AMIYA_FORM_IDS } from './dataCorrections.ts'
-export { AMIYA_RACE_ID, AMIYA_RACE_LABEL } from './dataCorrections.ts'
+import {
+  AMIYA_RACE_ID,
+  AMIYA_RACE_LABEL,
+  AMIYA_FORM_IDS,
+} from '../data-pipeline/dataCorrections.ts'
+export { AMIYA_RACE_ID, AMIYA_RACE_LABEL } from '../data-pipeline/dataCorrections.ts'
 import {
   gameLocales,
   type GameLocale,

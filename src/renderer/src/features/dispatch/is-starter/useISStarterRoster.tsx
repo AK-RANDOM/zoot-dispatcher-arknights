@@ -2,7 +2,7 @@ import { useRef, useState } from 'react'
 import { ISOpeningSquadHistoryRecorder } from './isStarterHistory'
 import { saveSquadHistoryEntry } from '../../../persistence/rendererPersistence'
 
-import { type Operator } from '../../../../../shared/operator'
+import { type Operator } from '../../../../../shared/operators/operator'
 
 export default function useISStarterRoster() {
   const [selected, setSelected] = useState<(Operator | null)[]>([null, null, null])

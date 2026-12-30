@@ -4,9 +4,9 @@ import type {
   OperatorDataset,
   OperatorDatasetSources,
   ReleaseServer,
-} from '../operator'
+} from '../operators/operator'
 import type { PromotionArt } from '../artwork/portraits'
-import type { GarrisonEvent } from '../garrisonEventCatalog'
+import type { GarrisonEvent } from '../garrison/garrisonEventCatalog'
 import type {
   ArknightsAccountServer,
   ArknightsAccountSyncResult,

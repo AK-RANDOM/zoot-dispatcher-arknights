@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 
 /** Fixed default E0 avatar. Do not subscribe to operator appearance preferences. */
 export default function GarrisonEventHelperAvatar({

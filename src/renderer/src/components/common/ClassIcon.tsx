@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
-import type { OperatorClass } from '../../../../shared/operator'
-import { CLASS_ICON_FILES } from '../../../../shared/operatorAssets'
+import type { OperatorClass } from '../../../../shared/operators/operator'
+import { CLASS_ICON_FILES } from '../../../../shared/operators/operatorAssets'
 import { bundledIconUrl } from '../artwork/bundledIcons'
 import simpleCaster from '../../assets/class-icon/caster.png'
 import simpleDefender from '../../assets/class-icon/defender.png'

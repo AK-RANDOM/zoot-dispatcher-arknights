@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
-import type { Operator, OperatorDataset } from '../operator'
-import { upgradeLegacyOperatorDataset } from '../operatorData'
+import type { Operator, OperatorDataset } from './operator'
+import { upgradeLegacyOperatorDataset } from './operatorData'
 
 const raw = JSON.parse(
   readFileSync(

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { BUILT_IN_SQUAD_PRESETS } from '../../../../../../shared/squad/presets'
 import { operatorMatchesSlotConstraint } from '../../../../../../shared/squad/randomizer'
-import type { Operator, OperatorRarity } from '../../../../../../shared/operator'
+import type { Operator, OperatorRarity } from '../../../../../../shared/operators/operator'
 import { rarityShortageMessage, slotsWithReplacementShortages } from './chainRerollShortages'
 
 describe('Chain Mode replacement shortages', () => {

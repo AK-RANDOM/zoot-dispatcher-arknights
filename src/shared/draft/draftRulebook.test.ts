@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getDraftOperatorCostWithConfiguration, STANDARD_DRAFT_CONFIGURATION } from './draft'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import {
   SHARED_BALANCE_PRICING_PROFILE,
   SHARED_BALANCE_PRICING_PROFILE_ID,

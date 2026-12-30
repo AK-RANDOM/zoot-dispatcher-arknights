@@ -1,7 +1,12 @@
 import catalog from './isStarterCatalog.json'
-import { operatorClasses, type Operator, type OperatorClass, type ReleaseServer } from '../operator'
-import { artworkSourceUrl } from '../artworkSources'
-import { artworkReference } from '../artworkManifest'
+import {
+  operatorClasses,
+  type Operator,
+  type OperatorClass,
+  type ReleaseServer,
+} from '../operators/operator'
+import { artworkSourceUrl } from '../artwork/artworkSources'
+import { artworkReference } from '../artwork/artworkManifest'
 import {
   isISTemporaryOperator,
   isISReserveOperator,

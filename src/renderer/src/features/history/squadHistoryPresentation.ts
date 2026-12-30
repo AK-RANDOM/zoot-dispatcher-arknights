@@ -1,4 +1,4 @@
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import type { HistoryOperator, SquadHistoryEntry } from '../../../../shared/history/squadHistory'
 import type { SquadShareResult } from '../../components/sharing/squadShare'
 import { resolveDraftCapacityPresentation } from '../dispatch/draft/draftPresentation'

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { DEFAULT_CONSTRAINTS, type RandomizerConstraints } from './constraints'
-import type { Operator, OperatorClass, OperatorRarity } from '../operator'
+import type { Operator, OperatorClass, OperatorRarity } from '../operators/operator'
 import { measureConstraintSearch } from './randomizer'
 
 function operator(

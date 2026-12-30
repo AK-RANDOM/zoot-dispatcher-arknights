@@ -3,7 +3,7 @@ import * as fs from 'node:fs/promises'
 import { join, resolve } from 'node:path'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { dataPackageFixture } from '../../../scripts/test-fixtures/dataPackage'
-import { canonicalPackageJson } from '../dataPackageJson'
+import { canonicalPackageJson } from './dataPackageJson'
 import { advanceDataChannel, packageDigest, publishPreparedData } from './dataPackageDistribution'
 
 const created: string[] = []

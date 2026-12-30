@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildGarrisonEventCatalog, localizeGarrisonEventNames } from '../garrisonEventCatalog'
+import { buildGarrisonEventCatalog, localizeGarrisonEventNames } from './garrisonEventCatalog'
 
 type Side = {
   id: string

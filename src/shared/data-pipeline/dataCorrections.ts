@@ -1,4 +1,4 @@
-import type { LimitedAcquisitionGroup, ReleaseServer } from './operator.ts'
+import type { LimitedAcquisitionGroup, ReleaseServer } from '../operators/operator.ts'
 
 /** Compatibility dates follow these existing presentation conventions after other overrides. */
 export const CN_RELEASE_DATE_ALIASES: Record<string, string> = {

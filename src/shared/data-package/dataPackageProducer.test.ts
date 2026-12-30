@@ -4,18 +4,25 @@ import {
   confirmedDateRegressions,
   rebuildDataPackage,
   validatePreparedDataPackage,
-} from '../dataPackageProducer'
+} from '../data-pipeline/dataPackageProducer'
 import {
   canonicalPackageJson,
   correctionsSnapshot,
   dataPackageId,
   dataSha256,
-} from '../dataPackageJson'
-import { DataPackageInputSession, validatePackageInputUrl } from '../dataPackageInputs'
-import { UPSTREAM } from '../operatorData'
-import { CN_RELEASE_DATES_API } from '../releaseMetadata'
-import { RELEASE_DATE_OVERRIDES, SUBCLASS_LABELS, MODE_ONLY_OPERATOR_IDS } from '../dataCorrections'
-import type { PreparedDataPackage } from '../dataPackage'
+} from './dataPackageJson'
+import {
+  DataPackageInputSession,
+  validatePackageInputUrl,
+} from '../data-pipeline/dataPackageInputs'
+import { UPSTREAM } from '../operators/operatorData'
+import { CN_RELEASE_DATES_API } from '../operators/releaseMetadata'
+import {
+  RELEASE_DATE_OVERRIDES,
+  SUBCLASS_LABELS,
+  MODE_ONLY_OPERATOR_IDS,
+} from '../data-pipeline/dataCorrections'
+import type { PreparedDataPackage } from './dataPackage'
 
 const sources = {
   gamedataCommit: 'a'.repeat(40),

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { buildGarrisonEventCatalog } from '../garrisonEventCatalog'
+import { buildGarrisonEventCatalog } from './garrisonEventCatalog'
 import {
   clearAllGarrisonSquads,
   clearGarrisonStageSquad,

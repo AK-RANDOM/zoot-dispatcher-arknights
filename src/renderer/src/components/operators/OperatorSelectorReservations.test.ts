@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../../../../shared/squad/constraints'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import { filterReservedSlotOperatorOptions, type OperatorSelectorOption } from './OperatorSelector'
 
 function operator(id: string, alterGroup: string | null = null): Operator {

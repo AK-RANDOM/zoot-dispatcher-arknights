@@ -5,7 +5,7 @@ const feature = readFileSync(new URL('./GarrisonPage.tsx', import.meta.url), 'ut
 const app = readFileSync(new URL('../../../app/App.tsx', import.meta.url), 'utf8')
 const options = readFileSync(new URL('../../settings/SettingsPage.tsx', import.meta.url), 'utf8')
 const loader = readFileSync(
-  new URL('../../../../../shared/loadGarrisonEvents.ts', import.meta.url),
+  new URL('../../../../../shared/garrison/loadGarrisonEvents.ts', import.meta.url),
   'utf8',
 )
 const main = readFileSync(new URL('../../../../../main/index.ts', import.meta.url), 'utf8')

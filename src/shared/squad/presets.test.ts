@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from './constraints'
-import { operatorClasses } from '../operator'
+import { operatorClasses } from '../operators/operator'
 import {
   BUILT_IN_SQUAD_PRESETS,
   applySquadConfiguration,

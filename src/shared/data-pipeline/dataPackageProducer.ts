@@ -1,6 +1,6 @@
-import { validatePreparedDataPackage } from './dataPackageValidationNode.ts'
-export { validatePreparedDataPackage } from './dataPackageValidationNode.ts'
-export { confirmedDateRegressions } from './dataPackageValidation.ts'
+import { validatePreparedDataPackage } from '../data-package/dataPackageValidationNode.ts'
+export { validatePreparedDataPackage } from '../data-package/dataPackageValidationNode.ts'
+export { confirmedDateRegressions } from '../data-package/dataPackageValidation.ts'
 import {
   gameLocales,
   OPERATOR_DATASET_SCHEMA_VERSION,
@@ -8,13 +8,13 @@ import {
   type GameLocale,
   type OperatorDataset,
   type OperatorDatasetSources,
-} from './operator.ts'
-import { UPSTREAM, gameDataExcelPath } from './operatorData.ts'
+} from '../operators/operator.ts'
+import { UPSTREAM, gameDataExcelPath } from '../operators/operatorData.ts'
 import { fetchAndBuildOperatorDataset } from './operatorDataPipeline.ts'
-import { OPERATOR_SKIN_METADATA_VERSION } from './skinMetadata.ts'
-import { loadGarrisonEvents } from './loadGarrisonEvents.ts'
-import { garrisonEventHelperOperator } from './garrisonEventHelper.ts'
-import { CN_RELEASE_DATES_API } from './releaseMetadata.ts'
+import { OPERATOR_SKIN_METADATA_VERSION } from '../artwork/skinMetadata.ts'
+import { loadGarrisonEvents } from '../garrison/loadGarrisonEvents.ts'
+import { garrisonEventHelperOperator } from '../garrison/garrisonEventHelper.ts'
+import { CN_RELEASE_DATES_API } from '../operators/releaseMetadata.ts'
 import {
   DATA_PACKAGE_FORMAT_VERSION,
   DATA_PACKAGE_READER_VERSION,
@@ -27,14 +27,14 @@ import {
   type DataPackageSources,
   type PackagedGarrisonCatalog,
   type PreparedDataPackage,
-} from './dataPackage.ts'
+} from '../data-package/dataPackage.ts'
 import { DataPackageInputSession, fetchLatestDataPackageSources } from './dataPackageInputs.ts'
 import {
   canonicalPackageJson,
   correctionsSnapshot,
   dataPackageId,
   dataSha256,
-} from './dataPackageJson.ts'
+} from '../data-package/dataPackageJson.ts'
 
 const REGIONS = ['cn', 'global'] as const
 

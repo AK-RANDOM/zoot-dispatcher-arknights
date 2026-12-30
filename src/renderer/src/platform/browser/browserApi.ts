@@ -1,12 +1,13 @@
 import type { DesktopApi } from '../../../../shared/platform/desktop'
+import { operatorIndex } from '../../../../shared/operators/operatorIndex'
 import {
   CLASS_ICON_FILES,
   factionIconFile,
   subclassIconFile,
-} from '../../../../shared/operatorAssets'
+} from '../../../../shared/operators/operatorAssets'
 import { operatorAvatarSourceFilename } from '../../../../shared/artwork/operatorAvatar'
-import { artworkBaseUrl } from '../../../../shared/artworkSources'
-import { artworkReference } from '../../../../shared/artworkManifest'
+import { artworkBaseUrl } from '../../../../shared/artwork/artworkSources'
+import { artworkReference } from '../../../../shared/artwork/artworkManifest'
 import { mirroredImage, refreshMirroredArtwork } from '../../components/artwork/mirroredArtwork'
 import {
   PORTRAIT_SOURCE,
@@ -48,7 +49,7 @@ function imageUrl(base: string, filename: string | null): Promise<string | null>
 }
 
 async function findOperator(operatorId: string) {
-  return (await getOperatorDataset()).operators.find(({ id }) => id === operatorId)
+  return operatorIndex((await getOperatorDataset()).operators).byId.get(operatorId)
 }
 
 const avatar = (avatarId: string) =>

@@ -5,12 +5,18 @@ import {
   DataPackageClient,
   type DataPackageStorage,
 } from '../../shared/data-package/dataPackageClient.ts'
-import { DATA_PACKAGE_PIN } from '../../shared/dataPackagePin.ts'
-import type { DataPackageChannelName } from '../../shared/dataPackage.ts'
-import { OPERATOR_DATA_PIPELINE_VERSION, type OperatorDataset } from '../../shared/operator.ts'
-import { upgradeLegacyOperatorDataset, validateOperatorDataset } from '../../shared/operatorData.ts'
-import { welfareAcquisitionOverride } from '../../shared/acquisitionMetadata.ts'
-import type { GarrisonEvent } from '../../shared/garrisonEventCatalog.ts'
+import { DATA_PACKAGE_PIN } from '../../shared/data-package/dataPackagePin.ts'
+import type { DataPackageChannelName } from '../../shared/data-package/dataPackage.ts'
+import {
+  OPERATOR_DATA_PIPELINE_VERSION,
+  type OperatorDataset,
+} from '../../shared/operators/operator.ts'
+import {
+  upgradeLegacyOperatorDataset,
+  validateOperatorDataset,
+} from '../../shared/operators/operatorData.ts'
+import { welfareAcquisitionOverride } from '../../shared/operators/acquisitionMetadata.ts'
+import type { GarrisonEvent } from '../../shared/garrison/garrisonEventCatalog.ts'
 
 export function fileDataPackageStorage(userDataRoot: string): DataPackageStorage {
   const root = join(userDataRoot, 'data-packages')

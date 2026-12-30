@@ -5,7 +5,7 @@ import SlotClassConstraintIndicator from '../constraints/SlotClassConstraintIndi
 import { slotConstraintGradient } from '../constraints/SlotConstraintFrame'
 import type { CSSProperties } from 'react'
 import type { SlotConstraint } from '../../../../shared/squad/constraints'
-import type { Operator, OperatorClass, OperatorRarity } from '../../../../shared/operator'
+import type { Operator, OperatorClass, OperatorRarity } from '../../../../shared/operators/operator'
 import { operatorMatchesSlotConstraint } from '../../../../shared/squad/randomizer'
 import './LockedSlotCard.css'
 

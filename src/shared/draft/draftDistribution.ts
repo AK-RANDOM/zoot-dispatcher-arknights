@@ -1,4 +1,4 @@
-import type { Operator, OperatorRarity } from '../operator'
+import type { Operator, OperatorRarity } from '../operators/operator'
 
 export type DraftProbabilityBucketId = string
 

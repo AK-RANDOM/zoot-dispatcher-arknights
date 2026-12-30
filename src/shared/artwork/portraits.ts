@@ -1,5 +1,5 @@
-import { ARTWORK_SOURCE } from '../artworkSources.ts'
-import type { Operator } from '../operator.ts'
+import { ARTWORK_SOURCE } from './artworkSources.ts'
+import type { Operator } from '../operators/operator.ts'
 export type PromotionArt = 'e1' | 'e2'
 export type PortraitPhase = 1 | 2
 

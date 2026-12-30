@@ -8,11 +8,11 @@ import {
   normalizeFaction,
   normalizeRarity,
   validateOperatorDataset,
-} from '../operatorData'
-import { OPERATOR_DATASET_SCHEMA_VERSION, operatorClasses } from '../operator'
-import { localizeOperatorDataset } from '../gameLocalization'
-import { SUBCLASS_LABELS } from '../operatorMetadata'
-import { releaseYearGroup } from '../releaseMetadata'
+} from './operatorData'
+import { OPERATOR_DATASET_SCHEMA_VERSION, operatorClasses } from './operator'
+import { localizeOperatorDataset } from './gameLocalization'
+import { SUBCLASS_LABELS } from './operatorMetadata'
+import { releaseYearGroup } from './releaseMetadata'
 
 const sources = {
   gamedataCnCommit: 'cn',

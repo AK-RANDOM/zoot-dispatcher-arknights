@@ -1,4 +1,4 @@
-import type { GameLocale, ReleaseServer } from './operator'
+import type { GameLocale, ReleaseServer } from '../operators/operator'
 import {
   buildGarrisonEventCatalog,
   localizeGarrisonEventNames,

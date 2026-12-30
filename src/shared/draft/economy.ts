@@ -1,4 +1,4 @@
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import { resolveDraftEngineConfiguration } from './config'
 import { getDraftInteractionCostModifierWithConfiguration } from './interactions'
 import { draftOperatorById } from './pool'

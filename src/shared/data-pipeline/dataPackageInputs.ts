@@ -1,11 +1,11 @@
-import { UPSTREAM } from './operatorData.ts'
-import { CN_RELEASE_DATES_API } from './releaseMetadata.ts'
+import { UPSTREAM } from '../operators/operatorData.ts'
+import { CN_RELEASE_DATES_API } from '../operators/releaseMetadata.ts'
 import type {
   DataPackageInput,
   DataPackageInputSnapshot,
   DataPackageSources,
-} from './dataPackage.ts'
-import { canonicalPackageJson, dataSha256 } from './dataPackageJson.ts'
+} from '../data-package/dataPackage.ts'
+import { canonicalPackageJson, dataSha256 } from '../data-package/dataPackageJson.ts'
 
 export function validatePackageSources(sources: DataPackageSources): void {
   for (const revision of [sources.gamedataCommit, sources.releaseMetadataCommit]) {

@@ -4,7 +4,7 @@ import { loadStageLibrary } from './stageLibrary'
 import { resolveStage, stages } from '../../../../shared/stages/stageCatalog'
 import january from './months/2027-01.json'
 import { operators } from '../../../../../resources/bundled-data/operators/operators.json'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import pin from '../../../../shared/stages/pin.json'
 
 const expected = { month: january.month, revision: 1 }

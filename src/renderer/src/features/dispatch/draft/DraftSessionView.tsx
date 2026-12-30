@@ -21,7 +21,7 @@ import {
   type DraftState,
   type ResolvedDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import type { Operator, OperatorDataset } from '../../../../../shared/operator'
+import type { Operator, OperatorDataset } from '../../../../../shared/operators/operator'
 import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
 import DraftDecisionPlane from './DraftDecisionPlane'
 import DraftConfirmationDialog from './DraftConfirmationDialog'

@@ -6,7 +6,7 @@ import { ActionError, useActionError } from '../../../components/common/ActionEr
 import { useState } from 'react'
 
 import type { HistoryContext } from '../../../../../shared/history/squadHistory'
-import { type Operator, type ReleaseServer } from '../../../../../shared/operator'
+import { type Operator, type ReleaseServer } from '../../../../../shared/operators/operator'
 import {
   IS_RANDOM_VOUCHER_SET_ID,
   IS_VOUCHER_CLASSES,

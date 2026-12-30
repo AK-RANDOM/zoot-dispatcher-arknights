@@ -3,13 +3,17 @@ import { downloadChallenges } from '../daily-challenge/challengeDownloads'
 import type { DraftConfirmationMode } from '../dispatch/draft/draftConfirmationPolicy'
 import { useState } from 'react'
 import type { OperatorPreferences } from '../../../../shared/operators/operatorPool'
-import { gameLocales, type GameLocale, type ReleaseServer } from '../../../../shared/operator'
+import {
+  gameLocales,
+  type GameLocale,
+  type ReleaseServer,
+} from '../../../../shared/operators/operator'
 import ArknightsAccountPanel from './ArknightsAccountPanel'
 import { useImportedArknightsAccount } from '../../persistence/arknightsAccountState'
 import ArtworkDownloadStatus from '../../components/artwork/ArtworkDownloadStatus'
 import type { OperatorDatasetController } from '../../hooks/useOperatorDataset'
 import type { AppTheme } from '../../persistence/rendererPersistence'
-import { GAME_LOCALE_LABELS } from '../../../../shared/gameLocalization'
+import { GAME_LOCALE_LABELS } from '../../../../shared/operators/gameLocalization'
 import {
   setDraftActionConfirmationPreference,
   useDraftActionConfirmationPreference,

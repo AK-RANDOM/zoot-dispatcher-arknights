@@ -4,7 +4,7 @@ import {
   type GameLocale,
   type OperatorClass,
   type ReleaseServer,
-} from '../operator'
+} from '../operators/operator'
 import type { PromotionArt } from '../artwork/portraits'
 import type { ArknightsAccountServer } from '../account/arknightsAccount'
 

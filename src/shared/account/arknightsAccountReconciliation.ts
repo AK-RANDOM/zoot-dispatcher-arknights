@@ -3,7 +3,7 @@ import type {
   ImportedOperatorFormProgress,
   ImportedOperatorProgress,
 } from './arknightsAccount'
-import type { OperatorDataset } from '../operator'
+import type { OperatorDataset } from '../operators/operator'
 
 export type ReconciledArknightsSkinAppearance = 'default' | `skin:${string}`
 

@@ -6,7 +6,7 @@ import {
   ArtworkManifestClient,
   mirroredArtworkUrl,
   artworkReferenceKey,
-} from '../../shared/artworkManifest'
+} from '../../shared/artwork/artworkManifest'
 
 let manifest: ArtworkManifestClient | undefined
 export function artworkManifestClient(): ArtworkManifestClient {

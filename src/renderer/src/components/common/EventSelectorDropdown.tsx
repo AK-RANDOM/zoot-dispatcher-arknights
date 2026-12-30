@@ -1,7 +1,7 @@
 import ISThemeLabel from '../../features/dispatch/is-starter/ISThemeLabel'
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import MirroredImage from '../artwork/MirroredImage'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import GarrisonEventHelperAvatar from '../../features/dispatch/garrison/GarrisonEventHelperAvatar'
 import '../filters/ReleaseDateDropdown.css'
 

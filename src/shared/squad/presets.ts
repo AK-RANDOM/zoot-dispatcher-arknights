@@ -5,7 +5,7 @@ import {
   type SlotConstraint,
   type SquadConfiguration,
 } from './constraints'
-import { operatorClasses, type OperatorClass, type OperatorRarity } from '../operator'
+import { operatorClasses, type OperatorClass, type OperatorRarity } from '../operators/operator'
 
 export interface SquadPreset {
   id: string

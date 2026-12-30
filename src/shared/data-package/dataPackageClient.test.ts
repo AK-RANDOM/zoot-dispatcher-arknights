@@ -5,11 +5,11 @@ import {
   rehashDataPackage,
 } from '../../../scripts/test-fixtures/dataPackage'
 import { DataPackageClient, type DataPackageStorage } from './dataPackageClient'
-import { canonicalPackageJson } from '../dataPackageFormat'
+import { canonicalPackageJson } from './dataPackageFormat'
 import { readDataPackage, readDataChannel } from './dataPackageReader'
-import type { DataPackageArtifact } from '../dataPackage'
-import type { OperatorDataset } from '../operator'
-import { gameLocales } from '../operator'
+import type { DataPackageArtifact } from './dataPackage'
+import type { OperatorDataset } from '../operators/operator'
+import { gameLocales } from '../operators/operator'
 
 function setup(artifact = dataPackageFixture().artifact) {
   let disk: string | null = null
@@ -43,6 +43,74 @@ function dataset(artifact: DataPackageArtifact): OperatorDataset {
 }
 
 describe('complete data package reader and activation', () => {
+  it('reuses fully identical validated content and defers previous validation after a usable current', async () => {
+    const base = setup()
+    const digest = vi.spyOn(crypto.subtle, 'digest')
+    try {
+      await new DataPackageClient(base.options).getDataset()
+      const bundledCalls = digest.mock.calls.length
+      digest.mockClear()
+      base.replace(
+        canonicalPackageJson({
+          formatVersion: 1,
+          current: saved(base.artifact),
+          previous: saved(dataPackageFixture('2026-01-03T00:00:00.000Z').artifact),
+        }),
+      )
+      const client = new DataPackageClient(base.options)
+      expect((await client.getInfo()).packageId).toBe(base.artifact.manifest.packageId)
+      expect(digest).toHaveBeenCalledTimes(bundledCalls)
+    } finally {
+      digest.mockRestore()
+    }
+  })
+
+  it('validates different content carrying the same identity and recovers the previous package', async () => {
+    const base = setup()
+    const corrupt = structuredClone(base.artifact)
+    corrupt.files['operators.json'] = corrupt.files['operators.json'].replace(
+      'Fixture 0',
+      'Tampered!',
+    )
+    const previous = dataPackageFixture('2026-01-02T00:00:00.000Z').artifact
+    base.replace(
+      canonicalPackageJson({
+        formatVersion: 1,
+        current: saved(corrupt),
+        previous: saved(previous, base.artifact.manifest.packageId),
+      }),
+    )
+    expect((await new DataPackageClient(base.options).getInfo()).packageId).toBe(
+      previous.manifest.packageId,
+    )
+  })
+
+  it('examines previous data when a valid stale current does not qualify against the bundle', async () => {
+    const base = setup(dataPackageFixture('2026-01-03T00:00:00.000Z').artifact)
+    const stale = dataPackageFixture('2026-01-01T00:00:00.000Z').artifact
+    const previous = dataPackageFixture('2026-01-02T00:00:00.000Z').artifact
+    base.replace(
+      canonicalPackageJson({
+        formatVersion: 1,
+        current: saved(stale),
+        previous: saved(previous, base.artifact.manifest.packageId),
+      }),
+    )
+    expect((await new DataPackageClient(base.options).getInfo()).packageId).toBe(
+      previous.manifest.packageId,
+    )
+  })
+
+  it('does not share mutable parsed datasets or catalogs between clients', async () => {
+    const base = setup()
+    const first = new DataPackageClient(base.options)
+    const second = new DataPackageClient(base.options)
+    const original = (await second.getDataset()).operators[0].name
+    ;(await first.getDataset()).operators[0].name = 'Client-local edit'
+    ;(await first.getCatalog('global', 'en'))[0].name = 'Client-local title'
+    expect((await second.getDataset()).operators[0].name).toBe(original)
+    expect((await second.getCatalog('global', 'en'))[0].name).toBe('Fixture en')
+  })
   it('opens the roster and every region/language catalog offline with no source or artwork requests', async () => {
     const { options } = setup()
     const fetchImpl = vi.fn(() => {

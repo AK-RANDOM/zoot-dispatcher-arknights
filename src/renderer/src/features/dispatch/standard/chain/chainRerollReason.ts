@@ -9,7 +9,7 @@ import {
   operatorRarities,
   type Operator,
   type OperatorRarity,
-} from '../../../../../../shared/operator'
+} from '../../../../../../shared/operators/operator'
 
 type Composition = Pick<Operator, 'class' | 'rarity'>
 

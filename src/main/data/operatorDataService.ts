@@ -5,7 +5,7 @@ import type {
   OperatorUpdateCheck,
   OperatorUpdateResult,
 } from '../../shared/platform/desktop'
-import type { OperatorDataset } from '../../shared/operator'
+import type { OperatorDataset } from '../../shared/operators/operator'
 import { operatorAvatarAsset } from '../../shared/artwork/artwork'
 import { operatorArtworkCache, artworkManifestClient } from '../artwork/operatorArtwork'
 import { createDataPackageRepository } from './dataPackageRepository'

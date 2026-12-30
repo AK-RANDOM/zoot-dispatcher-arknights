@@ -1,4 +1,4 @@
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import type { Garrison } from '../../../../../shared/garrison/garrison'
 
 export interface GarrisonDispatchRequest {

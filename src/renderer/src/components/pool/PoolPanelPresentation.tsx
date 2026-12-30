@@ -1,8 +1,12 @@
 import { promotionAvatarId } from '../../../../shared/artwork/portraits'
 import useTouchCardActions from '../../hooks/useTouchCardActions'
 import { useEffect, useState } from 'react'
-import { operatorClasses, operatorGenders, type Operator } from '../../../../shared/operator'
-import { genderLabels, operatorGender } from '../../../../shared/genderMetadata'
+import {
+  operatorClasses,
+  operatorGenders,
+  type Operator,
+} from '../../../../shared/operators/operator'
+import { genderLabels, operatorGender } from '../../../../shared/operators/genderMetadata'
 import { releaseGroupLabel } from '../../../../shared/operators/releaseBounds'
 import type { ImportedArknightsAccount } from '../../../../shared/account/arknightsAccount'
 import { importedAccountOperatorState } from '../../../../shared/account/arknightsAccountReconciliation'

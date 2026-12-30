@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import ClassIcon from '../common/ClassIcon'
 import { FactionIcon } from '../filters/FilterAssetIcon'
 import { EliteIcon, UnownedOperatorIndicator } from '../operators/OperatorEliteLevel'

@@ -4,7 +4,7 @@ import ClassIcon from '../../../components/common/ClassIcon'
 
 import { rarityGroupDefinitions, rarityGroupKeys } from '../../../../../shared/squad/constraints'
 
-import { operatorClasses, operatorRarities } from '../../../../../shared/operator'
+import { operatorClasses, operatorRarities } from '../../../../../shared/operators/operator'
 
 type Props = Pick<
   ReturnType<typeof import('./useStandardSession').default>,

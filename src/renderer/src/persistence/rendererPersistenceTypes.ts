@@ -7,7 +7,7 @@ import { type DraftPricingProfile } from '../../../shared/draft/draftPricingProf
 import { type StoredSquadPreset } from '../../../shared/squad/presets'
 import { type OperatorPreferences } from '../../../shared/operators/operatorPool'
 import type { PromotionArt } from '../../../shared/artwork/portraits'
-import { type OperatorGender } from '../../../shared/operator'
+import { type OperatorGender } from '../../../shared/operators/operator'
 import { type SquadHistory } from '../../../shared/history/squadHistory'
 
 export const RENDERER_PERSISTENCE_KEY = 'arknights-randomizer:renderer-state:v1'

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { cloneSlotConstraint, createDefaultConstraints, type SlotConstraint } from './constraints'
-import type { Operator, OperatorClass } from '../operator'
+import type { Operator, OperatorClass } from '../operators/operator'
 import {
   applySquadConfiguration,
   cloneSquadConfiguration,

@@ -4,12 +4,12 @@ import { join, resolve } from 'node:path'
 import { spawn, execFileSync } from 'node:child_process'
 import { createRequire } from 'node:module'
 import { build } from 'vite'
-import { canonicalPackageJson, dataSha256 } from '../src/shared/dataPackageJson.ts'
+import { canonicalPackageJson, dataSha256 } from '../src/shared/data-package/dataPackageJson.ts'
 import { readDataPackage } from '../src/shared/data-package/dataPackageReader.ts'
-import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
+import { DATA_PACKAGE_PIN } from '../src/shared/data-package/dataPackagePin.ts'
 import { checkpointDataSnapshot } from './lib/dataPackageCheckpoint.ts'
 import { fixtureFeed, rehashDataPackage } from './test-fixtures/dataPackage.ts'
-import type { DataPackageArtifact } from '../src/shared/dataPackage.ts'
+import type { DataPackageArtifact } from '../src/shared/data-package/dataPackage.ts'
 
 // Run after desktop/web builds. Generated candidates, profiles and reports stay under .tmp.
 const project = resolve('.')
@@ -78,7 +78,6 @@ await fs.writeFile(
   [
     `export { checkpointDataSnapshot } from '${source}/scripts/lib/dataPackageCheckpoint.ts'`,
     `export { browserDataPackageStorage } from '${source}/src/renderer/src/platform/browser/browserDataPackage.ts'`,
-    `export { createGarrison, createGarrisonStage } from '${source}/src/shared/garrison/garrison.ts'`,
   ].join('\n'),
 )
 await build({
@@ -301,7 +300,7 @@ async function checkpointMain() {
   }
   const click = (label: string) =>
     evaluate(`(() => {
-    const button=[...document.querySelectorAll('button')].find(b=>b.textContent.trim()===${JSON.stringify(label)})
+    const button=[...document.querySelectorAll('button')].find(b=>b.getClientRects().length&&(b.textContent.trim()===${JSON.stringify(label)}||b.getAttribute('aria-label')===${JSON.stringify(label)}))
     if(!button || button.disabled)throw Error('Button unavailable: '+${JSON.stringify(label)})
     button.click()
   })()`)
@@ -327,7 +326,7 @@ async function checkpointMain() {
       }
       report.bundled = initial
       await waitFor(
-        `document.querySelector('.data-summary')?.textContent.includes('440 operators')`,
+        `document.querySelector('.data-summary')?.textContent.includes(${JSON.stringify(`${initial.operatorCount} operators`)})`,
       )
       if (scenario === 'flow') {
         await waitFor(
@@ -343,22 +342,40 @@ async function checkpointMain() {
         await waitFor(
           `[...document.querySelectorAll('button')].some(b=>b.textContent.trim()==='Finalize')&&document.querySelectorAll('.operator-card').length>=3`,
         )
-        await evaluate(`(async()=>{
-          const g=window.checkpoint.createGarrison('Checkpoint saved Garrison','checkpoint-saved')
-          const stage=window.checkpoint.createGarrisonStage('Saved stage','checkpoint-stage')
-          stage.operatorIds=[(await window.desktop.getOperatorDataset()).operators.find(op=>op.availableOn.global).id]
-          g.stages=[stage]
-          const key='arknights-randomizer:renderer-state:v1',state=JSON.parse(localStorage.getItem(key))
-          state.garrisons=[g];localStorage.setItem(key,JSON.stringify(state))
-        })()`)
         await click('Garrison')
-        await waitFor(`document.body.textContent.includes('Checkpoint saved Garrison')`)
+        await waitFor(
+          `[...document.querySelectorAll('button')].some(b=>b.getClientRects().length&&b.textContent.trim()==='Discard')`,
+        )
+        await click('Discard')
+        await waitFor(
+          `[...document.querySelectorAll('button')].some(b=>b.getClientRects().length&&b.textContent.trim()==='Add Stage')`,
+        )
+        await click('Add Stage')
         await evaluate(`(()=>{
-          const select=[...document.querySelectorAll('label')].find(label=>label.textContent.includes('Saved Garrison')).querySelector('select')
-          select.value='checkpoint-saved';select.dispatchEvent(new Event('change',{bubbles:true}))
+          const input=[...document.querySelectorAll('label')].find(label=>label.textContent.includes('Stage name')&&label.querySelector('input')).querySelector('input')
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'Saved stage')
+          input.dispatchEvent(new Event('input',{bubbles:true}))
+          const button=[...document.querySelectorAll('button')].find(b=>b.getClientRects().length&&b.textContent.includes('Standard Dispatch'))
+          button.click()
         })()`)
         await waitFor(
-          `[...document.querySelectorAll('input')].some(input=>input.value==='Saved stage')`,
+          `[...document.querySelectorAll('button')].some(b=>b.getClientRects().length&&b.textContent.trim()==='Randomize'&&!b.disabled)`,
+        )
+        await click('Randomize')
+        await waitFor(
+          `[...document.querySelectorAll('button')].some(b=>b.getClientRects().length&&b.textContent.trim()==='Confirm & Return'&&!b.disabled)`,
+        )
+        await click('Confirm & Return')
+        await click('Save Garrison')
+        await waitFor(`document.querySelector('input[aria-label="Garrison Name"]')`)
+        await evaluate(`(()=>{
+          const input=document.querySelector('input[aria-label="Garrison Name"]')
+          Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(input,'Checkpoint saved Garrison')
+          input.dispatchEvent(new Event('input',{bubbles:true}))
+        })()`)
+        await click('Save')
+        await waitFor(
+          `JSON.parse(localStorage.getItem('arknights-randomizer:renderer-state:v1')).garrisons.some(g=>g.name==='Checkpoint saved Garrison'&&g.stages.length===1)`,
         )
         report.standardDraftAndSavedGarrison = true
       }

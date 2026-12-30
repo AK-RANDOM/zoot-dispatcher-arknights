@@ -1,8 +1,8 @@
 import type { ReleaseConstraint } from '../squad/constraints'
-import type { Operator, OperatorDataset } from '../operator'
-import { SERVER_LAUNCH_DATES } from '../releaseMetadata'
-import type { GarrisonEvent } from '../garrisonEventCatalog'
-import { garrisonEventHelperOperator } from '../garrisonEventHelper'
+import type { Operator, OperatorDataset } from './operator'
+import { SERVER_LAUNCH_DATES } from './releaseMetadata'
+import type { GarrisonEvent } from '../garrison/garrisonEventCatalog'
+import { garrisonEventHelperOperator } from '../garrison/garrisonEventHelper'
 
 export interface ReleaseBoundPreview {
   date: string

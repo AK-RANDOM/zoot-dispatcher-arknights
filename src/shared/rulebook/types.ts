@@ -5,7 +5,7 @@ import type {
   ResolvedDraftConfiguration,
 } from '../draft/draft'
 import type { DraftPullDistribution } from '../draft/draftDistribution'
-import type { OperatorClass, OperatorRarity } from '../operator'
+import type { OperatorClass, OperatorRarity } from '../operators/operator'
 
 export const DRAFT_RULEBOOK_SCHEMA_VERSION = 4 as const
 

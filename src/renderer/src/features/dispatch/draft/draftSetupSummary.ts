@@ -4,7 +4,7 @@ import {
 } from '../../../../../shared/draft/draft'
 import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
 import { ARKNIGHTS_BUCKET_RATES } from '../../../../../shared/draft/draftDistribution'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 
 const percent = new Intl.NumberFormat(undefined, {
   style: 'percent',

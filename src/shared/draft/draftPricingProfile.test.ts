@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import {
   analyzeDraftPricingCsv,
   applyDraftPricingCsv,

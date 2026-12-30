@@ -1,4 +1,8 @@
-import { operatorClasses, operatorRarities, type OperatorClass } from '../../../../shared/operator'
+import {
+  operatorClasses,
+  operatorRarities,
+  type OperatorClass,
+} from '../../../../shared/operators/operator'
 import {
   resolveNumericConstraint,
   type NumericConstraint,

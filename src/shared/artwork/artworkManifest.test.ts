@@ -11,7 +11,7 @@ import {
   mirroredArtworkUrl,
   validArtworkPath,
   type ArtworkManifest,
-} from '../artworkManifest'
+} from './artworkManifest'
 
 const png = Uint8Array.from(
   Buffer.from(

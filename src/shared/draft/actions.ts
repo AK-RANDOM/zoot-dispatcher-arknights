@@ -1,5 +1,5 @@
 import { recordActionUsage as recordProjectedAction, advanceDraftRound } from './actionUsage'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import { currentDraftOwnershipCapacity, maxAttainableDraftCapacity } from './capacity'
 import { resolveDraftEngineConfiguration } from './config'
 import { draftActionCarriesHoldForward, getDraftActionPointDeltaWithConfiguration } from './economy'

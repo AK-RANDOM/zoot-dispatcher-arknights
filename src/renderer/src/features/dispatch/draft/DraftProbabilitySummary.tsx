@@ -3,7 +3,7 @@ import {
   arknightsBucketForRarity,
   type DraftPullDistribution,
 } from '../../../../../shared/draft/draftDistribution'
-import { operatorRarities } from '../../../../../shared/operator'
+import { operatorRarities } from '../../../../../shared/operators/operator'
 
 const percent = new Intl.NumberFormat(undefined, {
   style: 'percent',

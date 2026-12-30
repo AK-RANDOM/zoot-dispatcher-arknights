@@ -4,12 +4,20 @@ import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { performance } from 'node:perf_hooks'
 import { createServer } from 'vite'
-import { gameLocales, type OperatorDataset, type ReleaseServer } from '../src/shared/operator.ts'
-import { gameDataExcelPath, UPSTREAM, validateOperatorDataset } from '../src/shared/operatorData.ts'
+import {
+  gameLocales,
+  type OperatorDataset,
+  type ReleaseServer,
+} from '../src/shared/operators/operator.ts'
+import {
+  gameDataExcelPath,
+  UPSTREAM,
+  validateOperatorDataset,
+} from '../src/shared/operators/operatorData.ts'
 import {
   fetchAndBuildOperatorDataset,
   fetchLatestOperatorDatasetSources,
-} from '../src/shared/operatorDataPipeline.ts'
+} from '../src/shared/data-pipeline/operatorDataPipeline.ts'
 import {
   canonicalJson,
   compareJson,
@@ -196,14 +204,14 @@ async function main(): Promise<void> {
   })
   try {
     const { localizeOperatorDataset } = (await server.ssrLoadModule(
-      '/src/shared/gameLocalization.ts',
-    )) as typeof import('../src/shared/gameLocalization.ts')
+      '/src/shared/operators/gameLocalization.ts',
+    )) as typeof import('../src/shared/operators/gameLocalization.ts')
     const { loadGarrisonEvents } = (await server.ssrLoadModule(
-      '/src/shared/loadGarrisonEvents.ts',
-    )) as typeof import('../src/shared/loadGarrisonEvents.ts')
+      '/src/shared/garrison/loadGarrisonEvents.ts',
+    )) as typeof import('../src/shared/garrison/loadGarrisonEvents.ts')
     const { garrisonEventHelperOperator } = (await server.ssrLoadModule(
-      '/src/shared/garrisonEventHelper.ts',
-    )) as typeof import('../src/shared/garrisonEventHelper.ts')
+      '/src/shared/garrison/garrisonEventHelper.ts',
+    )) as typeof import('../src/shared/garrison/garrisonEventHelper.ts')
     const snapshots: Array<{ path: string; bytes: number; sha256: string }> = []
     function behavior(value: OperatorDataset) {
       return {
@@ -351,23 +359,23 @@ async function main(): Promise<void> {
       }
     }
     const trackedSourcePaths = [
-      'src/shared/operatorDataPipeline.ts',
-      'src/shared/operatorData.ts',
-      'src/shared/operatorAssets.ts',
-      'src/shared/dataCorrections.ts',
-      'src/shared/operator.ts',
-      'src/shared/releaseMetadata.ts',
-      'src/shared/acquisitionMetadata.ts',
-      'src/shared/operatorMetadata.ts',
-      'src/shared/skinMetadata.ts',
-      'src/shared/raceMetadata.ts',
-      'src/shared/genderMetadata.ts',
-      'src/shared/bundledOperatorGenders.ts',
-      'src/shared/gameLocalization.ts',
-      'src/shared/releaseEventNames.ts',
-      'src/shared/loadGarrisonEvents.ts',
-      'src/shared/garrisonEventCatalog.ts',
-      'src/shared/garrisonEventHelper.ts',
+      'src/shared/data-pipeline/operatorDataPipeline.ts',
+      'src/shared/operators/operatorData.ts',
+      'src/shared/operators/operatorAssets.ts',
+      'src/shared/data-pipeline/dataCorrections.ts',
+      'src/shared/operators/operator.ts',
+      'src/shared/operators/releaseMetadata.ts',
+      'src/shared/operators/acquisitionMetadata.ts',
+      'src/shared/operators/operatorMetadata.ts',
+      'src/shared/artwork/skinMetadata.ts',
+      'src/shared/operators/raceMetadata.ts',
+      'src/shared/operators/genderMetadata.ts',
+      'src/shared/operators/bundledOperatorGenders.ts',
+      'src/shared/operators/gameLocalization.ts',
+      'src/shared/operators/releaseEventNames.ts',
+      'src/shared/garrison/loadGarrisonEvents.ts',
+      'src/shared/garrison/garrisonEventCatalog.ts',
+      'src/shared/garrison/garrisonEventHelper.ts',
       'scripts/capture-data-baseline.mts',
       'scripts/lib/dataBaseline.ts',
     ]

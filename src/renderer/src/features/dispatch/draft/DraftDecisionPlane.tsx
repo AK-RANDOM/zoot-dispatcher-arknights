@@ -4,7 +4,7 @@ import type {
   DraftState,
   ResolvedDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import type { Operator, OperatorDataset } from '../../../../../shared/operator'
+import type { Operator, OperatorDataset } from '../../../../../shared/operators/operator'
 import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
 import DraftOperatorCard from './DraftOperatorCard'
 import { buildLiveRulebookOperatorInteractionDetails } from './draftInteractionPresentation'

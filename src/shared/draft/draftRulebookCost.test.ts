@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { getDraftOperatorCostWithConfiguration } from './draft'
-import type { Operator } from '../operator'
+import type { Operator } from '../operators/operator'
 import {
   STANDARD_DRAFT_RULEBOOK,
   deserializeDraftRulebook,

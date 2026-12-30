@@ -2,7 +2,7 @@ import { setConflictAssignments } from './garrisonConflictAssignments'
 import ModalLayer from '../../../components/common/ModalLayer'
 import { useAppDialogs } from '../../../app/AppDialogs'
 import { useMemo, useState } from 'react'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import {
   cloneGarrison,
   getGarrisonOperatorConflicts,

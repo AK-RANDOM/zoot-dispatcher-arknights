@@ -15,7 +15,7 @@ import {
   type OperatorDataset,
   type StandardAcquisitionGroup,
   type WelfareAcquisitionGroup,
-} from '../../../../shared/operator'
+} from '../../../../shared/operators/operator'
 import {
   applyAccountFilter,
   createDefaultOperatorPreferences,
@@ -34,7 +34,7 @@ import {
   type ReleaseBoundPreview,
 } from '../../../../shared/operators/releasePreview'
 import ReleaseDateDropdown from '../../components/filters/ReleaseDateDropdown'
-import type { GarrisonEvent } from '../../../../shared/garrisonEventCatalog'
+import type { GarrisonEvent } from '../../../../shared/garrison/garrisonEventCatalog'
 import {
   applyReleaseGroupSelection,
   releaseGroupLabel,

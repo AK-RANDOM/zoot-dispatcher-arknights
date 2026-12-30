@@ -28,7 +28,7 @@ import {
   squadConfigurationFromConstraints,
   type SquadPreset,
 } from '../../../../../shared/squad/presets'
-import { operatorClasses, operatorRarities } from '../../../../../shared/operator'
+import { operatorClasses, operatorRarities } from '../../../../../shared/operators/operator'
 
 import { BOUND_WARNING_KEY, PRESET_WARNING_KEY, numericSummary } from './StandardSupport'
 
@@ -36,7 +36,7 @@ type Dependencies = {
   chain: import('./StandardSupport').ChainSession | null
   confirmAction: ReturnType<typeof import('../../../app/AppDialogs').useAppDialogs>['confirmAction']
   constraints: import('../../../../../shared/squad/constraints').RandomizerConstraints
-  dataset: import('../../../../../shared/operator').OperatorDataset | null
+  dataset: import('../../../../../shared/operators/operator').OperatorDataset | null
   onConstraintsChange: React.Dispatch<
     React.SetStateAction<import('../../../../../shared/squad/constraints').RandomizerConstraints>
   >
@@ -54,7 +54,7 @@ type Dependencies = {
   setUserPresets: React.Dispatch<
     React.SetStateAction<import('../../../../../shared/squad/presets').StoredSquadPreset[]>
   >
-  squad: import('../../../../../shared/operator').Operator[]
+  squad: import('../../../../../shared/operators/operator').Operator[]
   userPresets: import('../../../../../shared/squad/presets').StoredSquadPreset[]
 }
 export default function useStandardPresets({

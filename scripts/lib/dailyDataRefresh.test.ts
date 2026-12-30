@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import * as fs from 'node:fs/promises'
-import { join, resolve, sep } from 'node:path'
+import { dirname, join, resolve, sep } from 'node:path'
 import { createHash } from 'node:crypto'
-import type { DataPackageInputSnapshot } from '../../src/shared/dataPackage'
+import type { DataPackageInputSnapshot } from '../../src/shared/data-package/dataPackage'
 import {
   artworkSyncSince,
   waitForArtworkMirror,
@@ -22,6 +22,7 @@ import {
   fetchArtworkRevision,
   validateArtworkAdvance,
   writeArtworkRevision,
+  dataSelectionPaths,
 } from './dailyDataRefresh'
 
 const oldSelection = {
@@ -67,7 +68,8 @@ async function repositories() {
   git(root, ['clone', origin, seed])
   git(seed, ['config', 'user.name', 'Test'])
   git(seed, ['config', 'user.email', 'test@example.com'])
-  await fs.mkdir(join(seed, 'src/shared'), { recursive: true })
+  await fs.mkdir(dirname(join(seed, DATA_PIN_PATH)), { recursive: true })
+  await fs.mkdir(dirname(join(seed, ARTWORK_PIN_PATH)), { recursive: true })
   await fs.writeFile(join(seed, DATA_PIN_PATH), source.replace("'preview'", "'production'"))
   await fs.writeFile(join(seed, ARTWORK_PIN_PATH), artworkSource)
   await fs.writeFile(join(seed, 'application.txt'), 'released main code\n')
@@ -95,6 +97,53 @@ async function repositories() {
 }
 
 describe('daily data-only updates', { timeout: 30_000 }, () => {
+  it('updates mixed branch layouts with separate allowlists and rejects duplicate pin paths', async () => {
+    const { origin, targets } = await repositories()
+    const main = targets[0].root
+    const legacy = { data: 'src/shared/dataPackagePin.ts', artwork: 'src/shared/artworkSources.ts' }
+    git(main, ['mv', DATA_PIN_PATH, legacy.data])
+    git(main, ['mv', ARTWORK_PIN_PATH, legacy.artwork])
+    git(main, [
+      '-c',
+      'user.name=Test',
+      '-c',
+      'user.email=test@example.com',
+      'commit',
+      '-m',
+      'Represent released layout',
+    ])
+    git(main, ['push', 'origin', 'main'])
+    const updates: Array<{ root: string; branch: string; commit: string }> = []
+    for (const target of targets.slice(0, 2)) {
+      const paths = await dataSelectionPaths(target.root)
+      expect(paths).toEqual(
+        target.branch === 'main' ? legacy : { data: DATA_PIN_PATH, artwork: ARTWORK_PIN_PATH },
+      )
+      const parent = git(target.root, ['rev-parse', 'HEAD'])
+      await writeDataSelection(target.root, nextSelection)
+      await writeArtworkRevision(target.root, artworkRepository, 'b'.repeat(40))
+      const commit = commitDataChanges(
+        target.root,
+        parent,
+        Object.values(paths),
+        'Refresh branch-owned selections',
+      )
+      updates.push({ ...target, commit })
+      expect(git(target.root, ['diff', '--name-only', parent, commit]).split('\n').sort()).toEqual(
+        Object.values(paths).sort(),
+      )
+    }
+    pushDataCommits(main, updates)
+    expect(readDataSelection(git(origin, ['show', `main:${legacy.data}`]))).toEqual(nextSelection)
+    expect(readDataSelection(git(origin, ['show', `dev:${DATA_PIN_PATH}`]))).toEqual(nextSelection)
+    expect(git(origin, ['show', `main:${legacy.data}`])).toContain("updateChannel: 'production'")
+    await fs.mkdir(dirname(join(main, DATA_PIN_PATH)), { recursive: true })
+    await fs.writeFile(join(main, DATA_PIN_PATH), source)
+    await expect(writeDataSelection(main, oldSelection)).rejects.toThrow(/one branch-owned file/)
+    expect(readDataSelection(await fs.readFile(join(main, legacy.data), 'utf8'))).toEqual(
+      nextSelection,
+    )
+  })
   it('replaces only four data values, preserving branch settings and formatting', () => {
     const next = replaceDataSelection(source, nextSelection)
     expect(readDataSelection(next)).toEqual(nextSelection)

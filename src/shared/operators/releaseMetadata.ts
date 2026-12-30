@@ -5,7 +5,7 @@ import {
   MAIN_STORY_DATE_OVERRIDES,
   AMIYA_FORM_RELEASES,
   RELEASE_DATE_OVERRIDES,
-} from './dataCorrections.ts'
+} from '../data-pipeline/dataCorrections.ts'
 export {
   MONSTER_HUNTER_GLOBAL_RELEASE,
   SERVER_LAUNCH_DATES,
@@ -13,9 +13,12 @@ export {
   AMIYA_FORM_RELEASES,
   RELEASE_DATE_OVERRIDES,
   COLLABORATION_BY_OPERATOR_ID,
-} from './dataCorrections.ts'
+} from '../data-pipeline/dataCorrections.ts'
 import type { ReleaseServer } from './operator'
-import { CN_RELEASE_DATE_ALIASES, RELEASE_PRESENTATION_DATE_ALIASES } from './dataCorrections.ts'
+import {
+  CN_RELEASE_DATE_ALIASES,
+  RELEASE_PRESENTATION_DATE_ALIASES,
+} from '../data-pipeline/dataCorrections.ts'
 import { limitedOperatorIdsInPool, type RawGachaTable } from './acquisitionMetadata.ts'
 
 export const CN_RELEASE_DATES_API = 'https://prts.wiki/api.php'

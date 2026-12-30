@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { GAME_LOCALE_FALLBACKS, localizeOperatorDataset } from '../gameLocalization'
-import type { GameStringCatalog, Operator, OperatorClass, OperatorDataset } from '../operator'
-import { RACE_UNAVAILABLE_ID } from '../raceMetadata'
+import { GAME_LOCALE_FALLBACKS, localizeOperatorDataset } from './gameLocalization'
+import type { GameStringCatalog, Operator, OperatorClass, OperatorDataset } from './operator'
+import { RACE_UNAVAILABLE_ID } from './raceMetadata'
 
 const englishClassLabels: Record<OperatorClass, string> = {
   Vanguard: 'Vanguard',

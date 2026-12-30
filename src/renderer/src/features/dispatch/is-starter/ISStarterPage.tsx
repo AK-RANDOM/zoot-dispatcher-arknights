@@ -5,7 +5,7 @@ import ISStarterSetupPanel from './ISStarterSetupPanel'
 import { OpeningSquadDetails } from './ISStarterDisplay'
 
 import type { HistoryContext } from '../../../../../shared/history/squadHistory'
-import { type Operator, type ReleaseServer } from '../../../../../shared/operator'
+import { type Operator, type ReleaseServer } from '../../../../../shared/operators/operator'
 import {
   randomChoice,
   IS_RANDOM_VOUCHER_SET_ID,

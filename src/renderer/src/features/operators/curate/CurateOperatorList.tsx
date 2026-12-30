@@ -1,4 +1,4 @@
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import ClassIcon from '../../../components/common/ClassIcon'
 import CompactOperatorAvatar from '../../../components/operators/CompactOperatorAvatar'
 import './CurateOperatorList.css'

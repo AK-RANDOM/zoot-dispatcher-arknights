@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
-import type { GameLocale, Operator, OperatorDataset } from '../../../shared/operator'
+import type { GameLocale, Operator, OperatorDataset } from '../../../shared/operators/operator'
 import type { OperatorDataInfo, OperatorUpdateCheck } from '../../../shared/platform/desktop'
-import { localizeOperatorDataset } from '../../../shared/gameLocalization'
+import { localizeOperatorDataset } from '../../../shared/operators/gameLocalization'
 
 export interface OperatorDatasetController {
   dataset: OperatorDataset | null

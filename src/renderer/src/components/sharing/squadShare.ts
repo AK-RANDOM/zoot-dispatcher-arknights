@@ -1,7 +1,7 @@
 import { isStarterTabLabel } from '../dispatch/DispatchModeIcon'
 import { shareLink } from './shareLinks'
 import type { ISOpeningSquad, ISOpeningTheme } from '../../../../shared/is-starter/isStarter'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 
 export type SquadShareMode =
   'Standard Mode' | 'Draft Mode' | 'IS Opening' | 'Garrison' | 'Daily Challenge'

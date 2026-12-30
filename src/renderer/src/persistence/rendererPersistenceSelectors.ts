@@ -17,7 +17,7 @@ import {
   type OperatorPreferences,
 } from '../../../shared/operators/operatorPool'
 import type { PromotionArt } from '../../../shared/artwork/portraits'
-import { operatorGenders, type OperatorGender } from '../../../shared/operator'
+import { operatorGenders, type OperatorGender } from '../../../shared/operators/operator'
 import {
   upsertNormalizedSquadHistory,
   type SquadHistory,

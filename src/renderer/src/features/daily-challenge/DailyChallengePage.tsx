@@ -1,7 +1,7 @@
 import DispatchModeIcon, { isStarterTabLabel } from '../../components/dispatch/DispatchModeIcon'
 import DailyChallengeCalendar from './DailyChallengeCalendar'
 import { useEffect, useState, useRef } from 'react'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import DailyChallengeSquad from './DailyChallengeSquad'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
 import {

@@ -18,11 +18,11 @@ type Dependencies = {
   chainValidationRequest: import('./useStandardSquadWorker').StandardSquadRequest | null
   constraints: import('../../../../../shared/squad/constraints').RandomizerConstraints
   currentSquadConfiguration: import('../../../../../shared/squad/constraints').SquadConfiguration
-  dataset: import('../../../../../shared/operator').OperatorDataset | null
-  finalOperatorPool: import('../../../../../shared/operator').Operator[]
+  dataset: import('../../../../../shared/operators/operator').OperatorDataset | null
+  finalOperatorPool: import('../../../../../shared/operators/operator').Operator[]
   keptSlots: number[]
   runWorker: ReturnType<typeof import('./useStandardSquadWorker').useStandardSquadWorker>
-  squad: import('../../../../../shared/operator').Operator[]
+  squad: import('../../../../../shared/operators/operator').Operator[]
 }
 export default function useStandardRerolls({
   chain,

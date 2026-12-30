@@ -1,6 +1,6 @@
 import { useId, useState } from 'react'
 
-import { type OperatorClass } from '../../../../../shared/operator'
+import { type OperatorClass } from '../../../../../shared/operators/operator'
 import {
   isOpeningThemesForRegion,
   IS_RANDOM_VOUCHER_SET_ID,
@@ -9,7 +9,7 @@ import {
 } from '../../../../../shared/is-starter/isStarter'
 
 type Dependencies = {
-  metadataRegion: import('../../../../../shared/operator').ReleaseServer
+  metadataRegion: import('../../../../../shared/operators/operator').ReleaseServer
 }
 export default function useISStarterConfiguration({ metadataRegion }: Dependencies) {
   const themes = isOpeningThemesForRegion(metadataRegion)

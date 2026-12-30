@@ -6,7 +6,7 @@ import GarrisonActionIcon from './GarrisonActionIcon'
 
 import { Activity, memo } from 'react'
 
-import type { GameLocale, Operator, ReleaseServer } from '../../../../../shared/operator'
+import type { GameLocale, Operator, ReleaseServer } from '../../../../../shared/operators/operator'
 
 import { garrisonHasOperatorConflicts } from '../../../../../shared/garrison/garrison'
 

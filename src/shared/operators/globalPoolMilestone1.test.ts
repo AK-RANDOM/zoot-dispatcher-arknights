@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../squad/constraints'
-import { localizeOperatorDataset } from '../gameLocalization'
-import type { GameStringCatalog, Operator, OperatorClass, OperatorDataset } from '../operator'
+import { localizeOperatorDataset } from './gameLocalization'
+import type { GameStringCatalog, Operator, OperatorClass, OperatorDataset } from './operator'
 import { buildRaceFilterGroups, buildRaceFilterIds } from './operatorFilterCatalog'
 import { buildFinalOperatorPool, buildGlobalFilterOperatorPool } from './operatorPool'
-import { RACE_UNAVAILABLE_ID, raceIdFromSourceValue } from '../raceMetadata'
+import { RACE_UNAVAILABLE_ID, raceIdFromSourceValue } from './raceMetadata'
 
 const COMMON_RACE = 'race:cn:common'
 const RARE_RACE = 'race:cn:rare'

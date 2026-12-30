@@ -1,7 +1,7 @@
 import { DRAFT_OFFER_SIZE, type DraftActionRules, type DraftEconomyRules } from '../draft/draft'
 import { arknightsBucketForRarity, type DraftPullDistribution } from '../draft/draftDistribution'
 import { SHARED_BALANCE_PRICING_PROFILE_ID } from '../draft/draftPricingProfile'
-import { operatorRarities } from '../operator'
+import { operatorRarities } from '../operators/operator'
 import { DRAFT_RULEBOOK_SCHEMA_VERSION, type DraftRulebook } from './types'
 
 export const STANDARD_DRAFT_RULEBOOK_ID = 'builtin:standard-draft' as const

@@ -8,7 +8,7 @@ import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import AppearancePicker, { randomOutfitChoice } from '../pool/PoolAppearancePicker'
 import type { ImportedArknightsAccount } from '../../../../shared/account/arknightsAccount'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import {
   appearanceLabel,
   changeAppearanceRegion,

@@ -3,7 +3,7 @@ import {
   getDraftOperatorCostWithConfiguration,
   type ResolvedDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import { operatorRarities, type Operator } from '../../../../../shared/operator'
+import { operatorRarities, type Operator } from '../../../../../shared/operators/operator'
 import { draftEconomyValue, draftPointDeltaLabel, sixStarStartingPrice } from './draftPresentation'
 import { DraftStartingPoints } from './DraftEconomySummary'
 import CurateOperatorList, {

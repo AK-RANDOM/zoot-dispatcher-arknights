@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../squad/constraints'
 import type { ImportedArknightsAccount } from '../account/arknightsAccount'
-import type { Operator } from '../operator'
+import type { Operator } from './operator'
 import {
   applyAccountFilter,
   applyManualOperatorExclusions,
@@ -14,7 +14,7 @@ import {
   setOperatorExcluded,
 } from './operatorPool'
 import { filterHigherLevelEligibleOperators } from '../squad/randomizer'
-import { RACE_UNAVAILABLE_ID } from '../raceMetadata'
+import { RACE_UNAVAILABLE_ID } from './raceMetadata'
 
 function operator(id: string, date: string, extras: Partial<Operator> = {}): Operator {
   return {

@@ -1,4 +1,4 @@
-import type { Operator, OperatorDataset } from '../operator'
+import type { Operator, OperatorDataset } from '../operators/operator'
 
 export const DRAFT_PRICING_PROFILE_SCHEMA_VERSION = 1 as const
 export const SHARED_BALANCE_PRICING_PROFILE_ID = 'builtin:shared-balance' as const

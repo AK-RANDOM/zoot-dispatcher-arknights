@@ -5,8 +5,8 @@ import {
   type OperatorClass,
   type OperatorDataset,
   type OperatorRarity,
-} from '../operator'
-import { operatorRaceIds } from '../raceMetadata'
+} from '../operators/operator'
+import { operatorRaceIds } from '../operators/raceMetadata'
 import { buildSubclassFilterOptions } from '../operators/operatorFilterCatalog'
 import type { DraftRulebookEligibility, DraftRulebookSelector } from './types'
 import { checkKeys, isRecord, validateStringList } from './validationHelpers'

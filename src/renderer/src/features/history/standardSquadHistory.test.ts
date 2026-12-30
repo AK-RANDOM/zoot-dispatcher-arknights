@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
 import { createDefaultConstraints } from '../../../../shared/squad/constraints'
 import { createDefaultOperatorPreferences } from '../../../../shared/operators/operatorPool'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import {
   createSquadRerollPlanner,
   generateSquad,

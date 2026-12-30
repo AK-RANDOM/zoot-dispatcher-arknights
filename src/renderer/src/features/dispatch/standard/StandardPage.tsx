@@ -26,7 +26,7 @@ import {
   type RandomizerConstraints,
 } from '../../../../../shared/squad/constraints'
 import { type StoredSquadPreset } from '../../../../../shared/squad/presets'
-import { type Operator, type OperatorDataset } from '../../../../../shared/operator'
+import { type Operator, type OperatorDataset } from '../../../../../shared/operators/operator'
 
 import { slots, BatchRerollWarning } from './StandardSupport'
 import useStandardSession from './useStandardSession'

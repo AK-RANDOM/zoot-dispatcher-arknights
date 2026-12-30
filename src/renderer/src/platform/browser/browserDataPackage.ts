@@ -2,7 +2,7 @@ import {
   DataPackageClient,
   type DataPackageStorage,
 } from '../../../../shared/data-package/dataPackageClient'
-import { DATA_PACKAGE_PIN } from '../../../../shared/dataPackagePin'
+import { DATA_PACKAGE_PIN } from '../../../../shared/data-package/dataPackagePin'
 
 // A separate database leaves account, Rulebook, pool and appearance preferences untouched.
 export function browserDataPackageStorage(): DataPackageStorage {

@@ -1,6 +1,6 @@
 import useTouchCardActions from '../../hooks/useTouchCardActions'
 import type { CSSProperties } from 'react'
-import type { OperatorRarity } from '../../../../shared/operator'
+import type { OperatorRarity } from '../../../../shared/operators/operator'
 import type { SlotConstraint } from '../../../../shared/squad/constraints'
 import './RandomOperatorCard.css'
 import { slotConstraintGradient } from '../constraints/SlotConstraintFrame'

@@ -1,16 +1,16 @@
 import { useMemo, useRef } from 'react'
 
-import type { Operator } from '../../../../../shared/operator'
-import { availableGarrisonEventStageTypes } from '../../../../../shared/garrisonEventCatalog'
+import type { Operator } from '../../../../../shared/operators/operator'
+import { availableGarrisonEventStageTypes } from '../../../../../shared/garrison/garrisonEventCatalog'
 
-import { garrisonEventHelperOperator } from '../../../../../shared/garrisonEventHelper'
+import { garrisonEventHelperOperator } from '../../../../../shared/garrison/garrisonEventHelper'
 
 type Dependencies = {
   eventId: string
-  events: import('../../../../../shared/garrisonEventCatalog').GarrisonEvent[]
-  metadataRegion: import('../../../../../shared/operator').ReleaseServer
-  operators: readonly import('../../../../../shared/operator').Operator[]
-  stageType: import('../../../../../shared/garrisonEventCatalog').GarrisonEventStageType
+  events: import('../../../../../shared/garrison/garrisonEventCatalog').GarrisonEvent[]
+  metadataRegion: import('../../../../../shared/operators/operator').ReleaseServer
+  operators: readonly import('../../../../../shared/operators/operator').Operator[]
+  stageType: import('../../../../../shared/garrison/garrisonEventCatalog').GarrisonEventStageType
 }
 export default function useGarrisonEventSelection({
   eventId,

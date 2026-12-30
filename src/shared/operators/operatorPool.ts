@@ -1,10 +1,10 @@
 import type { RandomizerConstraints } from '../squad/constraints'
 import type { ImportedArknightsAccount } from '../account/arknightsAccount'
 import { importedAccountOperatorState } from '../account/arknightsAccountReconciliation'
-import type { GameLocale, Operator, ReleaseServer } from '../operator'
-import { isGameLocale } from '../gameLocalization'
+import type { GameLocale, Operator, ReleaseServer } from './operator'
+import { isGameLocale } from './gameLocalization'
 import { filterHigherLevelEligibleOperators } from '../squad/randomizer'
-import { operatorRaceIds } from '../raceMetadata'
+import { operatorRaceIds } from './raceMetadata'
 
 export const OPERATOR_PREFERENCES_VERSION = 7 as const
 

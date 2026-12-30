@@ -1,6 +1,6 @@
 import type { DraftState, ResolvedDraftConfiguration } from '../../../../../shared/draft/draft'
 import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import {
   historyClone,
   historyOperators,

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { DraftSquadHistoryRecorder, type DraftHistorySetup } from './draftSquadHistory'
 import { saveSquadHistoryEntry } from '../../../persistence/rendererPersistence'
-import type { Operator } from '../../../../../shared/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import {
   STANDARD_DRAFT_CONFIGURATION,
   applyDraftAction,

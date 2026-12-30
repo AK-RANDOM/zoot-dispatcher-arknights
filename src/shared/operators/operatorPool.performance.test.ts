@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { createDefaultConstraints } from '../squad/constraints'
-import type { Operator } from '../operator'
+import type { Operator } from './operator'
 import {
   applyManualOperatorExclusions,
   buildFinalOperatorPool,

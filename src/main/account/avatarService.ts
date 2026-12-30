@@ -1,4 +1,4 @@
-import { artworkReference } from '../../shared/artworkManifest'
+import { artworkReference } from '../../shared/artwork/artworkManifest'
 import { operatorArtworkCache } from '../artwork/operatorArtwork'
 
 export async function getArknightsProfileAvatar(avatarId: string): Promise<string | null> {

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import type { Operator, OperatorClass } from '../operator'
+import type { Operator, OperatorClass } from './operator'
 import {
   buildCollaborationSources,
   buildSubclassFilterGroups,
@@ -9,7 +9,7 @@ import {
   buildFactionTree,
 } from './operatorFilterCatalog'
 import { createDraftRulebookSelectorCatalog } from '../rulebook/selectors'
-import type { OperatorDataset } from '../operator'
+import type { OperatorDataset } from './operator'
 
 function operator(
   id: string,

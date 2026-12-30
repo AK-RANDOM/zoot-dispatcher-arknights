@@ -19,7 +19,7 @@ import {
   matchesISVoucher,
   IS_TEMPORARY_OPERATORS,
 } from './isStarterTemporaryOperators'
-import { operatorClasses, type Operator, type OperatorClass } from '../operator'
+import { operatorClasses, type Operator, type OperatorClass } from '../operators/operator'
 
 type TestOperator = Operator & { mandatoryExclusivityGroup: string | null }
 

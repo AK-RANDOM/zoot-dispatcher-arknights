@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { classifyAcquisition } from '../acquisitionMetadata'
+import { classifyAcquisition } from '../operators/acquisitionMetadata'
 import { DEFAULT_CONSTRAINTS, type RandomizerConstraints } from './constraints'
-import type { Operator } from '../operator'
-import { operatorClasses, operatorRarities } from '../operator'
+import type { Operator } from '../operators/operator'
+import { operatorClasses, operatorRarities } from '../operators/operator'
 import { BUILT_IN_SQUAD_PRESETS, applySquadConfiguration } from './presets'
 import {
   filterEligibleOperators,

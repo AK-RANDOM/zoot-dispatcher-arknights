@@ -1,6 +1,6 @@
 import useTouchCardActions from '../../hooks/useTouchCardActions'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Operator } from '../../../../shared/operator'
+import type { Operator } from '../../../../shared/operators/operator'
 import ClassIcon from '../common/ClassIcon'
 import { FactionIcon } from '../filters/FilterAssetIcon'
 import {

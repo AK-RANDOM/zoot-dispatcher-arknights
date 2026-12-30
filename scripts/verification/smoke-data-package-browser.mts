@@ -3,9 +3,9 @@ import { resolve, join } from 'node:path'
 import { createRequire } from 'node:module'
 import { spawn } from 'node:child_process'
 import { build } from 'vite'
-import { canonicalPackageJson } from '../../src/shared/dataPackageJson.ts'
-import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin.ts'
-import type { DataPackageArtifact } from '../../src/shared/dataPackage.ts'
+import { canonicalPackageJson } from '../../src/shared/data-package/dataPackageJson.ts'
+import { DATA_PACKAGE_PIN } from '../../src/shared/data-package/dataPackagePin.ts'
+import type { DataPackageArtifact } from '../../src/shared/data-package/dataPackage.ts'
 import { fixtureFeed, rehashDataPackage } from '../test-fixtures/dataPackage.ts'
 
 // Run after build:web. The hidden Chromium instance uses an isolated profile and localhost only.

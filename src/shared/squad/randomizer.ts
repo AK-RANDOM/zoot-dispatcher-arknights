@@ -17,9 +17,9 @@ import {
   type OperatorClass,
   type OperatorRarity,
   type WelfareAcquisitionGroup,
-} from '../operator'
-import { standardAcquisitionGroup } from '../operatorMetadata'
-import { operatorGender } from '../genderMetadata'
+} from '../operators/operator'
+import { standardAcquisitionGroup } from '../operators/operatorMetadata'
+import { operatorGender } from '../operators/genderMetadata'
 
 export interface ConstraintValidationResult {
   valid: boolean

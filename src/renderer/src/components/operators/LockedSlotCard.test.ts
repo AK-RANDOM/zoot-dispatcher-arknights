@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { SlotConstraint } from '../../../../shared/squad/constraints'
-import type { Operator, OperatorClass } from '../../../../shared/operator'
+import type { Operator, OperatorClass } from '../../../../shared/operators/operator'
 import { lockedSlotPresentation } from './LockedSlotCard'
 
 function operator(

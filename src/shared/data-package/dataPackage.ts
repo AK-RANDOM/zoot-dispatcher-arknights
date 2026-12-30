@@ -1,5 +1,5 @@
-import type { GameLocale, OperatorDataset, ReleaseServer } from './operator.ts'
-import type { GarrisonEvent } from './garrisonEventCatalog.ts'
+import type { GameLocale, OperatorDataset, ReleaseServer } from '../operators/operator.ts'
+import type { GarrisonEvent } from '../garrison/garrisonEventCatalog.ts'
 
 export const DATA_PACKAGE_FORMAT_VERSION = 1 as const
 export const DATA_PACKAGE_READER_VERSION = 1 as const

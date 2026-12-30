@@ -2,8 +2,8 @@ import { afterEach, describe, expect, it } from 'vitest'
 import * as fs from 'node:fs/promises'
 import { join, resolve, sep } from 'node:path'
 import { dataPackageFixture, fixtureFeed } from '../../../scripts/test-fixtures/dataPackage'
-import { canonicalPackageJson } from '../../shared/dataPackageJson'
-import type { OperatorDataset } from '../../shared/operator'
+import { canonicalPackageJson } from '../../shared/data-package/dataPackageJson'
+import type { OperatorDataset } from '../../shared/operators/operator'
 import { createDataPackageRepository, readLegacyOperatorData } from './dataPackageRepository'
 
 const created: string[] = []

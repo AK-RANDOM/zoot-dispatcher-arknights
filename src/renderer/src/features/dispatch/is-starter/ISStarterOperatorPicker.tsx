@@ -1,6 +1,6 @@
 import ModalLayer from '../../../components/common/ModalLayer'
 
-import { operatorClasses } from '../../../../../shared/operator'
+import { operatorClasses } from '../../../../../shared/operators/operator'
 
 import OperatorSelector from '../../../components/operators/OperatorSelector'
 

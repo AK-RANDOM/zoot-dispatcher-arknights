@@ -1,17 +1,17 @@
-import { gameLocales, type OperatorDataset } from '../operator.ts'
+import type { OperatorDataset } from '../operators/operator.ts'
 import type {
   DataPackageArtifact,
   DataPackageChannel,
   DataPackageChannelName,
   PackagedGarrisonCatalog,
-} from '../dataPackage.ts'
-import { DATA_PACKAGE_READER_VERSION } from '../dataPackage.ts'
-import { canonicalPackageJson, dataPackageIdentityText } from '../dataPackageFormat.ts'
+} from './dataPackage.ts'
+import { DATA_PACKAGE_READER_VERSION } from './dataPackage.ts'
+import { canonicalPackageJson, dataPackageIdentityText } from './dataPackageFormat.ts'
 import {
   validateDataPackageEnvelope,
   validateDataPackageWithHash,
   validDataPackageSources,
-} from '../dataPackageValidation.ts'
+} from './dataPackageValidation.ts'
 
 export const MAX_DATA_PACKAGE_BYTES = 16 * 1024 * 1024
 export interface ReadDataPackage {
@@ -54,7 +54,12 @@ export async function readDataPackage(value: unknown): Promise<ReadDataPackage> 
   )
   let validation: ReturnType<typeof validateDataPackageWithHash>
   try {
-    validation = validateDataPackageWithHash(artifact, (text) => hashes.get(text) ?? '')
+    validation = validateDataPackageWithHash(
+      artifact,
+      (text) => hashes.get(text) ?? '',
+      undefined,
+      true,
+    )
   } catch {
     throw new Error('Malformed data package contents.')
   }
@@ -62,15 +67,8 @@ export async function readDataPackage(value: unknown): Promise<ReadDataPackage> 
     throw new Error(`Data package did not pass validation: ${validation.errors.join(' ')}`)
   return {
     artifact,
-    dataset: JSON.parse(artifact.files['operators.json']) as OperatorDataset,
-    catalogs: (['cn', 'global'] as const).flatMap((region) =>
-      gameLocales.map(
-        (locale) =>
-          JSON.parse(
-            artifact.files[`garrison/${region}-${locale}.json`],
-          ) as PackagedGarrisonCatalog,
-      ),
-    ),
+    dataset: validation.dataset!,
+    catalogs: validation.catalogs!,
     warnings: validation.warnings,
   }
 }

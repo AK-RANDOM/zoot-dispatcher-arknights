@@ -1,6 +1,10 @@
-import { gameLocales, OPERATOR_DATASET_SCHEMA_VERSION, type OperatorDataset } from './operator.ts'
-import { validateOperatorDataset } from './operatorData.ts'
-import { garrisonEventHelperOperator } from './garrisonEventHelper.ts'
+import {
+  gameLocales,
+  OPERATOR_DATASET_SCHEMA_VERSION,
+  type OperatorDataset,
+} from '../operators/operator.ts'
+import { validateOperatorDataset } from '../operators/operatorData.ts'
+import { garrisonEventHelperOperator } from '../garrison/garrisonEventHelper.ts'
 import type { DataPackageArtifact, PackagedGarrisonCatalog } from './dataPackage.ts'
 import { canonicalPackageJson, dataPackageIdentityText } from './dataPackageFormat.ts'
 const REGIONS = ['cn', 'global'] as const
@@ -99,6 +103,7 @@ export function validateDataPackageWithHash(
   prepared: unknown,
   hash: (text: string) => string,
   previousDataset?: OperatorDataset,
+  includeParsedPayloads = false,
 ) {
   const envelopeErrors = validateDataPackageEnvelope(prepared)
   if (envelopeErrors.length)
@@ -267,5 +272,10 @@ export function validateDataPackageWithHash(
     if (new Set(structural).size !== 1)
       errors.push(`Localization changed ${region} catalog identities or stages.`)
   }
-  return { valid: errors.length === 0, errors, warnings: validation.warnings }
+  return {
+    valid: errors.length === 0,
+    errors,
+    warnings: validation.warnings,
+    ...(includeParsedPayloads && !errors.length ? { dataset, catalogs } : {}),
+  }
 }
