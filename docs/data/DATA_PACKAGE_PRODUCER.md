@@ -1,5 +1,7 @@
 # Prepared data producer
 
+Producer source identity is owned by `scripts/lib/dataProducerInventory.ts`. Its 25-file inventory includes every transitive producer dependency after the shared-module moves and the dataset-scoped operator index. Both the preparation CLI and scheduled refresh use this inventory. A source fingerprint change forces preparation even with unchanged upstream heads. Path or formatting changes intentionally change source identity. Compare payload bytes separately before reviewing a replacement package. Moving source does not authorize replacing the reviewed build pin.
+
 M2 implements a combined operator/Garrison producer using the existing normalization functions. It generates the format defined in [DATA_PACKAGE.md](DATA_PACKAGE.md) and compares against the frozen [M1 baseline](DATA_BASELINE.md). This producer prepares local artifacts and does not publish or activate them. Publication/build selection and application consumption are separate boundaries documented in [DATA_PACKAGE_DELIVERY.md](DATA_PACKAGE_DELIVERY.md) and [DATA_PACKAGE_READERS.md](DATA_PACKAGE_READERS.md).
 
 ## Commands

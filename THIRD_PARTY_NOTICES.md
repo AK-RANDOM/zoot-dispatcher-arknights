@@ -19,7 +19,7 @@ Generated data and artwork under `resources/bundled-data/` are intentionally exc
 
 - Source: `yuanyan3060/ArknightsGameResource`
 - Repository: https://github.com/yuanyan3060/ArknightsGameResource
-- Used for operator avatars, promotion portraits, outfit artwork, and the stage/enemy reference images bundled with Daily Challenge. The artwork source revision is selected separately in `src/shared/artworkSources.ts`; the build's `artwork-inventory.json` records the exact requested revision and references. Metadata package identity does not include this revision.
+- Used for operator avatars, promotion portraits, outfit artwork, and the stage/enemy reference images bundled with Daily Challenge. The artwork source revision is selected separately in `src/shared/artwork/artworkSources.ts`; the build's `artwork-inventory.json` records the exact requested revision and references. Metadata package identity does not include this revision.
 - GitHub reports the upstream repository license as **GNU Affero General Public License v3.0 (AGPL-3.0)**. The Arknights game artwork contained or represented there may also be subject to separate rights held by the game's rights holders. This project's MIT license does not replace or override those terms.
 
 ### Class / branch icons

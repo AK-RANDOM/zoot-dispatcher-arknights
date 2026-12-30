@@ -8,7 +8,7 @@ This document records the source-of-truth decisions behind the new granular oper
 - Canonical identity is the game-data `subProfessionId` from `character_table.json` / `char_patch_table.json`.
 - Subclass choices are ordered by original CN debut, using the earliest confirmed operator release in the full dataset. Same-day branches, including launch branches, are alphabetical; unknown dates sort last. Filtering out an operator does not change its subclass's original debut order.
 - The upstream EN `uniequip_data.json` currently contains untranslated `subProfessionName` values, so it is not used as the user-facing English label source.
-- `src/shared/operatorMetadata.ts` maintains the English label map for the current 72 playable branches.
+- `src/shared/operators/operatorMetadata.ts` maintains the English label map for the current 72 playable branches.
 - Newly introduced branches use the source-provided label from `uniequip_data.json` (EN, then CN) until an English label is maintained locally. If neither source has a label, the stable branch ID is shown. Validation reports a warning for new branches without blocking the operator update; missing IDs/names and incorrect labels for maintained branches remain errors.
 
 ## Garrison event representatives

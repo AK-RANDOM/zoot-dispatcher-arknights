@@ -1,5 +1,11 @@
 # Complete package readers
 
+The reader validates checksums and all payload semantics once, then returns those parsed payloads. Initialization reuses a validated package only when the canonical contents of its entire artifact match. A matching package ID alone is insufficient. Reuse is limited to one client initialization so clients never share mutable datasets. A usable current record defers checking previous data. A corrupt or ineligible current record still allows recovery through the previous record. Storage failure retains bundled startup and rejected update writes never replace active data.
+
+Operator indices and representative caches belong to immutable roster arrays through weak references. Dataset or localized-array replacement creates a fresh index. Changes to array length also rebuild it. Callers must replace arrays when editing operator fields. Representative cache keys include region, event identity, group, original release timestamp and ordered limited-banner IDs. Each regional cache is bounded to 1,024 selections. Main-story helpers, explicit event helpers, first eligible banner order, limited priority, date distance and stable ties retain their original precedence.
+
+`scripts/lib/dataPackageBundling.test.ts` uses deterministic packages and explicit fixture pins. `dataPackageBundling.integration.test.ts` separately validates the installed package against the reviewed source pin. The production bundler and CLI continue to default to that reviewed pin.
+
 M4 connects Windows and browser consumption to the selected data package. This is a local implementation, not a main-branch or production rollout. [Delivery](DATA_PACKAGE_DELIVERY.md) covers immutable hosting, channels and application build pins.
 
 ## Shared runtime boundary

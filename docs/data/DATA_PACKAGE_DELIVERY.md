@@ -4,7 +4,7 @@ M3 publishes immutable data versions separately from application source. The ini
 
 ## Build selection
 
-`src/shared/dataPackagePin.ts` selects an exact package ID, decoded artifact checksum/size and source-snapshot checksum. `npm run data:update` now installs this selection through `scripts/install-data-package.mts`; it never resolves live game-data tables or the current update channel. The legacy producer CLI is explicitly available as `data:legacy:update` for development.
+`src/shared/data-package/dataPackagePin.ts` selects an exact package ID, decoded artifact checksum/size and source-snapshot checksum. `npm run data:update` now installs this selection through `scripts/install-data-package.mts`; it never resolves live game-data tables or the current update channel. The legacy producer CLI is explicitly available as `data:legacy:update` for development.
 
 The Windows workflows, repository Pages workflow and root website all use that preparation command. The root website's existing workflow checks out application `main` and calls `data:update`, so it inherits the same pin without a separate source or workflow change. A clean rebuild of an older application commit retains its source-controlled data selection.
 
