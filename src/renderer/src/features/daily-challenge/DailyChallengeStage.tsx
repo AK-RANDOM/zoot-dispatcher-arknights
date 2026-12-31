@@ -1,6 +1,7 @@
 import { useInterfaceLanguage } from '../../app/interfaceLanguage'
 import { useStageText } from './stageLanguage'
 import useTouchCardActions from '../../hooks/useTouchCardActions'
+import useImageRecovery from '../../hooks/useImageRecovery'
 import ScrollText from '../../components/common/ScrollText'
 import { useRef, type ReactNode } from 'react'
 import { dailyStoryLine } from './dailyStoryLines'
@@ -21,7 +22,9 @@ export default function DailyChallengeStage({
   const { t } = useInterfaceLanguage()
   const challenge = useStageText(canonical)!
   const zoomDialog = useRef<HTMLDialogElement>(null)
-  const { ref: mapRef, handlers: mapActions } = useTouchCardActions<HTMLDivElement>(!forImage)
+  const map = useImageRecovery(dailyChallengeMapUrl(challenge.map))
+  const canZoom = !forImage && !!map.src
+  const { ref: mapRef, handlers: mapActions } = useTouchCardActions<HTMLDivElement>(canZoom)
   const date = new Date(challenge.date + 'T12:00:00Z')
   const storyLine = dailyStoryLine(canonical.eventTitle)
   const storyTitle =
@@ -119,12 +122,16 @@ export default function DailyChallengeStage({
         <div className="daily-challenge-media-row">
           <div className="daily-challenge-stage-info">
             <div ref={mapRef} {...mapActions} className="daily-challenge-map-frame">
-              <img
-                className="daily-challenge-map"
-                src={dailyChallengeMapUrl(challenge.map)}
-                alt={challenge.stage + ' map layout'}
-              />
-              {!forImage && (
+              {map.src ? (
+                <img
+                  className="daily-challenge-map"
+                  {...map}
+                  alt={challenge.stage + ' map layout'}
+                />
+              ) : (
+                <span className="daily-challenge-map-unavailable">Artwork unavailable</span>
+              )}
+              {canZoom && (
                 <div className="daily-challenge-map-actions draft-operator-actions">
                   <button
                     type="button"
@@ -143,7 +150,7 @@ export default function DailyChallengeStage({
         </div>
         {forImage && details}
       </div>
-      {!forImage && (
+      {canZoom && (
         <dialog
           ref={zoomDialog}
           className="daily-challenge-map-dialog"
@@ -157,10 +164,7 @@ export default function DailyChallengeStage({
               Close
             </button>
           </form>
-          <img
-            src={dailyChallengeMapUrl(challenge.map)}
-            alt={challenge.stage + ' enlarged map layout'}
-          />
+          <img {...map} alt={challenge.stage + ' enlarged map layout'} />
         </dialog>
       )}
     </section>

@@ -117,6 +117,54 @@ describe('owned runtime artwork manifest', () => {
     expect(fetchImpl).toHaveBeenCalledOnce()
     expect(String(fetchImpl.mock.calls[0][0])).toBe(`${ARTWORK_MIRROR_BASE}/main/current.json`)
   })
+  it('recovers the verified browser bundle when the site and mirror go offline', async () => {
+    const original = { ...(await fixture()), mirrorRevision: 'a'.repeat(40) }
+    const fetchImpl = vi.fn<typeof fetch>().mockRejectedValue(Error('offline'))
+    const bundled = vi.fn<() => Promise<unknown>>().mockResolvedValueOnce(original)
+    let stored: ArtworkManifest | undefined
+    const bundledCache = {
+      read: vi.fn(async () => stored),
+      write: vi.fn(async (value: ArtworkManifest) => {
+        stored = structuredClone(value)
+      }),
+    }
+    const options = { bundled, bundledCache, fetchImpl }
+    const first = new ArtworkManifestClient(options)
+    const key = 'avatar/char_test.png'
+    const entry = await first.resolve(key)
+    expect(entry?.mirrorRevision).toBe(original.mirrorRevision)
+    expect(bundledCache.read).not.toHaveBeenCalled()
+    bundled
+      .mockRejectedValueOnce(Error('offline'))
+      .mockResolvedValueOnce({ ...original, assets: {} })
+    for (let retry = 0; retry < 2; retry++) {
+      expect(await new ArtworkManifestClient(options).resolve(key)).toEqual(entry)
+    }
+    expect(bundledCache.write).toHaveBeenCalledOnce()
+    expect(bundledCache.read).toHaveBeenCalledTimes(2)
+    stored = { ...original, assets: {} }
+    expect(await new ArtworkManifestClient(options).resolve(key)).toBeNull()
+  })
+
+  it('retries empty local sources after reconnect and tolerates disabled browser storage', async () => {
+    const original = await fixture()
+    const bundled = vi.fn().mockRejectedValueOnce(Error('offline')).mockResolvedValue(original)
+    const unavailable = vi.fn().mockRejectedValue(Error('storage disabled'))
+    const client = new ArtworkManifestClient({
+      bundled,
+      bundledCache: { read: unavailable, write: unavailable },
+      fetchImpl: vi.fn().mockRejectedValue(Error('offline')),
+    })
+    const key = 'avatar/char_test.png'
+    expect(await client.resolve(key)).toBeNull()
+    expect(await client.resolve(key)).toBeNull()
+    expect(bundled).toHaveBeenCalledOnce()
+    await client.refresh(true)
+    expect(await client.resolve(key)).toEqual(original.assets[key])
+    expect(bundled).toHaveBeenCalledTimes(2)
+    expect(unavailable).toHaveBeenCalledTimes(2)
+  })
+
   it('activates artwork-only additions without reinstalling metadata and retains cache identities', async () => {
     const original = await fixture('2026-12-01T00:00:00Z'),
       next = await fixture()

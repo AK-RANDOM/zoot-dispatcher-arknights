@@ -7,13 +7,22 @@ import {
   mirroredArtworkUrl,
 } from '../../../../shared/artwork/artworkManifest'
 
+const bundledUrl = `${import.meta.env.BASE_URL}operator-data/artwork-manifest.json`
+const artworkCache = () => caches.open('zoot-artwork-v1')
 const manifest = new ArtworkManifestClient({
   load: async () => JSON.parse(localStorage.getItem('zoot-artwork-manifest-v1') ?? 'null'),
   save: async (value) => {
     localStorage.setItem('zoot-artwork-manifest-v1', JSON.stringify(value))
   },
-  bundled: async () =>
-    (await fetch(`${import.meta.env.BASE_URL}operator-data/artwork-manifest.json`)).json(),
+  bundled: async () => {
+    const response = await fetch(bundledUrl, { signal: AbortSignal.timeout(8000) })
+    if (!response.ok) throw new Error('Bundled artwork manifest unavailable')
+    return response.json()
+  },
+  bundledCache: {
+    read: async () => (await (await artworkCache()).match(bundledUrl))?.json(),
+    write: async (value) => (await artworkCache()).put(bundledUrl, Response.json(value)),
+  },
 })
 export const refreshMirroredArtwork = () => manifest.refresh(true)
 export const mirroredVariants = () => manifest.variantIndex()
@@ -30,7 +39,7 @@ export async function mirroredImage(reference: string, variant = 1): Promise<str
     const cacheKey = `${ARTWORK_MIRROR_BASE}/cache/sha256/${entry.sha256}.png`
     let cache: Cache | undefined
     try {
-      cache = await caches.open('zoot-artwork-v1')
+      cache = await artworkCache()
     } catch {
       /* storage unavailable */
     }

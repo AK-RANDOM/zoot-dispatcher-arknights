@@ -8,6 +8,13 @@
 .daily-challenge-stage-info > h3 {
   margin: 0;
 }
+.daily-challenge-map-unavailable {
+  display: grid;
+  height: 100%;
+  place-items: center;
+  color: var(--theme-muted, #d7d7dd);
+  background: var(--theme-inset, #111113);
+}
 .daily-challenge-map {
   display: block;
   width: 100%;

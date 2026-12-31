@@ -155,7 +155,6 @@ export async function validateArtworkManifest(value: unknown): Promise<ArtworkMa
 export class ArtworkManifestClient {
   private manifest?: ArtworkManifest
   private pending?: Promise<void>
-  private initialized = false
   private lastCheck = 0
   constructor(
     private options: {
@@ -163,27 +162,44 @@ export class ArtworkManifestClient {
       load?: () => Promise<unknown>
       save?: (manifest: ArtworkManifest) => Promise<void>
       bundled?: () => Promise<unknown>
+      bundledCache?: {
+        read: () => Promise<unknown>
+        write: (manifest: ArtworkManifest) => Promise<void>
+      }
     } = {},
   ) {}
   async refresh(force = false): Promise<void> {
     if (this.pending) return this.pending
     this.pending = (async () => {
-      if (!this.initialized) {
-        this.initialized = true
-        for (const load of [this.options.load, this.options.bundled]) {
+      if (
+        !force &&
+        this.lastCheck &&
+        Date.now() - this.lastCheck < (this.manifest ? 60 * 60_000 : 60_000)
+      )
+        return
+      // An offline first request can fail before the browser has any local data.
+      // Retry the local sources on the next check until a valid manifest is found.
+      if (!this.manifest) {
+        const { load, bundled, bundledCache } = this.options
+        for (const source of [load, bundled, bundledCache?.read]) {
+          if (!source) continue
           try {
-            const candidate = await validateArtworkManifest(await load?.())
+            const candidate = await validateArtworkManifest(await source())
             if (
               !this.manifest ||
               Date.parse(candidate.publishedAt) > Date.parse(this.manifest.publishedAt)
             )
               this.manifest = candidate
+            if (source === bundled) {
+              // Save only validated data. Never replace an artwork-only update in storage.
+              await bundledCache?.write(candidate).catch(() => undefined)
+              break
+            }
           } catch {
             /* preserve other recovery sources */
           }
         }
       }
-      if (!force && Date.now() - this.lastCheck < (this.manifest ? 60 * 60_000 : 60_000)) return
       this.lastCheck = Date.now()
       try {
         const response = await (this.options.fetchImpl ?? fetch)(

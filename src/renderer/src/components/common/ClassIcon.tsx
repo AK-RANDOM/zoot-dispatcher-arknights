@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import type { OperatorClass } from '../../../../shared/operators/operator'
 import { CLASS_ICON_FILES } from '../../../../shared/operators/operatorAssets'
 import { bundledIconUrl } from '../artwork/bundledIcons'
+import useImageRecovery from '../../hooks/useImageRecovery'
 import simpleCaster from '../../assets/class-icon/caster.png'
 import simpleDefender from '../../assets/class-icon/defender.png'
 import simpleGuard from '../../assets/class-icon/guard.png'
@@ -38,7 +39,7 @@ export default function ClassIcon({
       ? simpleClassIcons[operatorClass]
       : bundledIconUrl('class-icons', CLASS_ICON_FILES[operatorClass])
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null)
-  const imageUrl = bundledUrl ?? fallbackUrl
+  const image = useImageRecovery(bundledUrl ?? fallbackUrl)
 
   useEffect(() => {
     let active = true
@@ -60,8 +61,8 @@ export default function ClassIcon({
       title={operatorClass}
       aria-label={operatorClass}
     >
-      {imageUrl ? (
-        <img src={imageUrl} alt="" draggable={false} />
+      {image.src ? (
+        <img {...image} alt="" draggable={false} />
       ) : (
         <span className="class-icon__fallback" aria-hidden="true">
           {operatorClass.slice(0, 2).toUpperCase()}

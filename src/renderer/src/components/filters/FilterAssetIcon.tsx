@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { subclassIconFile } from '../../../../shared/operators/operatorAssets'
 import { bundledIconUrl } from '../artwork/bundledIcons'
+import useImageRecovery from '../../hooks/useImageRecovery'
 
 type AssetKind = 'subclass' | 'faction'
 
@@ -18,7 +19,7 @@ function FilterAssetIcon({
       ? bundledIconUrl('subclass-icons', subclassIconFile(id))
       : bundledIconUrl('faction-icons', `logo_${id}.png`)
   const [fallbackUrl, setFallbackUrl] = useState<string | null>(null)
-  const url = bundledUrl ?? fallbackUrl
+  const image = useImageRecovery(bundledUrl ?? fallbackUrl)
 
   useEffect(() => {
     let active = true
@@ -34,8 +35,8 @@ function FilterAssetIcon({
     }
   }, [bundledUrl, id, kind])
 
-  return url ? (
-    <img className={className} src={url} alt="" aria-hidden="true" draggable={false} />
+  return image.src ? (
+    <img className={className} {...image} alt="" aria-hidden="true" draggable={false} />
   ) : (
     <span className={`${className} filter-asset-icon--placeholder`} aria-hidden="true" />
   )
