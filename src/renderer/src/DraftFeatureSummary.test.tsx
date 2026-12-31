@@ -16,9 +16,9 @@ describe('Draft setup feature summary', () => {
     expect(summary(name)).toBe('')
   })
   it.each([
-    ['ZOOT Strict', 45, 3],
-    ['ZOOT Lax', 70, 4],
-    ['Arknights Headhunting', 55, 2],
+    ['ZOOT Strict', 35, 3],
+    ['ZOOT Lax', 55, 4],
+    ['Arknights Headhunting', 45, 2],
   ] as const)('uses the selected %s rules', (name, points, rerolls) => {
     const book = BUILT_IN_DRAFT_RULEBOOKS.find((item) => item.identifier.name === name)!
     const economy = renderToStaticMarkup(
@@ -26,16 +26,17 @@ describe('Draft setup feature summary', () => {
     )
     expect(economy).toContain('Starting points · ' + points)
     expect(economy).not.toContain('★ pick')
-    expect(economy).toContain('0 → -2 → -3 → -5 → -6')
-    expect(economy).toContain('Forfeit</th><td>+4')
+    expect(economy).toContain('Hold upkeep</th><td>-1')
+    expect(economy).toContain('Forfeit</th><td>+6')
     const html = summary(name)
     expect(html).toContain('<table aria-label="Additional Features">')
     expect(html).toContain('<th scope="col">Description</th>')
     expect(html).toContain('<th scope="row">Economy</th>')
     expect(html).toContain('Start with ' + points + ' points')
     expect(html).toContain('Up to ' + rerolls + ' per draft')
-    expect(html).toContain('Forfeit (+4 points)')
+    expect(html).toContain('Forfeit (+6 points)')
     expect(html).toContain('Hold (-3 points)')
-    expect(html).toContain('Expand (-2 points)')
+    expect(html).not.toContain('Expand')
+    expect(html).not.toContain('Overflow')
   })
 })

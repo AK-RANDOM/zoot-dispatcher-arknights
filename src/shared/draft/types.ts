@@ -93,7 +93,7 @@ export interface DraftCapacityRules {
 
 export type DraftHoldUpkeepRules =
   | { mode: 'none' }
-  | { mode: 'static'; cost: number }
+  | { mode: 'static'; cost: number; includeForfeit?: boolean }
   | { mode: 'escalating'; baseCost: number; escalation: number }
   | { mode: 'schedule'; costs: number[]; repeatLast: boolean }
 

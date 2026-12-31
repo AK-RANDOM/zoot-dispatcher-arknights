@@ -1,3 +1,4 @@
+import { draftPrices1101 } from './draftPrices1101'
 import { DRAFT_OFFER_SIZE, type DraftActionRules, type DraftEconomyRules } from '../draft'
 import { arknightsBucketForRarity, type DraftPullDistribution } from '../draftDistribution'
 import { SHARED_BALANCE_PRICING_PROFILE_ID } from '../draftPricingProfile'
@@ -138,7 +139,7 @@ export const DEV_STRICT_DRAFT_RULEBOOK: DraftRulebook = {
   schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
   identifier: {
     id: DEV_STRICT_DRAFT_RULEBOOK_ID,
-    name: 'ZOOT Strict',
+    name: 'ZOOT Strict (Legacy)',
     description: '#58 scarcity-oriented balance preset.',
     createdAt: '2026-10-10T00:00:00.000Z',
     revision: BALANCE_PRESET_REVISION,
@@ -166,7 +167,7 @@ export const ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK: DraftRulebook = {
   schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
   identifier: {
     id: ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK_ID,
-    name: 'Arknights Headhunting',
+    name: 'Arknights Headhunting (Legacy)',
     description: '#58 Arknights-like appearance-scarcity balance preset.',
     createdAt: '2026-10-10T00:00:00.000Z',
     revision: BALANCE_PRESET_REVISION,
@@ -197,7 +198,7 @@ export const DEV_LAX_DRAFT_RULEBOOK: DraftRulebook = {
   schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
   identifier: {
     id: DEV_LAX_DRAFT_RULEBOOK_ID,
-    name: 'ZOOT Lax',
+    name: 'ZOOT Lax (Legacy)',
     description: '#58 high-steering balance preset.',
     createdAt: '2026-10-10T00:00:00.000Z',
     revision: BALANCE_PRESET_REVISION,
@@ -221,13 +222,77 @@ export const DEV_LAX_DRAFT_RULEBOOK: DraftRulebook = {
   interactions: [],
 }
 
-export const BUILT_IN_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
-  STANDARD_DRAFT_RULEBOOK,
-  SIMPLE_WEIGHTED_DRAFT_RULEBOOK,
+export const LEGACY_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
   ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK,
   DEV_LAX_DRAFT_RULEBOOK,
   DEV_STRICT_DRAFT_RULEBOOK,
 ]
+
+function currentPreset(
+  legacy: DraftRulebook,
+  startingPoints: number,
+  charges: number,
+): DraftRulebook {
+  const actions = balanceActionRules(charges, 0)
+  actions.reroll.perRoundLimit = null
+  actions.slotExpansion = {
+    enabled: false,
+    perRoundLimit: null,
+    perDraftLimit: null,
+    cooldownRounds: 0,
+  }
+  return {
+    schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
+    identifier: {
+      ...legacy.identifier,
+      id: legacy.identifier.id + ':1.10.1',
+      name: legacy.identifier.name.replace(' (Legacy)', ''),
+      createdAt: '2026-12-31T00:00:00.000Z',
+      revision: '1.10.1',
+    },
+    generalRules: {
+      offerSize: legacy.generalRules.offerSize,
+      pullDistribution: structuredClone(legacy.generalRules.pullDistribution),
+      maxRounds: 15,
+      actionRules: actions,
+      capacityRules: {
+        enabled: true,
+        startingActiveSlots: 12,
+        overflowSlots: 0,
+        maxActiveSlots: 12,
+      },
+      economyRules: {
+        ...balanceEconomy(startingPoints),
+        rarityCosts: { ...SHARED_BALANCE_RARITY_COSTS, 5: -6 },
+        forfeitRebate: 6,
+        holdUpkeep: { mode: 'static', cost: -1, includeForfeit: true },
+        slotExpansionCost: 0,
+      },
+    },
+    pool: { source: 'inherit-global' },
+    overrides: { operatorCosts: { ...draftPrices1101 } },
+    interactions: [],
+  }
+}
+
+export const BUILT_IN_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
+  STANDARD_DRAFT_RULEBOOK,
+  SIMPLE_WEIGHTED_DRAFT_RULEBOOK,
+  currentPreset(ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, 45, 2),
+  currentPreset(DEV_LAX_DRAFT_RULEBOOK, 55, 4),
+  currentPreset(DEV_STRICT_DRAFT_RULEBOOK, 35, 3),
+]
+
+// Resolve a saved selection without exposing the migration fixtures in the picker.
+export function visibleDraftRulebook(id: string): DraftRulebook {
+  const currentId = LEGACY_DRAFT_RULEBOOKS.some((book) => book.identifier.id === id)
+    ? id + ':1.10.1'
+    : id
+  return (
+    BUILT_IN_DRAFT_RULEBOOKS.find((book) => book.identifier.id === currentId) ??
+    STANDARD_DRAFT_RULEBOOK
+  )
+}
 
 export function createEmptyDraftRulebookEligibility(): DraftRulebookEligibility {
   return { allOf: [], anyOf: [], noneOf: [] }

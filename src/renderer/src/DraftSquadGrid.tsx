@@ -246,7 +246,11 @@ export default function DraftSquadGrid({
           className={`draft-squad-layout${showContextualColumn ? ' draft-squad-layout--with-capacity' : ''}`}
         >
           <div className="draft-squad-grid" aria-label="Selected squad slots">
-            {squad.slots.map((slot) => {
+            {squad.slots.map((item) => {
+              const slot =
+                item.state === 'expandable' && !configuration.actionRules.slotExpansion.enabled
+                  ? { ...item, state: 'invalid' as const }
+                  : item
               const operator = slot.operatorId ? (operatorById.get(slot.operatorId) ?? null) : null
               return (
                 <div
