@@ -47,10 +47,7 @@ jobs:
           if ($process.ExitCode -ne 0) {
             throw "Raw Windows application exited with code $($process.ExitCode)."
           }
-          $report = Get-Content -LiteralPath $env:AKR_SMOKE_REPORT -Raw | ConvertFrom-Json
-          if (-not $report.packaged -or $report.build.applicationCommit -ne $env:GITHUB_SHA -or $report.build.sourceDirty -or $report.info.packageId -ne $report.build.packageId -or $report.artworkId -ne $report.build.artworkId) {
-            throw 'Raw Windows provenance does not match this source/data/artwork selection.'
-          }
+          node --experimental-transform-types scripts/verification/check-build.mts --windows "$env:AKR_SMOKE_REPORT"
       - uses: actions/upload-artifact@v7
         with:
           name: windows-raw-electron
@@ -70,10 +67,7 @@ jobs:
           $process = Start-Process -FilePath $app.FullName -PassThru -WindowStyle Hidden
           if (-not $process.WaitForExit(60000)) { $process.Kill(); throw 'Portable smoke test timed out.' }
           if ($process.ExitCode -ne 0) { throw "Portable smoke test exited $($process.ExitCode)." }
-          $report = Get-Content -LiteralPath $env:AKR_SMOKE_REPORT -Raw | ConvertFrom-Json
-          if (-not $report.packaged -or $report.build.applicationCommit -ne $env:GITHUB_SHA -or $report.build.sourceDirty -or $report.info.packageId -ne $report.build.packageId -or $report.artworkId -ne $report.build.artworkId -or $report.catalogs.Count -ne 10) {
-            throw 'Portable provenance does not match this source/data/artwork selection.'
-          }
+          node --experimental-transform-types scripts/verification/check-build.mts --windows "$env:AKR_SMOKE_REPORT"
       - uses: actions/upload-artifact@v7
         if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main'
         with:

@@ -124,6 +124,8 @@ npm run build:win
 
 ### Preview and deployment
 
+Follow the [release verification checklist](docs/release/VERIFICATION.md) for clean local builds, offline checks, package provenance and deployment order.
+
 Use `dev` for review. GitHub Actions publishes a Windows portable prerelease
 from `dev`. Promote the reviewed changes to `main` only
 after the project owner's explicit approval. A push to `main` publishes the stable Windows release.
