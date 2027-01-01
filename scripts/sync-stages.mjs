@@ -7,10 +7,7 @@ import assert from 'node:assert/strict'
 import { resolveStageModifiers } from '../src/shared/stages/stageModifiers.ts'
 
 const app = resolve(import.meta.dirname, '..')
-const sibling = join(app, '../zoot-stages')
-const source = resolve(
-  env.ZOOT_STAGES_ROOT || (existsSync(sibling) ? sibling : join(app, '../zoot-suite/zoot-stages')),
-)
+const source = resolve(env.ZOOT_STAGES_ROOT || join(app, '../zoot-stages'))
 const output = join(app, 'src/shared/stages')
 const renderer = join(app, 'src/renderer/src')
 const pin = JSON.parse(readFileSync(join(output, 'pin.json'), 'utf8'))
