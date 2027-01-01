@@ -34,11 +34,7 @@ export function OpeningThemeHeading({
     <div className="is-opening__theme-heading" key={theme.id}>
       <GameArt src={isThemeAvatarUrl(theme)} alt="" />
       <p className="eyebrow">
-        <ScrollText
-          text={forImage ? `IS${theme.number}` : `Integrated Strategies ${theme.number}`}
-          isTheme
-          forImage={forImage}
-        />
+        <ScrollText text={`Integrated Strategies ${theme.number}`} isTheme forImage={forImage} />
       </p>
       <h3>
         <ScrollText text={theme.name} forImage={forImage} />

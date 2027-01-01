@@ -1,6 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { IS_OPENING_STRATEGIES } from '../../../../../shared/is-starter/isStarter'
+import { IS_OPENING_STRATEGIES, IS_OPENING_THEMES } from '../../../../../shared/is-starter/isStarter'
+import { OpeningThemeHeading } from './ISStarterDisplay'
 import ISStarterPage from './ISStarterPage'
 
 vi.mock('../../../components/sharing/SquadShareButton', () => ({
@@ -39,6 +40,11 @@ describe('IS Opening Randomize All availability', () => {
   it('waits until operator data is ready', () => {
     expect(randomizeAllButton(false)).toContain('disabled')
   })
+})
+
+it.each(IS_OPENING_THEMES)('keeps the full IS$number heading in shared images', (theme) => {
+  const html = renderToStaticMarkup(<OpeningThemeHeading theme={theme} forImage />)
+  expect(html).toContain(`Integrated Strategies ${theme.number}`)
 })
 
 describe('IS Starter setup defaults', () => {
