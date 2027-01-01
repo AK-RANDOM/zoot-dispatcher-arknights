@@ -11,18 +11,12 @@ import {
 import { BUILT_IN_DRAFT_RULEBOOKS, STRICT_PRESET, serializeDraftRulebook } from './draftRulebook'
 import { analyzeDraftRulebookImport } from './draftRulebookPortability'
 import { resolveDraftRulebookExecution } from './draftRulebookExecution'
-import { BUILT_IN_DRAFT_PRICING_PROFILES } from './draftPricingProfile'
 
 // Simulate ownership exclusions before resolving each Rulebook against the global pool.
 const owned = dataset.operators.filter((op, index) => op.availableOn.global && index % 4 !== 0)
 const ownedIds = new Set(owned.map((op) => op.id))
 // Use the same 1.10.1 valuation for all five modes, including free drafts.
-const pricing = resolveDraftRulebookExecution(
-  STRICT_PRESET,
-  dataset.operators,
-  owned,
-  BUILT_IN_DRAFT_PRICING_PROFILES,
-).configuration
+const pricing = resolveDraftRulebookExecution(STRICT_PRESET, dataset.operators, owned).configuration
 if (!pricing) throw new Error('Missing shared balance prices')
 const premiumIds = new Set(
   owned
@@ -44,12 +38,7 @@ describe('Draft Rulebook simulations', () => {
           configuration: resolved,
           pool,
           valid,
-        } = resolveDraftRulebookExecution(
-          imported.rulebook,
-          dataset.operators,
-          owned,
-          BUILT_IN_DRAFT_PRICING_PROFILES,
-        )
+        } = resolveDraftRulebookExecution(imported.rulebook, dataset.operators, owned)
         if (!valid || !resolved) throw Error('Invalid Rulebook execution')
         const configuration = resolved
         expect(pool.map((op) => op.id)).toEqual(owned.map((op) => op.id))

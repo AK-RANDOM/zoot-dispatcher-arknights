@@ -4,11 +4,8 @@ import {
   profiles1100,
   economyBooks1101,
 } from '../../../shared/test-support/releasedDraft'
-import {
-  BUILT_IN_DRAFT_RULEBOOKS,
-  LEGACY_DRAFT_RULEBOOKS,
-} from '../../../shared/draft/draftRulebook'
-import { BUILT_IN_DRAFT_PRICING_PROFILES } from '../../../shared/draft/draftPricingProfile'
+import { BUILT_IN_DRAFT_RULEBOOKS } from '../../../shared/draft/draftRulebook'
+import { SHARED_BALANCE_PRICING_PROFILE } from '../../../shared/draft/draftPricingProfile'
 import { resolveDraftRulebookExecution } from '../../../shared/draft/draftRulebookExecution'
 import { startDraft, applyDraftAction } from '../../../shared/draft/draft'
 import { DraftSquadHistoryRecorder } from '../features/dispatch/draft/draftSquadHistory'
@@ -26,13 +23,7 @@ import { LEGACY_SELECTED_RULEBOOK_KEY } from './rendererPersistenceMigration'
 
 it('matches both signed release tables and all published preset settings', () => {
   expect(BUILT_IN_DRAFT_RULEBOOKS).toEqual([...books1100.slice(0, 2), ...economyBooks1101])
-  expect(BUILT_IN_DRAFT_PRICING_PROFILES).toEqual(profiles1100)
-  expect(LEGACY_DRAFT_RULEBOOKS).toEqual(
-    books1100.slice(2).map((book) => ({
-      ...book,
-      identifier: { ...book.identifier, name: book.identifier.name + ' (Legacy)' },
-    })),
-  )
+  expect([SHARED_BALANCE_PRICING_PROFILE]).toEqual(profiles1100)
 })
 
 it.each(books1100.slice(2))(
@@ -124,3 +115,16 @@ it.each([...books1100, ...economyBooks1101])(
     }
   },
 )
+
+it('resolves historical prices into independent configurations with explicit prices first', () => {
+  const old = structuredClone(books1100[2])
+  old.overrides.operatorCosts.char_103_angel = -8
+  const resolve = () =>
+    resolveDraftRulebookExecution(old, pool, pool).configuration!.economyRules.operatorCostOverrides
+  const first = resolve()
+  expect(first).toEqual({ ...profiles1100[0].operatorCosts, char_103_angel: -8 })
+  first.char_4152_morphs = 0
+  expect(resolve().char_4152_morphs).toBe(-60)
+  expect(old.overrides.operatorCosts).toEqual({ char_103_angel: -8 })
+  expect(profiles1100[0].operatorCosts.char_103_angel).toBe(-21)
+})

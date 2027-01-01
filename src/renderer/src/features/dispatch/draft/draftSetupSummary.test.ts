@@ -1,9 +1,9 @@
 import { expect, it } from 'vitest'
 import {
   SIMPLE_WEIGHTED_DRAFT_RULEBOOK,
-  ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK,
-  DEV_LAX_DRAFT_RULEBOOK,
-  DEV_STRICT_DRAFT_RULEBOOK,
+  HEADHUNTING_PRESET,
+  LAX_PRESET,
+  STRICT_PRESET,
   STANDARD_DRAFT_RULEBOOK,
 } from '../../../../../shared/draft/draftRulebook'
 import { resolveDraftEngineConfiguration } from '../../../../../shared/draft/draft'
@@ -11,9 +11,9 @@ import { draftSetupSummary } from './draftSetupSummary'
 
 it.each([
   [SIMPLE_WEIGHTED_DRAFT_RULEBOOK, 'No Economy, Pick 1 of 4, 6% 6★ rate'],
-  [ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, '55 starting points, Pick 1 of 5, 2% 6★ rate'],
-  [DEV_LAX_DRAFT_RULEBOOK, '70 starting points, Pick 1 of 4, 15% 6★ rate'],
-  [DEV_STRICT_DRAFT_RULEBOOK, '45 starting points, Pick 1 of 3, 10% 6★ rate'],
+  [HEADHUNTING_PRESET, '45 starting points, Pick 1 of 5, 2% 6★ rate'],
+  [LAX_PRESET, '55 starting points, Pick 1 of 4, 15% 6★ rate'],
+  [STRICT_PRESET, '35 starting points, Pick 1 of 3, 10% 6★ rate'],
 ] as const)('summarizes %s from the actual preset rules', (rulebook, expected) => {
   expect(draftSetupSummary(rulebook, [])).toBe(expected)
 })

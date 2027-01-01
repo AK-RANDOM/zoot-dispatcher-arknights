@@ -1,5 +1,5 @@
 import type { Operator } from '../operators/operator'
-import type { DraftPricingProfile } from './draftPricingProfile'
+import { resolveSavedPricingProfile, type DraftPricingProfile } from './draftPricingProfile'
 import {
   resolveDraftConfiguration,
   validateDraftConfiguration,
@@ -48,7 +48,7 @@ export function resolveDraftRulebookExecution(
   const baseValidation = validateDraftRulebook(rulebook)
   const pricingProfileId = rulebook.generalRules.pricingProfileId ?? null
   const pricingProfile = pricingProfileId
-    ? (pricingProfiles.find((profile) => profile.id === pricingProfileId) ?? null)
+    ? resolveSavedPricingProfile(pricingProfileId, pricingProfiles)
     : null
   const validation =
     pricingProfileId && !pricingProfile

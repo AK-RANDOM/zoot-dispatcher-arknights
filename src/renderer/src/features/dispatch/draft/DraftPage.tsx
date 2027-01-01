@@ -10,10 +10,6 @@ import {
   type DraftRulebook,
 } from '../../../../../shared/draft/draftRulebook'
 import { resolveDraftRulebookExecution } from '../../../../../shared/draft/draftRulebookExecution'
-import {
-  BUILT_IN_DRAFT_PRICING_PROFILES,
-  type DraftPricingProfile,
-} from '../../../../../shared/draft/draftPricingProfile'
 import DraftSessionView from './DraftSessionView'
 import GarrisonDispatchRibbon from '../garrison/GarrisonDispatchRibbon'
 import type { GarrisonDispatchControls } from '../garrison/garrisonDispatch'
@@ -45,7 +41,6 @@ function ConfiguredRulebookDraft({
   globalPool,
   targetSize,
   ready,
-  pricingProfiles,
   rulebookControl,
   setup,
   previewRulebook,
@@ -60,7 +55,6 @@ function ConfiguredRulebookDraft({
   globalPool: readonly Operator[]
   targetSize: number
   ready: boolean
-  pricingProfiles: readonly DraftPricingProfile[]
   rulebookControl?: React.ReactNode
   setup: SetupActions
   previewRulebook: DraftRulebook
@@ -75,12 +69,7 @@ function ConfiguredRulebookDraft({
   const resolvePreset = useCallback(
     (preset: DraftRulebook) => {
       if (!dataset) return null
-      const resolved = resolveDraftRulebookExecution(
-        preset,
-        dataset.operators,
-        globalPool,
-        pricingProfiles,
-      )
+      const resolved = resolveDraftRulebookExecution(preset, dataset.operators, globalPool)
       // Apply the Garrison restriction after resolving every Rulebook pool source.
       const pool = allowedOperatorIds
         ? resolved.pool.filter((operator) => allowedOperatorIds.has(operator.id))
@@ -91,7 +80,7 @@ function ConfiguredRulebookDraft({
         limitedByGarrison: pool.length < resolved.pool.length,
       }
     },
-    [dataset, globalPool, pricingProfiles, allowedOperatorIds],
+    [dataset, globalPool, allowedOperatorIds],
   )
   const execution = useMemo(() => resolvePreset(rulebook), [rulebook, resolvePreset])
   const previewExecution = useMemo(
@@ -238,7 +227,6 @@ export default function DraftPage({
         globalPool={operators}
         targetSize={targetSize}
         ready={ready}
-        pricingProfiles={BUILT_IN_DRAFT_PRICING_PROFILES}
         setup={{
           onOpen: () => setPendingId(null),
           onCancel: () => setPendingId(null),

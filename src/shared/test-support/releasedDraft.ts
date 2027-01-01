@@ -756,3 +756,9 @@ export const economyBooks1101: DraftRulebook[] = [
     interactions: [],
   },
 ]
+
+// Preserve the 1.10.1 hidden labels without packaging the old presets in the picker.
+export const LEGACY_DRAFT_RULEBOOKS = books1100.slice(2).map((book) => ({
+  ...book,
+  identifier: { ...book.identifier, name: book.identifier.name + ' (Legacy)' },
+}))

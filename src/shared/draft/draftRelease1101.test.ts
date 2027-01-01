@@ -1,3 +1,4 @@
+import { LEGACY_DRAFT_RULEBOOKS } from '../test-support/releasedDraft'
 import { expect, it } from 'vitest'
 import {
   applyDraftAction,
@@ -7,13 +8,11 @@ import {
 } from './draft'
 import {
   BUILT_IN_DRAFT_RULEBOOKS,
-  LEGACY_DRAFT_RULEBOOKS,
   visibleDraftRulebook,
   serializeDraftRulebook,
   deserializeDraftRulebook,
 } from './draftRulebook'
 import { resolveDraftRulebookExecution } from './draftRulebookExecution'
-import { BUILT_IN_DRAFT_PRICING_PROFILES } from './draftPricingProfile'
 import type { Operator } from '../operators/operator'
 
 const pool = Array.from({ length: 50 }, (_, i) => ({ id: 'test' + i, rarity: 4 }) as Operator)
@@ -34,8 +33,7 @@ it.each(LEGACY_DRAFT_RULEBOOKS)(
     expect(book.identifier.id).not.toBe(legacy.identifier.id)
     expect(visibleDraftRulebook(book.identifier.id)).toBe(book)
     expect(deserializeDraftRulebook(serializeDraftRulebook(book))).toEqual(book)
-    const resolve = (b: typeof book) =>
-      resolveDraftRulebookExecution(b, pool, pool, BUILT_IN_DRAFT_PRICING_PROFILES).configuration!
+    const resolve = (b: typeof book) => resolveDraftRulebookExecution(b, pool, pool).configuration!
     const old = resolve(legacy)
     const configuration = resolve(book)
     expect(configuration.pullDistribution).toEqual(old.pullDistribution)

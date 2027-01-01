@@ -74,7 +74,7 @@ useDraftSession()
 DraftSessionView
 ```
 
-`STANDARD_DRAFT_RULEBOOK` goes through this same path. The picker exposes five built-ins. Old economy selections map to their 1.10.1 successors when loaded. History retains the original Rulebook and resolved prices.
+`STANDARD_DRAFT_RULEBOOK` goes through this same path. The picker exposes five built-ins. Old economy selections map to their 1.10.1 successors when loaded. History retains the original Rulebook and resolved prices. The three hidden Legacy definitions live in test fixtures. Older library entries keep their saved profile IDs. Execution copies linked prices into each configuration before applying operator overrides. Missing custom profiles produce a validation error.
 
 The execution identity includes the Rulebook execution identity, effective operator pool, and target squad size. Changing any of those resets the Draft session rather than allowing stale state to cross configurations.
 

@@ -4,11 +4,10 @@ import {
   getDraftOperatorCostForStateWithConfiguration,
   resolveDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import { BUILT_IN_DRAFT_PRICING_PROFILES } from '../../../../../shared/draft/draftPricingProfile'
 import {
-  ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK,
-  DEV_LAX_DRAFT_RULEBOOK,
-  DEV_STRICT_DRAFT_RULEBOOK,
+  HEADHUNTING_PRESET,
+  LAX_PRESET,
+  STRICT_PRESET,
 } from '../../../../../shared/draft/draftRulebook'
 import { resolveDraftRulebookExecution } from '../../../../../shared/draft/draftRulebookExecution'
 import { groupOperatorsByPrice } from './DraftOperatorPrices'
@@ -53,7 +52,7 @@ it('lists only prices different from rarity defaults and ignores squad interacti
   ])
 })
 
-it.each([ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, DEV_LAX_DRAFT_RULEBOOK, DEV_STRICT_DRAFT_RULEBOOK])(
+it.each([HEADHUNTING_PRESET, LAX_PRESET, STRICT_PRESET])(
   'prices Morpheus and both Pramanix forms in $identifier.name',
   (preset) => {
     const operators = [
@@ -61,12 +60,7 @@ it.each([ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, DEV_LAX_DRAFT_RULEBOOK, DEV_STRIC
       { ...historyTestPool[1], id: 'char_1046_sbell2', rarity: 6 as const },
       { ...historyTestPool[2], id: 'char_174_slbell', rarity: 5 as const },
     ]
-    const { configuration } = resolveDraftRulebookExecution(
-      preset,
-      operators,
-      operators,
-      BUILT_IN_DRAFT_PRICING_PROFILES,
-    )
+    const { configuration } = resolveDraftRulebookExecution(preset, operators, operators)
     expect(configuration).not.toBeNull()
     expect(
       operators.map((op) =>
@@ -76,10 +70,9 @@ it.each([ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, DEV_LAX_DRAFT_RULEBOOK, DEV_STRIC
           configuration!,
         ),
       ),
-    ).toEqual([-60, -55, -7])
+    ).toEqual([-60, -60, -6])
     expect(groupOperatorsByPrice(operators, configuration!).map((group) => group.label)).toEqual([
       'Spend 60 points',
-      'Spend 55 points',
     ])
   },
 )

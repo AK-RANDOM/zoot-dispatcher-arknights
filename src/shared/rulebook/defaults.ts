@@ -1,80 +1,11 @@
 import { draftPrices1101 } from './draftPrices1101'
-import { DRAFT_OFFER_SIZE, type DraftActionRules, type DraftEconomyRules } from '../draft/draft'
+import { DRAFT_OFFER_SIZE } from '../draft/draft'
 import { arknightsBucketForRarity, type DraftPullDistribution } from '../draft/draftDistribution'
-import { SHARED_BALANCE_PRICING_PROFILE_ID } from '../draft/draftPricingProfile'
 import { operatorRarities } from '../operators/operator'
 import { DRAFT_RULEBOOK_SCHEMA_VERSION, type DraftRulebook } from './types'
 
 export const STANDARD_DRAFT_RULEBOOK_ID = 'builtin:standard-draft' as const
 export const SIMPLE_WEIGHTED_DRAFT_RULEBOOK_ID = 'builtin:simple-weighted' as const
-export const DEV_STRICT_DRAFT_RULEBOOK_ID = 'builtin:dev-strict' as const
-export const ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK_ID = 'builtin:arknights-headhunting' as const
-export const DEV_LAX_DRAFT_RULEBOOK_ID = 'builtin:dev-lax' as const
-
-const BALANCE_PRESET_REVISION = '2026.10-fallback55'
-const DEV_LAX_PULL_WEIGHTS = { '3': 15, '4': 40, '5': 30, '6': 15 }
-const SHARED_BALANCE_RARITY_COSTS: DraftEconomyRules['rarityCosts'] = {
-  1: 7,
-  2: 4,
-  3: 3,
-  4: 0,
-  5: -7,
-  // Unlisted/new 6★ operators default to 55; explicitly priced operators keep their profile costs.
-  6: -55,
-}
-const SHARED_HOLD_UPKEEP: DraftEconomyRules['holdUpkeep'] = {
-  mode: 'schedule',
-  costs: [0, -2, -3, -5, -6],
-  repeatLast: true,
-}
-
-function balanceActionRules(
-  rerollsPerDraft: number,
-  rerollCooldownRounds: number,
-): DraftActionRules {
-  return {
-    hold: {
-      enabled: true,
-      perRoundLimit: 1,
-      perDraftLimit: null,
-      cooldownRounds: 0,
-      discardUnheldOffer: false,
-    },
-    forfeit: {
-      enabled: true,
-      perRoundLimit: 1,
-      perDraftLimit: null,
-      cooldownRounds: 0,
-      discardOffer: false,
-    },
-    reroll: {
-      enabled: true,
-      perRoundLimit: 1,
-      perDraftLimit: rerollsPerDraft,
-      cooldownRounds: rerollCooldownRounds,
-      discardOffer: true,
-    },
-    slotExpansion: {
-      enabled: true,
-      perRoundLimit: 1,
-      perDraftLimit: null,
-      cooldownRounds: 2,
-    },
-  }
-}
-
-function balanceEconomy(startingPoints: number): Omit<DraftEconomyRules, 'operatorCostOverrides'> {
-  return {
-    enabled: true,
-    startingPoints,
-    rarityCosts: SHARED_BALANCE_RARITY_COSTS,
-    forfeitRebate: 4,
-    rerollCost: 0,
-    holdCost: -3,
-    holdUpkeep: SHARED_HOLD_UPKEEP,
-    slotExpansionCost: -2,
-  }
-}
 
 function weightedHeadhuntingBuckets(
   weights: Record<'3' | '4' | '5' | '6', number>,
@@ -130,99 +61,6 @@ export const SIMPLE_WEIGHTED_DRAFT_RULEBOOK: DraftRulebook = {
     pullDistribution: weightedHeadhuntingBuckets({ '3': 38, '4': 32, '5': 24, '6': 6 }),
   },
 }
-
-export const DEV_STRICT_DRAFT_RULEBOOK: DraftRulebook = {
-  schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
-  identifier: {
-    id: DEV_STRICT_DRAFT_RULEBOOK_ID,
-    name: 'ZOOT Strict (Legacy)',
-    description: '#58 scarcity-oriented balance preset.',
-    createdAt: '2026-10-10T00:00:00.000Z',
-    revision: BALANCE_PRESET_REVISION,
-  },
-  generalRules: {
-    offerSize: 3,
-    pricingProfileId: SHARED_BALANCE_PRICING_PROFILE_ID,
-    maxRounds: 15,
-    actionRules: balanceActionRules(3, 3),
-    capacityRules: {
-      enabled: true,
-      startingActiveSlots: 6,
-      overflowSlots: 1,
-      maxActiveSlots: 12,
-    },
-    economyRules: balanceEconomy(45),
-    pullDistribution: weightedHeadhuntingBuckets({ '3': 20, '4': 45, '5': 25, '6': 10 }),
-  },
-  pool: { source: 'inherit-global' },
-  overrides: { operatorCosts: {} },
-  interactions: [],
-}
-
-export const ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK: DraftRulebook = {
-  schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
-  identifier: {
-    id: ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK_ID,
-    name: 'Arknights Headhunting (Legacy)',
-    description: '#58 Arknights-like appearance-scarcity balance preset.',
-    createdAt: '2026-10-10T00:00:00.000Z',
-    revision: BALANCE_PRESET_REVISION,
-  },
-  generalRules: {
-    offerSize: 5,
-    pricingProfileId: SHARED_BALANCE_PRICING_PROFILE_ID,
-    maxRounds: 15,
-    actionRules: balanceActionRules(2, 3),
-    capacityRules: {
-      enabled: true,
-      startingActiveSlots: 6,
-      overflowSlots: 1,
-      maxActiveSlots: 12,
-    },
-    economyRules: balanceEconomy(55),
-    pullDistribution: {
-      type: 'arknights',
-      firstTenActualFiveStarGuarantee: true,
-    },
-  },
-  pool: { source: 'inherit-global' },
-  overrides: { operatorCosts: {} },
-  interactions: [],
-}
-
-export const DEV_LAX_DRAFT_RULEBOOK: DraftRulebook = {
-  schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
-  identifier: {
-    id: DEV_LAX_DRAFT_RULEBOOK_ID,
-    name: 'ZOOT Lax (Legacy)',
-    description: '#58 high-steering balance preset.',
-    createdAt: '2026-10-10T00:00:00.000Z',
-    revision: BALANCE_PRESET_REVISION,
-  },
-  generalRules: {
-    offerSize: 4,
-    pricingProfileId: SHARED_BALANCE_PRICING_PROFILE_ID,
-    maxRounds: 15,
-    actionRules: balanceActionRules(4, 2),
-    capacityRules: {
-      enabled: true,
-      startingActiveSlots: 6,
-      overflowSlots: 1,
-      maxActiveSlots: 12,
-    },
-    economyRules: balanceEconomy(70),
-    pullDistribution: weightedHeadhuntingBuckets(DEV_LAX_PULL_WEIGHTS),
-  },
-  pool: { source: 'inherit-global' },
-  overrides: { operatorCosts: {} },
-  interactions: [],
-}
-
-export const LEGACY_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
-  ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK,
-  DEV_LAX_DRAFT_RULEBOOK,
-  DEV_STRICT_DRAFT_RULEBOOK,
-]
 
 function currentPreset(
   id: string,
@@ -339,11 +177,11 @@ export const BUILT_IN_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
 // Only rewrite known built-in selections. User library IDs and frozen History stay intact.
 export function migrateDraftSelection(id: unknown): string {
   switch (id) {
-    case ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK_ID:
+    case 'builtin:arknights-headhunting':
       return HEADHUNTING_PRESET.identifier.id
-    case DEV_LAX_DRAFT_RULEBOOK_ID:
+    case 'builtin:dev-lax':
       return LAX_PRESET.identifier.id
-    case DEV_STRICT_DRAFT_RULEBOOK_ID:
+    case 'builtin:dev-strict':
       return STRICT_PRESET.identifier.id
     default:
       return typeof id === 'string' && id.length > 0 ? id : STANDARD_DRAFT_RULEBOOK_ID

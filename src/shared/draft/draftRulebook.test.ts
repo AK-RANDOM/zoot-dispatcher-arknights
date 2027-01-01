@@ -1,3 +1,4 @@
+import { LEGACY_DRAFT_RULEBOOKS } from '../test-support/releasedDraft'
 import { describe, expect, it } from 'vitest'
 import { getDraftOperatorCostWithConfiguration, STANDARD_DRAFT_CONFIGURATION } from './draft'
 import type { Operator } from '../operators/operator'
@@ -6,10 +7,7 @@ import {
   SHARED_BALANCE_PRICING_PROFILE_ID,
 } from './draftPricingProfile'
 import {
-  ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK,
   BUILT_IN_DRAFT_RULEBOOKS,
-  DEV_LAX_DRAFT_RULEBOOK,
-  DEV_STRICT_DRAFT_RULEBOOK,
   DRAFT_RULEBOOK_SCHEMA_VERSION,
   STANDARD_DRAFT_RULEBOOK,
   SIMPLE_WEIGHTED_DRAFT_RULEBOOK,
@@ -19,6 +17,9 @@ import {
   validateDraftRulebook,
   type DraftRulebook,
 } from './draftRulebook'
+
+const [ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, DEV_LAX_DRAFT_RULEBOOK, DEV_STRICT_DRAFT_RULEBOOK] =
+  LEGACY_DRAFT_RULEBOOKS
 
 function cloneStandard(): DraftRulebook {
   return deserializeDraftRulebook(serializeDraftRulebook(STANDARD_DRAFT_RULEBOOK))
@@ -58,7 +59,7 @@ describe('Draft Rulebook foundation', () => {
     expect(resolved.interactions).toEqual([])
   })
 
-  it('ships valid #58 balance presets with their locked M2 runtime values', () => {
+  it('validates current presets and reads the frozen #58 balance settings', () => {
     for (const rulebook of BUILT_IN_DRAFT_RULEBOOKS) {
       expect(validateDraftRulebook(rulebook)).toEqual({
         valid: true,

@@ -13,7 +13,7 @@ export interface DraftPricingProfile {
   operatorCosts: Record<string, number>
 }
 
-// Current tentative 138-operator 6★ priceboard from Draft balance workboard #58.
+// Historical 1.10.0 prices. Only linked Rulebooks use this immutable fallback.
 // Stable game IDs preserve the price across language/localization changes.
 export const SHARED_BALANCE_SIX_STAR_COSTS: Readonly<Record<string, number>> = {
   // 60 fund — 8 operators.
@@ -168,7 +168,7 @@ export const SHARED_BALANCE_SIX_STAR_COSTS: Readonly<Record<string, number>> = {
   char_485_pallas: -14,
 }
 
-export const SHARED_BALANCE_PRICING_PROFILE: DraftPricingProfile = {
+export const SHARED_BALANCE_PRICING_PROFILE: DraftPricingProfile = Object.freeze({
   schemaVersion: DRAFT_PRICING_PROFILE_SCHEMA_VERSION,
   id: SHARED_BALANCE_PRICING_PROFILE_ID,
   name: 'Shared Balance Pricing',
@@ -176,12 +176,20 @@ export const SHARED_BALANCE_PRICING_PROFILE: DraftPricingProfile = {
     'Shared #58 base-pricing profile: 138 authored 6★ costs from 14–60 fund, with 5★ fallback cost 7.',
   createdAt: '2026-10-10T00:00:00.000Z',
   revision: '2026.12-workboard-58.2',
-  operatorCosts: { ...SHARED_BALANCE_SIX_STAR_COSTS },
-}
+  operatorCosts: Object.freeze({ ...SHARED_BALANCE_SIX_STAR_COSTS }),
+})
 
-export const BUILT_IN_DRAFT_PRICING_PROFILES: readonly DraftPricingProfile[] = [
-  SHARED_BALANCE_PRICING_PROFILE,
-]
+// Resolve old references without rewriting saved documents or History. The resolver
+// copies these costs into each configuration before applying Rulebook overrides.
+export function resolveSavedPricingProfile(
+  id: string,
+  profiles: readonly DraftPricingProfile[],
+): DraftPricingProfile | null {
+  return (
+    profiles.find((profile) => profile.id === id) ??
+    (id === SHARED_BALANCE_PRICING_PROFILE_ID ? SHARED_BALANCE_PRICING_PROFILE : null)
+  )
+}
 
 export interface DraftPricingCsvIssue {
   row: number
