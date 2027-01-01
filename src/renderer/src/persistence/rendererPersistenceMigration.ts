@@ -8,7 +8,10 @@ import {
   validateDraftPricingProfile,
   type DraftPricingProfile,
 } from '../../../shared/draft/draftPricingProfile'
-import { STANDARD_DRAFT_RULEBOOK_ID } from '../../../shared/draft/draftRulebook'
+import {
+  STANDARD_DRAFT_RULEBOOK_ID,
+  migrateDraftSelection,
+} from '../../../shared/draft/draftRulebook'
 import { migrateDraftRulebookDocument } from '../../../shared/draft/draftRulebookPortability'
 import { cloneSquadConfiguration, type StoredSquadPreset } from '../../../shared/squad/presets'
 import {
@@ -268,11 +271,7 @@ export function normalizeRendererPersistence(value: unknown): RendererPersistenc
     squadHistory: normalizeSquadHistory(candidate.squadHistory),
     garrisons: normalizeGarrisons(candidate.garrisons),
     dismissedWarnings: stringList(candidate.dismissedWarnings),
-    selectedDraftRulebookId:
-      typeof candidate.selectedDraftRulebookId === 'string' &&
-      candidate.selectedDraftRulebookId.length > 0
-        ? candidate.selectedDraftRulebookId
-        : STANDARD_DRAFT_RULEBOOK_ID,
+    selectedDraftRulebookId: migrateDraftSelection(candidate.selectedDraftRulebookId),
     raceExcludedIds: stringList(candidate.raceExcludedIds),
     genderExcludedIds: operatorGenders.filter((id) =>
       stringList(candidate.genderExcludedIds).includes(id),
@@ -341,7 +340,7 @@ export function migrateLegacyRendererPersistence(storage: StorageLike): Renderer
     operatorPreferences: normalizeOperatorPreferences(rawPreferences),
     squadPresets: legacySquadPresets(storage),
     dismissedWarnings,
-    selectedDraftRulebookId: selectedDraftRulebookId || STANDARD_DRAFT_RULEBOOK_ID,
+    selectedDraftRulebookId: migrateDraftSelection(selectedDraftRulebookId),
     raceExcludedIds: legacyRaceExclusions(storage),
     operatorArtwork: storage.getItem(LEGACY_ARTWORK_PREFERENCE_KEY) === 'e1' ? 'e1' : 'e2',
     rulebookLibrary: legacyRulebookEntries(storage),

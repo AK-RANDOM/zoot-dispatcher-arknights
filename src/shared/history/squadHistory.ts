@@ -349,7 +349,10 @@ function draftEntryValid(value: Record<string, unknown>): boolean {
     if (record(template))
       return (
         record(candidate) &&
-        Object.entries(template).every(([key, field]) => matches(candidate[key], field))
+        Object.entries(template).every(([key, field]) =>
+          // The standard preset uses 1. Unlimited per-round actions use null, like per-draft limits.
+          matches(candidate[key], key === 'perRoundLimit' ? null : field),
+        )
       )
     return (
       typeof candidate === typeof template &&

@@ -225,32 +225,56 @@ export const LEGACY_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
 ]
 
 function currentPreset(
-  legacy: DraftRulebook,
+  id: string,
+  name: string,
+  description: string,
+  offerSize: number,
+  pullDistribution: DraftPullDistribution,
   startingPoints: number,
   charges: number,
 ): DraftRulebook {
-  const actions = balanceActionRules(charges, 0)
-  actions.reroll.perRoundLimit = null
-  actions.slotExpansion = {
-    enabled: false,
-    perRoundLimit: null,
-    perDraftLimit: null,
-    cooldownRounds: 0,
-  }
   return {
     schemaVersion: DRAFT_RULEBOOK_SCHEMA_VERSION,
     identifier: {
-      ...legacy.identifier,
-      id: legacy.identifier.id + ':1.10.1',
-      name: legacy.identifier.name.replace(' (Legacy)', ''),
+      id,
+      name,
+      description,
       createdAt: '2026-12-31T00:00:00.000Z',
       revision: '1.10.1',
     },
     generalRules: {
-      offerSize: legacy.generalRules.offerSize,
-      pullDistribution: structuredClone(legacy.generalRules.pullDistribution),
+      offerSize,
+      pullDistribution,
       maxRounds: 15,
-      actionRules: actions,
+      actionRules: {
+        hold: {
+          enabled: true,
+          perRoundLimit: 1,
+          perDraftLimit: null,
+          cooldownRounds: 0,
+          discardUnheldOffer: false,
+        },
+        forfeit: {
+          enabled: true,
+          perRoundLimit: 1,
+          perDraftLimit: null,
+          cooldownRounds: 0,
+          discardOffer: false,
+        },
+        reroll: {
+          enabled: true,
+          perRoundLimit: null,
+          perDraftLimit: charges,
+          cooldownRounds: 0,
+          discardOffer: true,
+        },
+        slotExpansion: {
+          enabled: false,
+          perRoundLimit: null,
+          perDraftLimit: null,
+          cooldownRounds: 0,
+        },
+      },
       capacityRules: {
         enabled: true,
         startingActiveSlots: 12,
@@ -258,9 +282,12 @@ function currentPreset(
         maxActiveSlots: 12,
       },
       economyRules: {
-        ...balanceEconomy(startingPoints),
-        rarityCosts: { ...SHARED_BALANCE_RARITY_COSTS, 5: -6 },
+        enabled: true,
+        startingPoints,
+        rarityCosts: { 1: 7, 2: 4, 3: 3, 4: 0, 5: -6, 6: -55 },
         forfeitRebate: 6,
+        rerollCost: 0,
+        holdCost: -3,
         holdUpkeep: { mode: 'static', cost: -1, includeForfeit: true },
         slotExpansionCost: 0,
       },
@@ -271,19 +298,60 @@ function currentPreset(
   }
 }
 
+export const HEADHUNTING_PRESET = currentPreset(
+  'builtin:arknights-headhunting:1.10.1',
+  'Arknights Headhunting',
+  '#58 Arknights-like appearance-scarcity balance preset.',
+  5,
+  { type: 'arknights', firstTenActualFiveStarGuarantee: true },
+  45,
+  2,
+)
+
+export const LAX_PRESET = currentPreset(
+  'builtin:dev-lax:1.10.1',
+  'ZOOT Lax',
+  '#58 high-steering balance preset.',
+  4,
+  weightedHeadhuntingBuckets({ '3': 15, '4': 40, '5': 30, '6': 15 }),
+  55,
+  4,
+)
+
+export const STRICT_PRESET = currentPreset(
+  'builtin:dev-strict:1.10.1',
+  'ZOOT Strict',
+  '#58 scarcity-oriented balance preset.',
+  3,
+  weightedHeadhuntingBuckets({ '3': 20, '4': 45, '5': 25, '6': 10 }),
+  35,
+  3,
+)
+
 export const BUILT_IN_DRAFT_RULEBOOKS: readonly DraftRulebook[] = [
   STANDARD_DRAFT_RULEBOOK,
   SIMPLE_WEIGHTED_DRAFT_RULEBOOK,
-  currentPreset(ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK, 45, 2),
-  currentPreset(DEV_LAX_DRAFT_RULEBOOK, 55, 4),
-  currentPreset(DEV_STRICT_DRAFT_RULEBOOK, 35, 3),
+  HEADHUNTING_PRESET,
+  LAX_PRESET,
+  STRICT_PRESET,
 ]
 
-// Resolve a saved selection without exposing the migration fixtures in the picker.
+// Only rewrite known built-in selections. User library IDs and frozen History stay intact.
+export function migrateDraftSelection(id: unknown): string {
+  switch (id) {
+    case ARKNIGHTS_HEADHUNTING_DRAFT_RULEBOOK_ID:
+      return HEADHUNTING_PRESET.identifier.id
+    case DEV_LAX_DRAFT_RULEBOOK_ID:
+      return LAX_PRESET.identifier.id
+    case DEV_STRICT_DRAFT_RULEBOOK_ID:
+      return STRICT_PRESET.identifier.id
+    default:
+      return typeof id === 'string' && id.length > 0 ? id : STANDARD_DRAFT_RULEBOOK_ID
+  }
+}
+
 export function visibleDraftRulebook(id: string): DraftRulebook {
-  const currentId = LEGACY_DRAFT_RULEBOOKS.some((book) => book.identifier.id === id)
-    ? id + ':1.10.1'
-    : id
+  const currentId = migrateDraftSelection(id)
   return (
     BUILT_IN_DRAFT_RULEBOOKS.find((book) => book.identifier.id === currentId) ??
     STANDARD_DRAFT_RULEBOOK

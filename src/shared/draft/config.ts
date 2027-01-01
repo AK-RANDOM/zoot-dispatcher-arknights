@@ -238,6 +238,9 @@ function validateLimitedRule(label: string, rule: DraftLimitedActionRules): void
 function validateHoldUpkeep(rules: DraftHoldUpkeepRules): void {
   if (rules.mode === 'none') return
   if (rules.mode === 'static') {
+    if (rules.includeForfeit !== undefined && typeof rules.includeForfeit !== 'boolean') {
+      throw new Error('Draft static Hold upkeep includeForfeit must be boolean.')
+    }
     if (!Number.isFinite(rules.cost) || rules.cost > 0) {
       throw new Error('Draft static Hold upkeep cost must be a non-positive finite number.')
     }

@@ -74,7 +74,7 @@ useDraftSession()
 DraftSessionView
 ```
 
-`STANDARD_DRAFT_RULEBOOK` goes through this same path. Built-in, local, and imported Rulebooks differ only by declarative Rulebook data.
+`STANDARD_DRAFT_RULEBOOK` goes through this same path. The picker exposes five built-ins. Old economy selections map to their 1.10.1 successors when loaded. History retains the original Rulebook and resolved prices.
 
 The execution identity includes the Rulebook execution identity, effective operator pool, and target squad size. Changing any of those resets the Draft session rather than allowing stale state to cross configurations.
 
@@ -212,7 +212,7 @@ Run `npm run data:update` and `npm run data:validate` to prepare and check the p
 
 The benchmark runs 100 deterministic seeds per case. Five synthetic pools exercise static/random and dynamic/deficit search, including contradictory exclusivity and narrow slots. The prepared roster exercises the actual Standard and Chain entry points with broad, bounded, final-twelve and eleven-operator pools. Successful draws must satisfy size, uniqueness, membership, bounds where configured, and ordered replay. An undersized pool must return a specific infeasibility error. A timeout fails the test.
 
-Draft imports each built-in Rulebook and resolves it against a Global roster with deterministic ownership exclusions. Each timed sample starts a session and commits four actions, including a first reroll where enabled. Check the offers, preflight decisions, projected balances, picks and pity through replay. Premium offer counts use the shared balance profile and a base price of at least 40 across all Rulebooks. The counts describe this fixture and action policy. They are not target probabilities.
+Draft imports each built-in Rulebook and resolves it against a Global roster with deterministic ownership exclusions. Each timed sample starts a session and commits four actions, including a first reroll where enabled. Check the offers, preflight decisions, projected balances, picks and pity through replay. Premium offer counts use the 142 signed 1.10.1 Strict overrides and rarity defaults and a base price of at least 40 across all Rulebooks. The counts describe this fixture and action policy. They are not target probabilities.
 
 Garrison tests dispatch with 36 operators across two stages and 360 across twenty. Stage restrictions overlap with previously assigned operators. Each sample manually adds a duplicate, changes stage order and verifies that conflict resolution keeps the first assignment without modifying the original.
 

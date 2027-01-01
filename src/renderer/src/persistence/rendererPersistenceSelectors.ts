@@ -9,7 +9,7 @@ import {
 
 import { cloneGarrison, type Garrison } from '../../../shared/garrison/garrison'
 
-import { STANDARD_DRAFT_RULEBOOK_ID } from '../../../shared/draft/draftRulebook'
+import { migrateDraftSelection } from '../../../shared/draft/draftRulebook'
 
 import { type StoredSquadPreset } from '../../../shared/squad/presets'
 import {
@@ -101,10 +101,7 @@ export function loadSelectedDraftRulebookId(): string {
 
 export function saveSelectedDraftRulebookId(selectedDraftRulebookId: string): void {
   updateNormalizedSections(() => ({
-    selectedDraftRulebookId:
-      typeof selectedDraftRulebookId === 'string' && selectedDraftRulebookId.length > 0
-        ? selectedDraftRulebookId
-        : STANDARD_DRAFT_RULEBOOK_ID,
+    selectedDraftRulebookId: migrateDraftSelection(selectedDraftRulebookId),
   }))
 }
 

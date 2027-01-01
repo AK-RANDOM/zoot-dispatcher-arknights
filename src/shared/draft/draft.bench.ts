@@ -8,11 +8,7 @@ import {
   startDraft,
   type DraftAction,
 } from './draft'
-import {
-  BUILT_IN_DRAFT_RULEBOOKS,
-  DEV_STRICT_DRAFT_RULEBOOK,
-  serializeDraftRulebook,
-} from './draftRulebook'
+import { BUILT_IN_DRAFT_RULEBOOKS, STRICT_PRESET, serializeDraftRulebook } from './draftRulebook'
 import { analyzeDraftRulebookImport } from './draftRulebookPortability'
 import { resolveDraftRulebookExecution } from './draftRulebookExecution'
 import { BUILT_IN_DRAFT_PRICING_PROFILES } from './draftPricingProfile'
@@ -20,9 +16,9 @@ import { BUILT_IN_DRAFT_PRICING_PROFILES } from './draftPricingProfile'
 // Simulate ownership exclusions before resolving each Rulebook against the global pool.
 const owned = dataset.operators.filter((op, index) => op.availableOn.global && index % 4 !== 0)
 const ownedIds = new Set(owned.map((op) => op.id))
-// Use the same shared-balance valuation for all five modes, including free drafts.
+// Use the same 1.10.1 valuation for all five modes, including free drafts.
 const pricing = resolveDraftRulebookExecution(
-  DEV_STRICT_DRAFT_RULEBOOK,
+  STRICT_PRESET,
   dataset.operators,
   owned,
   BUILT_IN_DRAFT_PRICING_PROFILES,
