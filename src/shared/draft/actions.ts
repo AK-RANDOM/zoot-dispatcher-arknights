@@ -99,6 +99,7 @@ export function evaluateDraftActionWithConfiguration(
     return { available: false, reason: 'per-draft-limit' }
   }
   if (
+    !(action.type === 'reroll' && rule.cooldownRounds === 0 && rule.perRoundLimit === null) &&
     usage.lastUsedRound !== null &&
     state.roundNumber - usage.lastUsedRound <= rule.cooldownRounds
   ) {
@@ -155,7 +156,11 @@ function projectedStateAfterAction(
   const points =
     state.points + getDraftActionPointDeltaWithConfiguration(pool, action, configuration, state)
   const recordedUsage = recordProjectedAction(state, action.type)
-  const carriesHoldForward = draftActionCarriesHoldForward(state, action)
+  const carriesHoldForward = draftActionCarriesHoldForward(
+    state,
+    action,
+    configuration.economyRules.holdUpkeep,
+  )
   const holdUpkeepCharges = state.holdUpkeepCharges + (carriesHoldForward ? 1 : 0)
   const advanceRound = (next: DraftState): DraftState => advanceDraftRound(next, recordedUsage)
 

@@ -227,13 +227,13 @@ export function resolveDraftOperatorPresentation(
       )
     : null
 
-  // Operator price is intentionally independent from the total Pick action delta.
-  // A Pick can also carry an existing Hold forward and pay upkeep; that upkeep belongs
-  // to the action/session presentation rather than being folded into this card price.
+  const upkeep = configuration.economyRules.holdUpkeep
+  const displayedCost =
+    upkeep.mode === 'static' && upkeep.includeForfeit ? pick.economy.pointDelta : resolvedCost
   return {
     operatorId: operator.id,
     resolvedCost,
-    price: resolvedCost === null ? null : draftEconomyValue(resolvedCost),
+    price: displayedCost === null ? null : draftEconomyValue(displayedCost),
     pick,
     hold,
   }

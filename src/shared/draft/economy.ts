@@ -44,8 +44,10 @@ export function getDraftOperatorCostForStateWithConfiguration(
 export function draftActionCarriesHoldForward(
   state: DraftHoldEconomyState,
   action: DraftAction,
+  upkeep?: ResolvedDraftConfiguration['economyRules']['holdUpkeep'],
 ): boolean {
   if (!state.heldOperatorId) return false
+  if (action.type === 'forfeit') return upkeep?.mode === 'static' && upkeep.includeForfeit === true
   return action.type === 'pick' && action.operatorId !== state.heldOperatorId
 }
 
@@ -111,7 +113,7 @@ export function getDraftActionPointDeltaWithConfiguration(
       break
   }
 
-  if (state && draftActionCarriesHoldForward(state, action)) {
+  if (state && draftActionCarriesHoldForward(state, action, economy.holdUpkeep)) {
     delta += getDraftHoldUpkeepCostWithConfiguration(state, configuration)
   }
   return Math.ceil(delta)

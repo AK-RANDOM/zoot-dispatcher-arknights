@@ -6,7 +6,7 @@ import type { DraftConfigurationInput } from '../../../../../shared/draft/draft'
 import type { Operator, OperatorDataset } from '../../../../../shared/operators/operator'
 import {
   BUILT_IN_DRAFT_RULEBOOKS,
-  STANDARD_DRAFT_RULEBOOK,
+  visibleDraftRulebook,
   type DraftRulebook,
 } from '../../../../../shared/draft/draftRulebook'
 import { resolveDraftRulebookExecution } from '../../../../../shared/draft/draftRulebookExecution'
@@ -184,9 +184,7 @@ export default function DraftPage({
   const { confirmAction } = useAppDialogs()
   const [selectedId, setSelectedId] = useState(() => loadSelectedDraftRulebookId())
   const [draftActive, setDraftActive] = useState(false)
-  const selected =
-    BUILT_IN_DRAFT_RULEBOOKS.find((rulebook) => rulebook.identifier.id === selectedId) ??
-    STANDARD_DRAFT_RULEBOOK
+  const selected = visibleDraftRulebook(selectedId)
 
   const [pendingId, setPendingId] = useState<string | null>(null)
   const previewRulebook =

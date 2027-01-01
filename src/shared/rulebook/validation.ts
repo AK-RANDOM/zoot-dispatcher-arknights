@@ -212,7 +212,9 @@ function validateHoldUpkeep(value: unknown, path: string, errors: string[]): voi
     return
   }
   if (value.mode === 'static') {
-    checkKeys(value, ['mode', 'cost'], path, errors)
+    checkKeys(value, ['mode', 'cost', 'includeForfeit'], path, errors)
+    if (value.includeForfeit !== undefined && typeof value.includeForfeit !== 'boolean')
+      errors.push(path + '.includeForfeit must be boolean.')
     if (!finiteNumber(value.cost) || value.cost > 0) {
       errors.push(`${path}.cost must be a non-positive finite number.`)
     }

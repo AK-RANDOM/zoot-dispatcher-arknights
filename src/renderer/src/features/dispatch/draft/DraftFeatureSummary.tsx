@@ -37,7 +37,11 @@ export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRuleb
       'Hold' + points(economy.holdCost),
       'End the round and save an operator for later.' +
         (economy.enabled && economy.holdUpkeep.mode !== 'none'
-          ? ' Keeping them on hold can cost extra points.'
+          ? economy.holdUpkeep.mode === 'static' && economy.holdUpkeep.includeForfeit
+            ? ' Keeping them costs ' +
+              Math.abs(economy.holdUpkeep.cost) +
+              ' point on each other Pick or Forfeit.'
+            : ' Keeping them on hold can cost extra points.'
           : ''),
     ])
   if (actions.forfeit.enabled)

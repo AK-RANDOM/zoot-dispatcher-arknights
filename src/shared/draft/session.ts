@@ -227,7 +227,11 @@ export function applyDraftAction(
   const history = recordHistoryAction(state, action)
   const points =
     state.points + getDraftActionPointDeltaWithConfiguration(pool, action, configuration, state)
-  const carriesHoldForward = draftActionCarriesHoldForward(state, action)
+  const carriesHoldForward = draftActionCarriesHoldForward(
+    state,
+    action,
+    configuration.economyRules.holdUpkeep,
+  )
   const retainedHoldUpkeepCharges = state.holdUpkeepCharges + (carriesHoldForward ? 1 : 0)
   const { actionRules, capacityRules } = configuration
 
