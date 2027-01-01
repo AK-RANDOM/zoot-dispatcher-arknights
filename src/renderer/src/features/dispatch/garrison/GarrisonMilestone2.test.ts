@@ -25,8 +25,8 @@ describe('Garrison Squad M2', () => {
     expect(editor).not.toContain('ordinary slots · no Overflow')
     expect(editor).not.toContain('Stage Squad')
     expect(editor).toContain('className="draft-selected-squad"')
-    expect(editor).toContain('draft-squad-layout draft-squad-layout--with-capacity')
-    expect(css).not.toContain('.garrison-stage-editor-roster .draft-squad-layout--with-capacity')
+    expect(editor).toContain('draft-squad-layout garrison-roster-layout')
+    expect(css).not.toContain('.garrison-stage-editor-roster .garrison-roster-layout')
     expect(draftGrid).toContain('export function DraftEmptySlotFrame')
     expect(draftGrid).toContain('export function DraftRosterAvatar')
   })
@@ -107,7 +107,7 @@ describe('Garrison Squad M2', () => {
 
   it('places Confirm and Cancel in the Draft capacity-control column', () => {
     const editor = read('./GarrisonStageEditor.tsx')
-    expect(editor).toContain('draft-squad-capacity-column garrison-stage-editor-side')
+    expect(editor).toContain('garrison-roster-controls garrison-stage-editor-side')
     expect(editor).toContain('garrison-stage-editor-actions')
     expect(editor).toContain('Cancel')
     expect(editor).toContain('aria-label="Confirm squad"')

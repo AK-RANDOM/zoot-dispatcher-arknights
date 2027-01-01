@@ -200,7 +200,7 @@ describe('Draft pull distributions', () => {
           type: 'arknights',
           firstTenActualFiveStarGuarantee: true,
         },
-        actionRules: { reroll: { enabled: true, discardOffer: false } },
+        actionRules: { reroll: { charges: 1 } },
       },
     }
     let state = startDraft(pool, 6, options)
@@ -234,7 +234,7 @@ describe('Draft pull distributions', () => {
         pullDistribution: { type: 'arknights' },
         actionRules: {
           forfeit: { enabled: true },
-          reroll: { enabled: true, discardOffer: true },
+          reroll: { charges: 1 },
         },
       },
     }
@@ -256,7 +256,7 @@ describe('Draft pull distributions', () => {
     const options: DraftEngineOptions = {
       random: () => 0,
       pullDistribution: { type: 'arknights' },
-      actionRules: { reroll: { enabled: true, discardOffer: false } },
+      actionRules: { reroll: { charges: 1 } },
     }
     let state = startDraft(pool, 6, options)
     expect(state.pullsSinceSixStar).toBe(3)

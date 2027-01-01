@@ -6,7 +6,7 @@ export default function UnavailableOperatorCard({ slot }: { slot: number }): Rea
       className="disabled-slot disabled-slot--shared-frame"
       aria-label={`Squad slot ${slot} locked`}
     >
-      <DraftEmptySlotFrame slotNumber={slot} variant="expandable" />
+      <DraftEmptySlotFrame slotNumber={slot} variant="locked" />
     </div>
   )
 }

@@ -5,10 +5,8 @@ import type {
   DraftState,
   ResolvedDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import type { Operator, OperatorDataset } from '../../../../../shared/operators/operator'
-import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
+import type { Operator } from '../../../../../shared/operators/operator'
 import DraftOperatorCard from './DraftOperatorCard'
-import { buildLiveRulebookOperatorInteractionDetails } from './draftInteractionPresentation'
 import {
   draftRerollLabel,
   resolveDraftActionPresentation,
@@ -25,9 +23,7 @@ const forfeitIconUrl = new URL('../../../assets/draft/forfeit-icon.png', import.
 interface DraftDecisionPlaneProps {
   state: DraftState
   operators: readonly Operator[]
-  rulebook: DraftRulebook
   configuration: ResolvedDraftConfiguration
-  dataset?: OperatorDataset
   onPick: (operatorId: string) => void
   onAction: (action: DraftAction) => void
 }
@@ -79,9 +75,7 @@ function ForfeitSurface({
 export default function DraftDecisionPlane({
   state,
   operators,
-  rulebook,
   configuration,
-  dataset,
   onPick,
   onAction,
 }: DraftDecisionPlaneProps): React.JSX.Element {
@@ -92,9 +86,10 @@ export default function DraftDecisionPlane({
   const heldOperator = state.heldOperatorId
     ? (operatorById.get(state.heldOperatorId) ?? null)
     : null
-  const reroll = configuration.actionRules.reroll.enabled
-    ? resolveDraftActionPresentation(state, operators, { type: 'reroll' }, configuration)
-    : null
+  const reroll =
+    configuration.actionRules.reroll.charges > 0
+      ? resolveDraftActionPresentation(state, operators, { type: 'reroll' }, configuration)
+      : null
   const forfeit = configuration.actionRules.forfeit.enabled
     ? resolveDraftActionPresentation(state, operators, { type: 'forfeit' }, configuration)
     : null
@@ -102,7 +97,7 @@ export default function DraftDecisionPlane({
     ? resolveDraftActionPresentation(state, operators, { type: 'release-hold' }, configuration)
     : null
   const holdPresentation = resolveDraftHoldPresentation(state, configuration)
-  const rerollLabel = reroll ? draftRerollLabel(state, configuration, reroll) : null
+  const rerollLabel = reroll ? draftRerollLabel(state) : null
   const sideCardCount = (configuration.actionRules.hold.enabled ? 1 : 0) + (forfeit ? 1 : 0)
   const offerCardCount = Math.max(1, offeredOperators.length)
   const stripCardCount = offerCardCount + sideCardCount
@@ -129,23 +124,12 @@ export default function DraftDecisionPlane({
               operator,
               configuration,
             )
-            const interactionDetails = dataset
-              ? buildLiveRulebookOperatorInteractionDetails(
-                  rulebook,
-                  operator,
-                  dataset,
-                  operators,
-                  state,
-                  configuration,
-                )
-              : undefined
             const holdAction = presentation.hold?.action
             return (
               <DraftOperatorCard
                 key={operator.id}
                 operator={operator}
                 presentation={presentation}
-                interactionDetails={interactionDetails}
                 onPick={() => onPick(operator.id)}
                 onHold={holdAction ? () => onAction(holdAction) : undefined}
               />
@@ -183,18 +167,6 @@ export default function DraftDecisionPlane({
                     heldOperator,
                     configuration,
                   )}
-                  interactionDetails={
-                    dataset
-                      ? buildLiveRulebookOperatorInteractionDetails(
-                          rulebook,
-                          heldOperator,
-                          dataset,
-                          operators,
-                          state,
-                          configuration,
-                        )
-                      : undefined
-                  }
                   currentUpkeep={holdPresentation?.currentUpkeep ?? null}
                   showHold={false}
                   onPick={() => onAction({ type: 'pick', operatorId: heldOperator.id })}

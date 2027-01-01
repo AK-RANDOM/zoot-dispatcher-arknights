@@ -1,5 +1,4 @@
 import type {
-  DraftCapacityRules,
   DraftEconomyRules,
   PartialDraftActionRules,
   ResolvedDraftConfiguration,
@@ -7,7 +6,7 @@ import type {
 import type { DraftPullDistribution } from '../draft/draftDistribution'
 import type { OperatorClass, OperatorRarity } from '../operators/operator'
 
-export const DRAFT_RULEBOOK_SCHEMA_VERSION = 4 as const
+export const DRAFT_RULEBOOK_SCHEMA_VERSION = 5 as const
 
 export interface DraftRulebookIdentifier {
   id: string
@@ -40,10 +39,8 @@ export type DraftRulebookEconomyRules = Omit<Partial<DraftEconomyRules>, 'operat
 
 export interface DraftRulebookGeneralRules {
   offerSize: number
-  pricingProfileId?: string | null
   maxRounds?: number | null
   actionRules?: PartialDraftActionRules
-  capacityRules?: Partial<DraftCapacityRules>
   economyRules?: DraftRulebookEconomyRules
   pullDistribution?: DraftPullDistribution
 }
@@ -52,42 +49,12 @@ export interface DraftRulebookOverrides {
   operatorCosts: Record<string, number>
 }
 
-export interface DraftRulebookAnchorInteraction {
-  id: string
-  type: 'anchor'
-  source: DraftRulebookSelector
-  target: DraftRulebookSelector
-  modifier: number
-}
-
-export interface DraftRulebookProgressiveInteraction {
-  id: string
-  type: 'progressive'
-  group: DraftRulebookSelector
-  steps: Array<{ memberCount: number; modifier: number }>
-}
-
-export interface DraftRulebookThresholdInteraction {
-  id: string
-  type: 'threshold'
-  group: DraftRulebookSelector
-  threshold: number
-  modifier: number
-  anchor?: DraftRulebookSelector
-}
-
-export type DraftRulebookInteraction =
-  | DraftRulebookAnchorInteraction
-  | DraftRulebookProgressiveInteraction
-  | DraftRulebookThresholdInteraction
-
 export interface DraftRulebook {
   schemaVersion: typeof DRAFT_RULEBOOK_SCHEMA_VERSION
   identifier: DraftRulebookIdentifier
   generalRules: DraftRulebookGeneralRules
   pool: DraftRulebookPool
   overrides: DraftRulebookOverrides
-  interactions: DraftRulebookInteraction[]
 }
 
 export interface DraftRulebookValidationResult {
@@ -102,5 +69,4 @@ export interface ResolvedDraftRulebook {
   offerSize: number
   configuration: ResolvedDraftConfiguration
   pool: DraftRulebookPool
-  interactions: DraftRulebookInteraction[]
 }

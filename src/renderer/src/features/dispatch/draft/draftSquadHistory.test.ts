@@ -93,7 +93,7 @@ describe('finalized Draft persistence', () => {
     expect(entries()[0].finalState.completionReason).toBe('finalized')
   })
 
-  it('preserves terminal round limits and Overflow instead of deriving them from current rules', () => {
+  it('preserves terminal round limits', () => {
     const { recorder, entries } = session()
     const configuration = resolveDraftConfiguration({ maxRounds: 1 })
     recorder.begin(historyTestSetup(), historyTestPool, configuration)
@@ -107,38 +107,10 @@ describe('finalized Draft persistence', () => {
     recorder.complete(complete)
     expect(entries()[0].finalState.completionReason).toBe('round-limit-reached')
     expect(entries()[0].configuration.maxRounds).toBe(1)
-    const overflow = resolveDraftConfiguration({
-      capacityRules: {
-        enabled: true,
-        startingActiveSlots: 1,
-        maxActiveSlots: 2,
-        overflowSlots: 1,
-      },
-    })
-    recorder.begin(historyTestSetup(), historyTestPool, overflow)
-    let state = startDraft(historyTestPool, 2, { configuration: overflow })
-    while (state.status === 'active')
-      state = applyDraftAction(
-        state,
-        historyTestPool,
-        { type: 'pick', operatorId: state.currentOfferIds[0] },
-        { configuration: overflow },
-      )
-    recorder.complete(state)
-    const result = historyShareResult(entries()[0], historyTestPool)
-    expect(result.members).toHaveLength(2)
-    expect(result.overflowStart).toBe(1)
   })
-
-  it('shares effective permanent capacity after Forfeit and keeps Overflow placement', () => {
+  it('saves and shares the reduced squad after Forfeit', () => {
     const { recorder, entries } = session()
     const configuration = resolveDraftConfiguration({
-      capacityRules: {
-        enabled: true,
-        startingActiveSlots: 2,
-        maxActiveSlots: 3,
-        overflowSlots: 1,
-      },
       actionRules: { forfeit: { enabled: true } },
     })
     recorder.begin(historyTestSetup(), historyTestPool, configuration)
@@ -158,7 +130,6 @@ describe('finalized Draft persistence', () => {
       completionReason: 'finalized',
     })
     expect(entries()[0].finalState.forfeitedCapacityCount).toBe(1)
-    expect(historyShareResult(entries()[0], historyTestPool).overflowStart).toBe(1)
     expect(historyShareResult(entries()[0], historyTestPool).members).toHaveLength(2)
   })
 
@@ -231,7 +202,7 @@ describe('finalized Draft persistence', () => {
       {
         ...valid,
         id: 'bad-capacity',
-        finalState: { ...valid.finalState, activeCapacity: -1 },
+        finalState: { ...valid.finalState, forfeitedCapacityCount: -1 },
       },
     ]
     storage.setItem(

@@ -51,7 +51,5 @@ export function draftHistoryActionLabel(action: DraftActionType): string {
       return 'Capacity Forfeit'
     case 'reroll':
       return 'Reroll'
-    case 'slot-expansion':
-      return 'Capacity Expansion'
   }
 }

@@ -222,7 +222,7 @@
     gap: 6px;
   }
 
-  .draft-squad-layout--with-capacity {
+  .garrison-roster-layout {
     width: max-content;
     max-width: 100%;
     grid-template-columns: max-content var(--compact-squad-card-size);
@@ -237,7 +237,7 @@
     gap: 6px;
   }
 
-  .draft-squad-capacity-column {
+  .garrison-roster-controls {
     width: var(--compact-squad-card-size);
     grid-template-columns: var(--compact-squad-card-size);
     grid-template-rows: repeat(2, var(--compact-squad-card-size));
@@ -246,21 +246,13 @@
     align-self: start;
   }
 
-  .draft-squad-overflow {
-    grid-row: 1;
-  }
-
-  .draft-squad-expand {
-    grid-row: 2;
-  }
-
-  :is(.draft-squad-overflow, .draft-squad-expand, .draft-squad-slot__frame) {
+  :is(.draft-squad-slot__frame) {
     border: 1px solid var(--line, rgba(255, 255, 255, 0.12));
     border-radius: var(--operator-card-radius, 4px);
     box-shadow: none;
   }
 
-  :is(.draft-squad-overflow, .draft-squad-expand, .draft-squad-slot__frame)::after {
+  :is(.draft-squad-slot__frame)::after {
     position: absolute;
     right: 0;
     bottom: 0;
@@ -269,30 +261,6 @@
     content: '';
     background: var(--line, #66666e);
     pointer-events: none;
-  }
-
-  /* The occupied avatar supplies its own frame and rarity stripe. */
-  .draft-squad-overflow.is-occupied {
-    border: 0;
-  }
-
-  .draft-squad-overflow.is-occupied::after {
-    content: none;
-  }
-
-  .draft-squad-expand::after {
-    background: var(--app-accent);
-  }
-
-  .draft-squad-overflow__empty strong {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    font-size: 0.6rem;
-  }
-
-  .draft-squad-overflow__empty {
-    padding: 4px;
   }
 
   .draft-squad-slot__number {
@@ -344,7 +312,7 @@
 /* Use the nearest container: the inline editor can be narrower than the panel. */
 
 @container (width < 736px) {
-  .draft-squad-layout--with-capacity {
+  .garrison-roster-layout {
     --compact-squad-columns: 4;
     --compact-squad-rows: 3;
   }
@@ -431,44 +399,43 @@
   }
 
   @container (width < 524px) {
-    .draft-squad-layout--with-capacity {
+    .garrison-roster-layout {
       --compact-squad-columns: 3;
       --compact-squad-rows: 4;
     }
   }
 
   @container (width < 418px) {
-    :is(.draft-panel, .garrison-stage-editor) .draft-squad-layout--with-capacity {
+    :is(.draft-panel, .garrison-stage-editor) .garrison-roster-layout {
       grid-template-columns: max-content;
     }
 
-    :is(.draft-panel, .garrison-stage-editor) .draft-squad-capacity-column {
+    :is(.draft-panel, .garrison-stage-editor) .garrison-roster-controls {
       width: 100%;
       grid-template-columns: repeat(2, 100px);
       grid-template-rows: 100px;
       justify-content: center;
     }
 
-    :is(.draft-panel, .garrison-stage-editor)
-      :is(.draft-squad-overflow, .draft-squad-expand, .garrison-stage-editor-actions) {
+    :is(.draft-panel, .garrison-stage-editor) :is(.garrison-stage-editor-actions) {
       grid-row: auto;
     }
   }
 
   @container (width < 312px) {
-    .draft-squad-layout--with-capacity {
+    .garrison-roster-layout {
       --compact-squad-columns: 2;
       --compact-squad-rows: 6;
     }
   }
 
   @container (width < 206px) {
-    .draft-squad-layout--with-capacity {
+    .garrison-roster-layout {
       --compact-squad-columns: 1;
       --compact-squad-rows: 12;
     }
 
-    :is(.draft-panel, .garrison-stage-editor) .draft-squad-capacity-column {
+    :is(.draft-panel, .garrison-stage-editor) .garrison-roster-controls {
       grid-template-columns: 100px;
       grid-template-rows: repeat(2, 100px);
     }

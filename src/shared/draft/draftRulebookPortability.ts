@@ -4,14 +4,11 @@ import {
   type DraftRulebook,
   type DraftRulebookSelector,
 } from './draftRulebook'
-import { migrateDraftRulebookDocument } from '../rulebook/migrations'
 import {
   createDraftRulebookDatasetReferences,
   inspectDraftRulebookSelectorReferences,
   type DraftRulebookDatasetReferences,
 } from '../rulebook/selectors'
-
-export { migrateDraftRulebookDocument } from '../rulebook/migrations'
 
 export const MAX_DRAFT_RULEBOOK_FILE_BYTES = 2 * 1024 * 1024
 
@@ -115,20 +112,6 @@ export function inspectDraftRulebookCompatibility(
     }
   }
 
-  rulebook.interactions.forEach((interaction, index) => {
-    const path = `rulebook.interactions[${index}]`
-    if (interaction.type === 'anchor') {
-      inspectSelector(interaction.source, `${path}.source`, references, issues)
-      inspectSelector(interaction.target, `${path}.target`, references, issues)
-    } else if (interaction.type === 'progressive') {
-      inspectSelector(interaction.group, `${path}.group`, references, issues)
-    } else {
-      inspectSelector(interaction.group, `${path}.group`, references, issues)
-      if (interaction.anchor)
-        inspectSelector(interaction.anchor, `${path}.anchor`, references, issues)
-    }
-  })
-
   const distribution = rulebook.generalRules.pullDistribution
   if (distribution?.type === 'arknights' && distribution.rateUps) {
     const supportedBuckets = new Set(['3', '4', '5', '6'])
@@ -192,18 +175,19 @@ export function analyzeDraftRulebookImport(
     }
   }
 
-  const migration = migrateDraftRulebookDocument(parsed)
-  const issues: DraftRulebookCompatibilityIssue[] = [...migration.issues]
-  if (!issues.some((entry) => entry.severity === 'error')) {
-    const validation = validateDraftRulebook(migration.document)
-    for (const message of validation.errors) {
-      issues.push(issue('error', 'invalid-rulebook', 'rulebook', message))
-    }
-  }
-
+  const issues: DraftRulebookCompatibilityIssue[] = validateDraftRulebook(parsed).errors.map(
+    (message) => issue('error', 'invalid-rulebook', 'rulebook', message),
+  )
+  const sourceSchemaVersion =
+    parsed &&
+    typeof parsed === 'object' &&
+    'schemaVersion' in parsed &&
+    typeof parsed.schemaVersion === 'number'
+      ? parsed.schemaVersion
+      : null
   let rulebook: DraftRulebook | null = null
   if (!issues.some((entry) => entry.severity === 'error')) {
-    rulebook = cloneJson(migration.document) as DraftRulebook
+    rulebook = cloneJson(parsed) as DraftRulebook
     issues.push(...inspectDraftRulebookCompatibility(rulebook, dataset))
   }
 
@@ -215,8 +199,8 @@ export function analyzeDraftRulebookImport(
 
   return {
     compatible: errors.length === 0,
-    migrated: migration.migrated,
-    sourceSchemaVersion: migration.sourceSchemaVersion,
+    migrated: false,
+    sourceSchemaVersion,
     rulebook,
     issues,
     errors,

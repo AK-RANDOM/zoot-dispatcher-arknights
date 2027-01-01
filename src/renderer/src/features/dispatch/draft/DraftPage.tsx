@@ -127,7 +127,6 @@ function ConfiguredRulebookDraft({
         targetSize={targetSize}
         ready={ready && dataset !== null}
         rulebook={rulebook}
-        dataset={dataset ?? undefined}
         configuration={configuration}
         validationErrors={execution?.validation.errors ?? []}
         statusError={error}

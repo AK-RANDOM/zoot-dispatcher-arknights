@@ -23,42 +23,22 @@ vi.mock('../operators/OperatorCard', () => ({
 }))
 
 const member = (id: string) => ({ id, name: id }) as Operator
-const result = (members: Operator[], overflowStart: number): SquadShareResult => ({
+const result = (members: Operator[]): SquadShareResult => ({
   mode: 'Draft Mode',
   generatedAt: new Date('2026-11-21T00:00:00Z'),
   members,
-  overflowStart,
 })
 
 describe('shared finalized squad grid', () => {
-  it('keeps permanent members first, blanks in between, and overflow in slot 12', () => {
+  it('keeps drafted members in order before empty slots', () => {
     const html = renderToStaticMarkup(
-      createElement(SquadResultGrid, {
-        result: result([member('Permanent'), member('Overflow')], 1),
-      }),
+      createElement(SquadResultGrid, { result: result([member('First'), member('Second')]) }),
     )
-    expect(html).toContain('Squad slot 1: Permanent')
-    expect(html).toContain('Squad slot 2: empty')
-    expect(html).toContain('Squad slot 11: empty')
-    expect(html).toContain('Squad slot 12: Overflow (Overflow)')
-    expect(html.match(/class="squad-result-empty"/g)).toHaveLength(10)
-    expect(html).toContain('squad-result-slot--overflow')
-    expect(html).toContain('class="squad-result-overflow">Overflow</span>')
+    expect(html).toContain('Squad slot 2: Second')
+    expect(html).toContain('Squad slot 12: empty')
   })
-
-  it('preserves multiple overflow members in the trailing slots', () => {
-    const html = renderToStaticMarkup(
-      createElement(SquadResultGrid, {
-        result: result([member('Permanent'), member('First'), member('Second')], 1),
-      }),
-    )
-    expect(html).toContain('Squad slot 11: First (Overflow)')
-    expect(html).toContain('Squad slot 12: Second (Overflow)')
-    expect(html.match(/data-operator=/g)).toHaveLength(3)
-  })
-
   it('shows account progression on screen while preserving the image export privacy behavior', () => {
-    const squad = result([member('Permanent')], 1)
+    const squad = result([member('Permanent')])
     const screen = renderToStaticMarkup(createElement(SquadResultGrid, { result: squad }))
     const image = renderToStaticMarkup(
       createElement(SquadResultGrid, { result: squad, forImage: true }),

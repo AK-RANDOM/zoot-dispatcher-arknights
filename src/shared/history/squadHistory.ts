@@ -74,12 +74,8 @@ export interface DraftHistoryEntry extends SquadHistoryEntryBase {
     | 'targetSize'
     | 'roundNumber'
     | 'completedRounds'
-    | 'activeCapacity'
-    | 'overflowCapacity'
-    | 'capacityExpansionCount'
     | 'forfeitedCapacityCount'
     | 'points'
-    | 'capacityRulesEnabled'
     | 'economyRulesEnabled'
     | 'completionReason'
     | 'history'
@@ -305,18 +301,12 @@ function draftEntryValid(value: Record<string, unknown>): boolean {
       'no-valid-move',
       'finalized',
     ].includes(state.completionReason as string) ||
-    typeof state.capacityRulesEnabled !== 'boolean' ||
     typeof state.economyRulesEnabled !== 'boolean' ||
     typeof state.points !== 'number' ||
     !Number.isFinite(state.points) ||
-    ![
-      'roundNumber',
-      'completedRounds',
-      'activeCapacity',
-      'overflowCapacity',
-      'capacityExpansionCount',
-      'forfeitedCapacityCount',
-    ].every((key) => integer(state[key]))
+    !['roundNumber', 'completedRounds', 'forfeitedCapacityCount'].every((key) =>
+      integer(state[key]),
+    )
   )
     return false
   const eligible = value.eligibleOperatorIds as string[]
@@ -342,6 +332,20 @@ function draftEntryValid(value: Record<string, unknown>): boolean {
     )
   )
     return false
+  // Historical results are display-only. Never run a stored Rulebook to render History.
+  if (
+    record(value.rulebook) &&
+    integer(value.rulebook.schemaVersion) &&
+    value.rulebook.schemaVersion > 0 &&
+    value.rulebook.schemaVersion < 5
+  ) {
+    return (
+      record(value.rulebook.identifier) &&
+      typeof value.rulebook.identifier.name === 'string' &&
+      record(value.configuration.economyRules) &&
+      record(value.configuration.actionRules)
+    )
+  }
   // Require the resolved configuration shape; never silently fill missing historical rules.
   const matches = (candidate: unknown, template: unknown): boolean => {
     if (template === null) return candidate === null || integer(candidate)
@@ -349,10 +353,7 @@ function draftEntryValid(value: Record<string, unknown>): boolean {
     if (record(template))
       return (
         record(candidate) &&
-        Object.entries(template).every(([key, field]) =>
-          // The standard preset uses 1. Unlimited per-round actions use null, like per-draft limits.
-          matches(candidate[key], key === 'perRoundLimit' ? null : field),
-        )
+        Object.entries(template).every(([key, field]) => matches(candidate[key], field))
       )
     return (
       typeof candidate === typeof template &&

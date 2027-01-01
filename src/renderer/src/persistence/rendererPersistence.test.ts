@@ -225,7 +225,7 @@ describe('renderer persistence', () => {
     expect(normalized.garrisons[0]?.stages[0]?.operatorIds).toEqual(['char_b'])
   })
 
-  it('migrates persisted schema v1 Rulebooks to the current schema', () => {
+  it('preserves inactive documents without claiming an upgrade', () => {
     const v1 = JSON.parse(JSON.stringify(STANDARD_DRAFT_RULEBOOK)) as Record<string, unknown>
     v1.schemaVersion = 1
     const identifier = v1.identifier as Record<string, unknown>
@@ -243,7 +243,7 @@ describe('renderer persistence', () => {
     })
 
     expect(normalized.rulebookLibrary).toHaveLength(1)
-    expect(normalized.rulebookLibrary[0]?.document.schemaVersion).toBe(4)
+    expect(normalized.rulebookLibrary[0]?.document.schemaVersion).toBe(1)
     expect(normalized.rulebookLibrary[0]?.document.identifier.id).toBe('local:v1')
   })
 

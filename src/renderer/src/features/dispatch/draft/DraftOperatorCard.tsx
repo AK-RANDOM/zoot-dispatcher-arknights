@@ -1,7 +1,5 @@
 import type { Operator } from '../../../../../shared/operators/operator'
 import OperatorCard from '../../../components/operators/OperatorCard'
-import DraftCostButton from './DraftCostButton'
-import type { LiveDraftCost } from './draftInteractionPresentation'
 import type {
   DraftActionPresentation,
   DraftEconomyValuePresentation,
@@ -11,7 +9,6 @@ import type {
 interface DraftOperatorCardProps {
   operator: Operator
   presentation: DraftOperatorPresentation
-  interactionDetails?: LiveDraftCost
   currentUpkeep?: DraftEconomyValuePresentation | null
   showHold?: boolean
   onPick: () => void
@@ -41,7 +38,6 @@ function upkeepLabel(upkeep: DraftEconomyValuePresentation): string {
 export default function DraftOperatorCard({
   operator,
   presentation,
-  interactionDetails,
   currentUpkeep = null,
   showHold = true,
   onPick,
@@ -78,22 +74,14 @@ export default function DraftOperatorCard({
                 {currentUpkeep.amount}
               </span>
             )}
-            {presentation.price && interactionDetails ? (
-              <DraftCostButton
-                name={operator.name}
-                details={interactionDetails}
-                price={presentation.price}
-              />
-            ) : (
-              presentation.price && (
-                <span
-                  className={`draft-operator-price draft-operator-price--${presentation.price.tone}`}
-                  aria-label={priceAriaLabel ?? undefined}
-                  title={priceAriaLabel ?? undefined}
-                >
-                  {presentation.price.amount}
-                </span>
-              )
+            {presentation.price && (
+              <span
+                className={`draft-operator-price draft-operator-price--${presentation.price.tone}`}
+                aria-label={priceAriaLabel ?? undefined}
+                title={priceAriaLabel ?? undefined}
+              >
+                {presentation.price.amount}
+              </span>
             )}
           </span>
         ) : undefined

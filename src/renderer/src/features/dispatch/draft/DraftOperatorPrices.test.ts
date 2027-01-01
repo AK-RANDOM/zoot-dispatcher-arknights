@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest'
 import { historyTestPool } from '../../../test-support/squadHistoryFixtures'
 import {
-  getDraftOperatorCostForStateWithConfiguration,
+  getDraftOperatorCostWithConfiguration,
   resolveDraftConfiguration,
 } from '../../../../../shared/draft/draft'
 import {
@@ -12,8 +12,8 @@ import {
 import { resolveDraftRulebookExecution } from '../../../../../shared/draft/draftRulebookExecution'
 import { groupOperatorsByPrice } from './DraftOperatorPrices'
 
-it('lists only prices different from rarity defaults and ignores squad interactions', () => {
-  const [anchor, discounted, same, free, rebate] = historyTestPool
+it('lists only prices different from rarity defaults', () => {
+  const [, discounted, same, free, rebate] = historyTestPool
   const rules = resolveDraftConfiguration({
     economyRules: {
       enabled: true,
@@ -25,23 +25,7 @@ it('lists only prices different from rarity defaults and ignores squad interacti
         [rebate.id]: 3,
       },
     },
-    interactions: [
-      {
-        id: 'discount',
-        type: 'anchor',
-        sourceOperatorIds: [anchor.id],
-        targetOperatorIds: [discounted.id],
-        modifier: 2,
-      },
-    ],
   })
-  expect(
-    getDraftOperatorCostForStateWithConfiguration(
-      discounted,
-      { draftedOperatorIds: [anchor.id] },
-      rules,
-    ),
-  ).toBe(-2)
   const all = groupOperatorsByPrice(historyTestPool, rules, false)
   expect(all.flatMap((group) => group.operators)).toHaveLength(historyTestPool.length)
   const groups = groupOperatorsByPrice(historyTestPool, rules)
@@ -63,13 +47,7 @@ it.each([HEADHUNTING_PRESET, LAX_PRESET, STRICT_PRESET])(
     const { configuration } = resolveDraftRulebookExecution(preset, operators, operators)
     expect(configuration).not.toBeNull()
     expect(
-      operators.map((op) =>
-        getDraftOperatorCostForStateWithConfiguration(
-          op,
-          { draftedOperatorIds: [] },
-          configuration!,
-        ),
-      ),
+      operators.map((op) => getDraftOperatorCostWithConfiguration(op, configuration!)),
     ).toEqual([-60, -60, -6])
     expect(groupOperatorsByPrice(operators, configuration!).map((group) => group.label)).toEqual([
       'Spend 60 points',

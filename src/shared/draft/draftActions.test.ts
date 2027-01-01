@@ -35,327 +35,91 @@ function roster(size: number): Operator[] {
   return Array.from({ length: size }, (_, index) => operator(`char_${index + 1}`))
 }
 
-const advancedOptions: DraftEngineOptions = {
+const pool = roster(60)
+const options: DraftEngineOptions = {
   random: () => 0,
-  capacityRules: {
-    enabled: true,
-    startingActiveSlots: 6,
-    overflowSlots: 1,
-    maxActiveSlots: 12,
-  },
-  actionRules: {
-    hold: { enabled: true },
-    forfeit: { enabled: true, discardOffer: true },
-    reroll: { enabled: true, perRoundLimit: 2, discardOffer: true },
-    slotExpansion: { enabled: true, perRoundLimit: 1 },
-  },
+  actionRules: { hold: { enabled: true }, forfeit: { enabled: true }, reroll: { charges: 3 } },
 }
 
-describe('Draft advanced execution mechanics', () => {
-  it('keeps advanced actions disabled and legacy capacity unchanged by default', () => {
-    const state = startDraft(roster(15), 12, { random: () => 0 })
-    expect(currentDraftOwnershipCapacity(state)).toBe(12)
-    expect(getDraftActionAvailability(state, { type: 'reroll' }).reason).toBe('action-disabled')
-    expect(getDraftActionAvailability(state, { type: 'forfeit' }).reason).toBe('action-disabled')
-    expect(getDraftActionAvailability(state, { type: 'slot-expansion' }).reason).toBe(
-      'action-disabled',
-    )
+describe('Draft actions', () => {
+  it('leaves optional actions disabled without rules', () => {
+    const s = startDraft(pool, 3)
+    for (const action of [
+      { type: 'reroll' },
+      { type: 'forfeit' },
+      { type: 'hold', operatorId: s.currentOfferIds[0] },
+    ] as const)
+      expect(getDraftActionAvailability(s, action).available).toBe(false)
   })
-
-  it('uses 6 active + 1 overflow as the initial advanced ownership capacity', () => {
-    const state = startDraft(roster(18), 12, advancedOptions)
-    expect(state.activeCapacity).toBe(6)
-    expect(state.overflowCapacity).toBe(1)
-    expect(currentDraftOwnershipCapacity(state)).toBe(7)
-  })
-
-  it('records offers and actions chronologically for end-of-draft history', () => {
-    const pool = roster(15)
-    let state = startDraft(pool, 12, advancedOptions)
-
-    expect(state.history).toEqual([
-      {
-        type: 'offer',
-        roundNumber: 1,
-        operatorIds: ['char_1', 'char_2', 'char_3'],
-        source: 'initial',
-      },
-    ])
-
-    state = applyDraftAction(state, pool, { type: 'reroll' }, advancedOptions)
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'pick', operatorId: state.currentOfferIds[1] },
-      advancedOptions,
-    )
-
-    expect(state.history).toEqual([
-      {
-        type: 'offer',
-        roundNumber: 1,
-        operatorIds: ['char_1', 'char_2', 'char_3'],
-        source: 'initial',
-      },
-      { type: 'action', roundNumber: 1, action: 'reroll', operatorId: null },
-      {
-        type: 'offer',
-        roundNumber: 1,
-        operatorIds: ['char_4', 'char_5', 'char_6'],
-        source: 'reroll',
-      },
-      { type: 'action', roundNumber: 1, action: 'pick', operatorId: 'char_5' },
-      {
-        type: 'offer',
-        roundNumber: 2,
-        operatorIds: ['char_7', 'char_8', 'char_9'],
-        source: 'round-start',
-      },
+  it('allows consecutive rerolls, excludes the old offers and never consumes a round', () => {
+    let s = startDraft(pool, 3, options)
+    const seen = new Set<string>()
+    for (let i = 3; i > 0; i--) {
+      expect(s.rerollsRemaining).toBe(i)
+      s.currentOfferIds.forEach((id) => seen.add(id))
+      s = applyDraftAction(s, pool, { type: 'reroll' }, options)
+      expect(s.roundNumber).toBe(1)
+      expect(s.currentOfferIds.every((id) => !seen.has(id))).toBe(true)
+    }
+    expect(s.rerollsRemaining).toBe(0)
+    expect(() => applyDraftAction(s, pool, { type: 'reroll' }, options)).toThrow(/per-draft-limit/)
+    expect(s.history.map((e) => e.type)).toEqual([
+      'offer',
+      'action',
+      'offer',
+      'action',
+      'offer',
+      'action',
+      'offer',
     ])
   })
-
-  it('rerolls without resolving the round and applies discard semantics', () => {
-    const pool = roster(15)
-    const initial = startDraft(pool, 12, advancedOptions)
-    const rerolled = applyDraftAction(initial, pool, { type: 'reroll' }, advancedOptions)
-    expect(rerolled.currentOfferIds).toEqual(['char_4', 'char_5', 'char_6'])
-    expect(rerolled.discardedOperatorIds).toEqual(['char_1', 'char_2', 'char_3'])
-    expect(rerolled.roundNumber).toBe(1)
-    expect(rerolled.completedRounds).toBe(0)
-  })
-
-  it('expands active capacity once per round without resolving the round', () => {
-    const pool = roster(18)
-    const initial = startDraft(pool, 12, advancedOptions)
-    const expanded = applyDraftAction(initial, pool, { type: 'slot-expansion' }, advancedOptions)
-    expect(expanded.currentOfferIds).toEqual(initial.currentOfferIds)
-    expect(expanded.activeCapacity).toBe(7)
-    expect(currentDraftOwnershipCapacity(expanded)).toBe(8)
-    expect(
-      getDraftActionAvailability(expanded, { type: 'slot-expansion' }, advancedOptions).reason,
-    ).toBe('per-round-limit')
-  })
-
-  it('holds one operator, can release it without ending the round, and returns it to the pool', () => {
-    const pool = roster(18)
-    const initial = startDraft(pool, 12, advancedOptions)
-    let state = applyDraftAction(
-      initial,
-      pool,
-      { type: 'hold', operatorId: 'char_2' },
-      advancedOptions,
-    )
-    expect(state.heldOperatorId).toBe('char_2')
-    expect(state.roundNumber).toBe(2)
-    expect(
-      getDraftActionAvailability(
-        state,
-        { type: 'hold', operatorId: state.currentOfferIds[0] },
-        advancedOptions,
-      ).reason,
-    ).toBe('hold-slot-occupied')
-    const round = state.roundNumber
-    state = applyDraftAction(state, pool, { type: 'release-hold' }, advancedOptions)
-    expect(state.heldOperatorId).toBeNull()
-    expect(state.roundNumber).toBe(round)
-    expect(state.discardedOperatorIds).not.toContain('char_2')
-  })
-
-  it('commits a held operator through Pick as the round-consuming resolution', () => {
-    const pool = roster(18)
-    let state = startDraft(pool, 12, advancedOptions)
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'hold', operatorId: state.currentOfferIds[1] },
-      advancedOptions,
-    )
-    const held = state.heldOperatorId!
-    const beforeRound = state.roundNumber
-    state = applyDraftAction(state, pool, { type: 'pick', operatorId: held }, advancedOptions)
-    expect(state.draftedOperatorIds).toContain(held)
-    expect(state.heldOperatorId).toBeNull()
-    expect(state.roundNumber).toBe(beforeRound + 1)
-  })
-
-  it('forfeit consumes a round and permanently reduces usable capacity', () => {
-    const pool = roster(18)
-    const initial = startDraft(pool, 12, advancedOptions)
-    const forfeited = applyDraftAction(initial, pool, { type: 'forfeit' }, advancedOptions)
-    expect(forfeited.forfeitedCapacityCount).toBe(1)
-    expect(currentDraftOwnershipCapacity(forfeited)).toBe(6)
-    expect(forfeited.discardedOperatorIds).toEqual(initial.currentOfferIds)
-    expect(forfeited.roundNumber).toBe(2)
-  })
-
-  it('blocks picks at current capacity until expansion and cannot forfeit occupied capacity', () => {
-    const pool = roster(24)
-    let state = startDraft(pool, 12, advancedOptions)
-    for (let i = 0; i < 7; i += 1) {
-      state = applyDraftAction(
-        state,
-        pool,
-        { type: 'pick', operatorId: state.currentOfferIds[0] },
-        advancedOptions,
-      )
-    }
-    expect(currentDraftOwnershipCapacity(state)).toBe(7)
-    expect(state.status).toBe('active')
-    expect(state.currentOfferIds).toHaveLength(3)
-    expect(
-      getDraftActionAvailability(
-        state,
-        { type: 'pick', operatorId: state.currentOfferIds[0] },
-        advancedOptions,
-      ).reason,
-    ).toBe('capacity-full')
-    expect(getDraftActionAvailability(state, { type: 'forfeit' }, advancedOptions).reason).toBe(
-      'capacity-forfeit-unavailable',
-    )
-    expect(
-      getDraftActionAvailability(state, { type: 'slot-expansion' }, advancedOptions).available,
-    ).toBe(true)
-    state = applyDraftAction(state, pool, { type: 'slot-expansion' }, advancedOptions)
-    expect(
-      getDraftActionAvailability(
-        state,
-        { type: 'pick', operatorId: state.currentOfferIds[0] },
-        advancedOptions,
-      ).available,
-    ).toBe(true)
-  })
-
-  it('resets per-round counters after a round-ending action while preserving totals', () => {
-    const pool = roster(18)
-    let state = startDraft(pool, 12, advancedOptions)
-    state = applyDraftAction(state, pool, { type: 'reroll' }, advancedOptions)
-    state = applyDraftAction(state, pool, { type: 'forfeit' }, advancedOptions)
-    expect(state.actionUsage.reroll).toMatchObject({
-      total: 1,
-      round: 0,
-      lastUsedRound: 1,
+  it('holds for a round and releases without changing the next offer', () => {
+    let s = startDraft(pool, 3, options)
+    const id = s.currentOfferIds[0]
+    s = applyDraftAction(s, pool, { type: 'hold', operatorId: id }, options)
+    expect(s.roundNumber).toBe(2)
+    expect(s.currentOfferIds).not.toContain(id)
+    expect(currentDraftOwnershipCapacity(s)).toBe(3)
+    expect(() =>
+      applyDraftAction(s, pool, { type: 'hold', operatorId: s.currentOfferIds[0] }, options),
+    ).toThrow(/occupied/)
+    const released = applyDraftAction(s, pool, { type: 'release-hold' }, options)
+    expect(released).toMatchObject({
+      heldOperatorId: null,
+      currentOfferIds: s.currentOfferIds,
+      roundNumber: 2,
     })
-    expect(state.actionUsage.forfeit).toMatchObject({
-      total: 1,
-      round: 0,
-      lastUsedRound: 1,
+    expect(released.history.at(-1)).toMatchObject({ action: 'release-hold', operatorId: id })
+  })
+  it.each([1, 2, 6, 12])('forfeits exactly one of %i open slots at a time', (target) => {
+    let s = startDraft(pool, target, options)
+    for (let slots = target; slots > 0; slots--) {
+      expect(currentDraftOwnershipCapacity(s)).toBe(slots)
+      expect(hasDraftValidContinuation(s, pool, options)).toBe(true)
+      expect(evaluateDraftActionPreflight(s, pool, { type: 'forfeit' }, options)).toMatchObject({
+        available: true,
+        terminalAfterAction: false,
+      })
+      s = applyDraftAction(s, pool, { type: 'forfeit' }, options)
+    }
+    expect(s).toMatchObject({
+      status: 'complete',
+      completedRounds: target,
+      completionReason: 'capacity-exhausted',
     })
+    expect(hasDraftValidContinuation(s, pool, options)).toBe(false)
   })
-
-  it('enforces cooldown and per-draft limits deterministically', () => {
-    const pool = roster(18)
-    const options: DraftEngineOptions = {
-      random: () => 0,
-      actionRules: {
-        reroll: { enabled: true, perRoundLimit: null, perDraftLimit: 1 },
-        forfeit: { enabled: true, cooldownRounds: 1 },
-      },
-    }
-    let state = startDraft(pool, 8, options)
-    state = applyDraftAction(state, pool, { type: 'reroll' }, options)
-    expect(getDraftActionAvailability(state, { type: 'reroll' }, options).reason).toBe(
-      'per-draft-limit',
-    )
-    state = applyDraftAction(state, pool, { type: 'forfeit' }, options)
-    expect(getDraftActionAvailability(state, { type: 'forfeit' }, options).reason).toBe('cooldown')
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'pick', operatorId: state.currentOfferIds[0] },
-      options,
-    )
-    expect(getDraftActionAvailability(state, { type: 'forfeit' }, options).available).toBe(true)
-  })
-
-  it('ends with no-valid-move when occupied Overflow cannot be recovered', () => {
-    const pool = roster(12)
-    const options: DraftEngineOptions = {
-      random: () => 0,
-      capacityRules: {
-        enabled: true,
-        startingActiveSlots: 1,
-        overflowSlots: 1,
-        maxActiveSlots: 3,
-      },
-      actionRules: {
-        hold: { enabled: true },
-        forfeit: { enabled: true },
-        reroll: { enabled: true },
-        slotExpansion: { enabled: true },
-      },
-      economyRules: {
-        enabled: true,
-        startingPoints: 0,
-        rarityCosts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
-        slotExpansionCost: -2,
-      },
-    }
-
-    let state = startDraft(pool, 3, options)
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'pick', operatorId: state.currentOfferIds[0] },
-      options,
-    )
-
-    const terminalPick = {
-      type: 'pick',
-      operatorId: state.currentOfferIds[0],
-    } as const
-    expect(evaluateDraftActionPreflight(state, pool, terminalPick, options)).toMatchObject({
-      available: true,
-      terminalAfterAction: true,
-      terminalReason: 'no-valid-move',
+  it('ends after a held purchase consumes the last slot', () => {
+    let s = startDraft(pool, 2, options)
+    const id = s.currentOfferIds[1]
+    s = applyDraftAction(s, pool, { type: 'hold', operatorId: id }, options)
+    s = applyDraftAction(s, pool, { type: 'forfeit' }, options)
+    s = applyDraftAction(s, pool, { type: 'pick', operatorId: id }, options)
+    expect(s).toMatchObject({
+      heldOperatorId: null,
+      draftedOperatorIds: [id],
+      completionReason: 'capacity-exhausted',
+      completedRounds: 3,
     })
-
-    state = applyDraftAction(state, pool, terminalPick, options)
-    expect(state.status).toBe('complete')
-    expect(state.completionReason).toBe('no-valid-move')
-    expect(state.draftedOperatorIds).toHaveLength(2)
-    expect(state.points).toBe(0)
-    expect(hasDraftValidContinuation(state, pool, options)).toBe(false)
-  })
-
-  it('does not flag occupied Overflow as terminal while Expansion is affordable', () => {
-    const pool = roster(12)
-    const options: DraftEngineOptions = {
-      random: () => 0,
-      capacityRules: {
-        enabled: true,
-        startingActiveSlots: 1,
-        overflowSlots: 1,
-        maxActiveSlots: 3,
-      },
-      actionRules: {
-        forfeit: { enabled: true },
-        slotExpansion: { enabled: true },
-      },
-      economyRules: {
-        enabled: true,
-        startingPoints: 2,
-        rarityCosts: { 1: 0, 2: 0, 3: 0, 4: 0, 5: 0, 6: 0 },
-        slotExpansionCost: -2,
-      },
-    }
-
-    let state = startDraft(pool, 3, options)
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'pick', operatorId: state.currentOfferIds[0] },
-      options,
-    )
-    const pick = {
-      type: 'pick',
-      operatorId: state.currentOfferIds[0],
-    } as const
-    expect(evaluateDraftActionPreflight(state, pool, pick, options).terminalAfterAction).toBe(false)
-
-    state = applyDraftAction(state, pool, pick, options)
-    expect(state.status).toBe('active')
-    expect(
-      getDraftActionAvailability(state, { type: 'slot-expansion' }, options, pool).available,
-    ).toBe(true)
   })
 })

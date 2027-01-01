@@ -4,7 +4,6 @@ import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
 export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRulebook }) {
   const {
     actionRules: actions,
-    capacityRules: capacity,
     economyRules: economy,
     maxRounds,
   } = resolveDraftConfiguration(rulebook.generalRules)
@@ -18,54 +17,26 @@ export default function DraftFeatureSummary({ rulebook }: { rulebook: DraftRuleb
     ])
   if (maxRounds != null)
     features.push(['Round limit', 'Finish your squad within ' + maxRounds + ' rounds.'])
-  if (capacity.enabled)
-    features.push([
-      'Capacity',
-      'Start with ' +
-        capacity.startingActiveSlots +
-        ' permanent slots' +
-        (capacity.overflowSlots
-          ? ' and ' +
-            capacity.overflowSlots +
-            ' Overflow slot' +
-            (capacity.overflowSlots === 1 ? '' : 's')
-          : '') +
-        '.',
-    ])
+  if (actions.forfeit.enabled) features.push(['Capacity', 'Start with 12 permanent slots.'])
   if (actions.hold.enabled)
     features.push([
       'Hold' + points(economy.holdCost),
       'End the round and save an operator for later.' +
-        (economy.enabled && economy.holdUpkeep.mode !== 'none'
-          ? economy.holdUpkeep.mode === 'static' && economy.holdUpkeep.includeForfeit
-            ? ' Keeping them costs ' +
-              Math.abs(economy.holdUpkeep.cost) +
-              ' point on each other Pick or Forfeit.'
-            : ' Keeping them on hold can cost extra points.'
+        (economy.enabled && economy.holdUpkeep
+          ? ' Keeping them costs ' +
+            Math.abs(economy.holdUpkeep) +
+            ' point on each other Pick or Forfeit.'
           : ''),
     ])
   if (actions.forfeit.enabled)
     features.push([
       'Forfeit' + points(economy.forfeitRebate),
-      capacity.enabled
-        ? 'End the round and lose one open squad slot for the rest of this Draft.'
-        : 'End the round without picking an operator.',
+      'End the round and lose one open squad slot for the rest of this Draft.',
     ])
-  if (actions.reroll.enabled) {
-    const { perDraftLimit, cooldownRounds } = actions.reroll
+  if (actions.reroll.charges > 0)
     features.push([
-      'Reroll' + points(economy.rerollCost),
-      'Replace the offer without ending the round.' +
-        (perDraftLimit != null ? ' Up to ' + perDraftLimit + ' per draft.' : '') +
-        (cooldownRounds ? ' Cooldown of ' + cooldownRounds + ' rounds.' : ''),
-    ])
-  }
-  if (actions.slotExpansion.enabled)
-    features.push([
-      'Expand' + points(economy.slotExpansionCost),
-      'Unlock a permanent slot without ending the round. Maximum of ' +
-        capacity.maxActiveSlots +
-        ' permanent slots.',
+      'Reroll',
+      'Replace the offer without ending the round. Up to ' + actions.reroll.charges + ' per draft.',
     ])
   if (!features.length) return null
   return (

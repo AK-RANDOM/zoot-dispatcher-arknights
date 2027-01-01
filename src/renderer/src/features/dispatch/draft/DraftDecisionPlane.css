@@ -29,10 +29,6 @@
   background: var(--stronghold-inset, #111113);
 }
 
-.draft-status-capacity {
-  display: contents;
-}
-
 .draft-play-status .draft-status-item {
   flex: 1 1 0;
   min-width: 0;
@@ -80,26 +76,6 @@
 
   .draft-play-status .draft-status-item strong {
     font-size: 16px;
-  }
-
-  .draft-play-status > .draft-status-item:has(+ .draft-status-capacity) {
-    border-right: 0;
-  }
-
-  .draft-status-capacity {
-    display: flex;
-    flex-basis: 100%;
-  }
-
-  .draft-status-capacity .draft-status-item {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-  }
-
-  .draft-status-capacity .draft-status-item strong {
-    font-size: 14px;
   }
 }
 
@@ -292,7 +268,7 @@
 .draft-forfeit-surface:disabled .draft-action-artwork {
   opacity: 0.28;
 }
-:is(.draft-forfeit-surface, .draft-squad-expand) .draft-operator-price {
+.draft-forfeit-surface .draft-operator-price {
   position: absolute;
   right: 0;
   bottom: var(--operator-card-rarity-strip);
@@ -362,8 +338,6 @@
     :is(
       .draft-squad-avatar,
       .draft-squad-slot__frame,
-      .draft-squad-overflow,
-      .draft-squad-expand,
       .draft-hold-surface,
       .draft-forfeit-surface
     ) {

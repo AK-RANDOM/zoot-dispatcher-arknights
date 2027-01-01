@@ -1,7 +1,6 @@
 import type { Operator } from '../../../../shared/operators/operator'
 import type { HistoryOperator, SquadHistoryEntry } from '../../../../shared/history/squadHistory'
 import type { SquadShareResult } from '../../components/sharing/squadShare'
-import { resolveDraftCapacityPresentation } from '../dispatch/draft/draftPresentation'
 import { IS_TEMPORARY_OPERATORS } from '../../../../shared/is-starter/isStarterTemporaryOperators'
 
 /** Gameplay labels are frozen; current metadata is used only for artwork. */
@@ -49,9 +48,5 @@ export function historyShareResult(
     generatedAt: new Date(entry.updatedAt),
     members: entry.members.map((op) => byId.get(op.id)!),
     opening: entry.mode === 'is-opening' ? entry.opening : undefined,
-    overflowStart:
-      entry.mode === 'draft'
-        ? resolveDraftCapacityPresentation(entry.finalState).effectivePermanent
-        : undefined,
   }
 }

@@ -48,9 +48,7 @@ describe('Draft resolved configuration foundation', () => {
   it('represents Standard Draft as explicit plain pick-1-of-3 configuration', () => {
     expect(STANDARD_DRAFT_CONFIGURATION.actionRules.hold.enabled).toBe(false)
     expect(STANDARD_DRAFT_CONFIGURATION.actionRules.forfeit.enabled).toBe(false)
-    expect(STANDARD_DRAFT_CONFIGURATION.actionRules.reroll.enabled).toBe(false)
-    expect(STANDARD_DRAFT_CONFIGURATION.actionRules.slotExpansion.enabled).toBe(false)
-    expect(STANDARD_DRAFT_CONFIGURATION.capacityRules.enabled).toBe(false)
+    expect(STANDARD_DRAFT_CONFIGURATION.actionRules.reroll.charges).toBe(0)
     expect(STANDARD_DRAFT_CONFIGURATION.economyRules.enabled).toBe(false)
     expect(STANDARD_DRAFT_CONFIGURATION.pullDistribution).toEqual({
       type: 'equal',
@@ -67,7 +65,7 @@ describe('Draft resolved configuration foundation', () => {
     expect(explicit).toEqual(implicit)
   })
 
-  it('merges nested configuration with legacy top-level overrides during migration', () => {
+  it('merges nested configuration with explicit overrides', () => {
     const resolved = resolveDraftEngineConfiguration({
       configuration: {
         economyRules: {

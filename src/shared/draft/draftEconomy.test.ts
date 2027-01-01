@@ -2,7 +2,6 @@ import { describe, expect, it } from 'vitest'
 import type { Operator } from '../operators/operator'
 import {
   applyDraftAction,
-  currentDraftOwnershipCapacity,
   getDraftActionAvailability,
   getDraftActionPointDelta,
   getDraftHoldUpkeepCost,
@@ -46,17 +45,10 @@ const pool = [
 
 const options: DraftEngineOptions = {
   random: () => 0,
-  capacityRules: {
-    enabled: true,
-    startingActiveSlots: 6,
-    overflowSlots: 1,
-    maxActiveSlots: 12,
-  },
   actionRules: {
     forfeit: { enabled: true },
-    reroll: { enabled: true, discardOffer: false },
+    reroll: { charges: 1 },
     hold: { enabled: true },
-    slotExpansion: { enabled: true },
   },
   economyRules: { enabled: true, startingPoints: 20 },
 }
@@ -83,7 +75,7 @@ describe('Draft point economy', () => {
         enabled: true,
         startingPoints: 20,
         rarityCosts: { ...zeroRarityCosts, 4: -5.5, 1: 5.5 },
-        holdUpkeep: { mode: 'static', cost: -0.6 },
+        holdUpkeep: -0.6,
       },
     }
     const costOnly = getDraftActionPointDelta(
@@ -100,9 +92,7 @@ describe('Draft point economy', () => {
     expect(refund).toBe(6)
     expect(
       getDraftActionPointDelta(pool, { type: 'pick', operatorId: 'four' }, roundingOptions, {
-        draftedOperatorIds: [],
         heldOperatorId: 'two',
-        holdUpkeepCharges: 0,
       }),
     ).toBe(-6)
   })
@@ -139,165 +129,33 @@ describe('Draft point economy', () => {
     ).toThrow('insufficient-points')
   })
 
-  it('applies configurable action prices and Forfeit rebate', () => {
-    const priced: DraftEngineOptions = {
+  it('charges flat upkeep only when carrying a Hold through a Pick or Forfeit', () => {
+    const opts = {
       ...options,
       economyRules: {
-        enabled: true,
-        startingPoints: 10,
-        forfeitRebate: 4,
-        rerollCost: -3,
-        holdCost: -2,
-        slotExpansionCost: -2,
-      },
-    }
-    // Keep the target above the six starting active slots so slot expansion is
-    // actually available and this test exercises its configured price.
-    let state = startDraft(pool, 8, priced)
-    state = applyDraftAction(state, pool, { type: 'reroll' }, priced)
-    expect(state.points).toBe(7)
-    state = applyDraftAction(state, pool, { type: 'slot-expansion' }, priced)
-    expect(state.points).toBe(5)
-    state = applyDraftAction(state, pool, { type: 'forfeit' }, priced)
-    expect(state.points).toBe(9)
-  })
-
-  it('charges static Hold upkeep only after the initial Hold round', () => {
-    const priced: DraftEngineOptions = {
-      random: () => 0,
-      actionRules: { hold: { enabled: true } },
-      economyRules: {
-        enabled: true,
-        startingPoints: 10,
+        ...options.economyRules,
         rarityCosts: zeroRarityCosts,
-        holdCost: -2,
-        holdUpkeep: { mode: 'static', cost: -3 },
+        holdCost: -3,
+        holdUpkeep: -1,
+        forfeitRebate: 6,
       },
     }
-    let state = startDraft(pool, 6, priced)
-    const heldId = state.currentOfferIds[0]
-
-    state = applyDraftAction(state, pool, { type: 'hold', operatorId: heldId }, priced)
-    expect(state.points).toBe(8)
-    expect(state.holdUpkeepCharges).toBe(0)
-    expect(getDraftHoldUpkeepCost(state, priced)).toBe(-3)
-
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'pick', operatorId: state.currentOfferIds[0] },
-      priced,
-    )
-    expect(state.points).toBe(5)
-    expect(state.holdUpkeepCharges).toBe(1)
-
-    state = applyDraftAction(state, pool, { type: 'pick', operatorId: heldId }, priced)
-    expect(state.points).toBe(5)
-    expect(state.heldOperatorId).toBeNull()
-    expect(state.holdUpkeepCharges).toBe(0)
-  })
-
-  it('escalates Hold upkeep after each paid carry round', () => {
-    const priced: DraftEngineOptions = {
-      random: () => 0,
-      actionRules: { hold: { enabled: true } },
-      economyRules: {
-        enabled: true,
-        startingPoints: 10,
-        rarityCosts: zeroRarityCosts,
-        holdUpkeep: { mode: 'escalating', baseCost: -2, escalation: -2 },
-      },
+    let s = startDraft(pool, 6, opts)
+    const id = s.currentOfferIds[0]
+    s = applyDraftAction(s, pool, { type: 'hold', operatorId: id }, opts)
+    expect(s.points).toBe(17)
+    expect(getDraftHoldUpkeepCost(s, opts)).toBe(-1)
+    for (const [action, delta] of [
+      [{ type: 'pick', operatorId: id }, 0],
+      [{ type: 'release-hold' }, 0],
+      [{ type: 'reroll' }, 0],
+      [{ type: 'forfeit' }, 5],
+      [{ type: 'pick', operatorId: s.currentOfferIds[0] }, -1],
+    ] as const) {
+      expect(getDraftActionPointDelta(pool, action, opts, s)).toBe(delta)
+      expect(applyDraftAction(s, pool, action, opts).points).toBe(s.points + delta)
     }
-    let state = startDraft(pool, 6, priced)
-    const heldId = state.currentOfferIds[0]
-
-    state = applyDraftAction(state, pool, { type: 'hold', operatorId: heldId }, priced)
-    expect(getDraftHoldUpkeepCost(state, priced)).toBe(-2)
-
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'pick', operatorId: state.currentOfferIds[0] },
-      priced,
-    )
-    expect(state.points).toBe(8)
-    expect(state.holdUpkeepCharges).toBe(1)
-    expect(getDraftHoldUpkeepCost(state, priced)).toBe(-4)
-
-    state = applyDraftAction(
-      state,
-      pool,
-      { type: 'pick', operatorId: state.currentOfferIds[0] },
-      priced,
-    )
-    expect(state.points).toBe(4)
-    expect(state.holdUpkeepCharges).toBe(2)
-    expect(getDraftHoldUpkeepCost(state, priced)).toBe(-6)
   })
-
-  it('uses an exact scheduled Hold upkeep curve and repeats its final value', () => {
-    const priced: DraftEngineOptions = {
-      economyRules: {
-        enabled: true,
-        holdUpkeep: {
-          mode: 'schedule',
-          costs: [-2, -2, -3, -5, -6],
-          repeatLast: true,
-        },
-      },
-    }
-    const base = startDraft(pool, 6, { random: () => 0 })
-    const costs = [0, 1, 2, 3, 4, 5, 8].map((holdUpkeepCharges) =>
-      getDraftHoldUpkeepCost({ ...base, heldOperatorId: 'one', holdUpkeepCharges }, priced),
-    )
-
-    expect(costs).toEqual([-2, -2, -3, -5, -6, -6, -6])
-  })
-
-  it('charges Hold upkeep on carried picks but not on Forfeit', () => {
-    const priced: DraftEngineOptions = {
-      random: () => 0,
-      actionRules: {
-        hold: { enabled: true },
-        forfeit: { enabled: true },
-      },
-      economyRules: {
-        enabled: true,
-        startingPoints: 1,
-        rarityCosts: zeroRarityCosts,
-        forfeitRebate: 4,
-        holdUpkeep: { mode: 'static', cost: -2 },
-      },
-    }
-    let state = startDraft(pool, 6, priced)
-    const heldId = state.currentOfferIds[0]
-    state = applyDraftAction(state, pool, { type: 'hold', operatorId: heldId }, priced)
-
-    const pick = {
-      type: 'pick',
-      operatorId: state.currentOfferIds[0],
-    } as const
-    expect(getDraftActionAvailability(state, pick, priced, pool).reason).toBe('insufficient-points')
-    expect(getDraftActionAvailability(state, { type: 'forfeit' }, priced, pool).available).toBe(
-      true,
-    )
-
-    state = applyDraftAction(state, pool, { type: 'forfeit' }, priced)
-    expect(state.points).toBe(5)
-    expect(state.heldOperatorId).toBe(heldId)
-    expect(state.holdUpkeepCharges).toBe(0)
-  })
-
-  it('does not opt into 6+1 capacity merely because slot expansion is enabled', () => {
-    const legacyCompatible: DraftEngineOptions = {
-      random: () => 0,
-      actionRules: { slotExpansion: { enabled: true } },
-    }
-    const state = startDraft(pool, 6, legacyCompatible)
-    expect(state.capacityRulesEnabled).toBe(false)
-    expect(currentDraftOwnershipCapacity(state)).toBe(6)
-  })
-
   it('keeps Standard Draft point-neutral when economy is disabled', () => {
     let state = startDraft(pool, 4, { random: () => 0 })
     state = applyDraftAction(

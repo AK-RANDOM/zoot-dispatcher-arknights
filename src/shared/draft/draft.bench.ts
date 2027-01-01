@@ -55,7 +55,7 @@ describe('Draft Rulebook simulations', () => {
           for (let step = 0; step < 4 && state.status === 'active'; step++) {
             const offer = state.currentOfferIds
             const actions: DraftAction[] = offer.map((operatorId) => ({ type: 'pick', operatorId }))
-            if (step === 0 && options.configuration.actionRules.reroll.enabled)
+            if (step === 0 && options.configuration.actionRules.reroll.charges > 0)
               actions.unshift({ type: 'reroll' })
             actions.push({ type: 'forfeit' })
             const action = actions.find(

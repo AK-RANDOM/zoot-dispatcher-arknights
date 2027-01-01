@@ -67,7 +67,6 @@ describe('Draft history presentation', () => {
 
   it('uses canonical action labels', () => {
     expect(draftHistoryActionLabel('forfeit')).toBe('Capacity Forfeit')
-    expect(draftHistoryActionLabel('slot-expansion')).toBe('Capacity Expansion')
     expect(draftHistoryActionLabel('release-hold')).toBe('Release Hold')
   })
 })

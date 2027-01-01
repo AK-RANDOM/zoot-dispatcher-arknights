@@ -58,8 +58,6 @@ function actionMessage(action: DraftAction, after: DraftState, pool: readonly Op
       return `Round forfeited. ${after.points} point${after.points === 1 ? '' : 's'} available.`
     case 'reroll':
       return `Offer rerolled. Round ${after.roundNumber} remains active.`
-    case 'slot-expansion':
-      return `Active capacity expanded to ${after.activeCapacity}.`
   }
 }
 
@@ -150,7 +148,6 @@ export default function useDraftSession({
       ...state,
       currentOfferIds: [],
       heldOperatorId: null,
-      holdUpkeepCharges: 0,
       status: 'complete',
       completionReason: 'finalized',
     }

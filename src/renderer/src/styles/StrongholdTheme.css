@@ -287,7 +287,7 @@
   color: var(--stronghold-muted);
 }
 
-[data-theme='stronghold'] .draft-squad-slot__frame--expandable {
+[data-theme='stronghold'] .draft-squad-slot__frame--locked {
   border-color: var(--app-accent-selected-border);
   background:
     linear-gradient(
@@ -297,11 +297,6 @@
       transparent 50.4%
     ),
     var(--stronghold-inset);
-}
-
-[data-theme='stronghold'] .draft-squad-overflow {
-  border-color: var(--app-accent-selected-border);
-  background: color-mix(in srgb, var(--app-accent) 8%, var(--stronghold-inset));
 }
 
 [data-theme='stronghold']
@@ -316,19 +311,6 @@
 
 [data-theme='stronghold'] :is(.field small, .option-setting__copy p) {
   color: var(--stronghold-muted);
-}
-
-[data-theme='stronghold'] .draft-squad-expand {
-  background:
-    linear-gradient(180deg, rgba(101, 230, 196, 0.18), rgba(101, 230, 196, 0.08)),
-    var(--stronghold-inset);
-}
-
-[data-theme='stronghold'] .draft-squad-expand:hover:not(:disabled),
-[data-theme='stronghold'] .draft-squad-expand:focus-visible {
-  background:
-    linear-gradient(180deg, rgba(101, 230, 196, 0.26), rgba(101, 230, 196, 0.12)),
-    var(--stronghold-control);
 }
 
 /* Secondary surfaces and controls shared by editors and less common states. */

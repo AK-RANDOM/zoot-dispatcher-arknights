@@ -7,7 +7,6 @@ export type DraftConfirmationIntent =
       action: DraftAction
       operatorName?: string
       pointDelta?: number
-      capacityEnabled?: boolean
       terminalAfterAction?: boolean
     }
   | { type: 'new-draft' }
@@ -41,10 +40,7 @@ export function draftConfirmationCopy(intent: DraftConfirmationIntent): DraftCon
 
   const operatorName = intent.operatorName ?? 'this operator'
   const points = intent.pointDelta == null ? '' : `${draftPointDeltaLabel(intent.pointDelta)}.`
-  const forfeit =
-    intent.capacityEnabled === false
-      ? 'End the round without picking an operator.'
-      : 'You’ll lose one open squad slot for the rest of this Draft.'
+  const forfeit = 'You’ll lose one open squad slot for the rest of this Draft.'
   if (intent.terminalAfterAction) {
     const actionLabel =
       intent.action.type === 'pick'
@@ -55,9 +51,7 @@ export function draftConfirmationCopy(intent: DraftConfirmationIntent): DraftCon
             ? 'Forfeit'
             : intent.action.type === 'reroll'
               ? 'Reroll'
-              : intent.action.type === 'release-hold'
-                ? 'Release Hold'
-                : 'Expand capacity'
+              : 'Release Hold'
     return {
       title: `${actionLabel} and end the Draft?`,
       body: [
@@ -70,15 +64,13 @@ export function draftConfirmationCopy(intent: DraftConfirmationIntent): DraftCon
       confirmLabel:
         intent.action.type === 'release-hold'
           ? 'Release'
-          : intent.action.type === 'slot-expansion'
-            ? 'Expand'
-            : intent.action.type === 'pick'
-              ? 'Pick'
-              : intent.action.type === 'hold'
-                ? 'Hold'
-                : intent.action.type === 'forfeit'
-                  ? 'Forfeit'
-                  : 'Reroll',
+          : intent.action.type === 'pick'
+            ? 'Pick'
+            : intent.action.type === 'hold'
+              ? 'Hold'
+              : intent.action.type === 'forfeit'
+                ? 'Forfeit'
+                : 'Reroll',
       suppressionLabel: 'Terminal-action warnings cannot be disabled for this Draft',
     }
   }
@@ -117,13 +109,6 @@ export function draftConfirmationCopy(intent: DraftConfirmationIntent): DraftCon
         title: 'Release the Held operator?',
         body: 'This clears Hold without ending the round. The current offer is unchanged.',
         confirmLabel: 'Release',
-        suppressionLabel: 'Skip remaining confirmations for this Draft',
-      }
-    case 'slot-expansion':
-      return {
-        title: 'Expand permanent capacity?',
-        body: `Unlock one permanent slot without ending the round. ${points}`.trim(),
-        confirmLabel: 'Expand',
         suppressionLabel: 'Skip remaining confirmations for this Draft',
       }
   }

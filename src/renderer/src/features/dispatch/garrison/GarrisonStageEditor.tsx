@@ -265,12 +265,12 @@ export default function GarrisonStageEditor({
       aria-label={`${mode === 'new' ? 'Add' : 'Edit'} Garrison stage`}
     >
       <div className="draft-selected-squad">
-        <div className="draft-squad-layout draft-squad-layout--with-capacity">
+        <div className="draft-squad-layout garrison-roster-layout">
           <div className="draft-squad-grid" aria-label="Garrison stage squad slots 1 through 12">
             {Array.from({ length: PRIMARY_SLOT_COUNT }, (_, slotIndex) => rosterSlot(slotIndex))}
           </div>
 
-          <div className="draft-squad-capacity-column garrison-stage-editor-side">
+          <div className="garrison-roster-controls garrison-stage-editor-side">
             <div
               className="garrison-stage-editor-thirteenth"
               aria-label="Garrison stage squad slot 13"

@@ -41,7 +41,7 @@ export default function DailyChallengeSquad({
                 className="disabled-slot disabled-slot--shared-frame"
                 aria-label={`Squad slot ${index + 1} locked`}
               >
-                <DraftEmptySlotFrame slotNumber={index + 1} variant="expandable" label="Locked" />
+                <DraftEmptySlotFrame slotNumber={index + 1} variant="locked" label="Locked" />
               </div>
             )}
           </div>

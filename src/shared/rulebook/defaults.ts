@@ -34,16 +34,13 @@ export const STANDARD_DRAFT_RULEBOOK: DraftRulebook = {
     actionRules: {
       hold: { enabled: false },
       forfeit: { enabled: false },
-      reroll: { enabled: false },
-      slotExpansion: { enabled: false },
+      reroll: { charges: 0 },
     },
-    capacityRules: { enabled: false },
     economyRules: { enabled: false },
     pullDistribution: { type: 'equal' },
   },
   pool: { source: 'inherit-global' },
   overrides: { operatorCosts: {} },
-  interactions: [],
 }
 
 export const SIMPLE_WEIGHTED_DRAFT_RULEBOOK: DraftRulebook = {
@@ -84,55 +81,18 @@ function currentPreset(
       offerSize,
       pullDistribution,
       maxRounds: 15,
-      actionRules: {
-        hold: {
-          enabled: true,
-          perRoundLimit: 1,
-          perDraftLimit: null,
-          cooldownRounds: 0,
-          discardUnheldOffer: false,
-        },
-        forfeit: {
-          enabled: true,
-          perRoundLimit: 1,
-          perDraftLimit: null,
-          cooldownRounds: 0,
-          discardOffer: false,
-        },
-        reroll: {
-          enabled: true,
-          perRoundLimit: null,
-          perDraftLimit: charges,
-          cooldownRounds: 0,
-          discardOffer: true,
-        },
-        slotExpansion: {
-          enabled: false,
-          perRoundLimit: null,
-          perDraftLimit: null,
-          cooldownRounds: 0,
-        },
-      },
-      capacityRules: {
-        enabled: true,
-        startingActiveSlots: 12,
-        overflowSlots: 0,
-        maxActiveSlots: 12,
-      },
+      actionRules: { hold: { enabled: true }, forfeit: { enabled: true }, reroll: { charges } },
       economyRules: {
         enabled: true,
         startingPoints,
         rarityCosts: { 1: 7, 2: 4, 3: 3, 4: 0, 5: -6, 6: -55 },
         forfeitRebate: 6,
-        rerollCost: 0,
         holdCost: -3,
-        holdUpkeep: { mode: 'static', cost: -1, includeForfeit: true },
-        slotExpansionCost: 0,
+        holdUpkeep: -1,
       },
     },
     pool: { source: 'inherit-global' },
     overrides: { operatorCosts: { ...draftPrices1101 } },
-    interactions: [],
   }
 }
 

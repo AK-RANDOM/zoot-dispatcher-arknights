@@ -22,14 +22,14 @@ import {
   type DraftState,
   type ResolvedDraftConfiguration,
 } from '../../../../../shared/draft/draft'
-import type { Operator, OperatorDataset } from '../../../../../shared/operators/operator'
+import type { Operator } from '../../../../../shared/operators/operator'
 import type { DraftRulebook } from '../../../../../shared/draft/draftRulebook'
 import DraftDecisionPlane from './DraftDecisionPlane'
 import DraftConfirmationDialog from './DraftConfirmationDialog'
 import DraftProbabilitySummary from './DraftProbabilitySummary'
 import OperatorCard from '../../../components/operators/OperatorCard'
 import DraftSquadGrid from './DraftSquadGrid'
-import { resolveDraftSquadPresentation, resolveDraftStatusPresentation } from './draftPresentation'
+import { resolveDraftStatusPresentation } from './draftPresentation'
 import SquadShareButton from '../../../components/sharing/SquadShareButton'
 import type { SquadShareResult } from '../../../components/sharing/squadShare'
 import { buildDraftHistoryRounds, draftHistoryActionLabel } from './draftHistoryPresentation'
@@ -131,12 +131,12 @@ export function DraftHistoryTable({
                       data-action={action}
                     >
                       {operator && <CompactOperatorAvatar operator={operator} />}
-                      {(action === 'forfeit' || action === 'slot-expansion') && (
+                      {action === 'forfeit' && (
                         <span
                           className={`draft-history__action-box draft-history__action-box--${action}`}
                           aria-hidden="true"
                         >
-                          {action === 'forfeit' ? <img src={historyForfeitIconUrl} alt="" /> : '+'}
+                          <img src={historyForfeitIconUrl} alt="" />
                         </span>
                       )}
                       <b>{draftHistoryActionLabel(action)}</b>
@@ -190,7 +190,6 @@ export interface DraftSessionViewProps {
   targetSize: number
   ready: boolean
   rulebook: DraftRulebook
-  dataset?: OperatorDataset
   configuration?: ResolvedDraftConfiguration
   limitedByGarrison?: boolean
   validationErrors?: readonly string[]
@@ -213,7 +212,6 @@ export default function DraftSessionView({
   targetSize,
   ready,
   rulebook,
-  dataset,
   configuration,
   limitedByGarrison = false,
   validationErrors = [],
@@ -240,7 +238,6 @@ export default function DraftSessionView({
           mode: 'Draft Mode',
           generatedAt: completedAt ?? new Date(),
           members: state.draftedOperatorIds.map((id) => operatorById.get(id) ?? null),
-          overflowStart: resolveDraftSquadPresentation(state).permanentCapacity,
         }
       : null
   const confirmationMode = useDraftActionConfirmationPreference()
@@ -274,10 +271,9 @@ export default function DraftSessionView({
         operatorName,
         terminalAfterAction: mandatory,
         pointDelta:
-          state && configuration && (action.type === 'forfeit' || action.type === 'slot-expansion')
+          state && configuration && action.type === 'forfeit'
             ? getDraftActionPointDelta(operators, action, { configuration }, state)
             : undefined,
-        capacityEnabled: configuration?.capacityRules.enabled,
       },
       execute,
       mandatory,
@@ -338,8 +334,6 @@ export default function DraftSessionView({
   }
 
   const roundLimit = configuration?.maxRounds
-  const { effectivePermanent, maximum, overflow } = status.capacity
-  const overflowUsed = Math.max(0, status.selectedCount - effectivePermanent)
   const draftProgress = (
     <div className="draft-play-status" role="status" aria-label="Current draft progress">
       <div className="draft-status-item">
@@ -359,24 +353,6 @@ export default function DraftSessionView({
         <div className="draft-status-item draft-status-points">
           <span>Points</span>
           <strong>{status.points}</strong>
-        </div>
-      )}
-      {state?.capacityRulesEnabled && (
-        <div className="draft-status-capacity">
-          <div className="draft-status-item">
-            <span>Permanent</span>
-            <strong>
-              {effectivePermanent} / {maximum}
-            </strong>
-          </div>
-          {overflow > 0 && (
-            <div className="draft-status-item">
-              <span>Overflow</span>
-              <strong>
-                {overflowUsed} / {overflow}
-              </strong>
-            </div>
-          )}
         </div>
       )}
     </div>
@@ -496,9 +472,7 @@ export default function DraftSessionView({
         <DraftDecisionPlane
           state={state}
           operators={operators}
-          rulebook={rulebook}
           configuration={configuration}
-          dataset={dataset}
           onPick={requestPick}
           onAction={requestEngineAction}
         />
@@ -525,13 +499,7 @@ export default function DraftSessionView({
         </>
       )}
       {state && configuration && onAction && (
-        <DraftSquadGrid
-          state={state}
-          completedAt={completedAt}
-          operators={operators}
-          configuration={configuration}
-          onAction={requestEngineAction}
-        />
+        <DraftSquadGrid state={state} completedAt={completedAt} operators={operators} />
       )}
       {state?.status === 'complete' && (
         <DraftHistoryTable state={state} operatorById={operatorById} />

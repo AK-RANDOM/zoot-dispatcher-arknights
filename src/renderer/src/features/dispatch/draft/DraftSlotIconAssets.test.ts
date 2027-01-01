@@ -13,17 +13,13 @@ describe('Draft and Standard slot icon assets', () => {
     expect(styles).toContain('object-fit: contain;')
   })
 
-  it('uses the custom open, overflow, and locked slot icons in Current Draft', () => {
+  it('uses the custom open and locked slot icons in Current Draft', () => {
     const source = read('./DraftSquadGrid.tsx')
     const styles = read('./DraftSquadGrid.css')
     expect(source).toContain('../../../assets/draft/open-slot-icon.png')
-    expect(source).toContain('../../../assets/draft/overflow-slot-icon.png')
     expect(source).toContain('../../../assets/draft/locked-slot-icon.png')
-    expect(source).toContain('event.currentTarget.src = overflowSlotIconUrl')
     expect(source).toContain('className="draft-squad-slot__icon"')
-    expect(source).toContain('className="draft-squad-overflow__icon"')
     expect(styles).toContain('.draft-squad-slot__icon {')
-    expect(styles).toContain('.draft-squad-overflow__icon {')
   })
 
   it('reuses the Open and Locked icons for Standard Squad placeholders', () => {
@@ -34,7 +30,7 @@ describe('Draft and Standard slot icon assets', () => {
       '<DraftEmptySlotFrame',
     )
     expect(read('../../../components/operators/UnavailableOperatorCard.tsx')).toContain(
-      'variant="expandable"',
+      'variant="locked"',
     )
     expect(styles).toContain("url('../../assets/draft/open-slot-icon.png')")
   })

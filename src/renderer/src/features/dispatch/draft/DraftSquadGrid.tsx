@@ -1,10 +1,6 @@
 import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import { useRef } from 'react'
-import type {
-  DraftAction,
-  DraftState,
-  ResolvedDraftConfiguration,
-} from '../../../../../shared/draft/draft'
+import type { DraftState } from '../../../../../shared/draft/draft'
 import type { Operator } from '../../../../../shared/operators/operator'
 import ClassIcon from '../../../components/common/ClassIcon'
 import { FactionIcon } from '../../../components/filters/FilterAssetIcon'
@@ -17,21 +13,13 @@ import { loadOperatorPreferences } from '../../../persistence/operatorPreference
 import OperatorEliteLevel, {
   UnownedOperatorIndicator,
 } from '../../../components/operators/OperatorEliteLevel'
-import {
-  resolveDraftActionPresentation,
-  capacityExpansionWaitLabel,
-  draftPointDeltaLabel,
-  resolveDraftSquadPresentation,
-  type DraftActionPresentation,
-} from './draftPresentation'
+import { resolveDraftSquadPresentation } from './draftPresentation'
 import './DraftSquadGrid.css'
 import useCompactDispatchViewport from '../../../hooks/useCompactDispatchViewport'
 import useWrappedOperatorName from '../../../hooks/useWrappedOperatorName'
 import MiniOperatorCard from '../../../components/operators/MiniOperatorCard'
 
 const openSlotIconUrl = new URL('../../../assets/draft/open-slot-icon.png', import.meta.url).href
-const overflowSlotIconUrl = new URL('../../../assets/draft/overflow-slot-icon.png', import.meta.url)
-  .href
 const lockedSlotIconUrl = new URL('../../../assets/draft/locked-slot-icon.png', import.meta.url)
   .href
 
@@ -39,8 +27,6 @@ interface DraftSquadGridProps {
   state: DraftState
   completedAt?: Date | null
   operators: readonly Operator[]
-  configuration: ResolvedDraftConfiguration
-  onAction: (action: DraftAction) => void
 }
 
 export function DraftEmptySlotFrame({
@@ -49,10 +35,10 @@ export function DraftEmptySlotFrame({
   label,
 }: {
   slotNumber: number
-  variant: 'valid' | 'expandable' | 'invalid'
+  variant: 'valid' | 'invalid' | 'locked'
   label?: string
 }): React.JSX.Element {
-  const title = variant === 'valid' ? 'Open' : variant === 'expandable' ? 'Locked' : 'Unavailable'
+  const title = variant === 'valid' ? 'Open' : variant === 'locked' ? 'Locked' : 'Unavailable'
   const iconUrl = variant === 'valid' ? openSlotIconUrl : lockedSlotIconUrl
 
   return (
@@ -61,43 +47,17 @@ export function DraftEmptySlotFrame({
       data-card-style="framed"
     >
       <span className="draft-squad-slot__number">{slotNumber}</span>
-      <img
-        className="draft-squad-slot__icon"
-        src={iconUrl}
-        alt=""
-        aria-hidden="true"
-        onError={(event) => {
-          if (variant === 'valid' && event.currentTarget.src !== overflowSlotIconUrl) {
-            event.currentTarget.src = overflowSlotIconUrl
-          }
-        }}
-      />
+      <img className="draft-squad-slot__icon" src={iconUrl} alt="" aria-hidden="true" />
       <strong>{label ?? title}</strong>
-    </div>
-  )
-}
-
-function EmptyOverflowFrame(): React.JSX.Element {
-  return (
-    <div className="draft-squad-overflow__empty">
-      <img
-        className="draft-squad-overflow__icon"
-        src={overflowSlotIconUrl}
-        alt=""
-        aria-hidden="true"
-      />
-      <strong>Overflow</strong>
     </div>
   )
 }
 
 export function DraftRosterAvatar({
   operator,
-  overflow = false,
   mini = false,
 }: {
   operator: Operator
-  overflow?: boolean
   mini?: boolean
 }): React.JSX.Element {
   const { imageUrl } = useOperatorAppearanceAvatar(operator)
@@ -114,11 +74,11 @@ export function DraftRosterAvatar({
 
   return (
     <div
-      className={`draft-squad-avatar${compact ? ' mini-operator-card-host' : ''}${overflow ? ' draft-squad-avatar--overflow' : ''}`}
+      className={`draft-squad-avatar${compact ? ' mini-operator-card-host' : ''}`}
       data-rarity={operator.rarity}
       data-card-style="framed"
       title={operator.name}
-      aria-label={overflow ? `${operator.name} in Overflow` : operator.name}
+      aria-label={operator.name}
     >
       {compact ? (
         <MiniOperatorCard
@@ -170,66 +130,18 @@ export function DraftRosterAvatar({
   )
 }
 
-function ExpandControl({
-  presentation,
-  waitLabel,
-  onExpand,
-}: {
-  presentation: DraftActionPresentation
-  waitLabel: string | null
-  onExpand: () => void
-}): React.JSX.Element {
-  const label = `Expand capacity, ${draftPointDeltaLabel(presentation.economy.pointDelta)}${waitLabel ? `, ${waitLabel}` : ''}`
-
-  return (
-    <button
-      type="button"
-      className="draft-squad-expand"
-      disabled={!presentation.available}
-      aria-label={label}
-      title={presentation.blockReasonLabel ? `${label}. ${presentation.blockReasonLabel}` : label}
-      onClick={onExpand}
-    >
-      <span
-        className={`draft-operator-price draft-operator-price--${presentation.economy.tone}`}
-        aria-hidden="true"
-      >
-        {presentation.economy.amount}
-      </span>
-      <span className="draft-squad-expand__icon" aria-hidden="true">
-        +
-      </span>
-      {waitLabel && <span className="draft-squad-expand__wait">{waitLabel}</span>}
-    </button>
-  )
-}
-
 export default function DraftSquadGrid({
   state,
   completedAt,
   operators,
-  configuration,
-  onAction,
 }: DraftSquadGridProps): React.JSX.Element {
   const operatorById = operatorIndex(operators).byId
   const squad = resolveDraftSquadPresentation(state)
-  const overflowOperator = squad.overflowOperatorId
-    ? (operatorById.get(squad.overflowOperatorId) ?? null)
-    : null
-  const canShowExpand =
-    state.capacityRulesEnabled &&
-    squad.permanentCapacity < squad.maximum &&
-    configuration.actionRules.slotExpansion.enabled
-  const expand = canShowExpand
-    ? resolveDraftActionPresentation(state, operators, { type: 'slot-expansion' }, configuration)
-    : null
-  const showContextualColumn = squad.overflowVisible || expand !== null
   const finalized = state.status === 'complete'
   const shareResult: SquadShareResult = {
     mode: 'Draft Mode',
     generatedAt: completedAt ?? new Date(),
     members: state.draftedOperatorIds.map((id) => operatorById.get(id) ?? null),
-    overflowStart: squad.permanentCapacity,
   }
 
   return (
@@ -248,28 +160,16 @@ export default function DraftSquadGrid({
           <SquadResultGrid result={shareResult} />
         </div>
       ) : (
-        <div
-          className={`draft-squad-layout${showContextualColumn ? ' draft-squad-layout--with-capacity' : ''}`}
-        >
+        <div className="draft-squad-layout">
           <div className="draft-squad-grid" aria-label="Selected squad slots">
-            {squad.slots.map((item) => {
-              const slot =
-                item.state === 'expandable' && !configuration.actionRules.slotExpansion.enabled
-                  ? { ...item, state: 'invalid' as const }
-                  : item
+            {squad.slots.map((slot) => {
               const operator = slot.operatorId ? (operatorById.get(slot.operatorId) ?? null) : null
               return (
                 <div
                   className={`draft-squad-slot draft-squad-slot--${slot.state}`}
                   key={slot.slotNumber}
                   aria-label={`Squad slot ${slot.slotNumber}: ${
-                    operator
-                      ? operator.name
-                      : slot.state === 'valid'
-                        ? 'open'
-                        : slot.state === 'expandable'
-                          ? 'expandable'
-                          : 'unavailable'
+                    operator ? operator.name : slot.state === 'valid' ? 'open' : 'unavailable'
                   }`}
                 >
                   {operator ? (
@@ -281,39 +181,6 @@ export default function DraftSquadGrid({
               )
             })}
           </div>
-
-          {showContextualColumn && (
-            <div
-              className="draft-squad-capacity-column"
-              aria-label="Overflow and capacity controls"
-            >
-              {squad.overflowVisible && (
-                <div
-                  className={`draft-squad-overflow${overflowOperator ? ' is-occupied' : ''}`}
-                  aria-label={
-                    overflowOperator ? `Overflow: ${overflowOperator.name}` : 'Overflow: empty'
-                  }
-                >
-                  {overflowOperator ? (
-                    <>
-                      <span className="draft-squad-capacity-label">Overflow</span>
-                      <DraftRosterAvatar operator={overflowOperator} mini overflow />
-                    </>
-                  ) : (
-                    <EmptyOverflowFrame />
-                  )}
-                </div>
-              )}
-
-              {expand && (
-                <ExpandControl
-                  presentation={expand}
-                  waitLabel={capacityExpansionWaitLabel(state, configuration, expand)}
-                  onExpand={() => onAction(expand.action)}
-                />
-              )}
-            </div>
-          )}
         </div>
       )}
     </section>

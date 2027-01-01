@@ -1,10 +1,5 @@
 import type { Operator } from '../operators/operator'
-import { resolveSavedPricingProfile, type DraftPricingProfile } from './draftPricingProfile'
-import {
-  resolveDraftConfiguration,
-  validateDraftConfiguration,
-  type ResolvedDraftConfiguration,
-} from './draft'
+import { type ResolvedDraftConfiguration } from './draft'
 import {
   resolveDraftRulebook,
   serializeDraftRulebook,
@@ -12,7 +7,6 @@ import {
   type DraftRulebook,
   type DraftRulebookValidationResult,
 } from './draftRulebook'
-import { resolveDraftRulebookInteractions } from './draftRulebookInteractions'
 import { resolveDraftRulebookPool } from './draftRulebookPool'
 
 export interface DraftRulebookExecutionResolution {
@@ -43,23 +37,8 @@ export function resolveDraftRulebookExecution(
   rulebook: DraftRulebook,
   datasetOperators: readonly Operator[],
   globalPool: readonly Operator[],
-  pricingProfiles: readonly DraftPricingProfile[] = [],
 ): DraftRulebookExecutionResolution {
-  const baseValidation = validateDraftRulebook(rulebook)
-  const pricingProfileId = rulebook.generalRules.pricingProfileId ?? null
-  const pricingProfile = pricingProfileId
-    ? resolveSavedPricingProfile(pricingProfileId, pricingProfiles)
-    : null
-  const validation =
-    pricingProfileId && !pricingProfile
-      ? {
-          valid: false,
-          errors: [
-            ...baseValidation.errors,
-            `Pricing profile “${pricingProfileId}” is not available.`,
-          ],
-        }
-      : baseValidation
+  const validation = validateDraftRulebook(rulebook)
   const serializedRulebook = validation.valid ? serializeDraftRulebook(rulebook) : null
   const invalidIdentityKey = `${rulebook.identifier.id}:${rulebook.identifier.revision}:invalid`
 
@@ -74,21 +53,15 @@ export function resolveDraftRulebookExecution(
     }
   }
 
-  const resolved = resolveDraftRulebook(rulebook, pricingProfile)
+  const resolved = resolveDraftRulebook(rulebook)
   const pool = resolveDraftRulebookPool(rulebook.pool, datasetOperators, globalPool)
-  const interactions = resolveDraftRulebookInteractions(rulebook.interactions, datasetOperators)
-  const configuration = resolveDraftConfiguration({
-    ...resolved.configuration,
-    interactions,
-  })
-  validateDraftConfiguration(configuration)
-
+  const configuration = resolved.configuration
   return {
     valid: true,
     validation,
     pool,
     configuration,
-    identityKey: `${serializedRulebook}${JSON.stringify(pricingProfile)}${JSON.stringify(interactions)}`,
+    identityKey: serializedRulebook,
     poolSourceLabel: draftRulebookPoolSourceLabel(rulebook),
   }
 }

@@ -93,18 +93,10 @@ describe('Draft execution polish', () => {
 
     expect(grid).toContain('open-slot-icon.png')
     expect(grid).toContain("variant === 'valid' ? openSlotIconUrl : lockedSlotIconUrl")
-    expect(grid).toContain('event.currentTarget.src = overflowSlotIconUrl')
-    expect(grid).toContain('<strong>Overflow</strong>')
-    expect(grid).not.toContain('<strong>Empty</strong>')
-    expect(grid).not.toContain('Temporary slot')
-    expect(grid).not.toContain('<strong>Expand</strong>')
-    expect(grid).toContain(
-      'Expand capacity, ${draftPointDeltaLabel(presentation.economy.pointDelta)}',
-    )
-    expect(grid).toContain('aria-label={label}')
-    expect(css).toContain('font-size: 2.8rem;')
+    expect(grid).not.toContain('slot-expansion')
+    expect(grid).not.toContain('Overflow')
+    expect(css).not.toContain('.draft-squad-expand')
   })
-
   it('keeps Draft target size independent from Standard squad constraints', () => {
     const app = read('../../../app/App.tsx')
     expect(app).toContain('const DEFAULT_DRAFT_TARGET_SIZE = 12')

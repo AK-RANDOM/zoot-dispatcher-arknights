@@ -28,7 +28,6 @@ export interface SquadShareResult {
     mapUrl: string
     bosses: readonly string[]
   }
-  overflowStart?: number
   garrison?: {
     name: string
     duplicateOperatorsAllowed: boolean
@@ -138,23 +137,9 @@ export function formatSquadShareText(result: SquadShareResult): string {
   ].join('\n')
 }
 
-export function squadShareImageSlots({
-  mode,
-  members,
-  overflowStart = members.length,
-}: SquadShareResult) {
-  const permanent = members.slice(0, overflowStart)
+export function squadShareImageSlots({ mode, members }: SquadShareResult) {
   const count = mode === 'IS Opening' ? 3 : slotCount
-  const overflow = members.slice(overflowStart)
-  const firstOverflowSlot = count - overflow.length
-
-  return Array.from({ length: count }, (_, index) => {
-    const isOverflow = index >= firstOverflowSlot
-    return {
-      operator: (isOverflow ? overflow[index - firstOverflowSlot] : permanent[index]) ?? null,
-      isOverflow,
-    }
-  })
+  return Array.from({ length: count }, (_, index) => ({ operator: members[index] ?? null }))
 }
 
 export function dailyChallengeShareDetails(

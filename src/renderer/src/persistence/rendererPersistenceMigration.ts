@@ -12,7 +12,6 @@ import {
   STANDARD_DRAFT_RULEBOOK_ID,
   migrateDraftSelection,
 } from '../../../shared/draft/draftRulebook'
-import { migrateDraftRulebookDocument } from '../../../shared/draft/draftRulebookPortability'
 import { cloneSquadConfiguration, type StoredSquadPreset } from '../../../shared/squad/presets'
 import {
   createDefaultOperatorPreferences,
@@ -159,8 +158,7 @@ export function normalizeGarrisons(value: unknown): Garrison[] {
 
 export function isEditableRulebookDocument(value: unknown): value is DraftRulebook {
   if (!isRecord(value) || !isRecord(value.identifier) || !isRecord(value.generalRules)) return false
-  if (!isRecord(value.pool) || !isRecord(value.overrides) || !Array.isArray(value.interactions))
-    return false
+  if (!isRecord(value.pool) || !isRecord(value.overrides)) return false
 
   const identifier = value.identifier
   if (typeof identifier.id !== 'string' || identifier.id.length === 0) return false
@@ -182,8 +180,7 @@ export function isEditableRulebookDocument(value: unknown): value is DraftRulebo
 }
 
 export function migrateEditableRulebookDocument(value: unknown): DraftRulebook | null {
-  const migration = migrateDraftRulebookDocument(value)
-  const candidate = migration.issues.length === 0 ? migration.document : value
+  const candidate = value
   if (!isEditableRulebookDocument(candidate)) return null
   return cloneJson(candidate) as DraftRulebook
 }

@@ -22,10 +22,3 @@ export {
   type DraftRulebookSelectorOption,
   type DraftRulebookSelectorReference,
 } from '../rulebook/selectors'
-export {
-  DRAFT_RULEBOOK_MIGRATIONS,
-  migrateDraftRulebookDocument,
-  type DraftRulebookMigration,
-  type DraftRulebookMigrationIssue,
-  type DraftRulebookMigrationResult,
-} from '../rulebook/migrations'

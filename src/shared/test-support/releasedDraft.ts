@@ -1,7 +1,6 @@
 // Recorded from the published Rulebooks at ec12c69 and 5763b56, independent of runtime defaults.
-import type { DraftRulebook } from '../draft/draftRulebook'
 import type { DraftPricingProfile } from '../draft/draftPricingProfile'
-export const books1100: DraftRulebook[] = [
+export const books1100 = [
   {
     schemaVersion: 4,
     identifier: {
@@ -549,7 +548,7 @@ const prices1101 = {
   char_400_weedy: -24,
   char_4246_dminon: -16,
 }
-export const economyBooks1101: DraftRulebook[] = [
+export const economyBooks1101 = [
   {
     schemaVersion: 4,
     identifier: {
@@ -756,9 +755,3 @@ export const economyBooks1101: DraftRulebook[] = [
     interactions: [],
   },
 ]
-
-// Preserve the 1.10.1 hidden labels without packaging the old presets in the picker.
-export const LEGACY_DRAFT_RULEBOOKS = books1100.slice(2).map((book) => ({
-  ...book,
-  identifier: { ...book.identifier, name: book.identifier.name + ' (Legacy)' },
-}))

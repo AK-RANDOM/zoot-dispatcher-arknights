@@ -1,34 +1,21 @@
-import { recordActionUsage, advanceDraftRound } from './actionUsage'
 import type { Operator } from '../operators/operator'
 import {
   evaluateDraftActionWithConfiguration,
   hasDraftValidContinuationWithConfiguration,
 } from './actions'
-import { maxAttainableDraftCapacity } from './capacity'
+import { remainingDraftSlots } from './capacity'
 import { resolveDraftEngineConfiguration, validateDraftConfiguration } from './config'
-import { draftActionCarriesHoldForward, getDraftActionPointDeltaWithConfiguration } from './economy'
+import { getDraftActionPointDeltaWithConfiguration } from './economy'
 import { generateDraftOffer } from './offers'
 import { assertDraftPoolIdentity, createDraftPoolKey } from './pool'
 import type {
   DraftAction,
-  DraftActionUsageMap,
   DraftCompletionReason,
   DraftEngineOptions,
   DraftHistoryEvent,
   DraftState,
   ResolvedDraftConfiguration,
 } from './types'
-
-function emptyUsage(): DraftActionUsageMap {
-  return {
-    pick: { total: 0, round: 0, lastUsedRound: null },
-    forfeit: { total: 0, round: 0, lastUsedRound: null },
-    hold: { total: 0, round: 0, lastUsedRound: null },
-    'release-hold': { total: 0, round: 0, lastUsedRound: null },
-    reroll: { total: 0, round: 0, lastUsedRound: null },
-    'slot-expansion': { total: 0, round: 0, lastUsedRound: null },
-  }
-}
 
 function historyOperatorId(state: DraftState, action: DraftAction): string | null {
   switch (action.type) {
@@ -83,13 +70,8 @@ function completeIfNoValidMove(
     : completeState(state, 'no-valid-move')
 }
 
-function resolveUnpickedOffer(state: DraftState, keptId: string | null, banish = false) {
-  const unpickedIds = state.currentOfferIds.filter((id) => id !== keptId)
-  return banish
-    ? { discardedOperatorIds: [...state.discardedOperatorIds, ...unpickedIds] }
-    : {
-        discardPileOperatorIds: [...(state.discardPileOperatorIds ?? []), ...unpickedIds],
-      }
+function unpicked(state: DraftState, kept?: string) {
+  return [...state.discardPileOperatorIds, ...state.currentOfferIds.filter((id) => id !== kept)]
 }
 
 function beginNextRound(
@@ -112,18 +94,19 @@ function beginNextRound(
     )
   }
 
-  if (
-    configuration.capacityRules.enabled &&
-    state.draftedOperatorIds.length >=
-      maxAttainableDraftCapacity(state, configuration.capacityRules)
-  ) {
+  if (remainingDraftSlots(state) === 0) {
     return completeState(
       { ...state, completedRounds: state.completedRounds + 1 },
       'capacity-exhausted',
     )
   }
 
-  const nextBase = advanceDraftRound(state)
+  const nextBase = {
+    ...state,
+    roundNumber: state.roundNumber + 1,
+    completedRounds: state.completedRounds + 1,
+    currentOfferIds: [],
+  }
   const offer = generateDraftOffer(pool, nextBase, options, configuration)
   if (!offer) {
     return completeState({ ...nextBase, roundNumber: state.roundNumber }, 'pool-exhausted')
@@ -153,15 +136,7 @@ export function startDraft(
   const configuration = resolveDraftEngineConfiguration(options)
   validateDraftConfiguration(configuration)
 
-  const capacity = configuration.capacityRules
   const economy = configuration.economyRules
-  const activeCapacity = capacity.enabled
-    ? Math.min(targetSize, capacity.startingActiveSlots)
-    : targetSize
-  const overflowCapacity = capacity.enabled
-    ? Math.max(0, Math.min(capacity.overflowSlots, targetSize - activeCapacity))
-    : 0
-
   const base: DraftState = {
     targetSize,
     offerSize: configuration.offerSize,
@@ -171,20 +146,15 @@ export function startDraft(
     discardedOperatorIds: [],
     discardPileOperatorIds: [],
     heldOperatorId: null,
-    holdUpkeepCharges: 0,
     roundNumber: 1,
     completedRounds: 0,
-    capacityExpansionCount: 0,
-    activeCapacity,
-    overflowCapacity,
     forfeitedCapacityCount: 0,
-    capacityRulesEnabled: capacity.enabled,
     points: economy.enabled ? economy.startingPoints : 0,
     economyRulesEnabled: economy.enabled,
     pullsSinceSixStar: 0,
     generatedCandidateCount: 0,
     actualFiveStarGeneratedInFirstTen: false,
-    actionUsage: emptyUsage(),
+    rerollsRemaining: configuration.actionRules.reroll.charges,
     history: [],
     status: 'active',
     completionReason: null,
@@ -223,18 +193,9 @@ export function applyDraftAction(
     throw new Error(`Draft action ${action.type} is unavailable: ${availability.reason}.`)
   }
 
-  const actionUsage = recordActionUsage(state, action.type)
   const history = recordHistoryAction(state, action)
   const points =
     state.points + getDraftActionPointDeltaWithConfiguration(pool, action, configuration, state)
-  const carriesHoldForward = draftActionCarriesHoldForward(
-    state,
-    action,
-    configuration.economyRules.holdUpkeep,
-  )
-  const retainedHoldUpkeepCharges = state.holdUpkeepCharges + (carriesHoldForward ? 1 : 0)
-  const { actionRules, capacityRules } = configuration
-
   switch (action.type) {
     case 'pick': {
       if (state.draftedOperatorIds.includes(action.operatorId)) {
@@ -244,12 +205,10 @@ export function applyDraftAction(
       return beginNextRound(
         {
           ...state,
-          ...resolveUnpickedOffer(state, action.operatorId),
+          discardPileOperatorIds: unpicked(state, action.operatorId),
           draftedOperatorIds: [...state.draftedOperatorIds, action.operatorId],
           heldOperatorId: fromHold ? null : state.heldOperatorId,
-          holdUpkeepCharges: fromHold ? 0 : retainedHoldUpkeepCharges,
           points,
-          actionUsage,
           history,
         },
         pool,
@@ -261,11 +220,9 @@ export function applyDraftAction(
       return beginNextRound(
         {
           ...state,
-          ...resolveUnpickedOffer(state, action.operatorId, actionRules.hold.discardUnheldOffer),
+          discardPileOperatorIds: unpicked(state, action.operatorId),
           heldOperatorId: action.operatorId,
-          holdUpkeepCharges: 0,
           points,
-          actionUsage,
           history,
         },
         pool,
@@ -278,9 +235,7 @@ export function applyDraftAction(
         {
           ...state,
           heldOperatorId: null,
-          holdUpkeepCharges: 0,
           points,
-          actionUsage,
           history,
         },
         pool,
@@ -290,13 +245,9 @@ export function applyDraftAction(
       return beginNextRound(
         {
           ...state,
-          ...resolveUnpickedOffer(state, null, actionRules.forfeit.discardOffer),
-          forfeitedCapacityCount: capacityRules.enabled
-            ? state.forfeitedCapacityCount + 1
-            : state.forfeitedCapacityCount,
-          holdUpkeepCharges: retainedHoldUpkeepCharges,
+          discardPileOperatorIds: unpicked(state),
+          forfeitedCapacityCount: state.forfeitedCapacityCount + 1,
           points,
-          actionUsage,
           history,
         },
         pool,
@@ -307,9 +258,9 @@ export function applyDraftAction(
     case 'reroll': {
       const next: DraftState = {
         ...state,
-        ...(actionRules.reroll.discardOffer && resolveUnpickedOffer(state, null, true)),
+        discardedOperatorIds: [...state.discardedOperatorIds, ...state.currentOfferIds],
+        rerollsRemaining: state.rerollsRemaining - 1,
         points,
-        actionUsage,
         history,
         currentOfferIds: [],
       }
@@ -330,19 +281,6 @@ export function applyDraftAction(
           )
         : completeState(next, 'pool-exhausted')
     }
-    case 'slot-expansion':
-      return completeIfNoValidMove(
-        {
-          ...state,
-          activeCapacity: capacityRules.enabled ? state.activeCapacity + 1 : state.activeCapacity,
-          capacityExpansionCount: state.capacityExpansionCount + 1,
-          points,
-          actionUsage,
-          history,
-        },
-        pool,
-        configuration,
-      )
   }
 }
 

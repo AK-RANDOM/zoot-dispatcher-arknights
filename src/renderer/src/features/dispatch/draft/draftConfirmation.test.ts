@@ -27,16 +27,11 @@ describe('Draft action confirmation copy', () => {
   })
 
   it('covers every non-operator Draft action', () => {
-    const actions = [
-      { type: 'forfeit' },
-      { type: 'reroll' },
-      { type: 'release-hold' },
-      { type: 'slot-expansion' },
-    ] as const
+    const actions = [{ type: 'forfeit' }, { type: 'reroll' }, { type: 'release-hold' }] as const
 
     expect(
       actions.map((action) => draftConfirmationCopy({ type: 'draft-action', action }).confirmLabel),
-    ).toEqual(['Forfeit', 'Reroll', 'Release', 'Expand'])
+    ).toEqual(['Forfeit', 'Reroll', 'Release'])
   })
 
   it('treats New Draft as a session replacement confirmation', () => {

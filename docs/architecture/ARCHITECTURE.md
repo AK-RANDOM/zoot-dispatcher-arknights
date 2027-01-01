@@ -67,14 +67,14 @@ Selected Draft Rulebook
         ↓
 resolveDraftRulebookExecution()
         ↓
-effective pool + configuration + interactions + identity
+effective pool + configuration + identity
         ↓
 useDraftSession()
         ↓
 DraftSessionView
 ```
 
-`STANDARD_DRAFT_RULEBOOK` goes through this same path. The picker exposes five built-ins. Old economy selections map to their 1.10.1 successors when loaded. History retains the original Rulebook and resolved prices. The three hidden Legacy definitions live in test fixtures. Older library entries keep their saved profile IDs. Execution copies linked prices into each configuration before applying operator overrides. Missing custom profiles produce a validation error.
+`STANDARD_DRAFT_RULEBOOK` goes through this same path. The picker exposes five built-ins. Old economy selections map to their 1.10.1 successors when loaded. History retains the original Rulebook and resolved prices. Schema v5 uses fixed squad slots, signed Hold upkeep and a single reroll charge balance. New Rulebooks contain their prices directly. The renderer preserves archived library and pricing records without using them for gameplay.
 
 The execution identity includes the Rulebook execution identity, effective operator pool, and target squad size. Changing any of those resets the Draft session rather than allowing stale state to cross configurations.
 
@@ -98,14 +98,14 @@ rulebook/
 ├─ serialization.ts
 ├─ selectors.ts
 ├─ resolution.ts
-└─ migrations.ts
+└─ draftPrices1101.ts
 ```
 
 `draftRulebook.ts` re-exports the stable public API so consumers do not depend on internal file layout.
 
 Selector semantics are centralized in `rulebook/selectors.ts`. Runtime matching, editor selector catalogs/defaults, structural selector validation, and portability reference inspection use the same selector knowledge.
 
-The current portable Rulebook schema is **v4**. `rulebook/migrations.ts` upgrades earlier documents. `draft/draftRulebookPortability.ts` inspects imports against the operator dataset and reports compatibility problems. Pricing CSV uses `operator_id,base_cost` and supports merge and replace after validation.
+The current portable Rulebook schema is **v5**. Earlier documents are rejected at import and execution. `draft/draftRulebookPortability.ts` inspects imports against the operator dataset and reports compatibility problems. Pricing CSV uses `operator_id,base_cost` and supports merge and replace after validation.
 
 The current Dispatch UI selects Rulebooks and runs Draft sessions. File import, serialization and compatibility checks are domain APIs. The persisted library retains imported and local documents, including incomplete edits. Use the existing validation and migration functions when adding authoring controls.
 

@@ -1,37 +1,15 @@
-import { recordActionUsage as recordProjectedAction, advanceDraftRound } from './actionUsage'
 import type { Operator } from '../operators/operator'
-import { currentDraftOwnershipCapacity, maxAttainableDraftCapacity } from './capacity'
+import { remainingDraftSlots } from './capacity'
 import { resolveDraftEngineConfiguration } from './config'
-import { draftActionCarriesHoldForward, getDraftActionPointDeltaWithConfiguration } from './economy'
+import { getDraftActionPointDeltaWithConfiguration } from './economy'
 import type {
   DraftAction,
   DraftActionAvailability,
   DraftActionPreflight,
-  DraftActionType,
   DraftEngineOptions,
-  DraftLimitedActionRules,
   DraftState,
   ResolvedDraftConfiguration,
 } from './types'
-
-function actionRule(
-  action: DraftActionType,
-  configuration: ResolvedDraftConfiguration,
-): DraftLimitedActionRules | null {
-  switch (action) {
-    case 'pick':
-    case 'release-hold':
-      return null
-    case 'hold':
-      return configuration.actionRules.hold
-    case 'forfeit':
-      return configuration.actionRules.forfeit
-    case 'reroll':
-      return configuration.actionRules.reroll
-    case 'slot-expansion':
-      return configuration.actionRules.slotExpansion
-  }
-}
 
 export function evaluateDraftActionWithConfiguration(
   state: DraftState,
@@ -57,29 +35,12 @@ export function evaluateDraftActionWithConfiguration(
     return { available: false, reason: 'hold-slot-empty' }
   }
 
-  const capacity = configuration.capacityRules
-  if (
-    action.type === 'pick' &&
-    capacity.enabled &&
-    state.draftedOperatorIds.length >= currentDraftOwnershipCapacity(state)
-  ) {
-    return { available: false, reason: 'capacity-full' }
+  if ((action.type === 'pick' || action.type === 'forfeit') && remainingDraftSlots(state) === 0) {
+    return {
+      available: false,
+      reason: action.type === 'pick' ? 'capacity-full' : 'capacity-forfeit-unavailable',
+    }
   }
-  if (
-    action.type === 'forfeit' &&
-    capacity.enabled &&
-    currentDraftOwnershipCapacity(state) <= state.draftedOperatorIds.length
-  ) {
-    return { available: false, reason: 'capacity-forfeit-unavailable' }
-  }
-  if (
-    action.type === 'slot-expansion' &&
-    capacity.enabled &&
-    state.activeCapacity >= Math.min(state.targetSize, capacity.maxActiveSlots)
-  ) {
-    return { available: false, reason: 'capacity-maxed' }
-  }
-
   if (state.economyRulesEnabled) {
     const delta = getDraftActionPointDeltaWithConfiguration(pool, action, configuration, state)
     if (delta < 0 && state.points + delta < 0) {
@@ -87,27 +48,24 @@ export function evaluateDraftActionWithConfiguration(
     }
   }
 
-  const rule = actionRule(action.type, configuration)
-  if (!rule) return { available: true, reason: null }
-  if (!rule.enabled) return { available: false, reason: 'action-disabled' }
-
-  const usage = state.actionUsage[action.type]
-  if (rule.perRoundLimit !== null && usage.round >= rule.perRoundLimit) {
-    return { available: false, reason: 'per-round-limit' }
-  }
-  if (rule.perDraftLimit !== null && usage.total >= rule.perDraftLimit) {
-    return { available: false, reason: 'per-draft-limit' }
-  }
-  if (
-    !(action.type === 'reroll' && rule.cooldownRounds === 0 && rule.perRoundLimit === null) &&
-    usage.lastUsedRound !== null &&
-    state.roundNumber - usage.lastUsedRound <= rule.cooldownRounds
-  ) {
-    return { available: false, reason: 'cooldown' }
+  const rules = configuration.actionRules
+  switch (action.type) {
+    case 'hold':
+    case 'forfeit':
+      if (!rules[action.type].enabled) return { available: false, reason: 'action-disabled' }
+      break
+    case 'reroll':
+      if (!rules.reroll.charges) return { available: false, reason: 'action-disabled' }
+      if (state.rerollsRemaining === 0) return { available: false, reason: 'per-draft-limit' }
+      break
+    case 'release-hold':
+    case 'pick':
+      break
+    default:
+      return { available: false, reason: 'action-disabled' }
   }
   return { available: true, reason: null }
 }
-
 export function evaluateDraftAction(
   state: DraftState,
   pool: readonly Operator[],
@@ -125,17 +83,7 @@ export function evaluateDraftAction(
 export function getDraftActionAvailability(
   state: DraftState,
   action: DraftAction,
-  options: Pick<
-    DraftEngineOptions,
-    | 'configuration'
-    | 'offerSize'
-    | 'maxRounds'
-    | 'actionRules'
-    | 'capacityRules'
-    | 'economyRules'
-    | 'pullDistribution'
-    | 'interactions'
-  > = {},
+  options: DraftEngineOptions = {},
   pool?: readonly Operator[],
 ): DraftActionAvailability {
   const configuration = resolveDraftEngineConfiguration(options)
@@ -145,81 +93,6 @@ export function getDraftActionAvailability(
     )
   }
   return evaluateDraftActionWithConfiguration(state, pool ?? [], action, configuration)
-}
-
-function projectedStateAfterAction(
-  state: DraftState,
-  pool: readonly Operator[],
-  action: DraftAction,
-  configuration: ResolvedDraftConfiguration,
-): DraftState {
-  const points =
-    state.points + getDraftActionPointDeltaWithConfiguration(pool, action, configuration, state)
-  const recordedUsage = recordProjectedAction(state, action.type)
-  const carriesHoldForward = draftActionCarriesHoldForward(
-    state,
-    action,
-    configuration.economyRules.holdUpkeep,
-  )
-  const holdUpkeepCharges = state.holdUpkeepCharges + (carriesHoldForward ? 1 : 0)
-  const advanceRound = (next: DraftState): DraftState => advanceDraftRound(next, recordedUsage)
-
-  switch (action.type) {
-    case 'pick': {
-      const fromHold = state.heldOperatorId === action.operatorId
-      return advanceRound({
-        ...state,
-        draftedOperatorIds: [...state.draftedOperatorIds, action.operatorId],
-        heldOperatorId: fromHold ? null : state.heldOperatorId,
-        holdUpkeepCharges: fromHold ? 0 : holdUpkeepCharges,
-        points,
-        actionUsage: recordedUsage,
-      })
-    }
-    case 'hold':
-      return advanceRound({
-        ...state,
-        heldOperatorId: action.operatorId,
-        holdUpkeepCharges: 0,
-        points,
-        actionUsage: recordedUsage,
-      })
-    case 'forfeit':
-      return advanceRound({
-        ...state,
-        forfeitedCapacityCount: configuration.capacityRules.enabled
-          ? state.forfeitedCapacityCount + 1
-          : state.forfeitedCapacityCount,
-        holdUpkeepCharges,
-        points,
-        actionUsage: recordedUsage,
-      })
-    case 'release-hold':
-      return {
-        ...state,
-        heldOperatorId: null,
-        holdUpkeepCharges: 0,
-        points,
-        actionUsage: recordedUsage,
-      }
-    case 'reroll':
-      return {
-        ...state,
-        currentOfferIds: [],
-        points,
-        actionUsage: recordedUsage,
-      }
-    case 'slot-expansion':
-      return {
-        ...state,
-        activeCapacity: configuration.capacityRules.enabled
-          ? state.activeCapacity + 1
-          : state.activeCapacity,
-        capacityExpansionCount: state.capacityExpansionCount + 1,
-        points,
-        actionUsage: recordedUsage,
-      }
-  }
 }
 
 function hasAvailableCandidateAction(
@@ -250,16 +123,7 @@ export function hasDraftValidContinuationWithConfiguration(
     evaluateDraftActionWithConfiguration(state, pool, { type: 'forfeit' }, configuration).available
   )
     return true
-  if (
-    evaluateDraftActionWithConfiguration(state, pool, { type: 'slot-expansion' }, configuration)
-      .available
-  )
-    return true
-
-  const ownershipFull =
-    configuration.capacityRules.enabled &&
-    state.draftedOperatorIds.length >= currentDraftOwnershipCapacity(state)
-  if (ownershipFull) return false
+  if (remainingDraftSlots(state) === 0) return false
   if (hasAvailableCandidateAction(state, pool, configuration, 'hold')) return true
   if (
     evaluateDraftActionWithConfiguration(state, pool, { type: 'reroll' }, configuration).available
@@ -291,46 +155,17 @@ function isGuaranteedNoValidMoveAfterAction(
   action: DraftAction,
   configuration: ResolvedDraftConfiguration,
 ): boolean {
-  const projected = projectedStateAfterAction(state, pool, action, configuration)
-  if (projected.draftedOperatorIds.length >= projected.targetSize) return false
-  if (
-    configuration.maxRounds !== null &&
-    (action.type === 'pick' || action.type === 'hold' || action.type === 'forfeit') &&
-    state.roundNumber >= configuration.maxRounds
+  // Only a release leaves the existing offer in place. Other moves end
+  // the draft or draw an unseen offer, so preflight must not consume RNG.
+  return (
+    action.type === 'release-hold' &&
+    !hasDraftValidContinuationWithConfiguration(
+      { ...state, heldOperatorId: null },
+      pool,
+      configuration,
+    )
   )
-    return false
-  if (
-    configuration.capacityRules.enabled &&
-    projected.draftedOperatorIds.length >=
-      maxAttainableDraftCapacity(projected, configuration.capacityRules)
-  )
-    return false
-
-  const roundEnding = action.type === 'pick' || action.type === 'hold' || action.type === 'forfeit'
-  if (!roundEnding && action.type !== 'reroll') {
-    return !hasDraftValidContinuationWithConfiguration(projected, pool, configuration)
-  }
-
-  const ownershipFull =
-    configuration.capacityRules.enabled &&
-    projected.draftedOperatorIds.length >= currentDraftOwnershipCapacity(projected)
-  if (!ownershipFull) return false
-
-  const canForfeit = evaluateDraftActionWithConfiguration(
-    projected,
-    pool,
-    { type: 'forfeit' },
-    configuration,
-  ).available
-  const canExpand = evaluateDraftActionWithConfiguration(
-    projected,
-    pool,
-    { type: 'slot-expansion' },
-    configuration,
-  ).available
-  return !canForfeit && !canExpand
 }
-
 export function evaluateDraftActionPreflightWithConfiguration(
   state: DraftState,
   pool: readonly Operator[],
