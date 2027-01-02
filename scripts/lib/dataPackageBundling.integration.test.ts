@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises'
 import { describe, expect, it } from 'vitest'
-import { DATA_PACKAGE_PIN } from '../../src/shared/data-package/dataPackagePin'
+import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin'
 import { dataSha256 } from '../../src/shared/data-package/dataPackageJson'
 import { readDataPackage } from '../../src/shared/data-package/dataPackageReader'
 

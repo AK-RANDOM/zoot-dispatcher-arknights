@@ -1,6 +1,6 @@
 import type { OperatorDataset } from '../operators/operator.ts'
 import { ARTWORK_POLICY_VERSION, enumerateArtwork } from './artwork.ts'
-import { ARTWORK_SOURCE } from './artworkSources.ts'
+import { ARTWORK_SOURCE } from '../artworkSources.ts'
 import { canonicalPackageJson, dataSha256 } from '../data-package/dataPackageJson.ts'
 
 export function buildArtworkInventory(dataset: OperatorDataset, metadataPackageId: string) {

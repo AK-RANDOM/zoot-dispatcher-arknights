@@ -3,7 +3,7 @@ import { resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import type { Plugin } from 'vite'
 import type { DataBuildInfo } from './dataPackageBundling.ts'
-import { DATA_PACKAGE_PIN } from '../../src/shared/data-package/dataPackagePin.ts'
+import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin.ts'
 
 /** Both website locations inherit this source-owned build hook. */
 export function bundledDataPlugin(output: string): Plugin {

@@ -5,7 +5,7 @@ import {
   DataPackageClient,
   type DataPackageStorage,
 } from '../../shared/data-package/dataPackageClient.ts'
-import { DATA_PACKAGE_PIN } from '../../shared/data-package/dataPackagePin.ts'
+import { DATA_PACKAGE_PIN } from '../../shared/dataPackagePin.ts'
 import type { DataPackageChannelName } from '../../shared/data-package/dataPackage.ts'
 import {
   OPERATOR_DATA_PIPELINE_VERSION,

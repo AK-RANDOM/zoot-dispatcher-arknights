@@ -31,8 +31,8 @@ describe('producer provenance and refresh paths', () => {
         ).toBe(true)
       }
     }
-    expect(DATA_PIN_PATH).toBe('src/shared/data-package/dataPackagePin.ts')
-    expect(ARTWORK_PIN_PATH).toBe('src/shared/artwork/artworkSources.ts')
+    expect(DATA_PIN_PATH).toBe('src/shared/dataPackagePin.ts')
+    expect(ARTWORK_PIN_PATH).toBe('src/shared/artworkSources.ts')
     expect(readFileSync(DATA_PIN_PATH, 'utf8')).toContain('DATA_PACKAGE_PIN')
     expect(readFileSync(ARTWORK_PIN_PATH, 'utf8')).toContain('ARTWORK_SOURCE')
   })

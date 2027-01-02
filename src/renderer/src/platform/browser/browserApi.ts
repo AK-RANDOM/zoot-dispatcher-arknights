@@ -6,7 +6,7 @@ import {
   subclassIconFile,
 } from '../../../../shared/operators/operatorAssets'
 import { operatorAvatarSourceFilename } from '../../../../shared/artwork/operatorAvatar'
-import { artworkSourceUrl } from '../../../../shared/artwork/artworkSources'
+import { artworkSourceUrl } from '../../../../shared/artworkSources'
 import { artworkReference } from '../../../../shared/artwork/artworkManifest'
 import {
   mirroredImage,

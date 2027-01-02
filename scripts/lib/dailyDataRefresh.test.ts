@@ -100,9 +100,14 @@ describe('daily data-only updates', { timeout: 30_000 }, () => {
   it('updates mixed branch layouts with separate allowlists and rejects duplicate pin paths', async () => {
     const { origin, targets } = await repositories()
     const main = targets[0].root
-    const legacy = { data: 'src/shared/dataPackagePin.ts', artwork: 'src/shared/artworkSources.ts' }
-    git(main, ['mv', DATA_PIN_PATH, legacy.data])
-    git(main, ['mv', ARTWORK_PIN_PATH, legacy.artwork])
+    const grouped = {
+      data: 'src/shared/data-package/dataPackagePin.ts',
+      artwork: 'src/shared/artwork/artworkSources.ts',
+    }
+    await fs.mkdir(dirname(join(main, grouped.data)), { recursive: true })
+    await fs.mkdir(dirname(join(main, grouped.artwork)), { recursive: true })
+    git(main, ['mv', DATA_PIN_PATH, grouped.data])
+    git(main, ['mv', ARTWORK_PIN_PATH, grouped.artwork])
     git(main, [
       '-c',
       'user.name=Test',
@@ -117,7 +122,7 @@ describe('daily data-only updates', { timeout: 30_000 }, () => {
     for (const target of targets.slice(0, 2)) {
       const paths = await dataSelectionPaths(target.root)
       expect(paths).toEqual(
-        target.branch === 'main' ? legacy : { data: DATA_PIN_PATH, artwork: ARTWORK_PIN_PATH },
+        target.branch === 'main' ? grouped : { data: DATA_PIN_PATH, artwork: ARTWORK_PIN_PATH },
       )
       const parent = git(target.root, ['rev-parse', 'HEAD'])
       await writeDataSelection(target.root, nextSelection)
@@ -134,13 +139,13 @@ describe('daily data-only updates', { timeout: 30_000 }, () => {
       )
     }
     pushDataCommits(main, updates)
-    expect(readDataSelection(git(origin, ['show', `main:${legacy.data}`]))).toEqual(nextSelection)
+    expect(readDataSelection(git(origin, ['show', `main:${grouped.data}`]))).toEqual(nextSelection)
     expect(readDataSelection(git(origin, ['show', `dev:${DATA_PIN_PATH}`]))).toEqual(nextSelection)
-    expect(git(origin, ['show', `main:${legacy.data}`])).toContain("updateChannel: 'production'")
+    expect(git(origin, ['show', `main:${grouped.data}`])).toContain("updateChannel: 'production'")
     await fs.mkdir(dirname(join(main, DATA_PIN_PATH)), { recursive: true })
     await fs.writeFile(join(main, DATA_PIN_PATH), source)
     await expect(writeDataSelection(main, oldSelection)).rejects.toThrow(/one branch-owned file/)
-    expect(readDataSelection(await fs.readFile(join(main, legacy.data), 'utf8'))).toEqual(
+    expect(readDataSelection(await fs.readFile(join(main, grouped.data), 'utf8'))).toEqual(
       nextSelection,
     )
   })

@@ -6,7 +6,7 @@ import {
   fetchDataChannel,
   fetchDataPackage,
 } from '../../src/shared/data-package/dataPackageReader.ts'
-import { DATA_PACKAGE_PIN } from '../../src/shared/data-package/dataPackagePin.ts'
+import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin.ts'
 import { canonicalPackageJson } from '../../src/shared/data-package/dataPackageJson.ts'
 
 const output = resolve('.tmp/m6-data-measurements.json')

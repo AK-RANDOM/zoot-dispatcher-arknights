@@ -5,7 +5,7 @@ import { dirname, join, resolve } from 'node:path'
 import { execFileSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
-import { DATA_PACKAGE_PIN } from '../../src/shared/data-package/dataPackagePin.ts'
+import { DATA_PACKAGE_PIN } from '../../src/shared/dataPackagePin.ts'
 import type { DataPackageInputSnapshot } from '../../src/shared/data-package/dataPackage.ts'
 import type { DataPackageChannelName } from '../../src/shared/data-package/dataPackage.ts'
 import {

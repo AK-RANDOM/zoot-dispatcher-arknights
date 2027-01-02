@@ -5,7 +5,7 @@ import {
   type OperatorClass,
   type ReleaseServer,
 } from '../operators/operator'
-import { artworkSourceUrl } from '../artwork/artworkSources'
+import { artworkSourceUrl } from '../artworkSources'
 import { artworkReference } from '../artwork/artworkManifest'
 import {
   isISTemporaryOperator,

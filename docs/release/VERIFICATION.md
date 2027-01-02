@@ -38,7 +38,7 @@ The verifier compares both builds to the clean checkout and pinned package. It c
 ## Deployment order
 
 1. Check both remote branch tips and the current artwork and data pins. Re-run checks if a scheduled refresh moved either branch. Verify the artwork importer supports both source layouts before the Dispatcher switch. Keep the coordinated branch update outside an active daily refresh. The previous flat-layout refresher cannot update a grouped checkout.
-2. Verify the release version and the proposed commits with the project owner. A push to `dev` can publish a Windows prerelease. A push to `main` can publish a stable Windows release. Obtain explicit approval for the exact promotion. Keep draft calendars and editor data out of public repositories.
+2. Verify the release version and the proposed commits with the project owner. A push to `dev` can publish a Windows prerelease. Include `[dev only]` in the tip commit message to run build checks without publishing that prerelease. A push to `main` can publish a stable Windows release. Obtain explicit approval for the exact promotion. Keep draft calendars and editor data out of public repositories.
 3. Verify the Windows workflow and its `windows-build-provenance.json` against the approved application commit. Confirm the downloadable executable starts with an isolated profile and matches the report. If a version tag was already used, check the commit-specific build tag.
 4. Dispatch the root Pages workflow for every approved release. This repository's website workflow validates the build and uploads a preview. The root Pages repository owns production deployment.
 

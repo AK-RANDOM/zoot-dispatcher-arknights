@@ -7,8 +7,8 @@ import { randomUUID } from 'node:crypto'
 import * as fs from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
-import { DATA_PACKAGE_PIN } from '../src/shared/data-package/dataPackagePin.ts'
-import { ARTWORK_SOURCE } from '../src/shared/artwork/artworkSources.ts'
+import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
+import { ARTWORK_SOURCE } from '../src/shared/artworkSources.ts'
 import {
   validateArtworkManifest,
   validateArtworkPointer,
@@ -28,7 +28,6 @@ import {
   assertCleanCheckout,
   commitDataChanges,
   dataSelectionPaths,
-  branchFilePath,
   git,
   publishedDatesChanged,
   pushDataCommits,
@@ -212,30 +211,10 @@ async function main() {
     )
     if (Date.parse(artifact.manifest.generatedAt) < Date.parse(old.manifest.generatedAt))
       throw new Error('Refusing to replace a branch with older metadata.')
-    const reader = await import(
-      pathToFileURL(
-        join(
-          root,
-          await branchFilePath(
-            root,
-            'src/shared/data-package/dataPackageReader.ts',
-            'src/shared/dataPackageReader.ts',
-          ),
-        ),
-      ).href
-    )
+    const reader = await import(pathToFileURL(join(root, 'src/shared/dataPackageReader.ts')).href)
     await reader.readDataPackage(artifact)
     const validator = await import(
-      pathToFileURL(
-        join(
-          root,
-          await branchFilePath(
-            root,
-            'src/shared/data-package/dataPackageValidationNode.ts',
-            'src/shared/dataPackageValidationNode.ts',
-          ),
-        ),
-      ).href
+      pathToFileURL(join(root, 'src/shared/dataPackageValidationNode.ts')).href
     )
     const validation = validator.validatePreparedDataPackage(
       artifact,

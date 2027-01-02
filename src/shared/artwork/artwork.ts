@@ -2,7 +2,7 @@ import { mirroredArtworkUrl, type MirroredArtwork } from './artworkManifest.ts'
 import { portraitFilename, skinPortraitFilename, skinAvatarFilename } from './portraits.ts'
 import type { OperatorDataset } from '../operators/operator.ts'
 import { operatorAvatarSourceFilename, legacyOperatorAvatarIds } from './operatorAvatar.ts'
-import { ARTWORK_SOURCE, artworkSourceUrl } from './artworkSources.ts'
+import { ARTWORK_SOURCE, artworkSourceUrl } from '../artworkSources.ts'
 
 export const ARTWORK_POLICY_VERSION = 1 as const
 export const LEGACY_ARTWORK_CATEGORIES = [

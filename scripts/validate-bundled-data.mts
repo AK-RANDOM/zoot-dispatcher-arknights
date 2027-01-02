@@ -12,7 +12,7 @@ import {
   subclassIconFile,
 } from '../src/shared/operators/operatorAssets.ts'
 import type { OperatorDataset } from '../src/shared/operators/operator.ts'
-import { DATA_PACKAGE_PIN } from '../src/shared/data-package/dataPackagePin.ts'
+import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
 import { parseDataPackageArtifact } from '../src/shared/data-package/dataPackageDistribution.ts'
 import { dataSha256, canonicalPackageJson } from '../src/shared/data-package/dataPackageJson.ts'
 
