@@ -17,6 +17,8 @@ type Props = Pick<
   | 'allKept'
   | 'allPresets'
   | 'applyPreset'
+  | 'loadout'
+  | 'setLoadout'
   | 'applySetup'
   | 'availableChainOperators'
   | 'batchRerollLabel'
@@ -73,6 +75,8 @@ export default function StandardSetupPanel({
   allKept,
   allPresets,
   applyPreset,
+  loadout,
+  setLoadout,
   applySetup,
   availableChainOperators,
   batchRerollLabel,
@@ -129,6 +133,45 @@ export default function StandardSetupPanel({
     <DispatchSetupPanel
       mode="standard"
       extraTabs={[
+        ...(loadout
+          ? [
+              {
+                label: 'Loadout',
+                content: (
+                  <section className="standard-setup-section" aria-label="Loadout">
+                    {(
+                      [
+                        ['skills', 'Randomize Skills'],
+                        ['modules', 'Randomize Modules'],
+                        ['special', 'Include Special Modules'],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <div
+                        key={key}
+                        style={key === 'special' ? { paddingInlineStart: '1.5rem' } : undefined}
+                      >
+                        <label className="dispatch-setup__checkbox">
+                          <input
+                            type="checkbox"
+                            checked={loadout[key]}
+                            disabled={rolling || (key === 'special' && !loadout.modules)}
+                            onChange={(event) =>
+                              setLoadout({ ...loadout, [key]: event.target.checked })
+                            }
+                          />
+                          <span>{label}</span>
+                        </label>
+                      </div>
+                    ))}
+                    <p>
+                      Applies to newly rolled operators. Operators with only special modules can
+                      always roll them when module randomization is on.
+                    </p>
+                  </section>
+                ),
+              },
+            ]
+          : []),
         {
           label: 'Chain Mode',
           content: (

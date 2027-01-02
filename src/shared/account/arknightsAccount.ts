@@ -9,14 +9,16 @@ export interface ImportedArknightsAccountAvatar {
   id?: string
 }
 
-export interface ImportedOperatorFormProgress {
+import type { ImportedOperatorLoadout } from './operatorLoadout'
+
+export interface ImportedOperatorFormProgress extends ImportedOperatorLoadout {
   formId: string
   level: number
   elite: 0 | 1 | 2
   equippedSkinId?: string
 }
 
-export interface ImportedOperatorProgress {
+export interface ImportedOperatorProgress extends ImportedOperatorLoadout {
   operatorId: string
   level: number
   elite: 0 | 1 | 2

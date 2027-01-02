@@ -1,3 +1,5 @@
+import { useState } from 'react'
+import RollSlot from '../../../components/operators/RollSlot'
 import ISStarterOperatorPicker from './ISStarterOperatorPicker'
 import ISStarterRecruitment from './ISStarterRecruitment'
 import ISStarterSetupPanel from './ISStarterSetupPanel'
@@ -35,6 +37,7 @@ export default function ISStarterPage({
   ready: boolean
   onMessage: (message: string) => void
 }): React.JSX.Element {
+  const [squadRoll, setSquadRoll] = useState(0)
   const {
     actionError,
     applySetup,
@@ -75,10 +78,9 @@ export default function ISStarterPage({
     setKeptVouchers,
     setPending,
     setPicker,
-    setSelected,
     setSetupError,
     setSquadId,
-    setVoucherChoices,
+    selectVoucher,
     setVoucherSetId,
     setupError,
     showResult,
@@ -131,7 +133,10 @@ export default function ISStarterPage({
         setHopeInput={setHopeInput}
         setPending={setPending}
         setSetupError={setSetupError}
-        setSquadId={setSquadId}
+        setSquadId={(next) => {
+          setSquadId(next)
+          if (!keptSquad) setSquadRoll((n) => n + 1)
+        }}
         setVoucherSetId={setVoucherSetId}
         setupError={setupError}
         showResult={showResult}
@@ -170,8 +175,9 @@ export default function ISStarterPage({
                   ) <=
                     startingHope + s.hopeBonus,
               )
-              if (candidates.length) chooseSquad(randomChoice(candidates).id)
-              else reportError('squad', 'No other squad fits the kept operators and Hope.')
+              if (candidates.length) {
+                if (chooseSquad(randomChoice(candidates).id)) setSquadRoll((n) => n + 1)
+              } else reportError('squad', 'No other squad fits the kept operators and Hope.')
             }}
           >
             <EventSelectorDropdown
@@ -193,7 +199,9 @@ export default function ISStarterPage({
           </OpeningChoice>
           <div className="is-opening__squad-body">
             {actionError('squad')}
-            <OpeningSquadDetails squad={squad} />
+            <RollSlot roll={String(squadRoll)}>
+              <OpeningSquadDetails squad={squad} />
+            </RollSlot>
           </div>
         </div>
         <div className="is-opening__recruitment">
@@ -267,14 +275,11 @@ export default function ISStarterPage({
         <ISStarterOperatorPicker
           classes={classes}
           clearError={clearError}
-          current={current}
+          selectVoucher={selectVoucher}
           operatorOptions={operatorOptions}
           picker={picker}
           selectOperator={selectOperator}
-          setKeptSlots={setKeptSlots}
           setPicker={setPicker}
-          setSelected={setSelected}
-          setVoucherChoices={setVoucherChoices}
         />
       )}
     </section>

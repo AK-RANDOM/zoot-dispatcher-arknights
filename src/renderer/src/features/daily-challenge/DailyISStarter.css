@@ -42,3 +42,10 @@
     height: 34px;
   }
 }
+
+.daily-opening .is-opening__squad > .roll-slot > .roll-layer {
+  height: 100%;
+}
+.daily-opening-heading > img {
+  display: block;
+}

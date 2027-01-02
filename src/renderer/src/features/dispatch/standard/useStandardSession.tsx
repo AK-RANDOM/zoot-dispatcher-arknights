@@ -1,5 +1,7 @@
 import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import useStandardChainPool from './useStandardChainPool'
+import { rollLoadouts } from './standardLoadouts'
+import { updateRendererPersistence } from '../../../persistence/rendererPersistence'
 import useStandardRerolls from './useStandardRerolls'
 import useStandardPresets from './useStandardPresets'
 import useStandardConfiguration from './useStandardConfiguration'
@@ -84,6 +86,8 @@ export default function useStandardSession({
   const history = useRef<StandardSquadHistoryRecorder | null>(null)
   if (!history.current) history.current = new StandardSquadHistoryRecorder(saveSquadHistoryEntry)
   const [squad, setSquad] = useState<Operator[]>([])
+  const [assignments, setAssignments] = useState<ReturnType<typeof rollLoadouts>>([])
+  const [rollKeys, setRollKeys] = useState<number[]>([])
   const [generatedAt, setGeneratedAt] = useState<Date | null>(null)
   const [keptSlots, setKeptSlots] = useState<number[]>([])
   const [liveChainMode, commitChainMode] = useState(false)
@@ -99,6 +103,10 @@ export default function useStandardSession({
   const {
     advancedConstraints,
     chainMode,
+    loadout,
+    setLoadout,
+    liveLoadout,
+    commitLoadout,
     commitMode,
     commitPresetId,
     constraintMode,
@@ -126,6 +134,7 @@ export default function useStandardSession({
   })
   const resetGeneratedSquad = useCallback((): void => {
     history.current!.clear()
+    setAssignments([])
     setSquad([])
     setKeptSlots([])
     setChain(null)
@@ -294,6 +303,10 @@ export default function useStandardSession({
     if (constraints !== liveConstraints)
       commitConstraints((current) => applySquadConfiguration(current, currentSquadConfiguration))
     if (userPresets !== savedPresets) savePresets(userPresets)
+    if (!garrisonDispatch && liveLoadout !== loadout) {
+      commitLoadout(loadout)
+      updateRendererPersistence((state) => ({ ...state, standardLoadout: loadout }))
+    }
     commitMode(constraintMode)
     commitChainMode(chainMode)
     commitPresetId(selectedPresetId)
@@ -330,6 +343,9 @@ export default function useStandardSession({
     })
     onError(null)
     const apply = (next: Operator[]): void => {
+      setRollKeys((keys) => next.map((_, i) => (keys[i] ?? 0) + (targets.includes(i) ? 1 : 0)))
+      if (!garrisonDispatch && (liveLoadout.skills || liveLoadout.modules || assignments.length))
+        setAssignments(rollLoadouts(next, liveLoadout, assignments, targets))
       setSquad(next)
       setGeneratedAt(new Date())
       if (!garrisonDispatch) history.current!.capture({ ...snapshot, members: next }, 'reroll')
@@ -372,6 +388,8 @@ export default function useStandardSession({
       chain: { enabled: chainMode, exhaustedOperatorIds: [] as string[] },
     })
     const apply = (next: Operator[]): void => {
+      setRollKeys((keys) => next.map((_, i) => (keys[i] ?? 0) + 1))
+      if (!garrisonDispatch) setAssignments(rollLoadouts(next, liveLoadout))
       setSquad(next)
       setGeneratedAt(new Date())
       if (!garrisonDispatch) history.current!.capture({ ...snapshot, members: next }, 'generate')
@@ -443,6 +461,10 @@ export default function useStandardSession({
     editingSlot,
     filtersRef,
     generatedAt,
+    assignments,
+    loadout: garrisonDispatch ? undefined : loadout,
+    setLoadout,
+    rollKeys,
     importedAccount,
     keepableSlots,
     keptSlots,

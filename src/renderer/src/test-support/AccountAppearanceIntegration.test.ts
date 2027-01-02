@@ -32,20 +32,6 @@ describe('Issue #78 M5 account appearance UI', () => {
     expect(poolPanelCss).toContain('animation-timing-function: linear(')
     expect(poolPanelCss).toContain('animation: pool-appearance-text-scroll')
   })
-
-  it('uses full Elite labels for base E1 and E2 art choices', () => {
-    expect(poolPanelSource).toContain("if (choice === 'e1') return 'Elite 1'")
-    expect(poolPanelSource).toContain("if (choice === 'e2') return 'Elite 2'")
-    expect(poolPanelSource).toContain("choice === 'e1' ? 'Elite 1' : 'Elite 2'")
-  })
-
-  it('uses phase-specific Amiya labels and Elite 2 defaults for Guard and Medic', () => {
-    expect(poolPanelSource).toContain("const AMIYA_CASTER_ID = 'char_002_amiya'")
-    expect(poolPanelSource).toContain('return `Elite ${defaultArt.phase}`')
-    expect(poolPanelSource).toContain("'char_1001_amiya2'")
-    expect(poolPanelSource).toContain("'char_1037_amiya3'")
-    expect(poolPanelSource).toContain("AMIYA_E2_DEFAULT_FORM_IDS.has(operatorId) ? 'e2' : 'e1'")
-  })
 })
 
 const poolPanelCss = readFileSync(

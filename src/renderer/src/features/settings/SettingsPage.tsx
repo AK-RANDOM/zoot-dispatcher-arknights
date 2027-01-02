@@ -1,4 +1,5 @@
 import { useInterfaceLanguage } from '../../app/interfaceLanguage'
+import { setCardReveal, useCardReveal } from '../../persistence/cardDesignPreferences'
 import { interfaceLanguages } from '../../../../shared/localization/interfaceText'
 import { ActionError } from '../../components/common/ActionError'
 import { downloadChallenges } from '../daily-challenge/challengeDownloads'
@@ -77,6 +78,7 @@ export default function SettingsPage({
 }): React.JSX.Element {
   const { locale: uiLanguage, t, change } = useInterfaceLanguage()
   const confirmDraftActions = useDraftActionConfirmationPreference()
+  const cardReveal = useCardReveal()
   const importedAccount = useImportedArknightsAccount()
   const [selectedBulkAppearance, setBulkAppearanceChoice] = useState<
     'e1' | 'e2' | 'random' | 'account'
@@ -249,6 +251,19 @@ export default function SettingsPage({
       <div className="settings-group">
         <div className="option-setting">
           <div className="option-setting__copy">
+            <strong>Card actions</strong>
+            <p>Choose how to open actions on an operator card.</p>
+          </div>
+          <label className="field">
+            <span>Behavior</span>
+            <select value={cardReveal} onChange={(event) => setCardReveal(event.target.value)}>
+              <option value="click">Click text bar</option>
+              <option value="hover">Hover text bar</option>
+            </select>
+          </label>
+        </div>
+        <div className="option-setting">
+          <div className="option-setting__copy">
             <strong>{t('settings.confirm')}</strong>
             <p>{t('settings.confirmHint')}</p>
           </div>
@@ -260,7 +275,6 @@ export default function SettingsPage({
                 setDraftActionConfirmationPreference(event.target.value as DraftConfirmationMode)
               }
             >
-              <option value="action">{t('settings.action')}</option>
               <option value="run">{t('settings.run')}</option>
               <option value="session">{t('settings.session')}</option>
               <option value="never">{t('settings.never')}</option>

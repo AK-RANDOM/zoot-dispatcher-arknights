@@ -71,6 +71,8 @@ function normalizeSkinId(value: unknown): string | undefined {
   return value
 }
 
+import { normalizeOperatorLoadout } from '../../shared/account/operatorLoadout'
+
 function normalizeForm(value: unknown): ImportedOperatorFormProgress | null {
   if (!isRecord(value)) return null
   const formId = value['formId']
@@ -95,6 +97,7 @@ function normalizeForm(value: unknown): ImportedOperatorFormProgress | null {
 
   return {
     formId,
+    ...normalizeOperatorLoadout(value),
     level,
     elite,
     ...(normalizedSkin ? { equippedSkinId: normalizedSkin } : {}),
@@ -149,6 +152,7 @@ function normalizeOperator(value: unknown): ImportedOperatorProgress | null {
 
   return {
     operatorId,
+    ...normalizeOperatorLoadout(value),
     level,
     elite,
     ...(normalizedSkin ? { equippedSkinId: normalizedSkin } : {}),

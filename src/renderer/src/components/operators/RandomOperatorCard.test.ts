@@ -3,9 +3,8 @@ import { describe, expect, it } from 'vitest'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import RandomOperatorCard from './RandomOperatorCard'
-
 it.each([false, true])(
-  'renders an explicit Modify action for constrained=%s without nesting buttons',
+  'keeps explicit placeholder actions in the locked drawer, constrained=%s',
   (constrained) => {
     const html = renderToStaticMarkup(
       createElement(RandomOperatorCard, {
@@ -16,13 +15,19 @@ it.each([false, true])(
         onReset: () => {},
       }),
     )
-    expect(html).toContain('standard-slot-action-card')
-    expect(html).toContain('standard-slot-actions-overlay')
+    expect(html).toContain('locked-card-actions')
     expect(html).toContain('aria-label="Modify squad slot 1"')
-    expect(html).toContain('Modify</button>')
-    expect(html.match(/<button\b/g)).toHaveLength(constrained ? 2 : 1)
-    expect(html).toMatch(/^<div\b/)
-    expect(html.includes('Reset</button>')).toBe(constrained)
+    expect(html).toContain('aria-expanded="false"')
+    expect(html.match(/<button\b/g)).toHaveLength(constrained ? 3 : 2)
+    let depth = 0
+    for (const [tag] of html.matchAll(/<\/?button\b[^>]*>/g)) {
+      if (tag.startsWith('</')) depth--
+      else {
+        expect(depth).toBe(0)
+        depth++
+      }
+    }
+    expect(depth).toBe(0)
   },
 )
 describe('Standard placeholder card alignment', () => {
@@ -44,4 +49,20 @@ describe('Standard placeholder card alignment', () => {
     expect(disabledStart).toBeGreaterThanOrEqual(0)
     expect(disabledRule).toContain('position: relative')
   })
+})
+
+it.each([
+  [[5], 'var(--rarity-5), var(--rarity-5)'],
+  [[3, 6, 4], 'var(--rarity-6), var(--rarity-4), var(--rarity-3)'],
+] as const)('paints the preset strip from low to high for %j', (rarities, stops) => {
+  const html = renderToStaticMarkup(
+    createElement(RandomOperatorCard, {
+      slot: 1,
+      constraint: { rarities: [...rarities], classes: [] },
+      constrained: true,
+      onModify: () => {},
+      onReset: () => {},
+    }),
+  )
+  expect(html).toContain('linear-gradient(270deg, ' + stops + ')')
 })

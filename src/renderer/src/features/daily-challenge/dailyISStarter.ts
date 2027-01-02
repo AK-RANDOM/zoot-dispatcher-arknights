@@ -10,11 +10,19 @@ import {
 import { isOpeningPool } from '../../../../shared/is-starter/isStarterTemporaryOperators'
 import type { Operator } from '../../../../shared/operators/operator'
 import type { SquadShareResult } from '../../components/sharing/squadShare'
+import { shiftChallengeDate } from './dailyChallenges'
 
-const calendar = bundledMonths.flatMap((month) => month.is).filter(isPublishedDay)
+// The source calendar starts December 23. Publish that opening on January 1.
+function scheduled<T extends { date: string }>(day: T) {
+  return { ...day, date: shiftChallengeDate(day.date, 9) }
+}
+const calendar = bundledMonths
+  .flatMap((month) => month.is)
+  .map(scheduled)
+  .filter(isPublishedDay)
 export function mergeOpenings(days: typeof calendar) {
   const byDate = new Map(calendar.map((day) => [day.date, day]))
-  for (const day of days) if (isPublishedDay(day)) byDate.set(day.date, day)
+  for (const day of days.map(scheduled)) if (isPublishedDay(day)) byDate.set(day.date, day)
   calendar.splice(
     0,
     calendar.length,

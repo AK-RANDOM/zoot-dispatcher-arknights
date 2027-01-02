@@ -18,6 +18,8 @@ import {
   type ResolvedOperatorAppearanceChoice,
 } from '../common/operatorAppearance'
 import MiniOperatorCard from '../operators/MiniOperatorCard'
+import LockedOperatorCard from '../operators/LockedOperatorCard'
+import { useCardDesign } from '../../persistence/cardDesignPreferences'
 import OperatorEliteLevel, { UnownedOperatorIndicator } from '../operators/OperatorEliteLevel'
 import useArtworkVisibility from '../../hooks/useArtworkVisibility'
 
@@ -201,6 +203,7 @@ const OperatorEntry = memo(function OperatorEntry({
   onAppearance: (operator: Operator) => void
 }) {
   const { ref: entryRef, handlers: touchActions } = useTouchCardActions<HTMLDivElement>()
+  const cardDesign = useCardDesign()
 
   const actionLabel = included ? 'Exclude' : 'Include'
   const stateLabel = included ? 'Included' : 'Excluded'
@@ -225,6 +228,39 @@ const OperatorEntry = memo(function OperatorEntry({
       metadataRegion={metadataRegion}
     />
   )
+  if (cardDesign === 'locked')
+    return (
+      <div
+        className={`pool-entry-shell pool-entry-shell--imageGrid pool-entry-shell--locked${included ? '' : ' is-excluded'}`}
+      >
+        <LockedOperatorCard
+          compact
+          operator={operator}
+          artwork={avatar}
+          showPersonalProgression={showAccountProgression}
+          showLoadout={false}
+          overlay={
+            <div className="draft-operator-actions">
+              <button
+                type="button"
+                onClick={() => onToggle(operator)}
+                aria-label={`${actionLabel} ${operator.name}`}
+              >
+                {actionLabel}
+              </button>
+              <button
+                type="button"
+                onClick={() => onAppearance(operator)}
+                aria-label={`Choose artwork for ${operator.name}`}
+                title={`${operator.name} artwork: ${appearanceName}`}
+              >
+                Outfits
+              </button>
+            </div>
+          }
+        />
+      </div>
+    )
   return (
     <div ref={entryRef} className="pool-entry-shell pool-entry-shell--imageGrid" {...touchActions}>
       <button

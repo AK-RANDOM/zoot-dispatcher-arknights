@@ -111,6 +111,16 @@
   grid-row: span 2;
   min-width: 0;
 }
+.is-opening__squad-body > .roll-slot {
+  flex: 1;
+  min-height: 0;
+}
+.is-opening__squad-body .roll-layer {
+  height: 100%;
+}
+.is-opening__squad-body .roll-overlay {
+  inset: 1px;
+}
 .is-opening__squad-body .is-opening__squad-details {
   flex: 1;
   max-height: none;
@@ -428,7 +438,7 @@
   .is-opening__squad-body {
     grid-row: auto;
   }
-  .is-opening__squad-body .is-opening__squad-details {
+  .is-opening__squad-body > .roll-slot {
     flex: auto;
   }
   .is-opening__squad-details {
@@ -472,5 +482,62 @@
   .is-opening__squad-description {
     max-height: var(--squad-art-height);
     overflow-y: auto;
+  }
+}
+
+.is-opening .locked-card-art .is-opening__voucher-image {
+  inset: 32px 8px 56px;
+}
+
+.is-opening__recruitment-details {
+  container: recruitment / inline-size;
+}
+@container recruitment (width < 400px) {
+  .is-opening .is-opening__operators:has(.locked-operator-card) {
+    gap: 4px;
+  }
+  .is-opening .locked-operator-card:not(.locked-operator-card--mini) {
+    min-height: 152px;
+    --locked-padding: 4px;
+  }
+  .is-opening .locked-operator-card .locked-card-actions {
+    padding-inline: 2px;
+  }
+  .is-opening .locked-operator-card .locked-card-actions button {
+    min-width: 0;
+    padding-inline: 2px;
+    gap: 3px;
+    justify-content: center;
+  }
+  .is-opening .locked-card-actions[data-split='true'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2px;
+  }
+  .is-opening .locked-card-actions[data-split='true'] .draft-operator-actions button:first-of-type {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Preserve the 100px cards and use the panel gutters before wrapping. */
+  .app-shell .squad-panel.is-opening,
+  .app-shell .daily-challenge-panel:has(.daily-opening) {
+    padding-inline: clamp(5px, 50vw - 175px, 20px);
+  }
+  .is-opening .squad-grid.is-opening__operators:not(.squad-share-grid) {
+    grid-template-columns: repeat(auto-fit, 100px);
+    justify-content: center;
+    gap: 4px;
+  }
+  .is-opening .is-opening__operators:not(.squad-share-grid) .squad-slot {
+    width: 100px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .is-opening .locked-operator-card--mini .locked-card-art .is-opening__voucher-image {
+    inset: 14px;
   }
 }

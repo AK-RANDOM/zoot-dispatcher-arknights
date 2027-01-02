@@ -4,7 +4,7 @@ export { standardEntry, openingEntry } from '../../../../shared/public/dailyChal
 import { resolveStage, type StageDefinition } from '../../../../shared/stages/stageCatalog'
 
 // Keep the complete December source for reuse, including the unpublished days.
-export const dailyLaunchDate = '2026-12-23'
+export const dailyLaunchDate = '2027-01-01'
 export const isPublishedDay = (day: { date: string }) => day.date >= dailyLaunchDate
 
 export function expandStandard(

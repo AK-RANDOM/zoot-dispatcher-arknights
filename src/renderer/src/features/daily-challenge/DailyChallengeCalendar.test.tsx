@@ -29,7 +29,7 @@ describe('Daily Challenge week navigation', () => {
   })
 
   it('disables dates outside the available calendar across both month boundaries', () => {
-    expect(challengeWeek('2026-12-23', '2027-01-31').map((entry) => entry.available)).toEqual([
+    expect(challengeWeek('2027-01-01', '2027-01-31').map((entry) => entry.available)).toEqual([
       false,
       false,
       false,
@@ -38,7 +38,7 @@ describe('Daily Challenge week navigation', () => {
       true,
       true,
     ])
-    expect(challengeWeek('2026-12-31', '2027-01-31').map((entry) => entry.available)).toEqual(
+    expect(challengeWeek('2027-01-04', '2027-01-31').map((entry) => entry.available)).toEqual(
       Array(7).fill(true),
     )
     expect(challengeWeek('2027-01-31', '2027-01-31').map((entry) => entry.available)).toEqual([
@@ -53,13 +53,13 @@ describe('Daily Challenge week navigation', () => {
     expect(challengeWeek('2026-12-31', '2027-01-31')[4].label).toBe('1 Jan')
   })
 
-  it('unlocks the next date at 18:00 Jakarta time across the year boundary', () => {
+  it('unlocks the next date at 18:00 Jakarta time in January', () => {
     vi.useFakeTimers()
     try {
-      vi.setSystemTime(new Date('2027-01-01T17:59:59.999+07:00'))
+      vi.setSystemTime(new Date('2027-01-05T17:59:59.999+07:00'))
       const render = () =>
-        renderToStaticMarkup(<DailyChallengeCalendar date="2026-12-31" onChange={() => {}} />)
-      expect(challengeWeek('2026-12-31').map((entry) => entry.available)).toEqual([
+        renderToStaticMarkup(<DailyChallengeCalendar date="2027-01-04" onChange={() => {}} />)
+      expect(challengeWeek('2027-01-04').map((entry) => entry.available)).toEqual([
         true,
         true,
         true,
@@ -70,7 +70,7 @@ describe('Daily Challenge week navigation', () => {
       ])
       expect(render()).toContain('aria-label="Next day" disabled')
       vi.advanceTimersByTime(1)
-      expect(challengeWeek('2026-12-31').map((entry) => entry.available)).toEqual([
+      expect(challengeWeek('2027-01-04').map((entry) => entry.available)).toEqual([
         true,
         true,
         true,

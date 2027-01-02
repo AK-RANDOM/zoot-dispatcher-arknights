@@ -1,0 +1,4234 @@
+{
+  "uniequip_001_mgllan": {
+    "operatorId": "char_248_mgllan",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mgllan": {
+    "operatorId": "char_248_mgllan",
+    "type": "sum-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_folivo": {
+    "operatorId": "char_336_folivo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_folivo": {
+    "operatorId": "char_336_folivo",
+    "type": "sum-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_otter": {
+    "operatorId": "char_242_otter",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_otter": {
+    "operatorId": "char_242_otter",
+    "type": "sum-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_deepcl": {
+    "operatorId": "char_110_deepcl",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_deepcl": {
+    "operatorId": "char_110_deepcl",
+    "type": "sum-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_pallas": {
+    "operatorId": "char_485_pallas",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_pallas": {
+    "operatorId": "char_485_pallas",
+    "type": "ins-x",
+    "tint": [195, 91, 89]
+  },
+  "uniequip_001_sophia": {
+    "operatorId": "char_265_sophia",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sophia": {
+    "operatorId": "char_265_sophia",
+    "type": "ins-x",
+    "tint": [195, 91, 89]
+  },
+  "uniequip_001_swire": {
+    "operatorId": "char_308_swire",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_swire": { "operatorId": "char_308_swire", "type": "ins-x", "tint": [195, 91, 89] },
+  "uniequip_001_doberm": {
+    "operatorId": "char_130_doberm",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_doberm": {
+    "operatorId": "char_130_doberm",
+    "type": "ins-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_fartth": {
+    "operatorId": "char_430_fartth",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_fartth": {
+    "operatorId": "char_430_fartth",
+    "type": "dea-x",
+    "tint": [190, 83, 81]
+  },
+  "uniequip_001_milu": {
+    "operatorId": "char_158_milu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_milu": { "operatorId": "char_158_milu", "type": "dea-y", "tint": [188, 78, 76] },
+  "uniequip_001_cuttle": {
+    "operatorId": "char_218_cuttle",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cuttle": {
+    "operatorId": "char_218_cuttle",
+    "type": "dea-x",
+    "tint": [190, 83, 81]
+  },
+  "uniequip_001_glaze": {
+    "operatorId": "char_302_glaze",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_glaze": { "operatorId": "char_302_glaze", "type": "dea-x", "tint": [190, 83, 81] },
+  "uniequip_001_cgbird": {
+    "operatorId": "char_179_cgbird",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cgbird": {
+    "operatorId": "char_179_cgbird",
+    "type": "rin-x",
+    "tint": [80, 135, 166]
+  },
+  "uniequip_001_plosis": {
+    "operatorId": "char_128_plosis",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_plosis": {
+    "operatorId": "char_128_plosis",
+    "type": "rin-x",
+    "tint": [80, 135, 166]
+  },
+  "uniequip_001_breeze": {
+    "operatorId": "char_275_breeze",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_breeze": {
+    "operatorId": "char_275_breeze",
+    "type": "rin-x",
+    "tint": [80, 135, 166]
+  },
+  "uniequip_001_flower": {
+    "operatorId": "char_181_flower",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_flower": {
+    "operatorId": "char_181_flower",
+    "type": "rin-y",
+    "tint": [74, 136, 169]
+  },
+  "uniequip_001_phatom": {
+    "operatorId": "char_250_phatom",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_phatom": {
+    "operatorId": "char_250_phatom",
+    "type": "exe-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_kafka": {
+    "operatorId": "char_214_kafka",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kafka": { "operatorId": "char_214_kafka", "type": "exe-y", "tint": [180, 86, 83] },
+  "uniequip_001_red": { "operatorId": "char_144_red", "type": "original", "tint": [128, 128, 128] },
+  "uniequip_002_red": { "operatorId": "char_144_red", "type": "exe-y", "tint": [180, 86, 83] },
+  "uniequip_001_waaifu": {
+    "operatorId": "char_243_waaifu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_waaifu": {
+    "operatorId": "char_243_waaifu",
+    "type": "exe-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_gravel": {
+    "operatorId": "char_237_gravel",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_gravel": {
+    "operatorId": "char_237_gravel",
+    "type": "exe-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_pasngr": {
+    "operatorId": "char_472_pasngr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_pasngr": {
+    "operatorId": "char_472_pasngr",
+    "type": "cha-x",
+    "tint": [204, 77, 73]
+  },
+  "uniequip_001_leizi": {
+    "operatorId": "char_306_leizi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_leizi": { "operatorId": "char_306_leizi", "type": "cha-x", "tint": [204, 77, 73] },
+  "uniequip_001_pudd": {
+    "operatorId": "char_4004_pudd",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_pudd": { "operatorId": "char_4004_pudd", "type": "cha-y", "tint": [180, 82, 80] },
+  "uniequip_001_chen": {
+    "operatorId": "char_010_chen",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chen": { "operatorId": "char_010_chen", "type": "swo-x", "tint": [193, 91, 89] },
+  "uniequip_001_tachak": {
+    "operatorId": "char_459_tachak",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tachak": {
+    "operatorId": "char_459_tachak",
+    "type": "swo-x",
+    "tint": [193, 91, 89]
+  },
+  "uniequip_001_bibeak": {
+    "operatorId": "char_252_bibeak",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bibeak": {
+    "operatorId": "char_252_bibeak",
+    "type": "swo-x",
+    "tint": [193, 91, 89]
+  },
+  "uniequip_001_cutter": {
+    "operatorId": "char_301_cutter",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cutter": {
+    "operatorId": "char_301_cutter",
+    "type": "swo-y",
+    "tint": [186, 97, 94]
+  },
+  "uniequip_001_bpipe": {
+    "operatorId": "char_222_bpipe",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bpipe": { "operatorId": "char_222_bpipe", "type": "chg-x", "tint": [126, 157, 61] },
+  "uniequip_001_grani": {
+    "operatorId": "char_220_grani",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_grani": { "operatorId": "char_220_grani", "type": "chg-x", "tint": [126, 157, 61] },
+  "uniequip_001_wildmn": {
+    "operatorId": "char_496_wildmn",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_wildmn": {
+    "operatorId": "char_496_wildmn",
+    "type": "chg-x",
+    "tint": [126, 157, 61]
+  },
+  "uniequip_001_sddrag": {
+    "operatorId": "char_261_sddrag",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sddrag": {
+    "operatorId": "char_261_sddrag",
+    "type": "chg-y",
+    "tint": [193, 82, 79]
+  },
+  "uniequip_001_vigna": {
+    "operatorId": "char_290_vigna",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_vigna": { "operatorId": "char_290_vigna", "type": "chg-y", "tint": [193, 82, 79] },
+  "uniequip_001_nearl2": {
+    "operatorId": "char_1014_nearl2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nearl2": {
+    "operatorId": "char_1014_nearl2",
+    "type": "dre-x",
+    "tint": [183, 79, 77]
+  },
+  "uniequip_001_skadi": {
+    "operatorId": "char_263_skadi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_skadi": {
+    "operatorId": "char_263_skadi",
+    "type": "dre-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_flameb": {
+    "operatorId": "char_131_flameb",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_flameb": {
+    "operatorId": "char_131_flameb",
+    "type": "dre-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_franka": {
+    "operatorId": "char_106_franka",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_franka": {
+    "operatorId": "char_106_franka",
+    "type": "dre-x",
+    "tint": [183, 79, 77]
+  },
+  "uniequip_001_peacok": {
+    "operatorId": "char_159_peacok",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_peacok": {
+    "operatorId": "char_159_peacok",
+    "type": "dre-x",
+    "tint": [183, 79, 77]
+  },
+  "uniequip_001_gyuki": {
+    "operatorId": "char_289_gyuki",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_gyuki": {
+    "operatorId": "char_289_gyuki",
+    "type": "dre-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_nothin": {
+    "operatorId": "char_455_nothin",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nothin": {
+    "operatorId": "char_455_nothin",
+    "type": "mer-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_strong": {
+    "operatorId": "char_272_strong",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_strong": {
+    "operatorId": "char_272_strong",
+    "type": "mer-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_lmlee": {
+    "operatorId": "char_322_lmlee",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lmlee": {
+    "operatorId": "char_322_lmlee",
+    "type": "mer-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_ling": {
+    "operatorId": "char_2023_ling",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ling": { "operatorId": "char_2023_ling", "type": "sum-y", "tint": [128, 128, 128] },
+  "uniequip_001_cqbw": {
+    "operatorId": "char_113_cqbw",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cqbw": { "operatorId": "char_113_cqbw", "type": "art-x", "tint": [201, 97, 94] },
+  "uniequip_001_phenxi": {
+    "operatorId": "char_300_phenxi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_phenxi": {
+    "operatorId": "char_300_phenxi",
+    "type": "art-y",
+    "tint": [180, 87, 84]
+  },
+  "uniequip_001_meteo": {
+    "operatorId": "char_219_meteo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_meteo": { "operatorId": "char_219_meteo", "type": "art-y", "tint": [180, 87, 84] },
+  "uniequip_001_sesa": {
+    "operatorId": "char_379_sesa",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sesa": { "operatorId": "char_379_sesa", "type": "art-x", "tint": [201, 97, 94] },
+  "uniequip_001_yuki": {
+    "operatorId": "char_118_yuki",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_yuki": { "operatorId": "char_118_yuki", "type": "art-y", "tint": [180, 87, 84] },
+  "uniequip_001_dusk": {
+    "operatorId": "char_2015_dusk",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_dusk": { "operatorId": "char_2015_dusk", "type": "spc-x", "tint": [185, 85, 82] },
+  "uniequip_001_mostma": {
+    "operatorId": "char_213_mostma",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mostma": {
+    "operatorId": "char_213_mostma",
+    "type": "spc-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_lava2": {
+    "operatorId": "char_1011_lava2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lava2": { "operatorId": "char_1011_lava2", "type": "spc-x", "tint": [185, 85, 82] },
+  "uniequip_001_skfire": {
+    "operatorId": "char_166_skfire",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_skfire": {
+    "operatorId": "char_166_skfire",
+    "type": "spc-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_lionhd": {
+    "operatorId": "char_373_lionhd",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lionhd": {
+    "operatorId": "char_373_lionhd",
+    "type": "spc-x",
+    "tint": [185, 85, 82]
+  },
+  "uniequip_001_fmout": {
+    "operatorId": "char_109_fmout",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_fmout": { "operatorId": "char_109_fmout", "type": "spc-x", "tint": [185, 85, 82] },
+  "uniequip_001_greyy": {
+    "operatorId": "char_253_greyy",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_greyy": {
+    "operatorId": "char_253_greyy",
+    "type": "spc-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_shwaz": {
+    "operatorId": "char_340_shwaz",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_shwaz": {
+    "operatorId": "char_340_shwaz",
+    "type": "arc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_prove": {
+    "operatorId": "char_145_prove",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_prove": {
+    "operatorId": "char_145_prove",
+    "type": "arc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_acdrop": {
+    "operatorId": "char_366_acdrop",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acdrop": {
+    "operatorId": "char_366_acdrop",
+    "type": "arc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_lisa": {
+    "operatorId": "char_358_lisa",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lisa": { "operatorId": "char_358_lisa", "type": "dec-x", "tint": [128, 128, 128] },
+  "uniequip_001_aglina": {
+    "operatorId": "char_291_aglina",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aglina": {
+    "operatorId": "char_291_aglina",
+    "type": "dec-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_glacus": {
+    "operatorId": "char_326_glacus",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_glacus": {
+    "operatorId": "char_326_glacus",
+    "type": "dec-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_glassb": {
+    "operatorId": "char_195_glassb",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_glassb": {
+    "operatorId": "char_195_glassb",
+    "type": "dec-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_podego": {
+    "operatorId": "char_258_podego",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_podego": {
+    "operatorId": "char_258_podego",
+    "type": "dec-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_skgoat": {
+    "operatorId": "char_183_skgoat",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_skgoat": {
+    "operatorId": "char_183_skgoat",
+    "type": "dec-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_ghost2": {
+    "operatorId": "char_1023_ghost2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ghost2": {
+    "operatorId": "char_1023_ghost2",
+    "type": "pum-x",
+    "tint": [183, 81, 78]
+  },
+  "uniequip_001_bena": {
+    "operatorId": "char_369_bena",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bena": { "operatorId": "char_369_bena", "type": "pum-y", "tint": [181, 138, 78] },
+  "uniequip_001_kazema": {
+    "operatorId": "char_4016_kazema",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kazema": {
+    "operatorId": "char_4016_kazema",
+    "type": "pum-x",
+    "tint": [183, 81, 78]
+  },
+  "uniequip_001_lumen": {
+    "operatorId": "char_4042_lumen",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lumen": {
+    "operatorId": "char_4042_lumen",
+    "type": "wah-x",
+    "tint": [65, 133, 170]
+  },
+  "uniequip_001_ceylon": {
+    "operatorId": "char_348_ceylon",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ceylon": {
+    "operatorId": "char_348_ceylon",
+    "type": "wah-x",
+    "tint": [65, 133, 170]
+  },
+  "uniequip_001_whispr": {
+    "operatorId": "char_436_whispr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_whispr": {
+    "operatorId": "char_436_whispr",
+    "type": "wah-x",
+    "tint": [65, 133, 170]
+  },
+  "uniequip_001_finlpp": {
+    "operatorId": "char_385_finlpp",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_finlpp": {
+    "operatorId": "char_385_finlpp",
+    "type": "wah-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_zumama": {
+    "operatorId": "char_416_zumama",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_zumama": {
+    "operatorId": "char_416_zumama",
+    "type": "hes-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_aurora": {
+    "operatorId": "char_422_aurora",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aurora": {
+    "operatorId": "char_422_aurora",
+    "type": "hes-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_irene": {
+    "operatorId": "char_4009_irene",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_irene": { "operatorId": "char_4009_irene", "type": "swo-y", "tint": [186, 97, 94] },
+  "uniequip_001_ebnhlz": {
+    "operatorId": "char_4046_ebnhlz",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ebnhlz": {
+    "operatorId": "char_4046_ebnhlz",
+    "type": "msc-x",
+    "tint": [199, 85, 81]
+  },
+  "uniequip_001_iris": {
+    "operatorId": "char_338_iris",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_iris": { "operatorId": "char_338_iris", "type": "msc-x", "tint": [199, 85, 81] },
+  "uniequip_001_indigo": {
+    "operatorId": "char_469_indigo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_indigo": {
+    "operatorId": "char_469_indigo",
+    "type": "msc-x",
+    "tint": [199, 85, 81]
+  },
+  "uniequip_001_demkni": {
+    "operatorId": "char_202_demkni",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_demkni": {
+    "operatorId": "char_202_demkni",
+    "type": "gua-x",
+    "tint": [67, 128, 163]
+  },
+  "uniequip_001_blemsh": {
+    "operatorId": "char_423_blemsh",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_blemsh": {
+    "operatorId": "char_423_blemsh",
+    "type": "gua-y",
+    "tint": [172, 135, 83]
+  },
+  "uniequip_001_nearl": {
+    "operatorId": "char_148_nearl",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nearl": { "operatorId": "char_148_nearl", "type": "gua-x", "tint": [67, 128, 163] },
+  "uniequip_001_hmau": {
+    "operatorId": "char_226_hmau",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hmau": { "operatorId": "char_226_hmau", "type": "gua-y", "tint": [172, 135, 83] },
+  "uniequip_001_sunbr": {
+    "operatorId": "char_196_sunbr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sunbr": { "operatorId": "char_196_sunbr", "type": "gua-x", "tint": [67, 128, 163] },
+  "uniequip_003_pasngr": {
+    "operatorId": "char_472_pasngr",
+    "type": "cha-y",
+    "tint": [180, 82, 80]
+  },
+  "uniequip_003_skadi": { "operatorId": "char_263_skadi", "type": "dre-x", "tint": [183, 79, 77] },
+  "uniequip_001_jesica": {
+    "operatorId": "char_235_jesica",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_jesica": {
+    "operatorId": "char_235_jesica",
+    "type": "mar-y",
+    "tint": [186, 91, 89]
+  },
+  "uniequip_001_shotst": {
+    "operatorId": "char_126_shotst",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_shotst": {
+    "operatorId": "char_126_shotst",
+    "type": "mar-x",
+    "tint": [196, 76, 74]
+  },
+  "uniequip_001_clour": {
+    "operatorId": "char_190_clour",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_clour": { "operatorId": "char_190_clour", "type": "mar-x", "tint": [196, 76, 74] },
+  "uniequip_001_mm": { "operatorId": "char_133_mm", "type": "original", "tint": [128, 128, 128] },
+  "uniequip_002_mm": { "operatorId": "char_133_mm", "type": "mar-x", "tint": [196, 76, 74] },
+  "uniequip_001_bluep": {
+    "operatorId": "char_129_bluep",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bluep": { "operatorId": "char_129_bluep", "type": "mar-y", "tint": [186, 91, 89] },
+  "uniequip_001_platnm": {
+    "operatorId": "char_204_platnm",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_platnm": {
+    "operatorId": "char_204_platnm",
+    "type": "mar-x",
+    "tint": [196, 76, 74]
+  },
+  "uniequip_001_swllow": {
+    "operatorId": "char_367_swllow",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_swllow": {
+    "operatorId": "char_367_swllow",
+    "type": "mar-y",
+    "tint": [186, 91, 89]
+  },
+  "uniequip_001_aprl": {
+    "operatorId": "char_365_aprl",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aprl": { "operatorId": "char_365_aprl", "type": "mar-y", "tint": [186, 91, 89] },
+  "uniequip_001_kroos2": {
+    "operatorId": "char_1021_kroos2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kroos2": {
+    "operatorId": "char_1021_kroos2",
+    "type": "mar-x",
+    "tint": [196, 76, 74]
+  },
+  "uniequip_001_angel": {
+    "operatorId": "char_103_angel",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_angel": { "operatorId": "char_103_angel", "type": "mar-x", "tint": [196, 76, 74] },
+  "uniequip_001_archet": {
+    "operatorId": "char_332_archet",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_archet": {
+    "operatorId": "char_332_archet",
+    "type": "mar-y",
+    "tint": [186, 91, 89]
+  },
+  "uniequip_001_ash": { "operatorId": "char_456_ash", "type": "original", "tint": [128, 128, 128] },
+  "uniequip_002_ash": { "operatorId": "char_456_ash", "type": "mar-y", "tint": [186, 91, 89] },
+  "uniequip_003_mgllan": {
+    "operatorId": "char_248_mgllan",
+    "type": "sum-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_pallas": {
+    "operatorId": "char_485_pallas",
+    "type": "ins-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_halo": {
+    "operatorId": "char_135_halo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_halo": { "operatorId": "char_135_halo", "type": "cha-y", "tint": [180, 82, 80] },
+  "uniequip_001_glady": {
+    "operatorId": "char_474_glady",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_glady": { "operatorId": "char_474_glady", "type": "hok-x", "tint": [185, 89, 87] },
+  "uniequip_001_snsant": {
+    "operatorId": "char_383_snsant",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_snsant": {
+    "operatorId": "char_383_snsant",
+    "type": "hok-x",
+    "tint": [185, 89, 87]
+  },
+  "uniequip_001_slchan": {
+    "operatorId": "char_173_slchan",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_slchan": {
+    "operatorId": "char_173_slchan",
+    "type": "hok-x",
+    "tint": [185, 89, 87]
+  },
+  "uniequip_001_rope": {
+    "operatorId": "char_236_rope",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rope": { "operatorId": "char_236_rope", "type": "hok-x", "tint": [185, 89, 87] },
+  "uniequip_001_bgsnow": {
+    "operatorId": "char_4055_bgsnow",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bgsnow": {
+    "operatorId": "char_4055_bgsnow",
+    "type": "arc-y",
+    "tint": [193, 81, 78]
+  },
+  "uniequip_001_mizuki": {
+    "operatorId": "char_437_mizuki",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mizuki": {
+    "operatorId": "char_437_mizuki",
+    "type": "amb-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_mantic": {
+    "operatorId": "char_215_mantic",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mantic": {
+    "operatorId": "char_215_mantic",
+    "type": "amb-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_kirara": {
+    "operatorId": "char_478_kirara",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kirara": {
+    "operatorId": "char_478_kirara",
+    "type": "amb-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_ethan": {
+    "operatorId": "char_355_ethan",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ethan": {
+    "operatorId": "char_355_ethan",
+    "type": "amb-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_ghost2": {
+    "operatorId": "char_1023_ghost2",
+    "type": "pum-y",
+    "tint": [181, 138, 78]
+  },
+  "uniequip_003_fartth": {
+    "operatorId": "char_430_fartth",
+    "type": "dea-y",
+    "tint": [188, 78, 76]
+  },
+  "uniequip_001_provs": {
+    "operatorId": "char_4032_provs",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_provs": {
+    "operatorId": "char_4032_provs",
+    "type": "dec-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_yak": { "operatorId": "char_199_yak", "type": "original", "tint": [128, 128, 128] },
+  "uniequip_002_yak": { "operatorId": "char_199_yak", "type": "pro-y", "tint": [128, 128, 128] },
+  "uniequip_001_snakek": {
+    "operatorId": "char_150_snakek",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_snakek": {
+    "operatorId": "char_150_snakek",
+    "type": "pro-x",
+    "tint": [167, 127, 77]
+  },
+  "uniequip_001_bubble": {
+    "operatorId": "char_381_bubble",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bubble": {
+    "operatorId": "char_381_bubble",
+    "type": "pro-x",
+    "tint": [167, 127, 77]
+  },
+  "uniequip_001_moeshd": {
+    "operatorId": "char_201_moeshd",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_moeshd": {
+    "operatorId": "char_201_moeshd",
+    "type": "pro-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_bison": {
+    "operatorId": "char_325_bison",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bison": { "operatorId": "char_325_bison", "type": "pro-x", "tint": [167, 127, 77] },
+  "uniequip_001_zebra": {
+    "operatorId": "char_304_zebra",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_zebra": {
+    "operatorId": "char_304_zebra",
+    "type": "pro-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_hsguma": {
+    "operatorId": "char_136_hsguma",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hsguma": {
+    "operatorId": "char_136_hsguma",
+    "type": "pro-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_nian": {
+    "operatorId": "char_2014_nian",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nian": { "operatorId": "char_2014_nian", "type": "pro-x", "tint": [167, 127, 77] },
+  "uniequip_003_ebnhlz": {
+    "operatorId": "char_4046_ebnhlz",
+    "type": "msc-y",
+    "tint": [195, 87, 85]
+  },
+  "uniequip_003_zumama": {
+    "operatorId": "char_416_zumama",
+    "type": "hes-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_kalts": {
+    "operatorId": "char_003_kalts",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kalts": { "operatorId": "char_003_kalts", "type": "phy-x", "tint": [85, 166, 211] },
+  "uniequip_001_shining": {
+    "operatorId": "char_147_shining",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_shining": {
+    "operatorId": "char_147_shining",
+    "type": "phy-y",
+    "tint": [72, 160, 207]
+  },
+  "uniequip_001_tuye": {
+    "operatorId": "char_402_tuye",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tuye": { "operatorId": "char_402_tuye", "type": "phy-x", "tint": [85, 166, 211] },
+  "uniequip_001_folnic": {
+    "operatorId": "char_345_folnic",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_folnic": {
+    "operatorId": "char_345_folnic",
+    "type": "phy-y",
+    "tint": [72, 160, 207]
+  },
+  "uniequip_001_bldsk": {
+    "operatorId": "char_171_bldsk",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bldsk": { "operatorId": "char_171_bldsk", "type": "phy-x", "tint": [85, 166, 211] },
+  "uniequip_001_silent": {
+    "operatorId": "char_108_silent",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_silent": {
+    "operatorId": "char_108_silent",
+    "type": "phy-y",
+    "tint": [72, 160, 207]
+  },
+  "uniequip_001_susuro": {
+    "operatorId": "char_298_susuro",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_susuro": {
+    "operatorId": "char_298_susuro",
+    "type": "phy-x",
+    "tint": [85, 166, 211]
+  },
+  "uniequip_001_ccheal": {
+    "operatorId": "char_187_ccheal",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ccheal": {
+    "operatorId": "char_187_ccheal",
+    "type": "phy-y",
+    "tint": [72, 160, 207]
+  },
+  "uniequip_001_myrrh": {
+    "operatorId": "char_117_myrrh",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_myrrh": { "operatorId": "char_117_myrrh", "type": "phy-x", "tint": [85, 166, 211] },
+  "uniequip_003_dusk": { "operatorId": "char_2015_dusk", "type": "spc-y", "tint": [128, 128, 128] },
+  "uniequip_003_aglina": {
+    "operatorId": "char_291_aglina",
+    "type": "dec-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_siege": {
+    "operatorId": "char_112_siege",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_siege": {
+    "operatorId": "char_112_siege",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_saga": {
+    "operatorId": "char_362_saga",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_saga": { "operatorId": "char_362_saga", "type": "sol-y", "tint": [158, 192, 85] },
+  "uniequip_001_flamtl": {
+    "operatorId": "char_420_flamtl",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_flamtl": {
+    "operatorId": "char_420_flamtl",
+    "type": "sol-y",
+    "tint": [158, 192, 85]
+  },
+  "uniequip_001_texas": {
+    "operatorId": "char_102_texas",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_texas": { "operatorId": "char_102_texas", "type": "sol-y", "tint": [158, 192, 85] },
+  "uniequip_001_chiave": {
+    "operatorId": "char_349_chiave",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chiave": {
+    "operatorId": "char_349_chiave",
+    "type": "sol-y",
+    "tint": [158, 192, 85]
+  },
+  "uniequip_001_blackd": {
+    "operatorId": "char_198_blackd",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_blackd": {
+    "operatorId": "char_198_blackd",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_scave": {
+    "operatorId": "char_149_scave",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_scave": {
+    "operatorId": "char_149_scave",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_headbr": {
+    "operatorId": "char_115_headbr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_headbr": {
+    "operatorId": "char_115_headbr",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_texas2": {
+    "operatorId": "char_1028_texas2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_texas2": {
+    "operatorId": "char_1028_texas2",
+    "type": "exe-y",
+    "tint": [180, 86, 83]
+  },
+  "uniequip_001_lunacu": {
+    "operatorId": "char_4014_lunacu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lunacu": {
+    "operatorId": "char_4014_lunacu",
+    "type": "dea-y",
+    "tint": [188, 78, 76]
+  },
+  "uniequip_003_shwaz": { "operatorId": "char_340_shwaz", "type": "arc-y", "tint": [193, 81, 78] },
+  "uniequip_003_hsguma": {
+    "operatorId": "char_136_hsguma",
+    "type": "pro-x",
+    "tint": [167, 127, 77]
+  },
+  "uniequip_001_poca": {
+    "operatorId": "char_197_poca",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_poca": { "operatorId": "char_197_poca", "type": "sie-x", "tint": [233, 107, 104] },
+  "uniequip_001_totter": {
+    "operatorId": "char_4062_totter",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_totter": {
+    "operatorId": "char_4062_totter",
+    "type": "sie-x",
+    "tint": [233, 107, 104]
+  },
+  "uniequip_001_toddi": {
+    "operatorId": "char_363_toddi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_toddi": {
+    "operatorId": "char_363_toddi",
+    "type": "sie-x",
+    "tint": [233, 107, 104]
+  },
+  "uniequip_001_erato": {
+    "operatorId": "char_4043_erato",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_erato": {
+    "operatorId": "char_4043_erato",
+    "type": "sie-x",
+    "tint": [233, 107, 104]
+  },
+  "uniequip_001_helage": {
+    "operatorId": "char_188_helage",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_helage": {
+    "operatorId": "char_188_helage",
+    "type": "sbl-x",
+    "tint": [231, 185, 121]
+  },
+  "uniequip_001_akafyu": {
+    "operatorId": "char_475_akafyu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_akafyu": {
+    "operatorId": "char_475_akafyu",
+    "type": "sbl-x",
+    "tint": [231, 185, 121]
+  },
+  "uniequip_001_utage": {
+    "operatorId": "char_337_utage",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_utage": {
+    "operatorId": "char_337_utage",
+    "type": "sbl-x",
+    "tint": [231, 185, 121]
+  },
+  "uniequip_001_hamoni": {
+    "operatorId": "char_297_hamoni",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hamoni": {
+    "operatorId": "char_297_hamoni",
+    "type": "msc-x",
+    "tint": [199, 85, 81]
+  },
+  "uniequip_003_archet": {
+    "operatorId": "char_332_archet",
+    "type": "mar-x",
+    "tint": [196, 76, 74]
+  },
+  "uniequip_003_mizuki": {
+    "operatorId": "char_437_mizuki",
+    "type": "amb-y",
+    "tint": [227, 180, 110]
+  },
+  "uniequip_001_amgoat": {
+    "operatorId": "char_180_amgoat",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_amgoat": {
+    "operatorId": "char_180_amgoat",
+    "type": "ccr-x",
+    "tint": [234, 119, 117]
+  },
+  "uniequip_001_cerber": {
+    "operatorId": "char_2013_cerber",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cerber": {
+    "operatorId": "char_2013_cerber",
+    "type": "ccr-x",
+    "tint": [234, 119, 117]
+  },
+  "uniequip_001_absin": {
+    "operatorId": "char_405_absin",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_absin": {
+    "operatorId": "char_405_absin",
+    "type": "ccr-x",
+    "tint": [234, 119, 117]
+  },
+  "uniequip_001_nights": {
+    "operatorId": "char_141_nights",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nights": {
+    "operatorId": "char_141_nights",
+    "type": "ccr-x",
+    "tint": [234, 119, 117]
+  },
+  "uniequip_001_qanik": {
+    "operatorId": "char_466_qanik",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_qanik": {
+    "operatorId": "char_466_qanik",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_001_nightm": {
+    "operatorId": "char_164_nightm",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nightm": {
+    "operatorId": "char_164_nightm",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_001_tomimi": {
+    "operatorId": "char_411_tomimi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tomimi": {
+    "operatorId": "char_411_tomimi",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_001_amiya": {
+    "operatorId": "char_002_amiya",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_amiya": {
+    "operatorId": "char_002_amiya",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_001_bdhkgt": {
+    "operatorId": "char_4078_bdhkgt",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bdhkgt": {
+    "operatorId": "char_4078_bdhkgt",
+    "type": "art-y",
+    "tint": [180, 87, 84]
+  },
+  "uniequip_003_lumen": {
+    "operatorId": "char_4042_lumen",
+    "type": "wah-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_demkni": {
+    "operatorId": "char_202_demkni",
+    "type": "gua-y",
+    "tint": [172, 135, 83]
+  },
+  "uniequip_001_weedy": {
+    "operatorId": "char_400_weedy",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_weedy": {
+    "operatorId": "char_400_weedy",
+    "type": "pus-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_forcer": {
+    "operatorId": "char_4036_forcer",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_forcer": {
+    "operatorId": "char_4036_forcer",
+    "type": "pus-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_panda": {
+    "operatorId": "char_241_panda",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_panda": {
+    "operatorId": "char_241_panda",
+    "type": "pus-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_sqrrel": {
+    "operatorId": "char_277_sqrrel",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sqrrel": {
+    "operatorId": "char_277_sqrrel",
+    "type": "pus-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_ifrit": {
+    "operatorId": "char_134_ifrit",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ifrit": {
+    "operatorId": "char_134_ifrit",
+    "type": "bla-x",
+    "tint": [233, 109, 106]
+  },
+  "uniequip_001_serum": {
+    "operatorId": "char_489_serum",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_serum": {
+    "operatorId": "char_489_serum",
+    "type": "bla-x",
+    "tint": [233, 109, 106]
+  },
+  "uniequip_001_yato2": {
+    "operatorId": "char_1029_yato2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_yato2": {
+    "operatorId": "char_1029_yato2",
+    "type": "exe-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_noirc2": {
+    "operatorId": "char_1030_noirc2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_noirc2": {
+    "operatorId": "char_1030_noirc2",
+    "type": "sbl-x",
+    "tint": [231, 185, 121]
+  },
+  "uniequip_003_shining": {
+    "operatorId": "char_147_shining",
+    "type": "phy-x",
+    "tint": [85, 166, 211]
+  },
+  "uniequip_003_siege": { "operatorId": "char_112_siege", "type": "sol-y", "tint": [158, 192, 85] },
+  "uniequip_001_billro": {
+    "operatorId": "char_426_billro",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_billro": {
+    "operatorId": "char_426_billro",
+    "type": "plx-x",
+    "tint": [230, 185, 119]
+  },
+  "uniequip_001_lin": {
+    "operatorId": "char_4080_lin",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lin": { "operatorId": "char_4080_lin", "type": "plx-x", "tint": [230, 185, 119] },
+  "uniequip_001_mint": {
+    "operatorId": "char_388_mint",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mint": { "operatorId": "char_388_mint", "type": "plx-x", "tint": [230, 185, 119] },
+  "uniequip_001_beewax": {
+    "operatorId": "char_344_beewax",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_beewax": {
+    "operatorId": "char_344_beewax",
+    "type": "plx-x",
+    "tint": [230, 185, 119]
+  },
+  "uniequip_001_doroth": {
+    "operatorId": "char_4048_doroth",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_doroth": {
+    "operatorId": "char_4048_doroth",
+    "type": "trp-y",
+    "tint": [233, 109, 105]
+  },
+  "uniequip_001_robin": {
+    "operatorId": "char_451_robin",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_robin": {
+    "operatorId": "char_451_robin",
+    "type": "trp-y",
+    "tint": [233, 109, 105]
+  },
+  "uniequip_001_rfrost": {
+    "operatorId": "char_458_rfrost",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rfrost": {
+    "operatorId": "char_458_rfrost",
+    "type": "trp-y",
+    "tint": [233, 109, 105]
+  },
+  "uniequip_001_cement": {
+    "operatorId": "char_464_cement",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cement": {
+    "operatorId": "char_464_cement",
+    "type": "hes-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_morgan": {
+    "operatorId": "char_154_morgan",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_morgan": {
+    "operatorId": "char_154_morgan",
+    "type": "dre-x",
+    "tint": [183, 79, 77]
+  },
+  "uniequip_003_nian": { "operatorId": "char_2014_nian", "type": "pro-y", "tint": [128, 128, 128] },
+  "uniequip_003_cerber": {
+    "operatorId": "char_2013_cerber",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_001_gnosis": {
+    "operatorId": "char_206_gnosis",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_gnosis": {
+    "operatorId": "char_206_gnosis",
+    "type": "umd-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_slbell": {
+    "operatorId": "char_174_slbell",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_slbell": {
+    "operatorId": "char_174_slbell",
+    "type": "umd-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_vodfox": {
+    "operatorId": "char_254_vodfox",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_vodfox": {
+    "operatorId": "char_254_vodfox",
+    "type": "umd-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_rosmon": {
+    "operatorId": "char_391_rosmon",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rosmon": {
+    "operatorId": "char_391_rosmon",
+    "type": "bom-x",
+    "tint": [235, 127, 124]
+  },
+  "uniequip_001_greyy2": {
+    "operatorId": "char_1027_greyy2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_greyy2": {
+    "operatorId": "char_1027_greyy2",
+    "type": "bom-x",
+    "tint": [235, 127, 124]
+  },
+  "uniequip_001_heyak": {
+    "operatorId": "char_4027_heyak",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_heyak": {
+    "operatorId": "char_4027_heyak",
+    "type": "ccr-x",
+    "tint": [234, 119, 117]
+  },
+  "uniequip_001_melnte": {
+    "operatorId": "char_4006_melnte",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_melnte": {
+    "operatorId": "char_4006_melnte",
+    "type": "arc-y",
+    "tint": [193, 81, 78]
+  },
+  "uniequip_003_cqbw": { "operatorId": "char_113_cqbw", "type": "art-y", "tint": [180, 87, 84] },
+  "uniequip_003_kalts": { "operatorId": "char_003_kalts", "type": "phy-y", "tint": [72, 160, 207] },
+  "uniequip_001_ironmn": {
+    "operatorId": "char_4072_ironmn",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ironmn": {
+    "operatorId": "char_4072_ironmn",
+    "type": "cra-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_windft": {
+    "operatorId": "char_433_windft",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_windft": {
+    "operatorId": "char_433_windft",
+    "type": "cra-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_robrta": {
+    "operatorId": "char_484_robrta",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_robrta": {
+    "operatorId": "char_484_robrta",
+    "type": "cra-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_haak": {
+    "operatorId": "char_225_haak",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_haak": { "operatorId": "char_225_haak", "type": "gee-x", "tint": [128, 128, 128] },
+  "uniequip_001_spuria": {
+    "operatorId": "char_4015_spuria",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_spuria": {
+    "operatorId": "char_4015_spuria",
+    "type": "gee-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_inside": {
+    "operatorId": "char_498_inside",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_inside": {
+    "operatorId": "char_498_inside",
+    "type": "mar-x",
+    "tint": [196, 76, 74]
+  },
+  "uniequip_003_blemsh": {
+    "operatorId": "char_423_blemsh",
+    "type": "gua-x",
+    "tint": [67, 128, 163]
+  },
+  "uniequip_003_flamtl": {
+    "operatorId": "char_420_flamtl",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_sntlla": {
+    "operatorId": "char_341_sntlla",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sntlla": {
+    "operatorId": "char_341_sntlla",
+    "type": "spc-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_elysm": {
+    "operatorId": "char_401_elysm",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_elysm": {
+    "operatorId": "char_401_elysm",
+    "type": "bea-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_sleach": {
+    "operatorId": "char_479_sleach",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sleach": {
+    "operatorId": "char_479_sleach",
+    "type": "bea-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_myrtle": {
+    "operatorId": "char_151_myrtle",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_myrtle": {
+    "operatorId": "char_151_myrtle",
+    "type": "bea-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_typhon": {
+    "operatorId": "char_2012_typhon",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_typhon": {
+    "operatorId": "char_2012_typhon",
+    "type": "sie-x",
+    "tint": [233, 107, 104]
+  },
+  "uniequip_003_helage": {
+    "operatorId": "char_188_helage",
+    "type": "sbl-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_phatom": {
+    "operatorId": "char_250_phatom",
+    "type": "exe-y",
+    "tint": [180, 86, 83]
+  },
+  "uniequip_001_huang": {
+    "operatorId": "char_017_huang",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_huang": {
+    "operatorId": "char_017_huang",
+    "type": "cen-x",
+    "tint": [236, 129, 127]
+  },
+  "uniequip_001_gvial2": {
+    "operatorId": "char_1026_gvial2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_gvial2": {
+    "operatorId": "char_1026_gvial2",
+    "type": "cen-x",
+    "tint": [236, 129, 127]
+  },
+  "uniequip_001_broca": {
+    "operatorId": "char_356_broca",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_broca": {
+    "operatorId": "char_356_broca",
+    "type": "cen-x",
+    "tint": [236, 129, 127]
+  },
+  "uniequip_001_ghost": {
+    "operatorId": "char_143_ghost",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ghost": {
+    "operatorId": "char_143_ghost",
+    "type": "cen-x",
+    "tint": [236, 129, 127]
+  },
+  "uniequip_001_savage": {
+    "operatorId": "char_230_savage",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_savage": {
+    "operatorId": "char_230_savage",
+    "type": "cen-x",
+    "tint": [236, 129, 127]
+  },
+  "uniequip_001_estell": {
+    "operatorId": "char_127_estell",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_estell": {
+    "operatorId": "char_127_estell",
+    "type": "cen-y",
+    "tint": [230, 186, 122]
+  },
+  "uniequip_001_buildr": {
+    "operatorId": "char_488_buildr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_buildr": {
+    "operatorId": "char_488_buildr",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_bryota": {
+    "operatorId": "char_4106_bryota",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bryota": {
+    "operatorId": "char_4106_bryota",
+    "type": "ins-x",
+    "tint": [195, 91, 89]
+  },
+  "uniequip_001_swire2": {
+    "operatorId": "char_1033_swire2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_swire2": {
+    "operatorId": "char_1033_swire2",
+    "type": "mer-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_excu2": {
+    "operatorId": "char_1032_excu2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_excu2": {
+    "operatorId": "char_1032_excu2",
+    "type": "rea-x",
+    "tint": [79, 164, 210]
+  },
+  "uniequip_001_crow": {
+    "operatorId": "char_421_crow",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_crow": { "operatorId": "char_421_crow", "type": "rea-x", "tint": [79, 164, 210] },
+  "uniequip_001_highmo": {
+    "operatorId": "char_4066_highmo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_highmo": {
+    "operatorId": "char_4066_highmo",
+    "type": "rea-x",
+    "tint": [79, 164, 210]
+  },
+  "uniequip_001_humus": {
+    "operatorId": "char_491_humus",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_humus": { "operatorId": "char_491_humus", "type": "rea-x", "tint": [79, 164, 210] },
+  "uniequip_001_ncdeer": {
+    "operatorId": "char_4019_ncdeer",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ncdeer": {
+    "operatorId": "char_4019_ncdeer",
+    "type": "bls-x",
+    "tint": [78, 164, 209]
+  },
+  "uniequip_001_slent2": {
+    "operatorId": "char_1031_slent2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_slent2": {
+    "operatorId": "char_1031_slent2",
+    "type": "bls-x",
+    "tint": [78, 164, 209]
+  },
+  "uniequip_001_tknogi": {
+    "operatorId": "char_343_tknogi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tknogi": {
+    "operatorId": "char_343_tknogi",
+    "type": "bls-x",
+    "tint": [78, 164, 209]
+  },
+  "uniequip_001_quercu": {
+    "operatorId": "char_492_quercu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_quercu": {
+    "operatorId": "char_492_quercu",
+    "type": "bls-x",
+    "tint": [78, 164, 209]
+  },
+  "uniequip_001_almond": {
+    "operatorId": "char_4105_almond",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_almond": {
+    "operatorId": "char_4105_almond",
+    "type": "hok-x",
+    "tint": [185, 89, 87]
+  },
+  "uniequip_003_chen": { "operatorId": "char_010_chen", "type": "swo-y", "tint": [186, 97, 94] },
+  "uniequip_003_saga": { "operatorId": "char_362_saga", "type": "sol-x", "tint": [226, 176, 103] },
+  "uniequip_001_horn": {
+    "operatorId": "char_4039_horn",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_horn": { "operatorId": "char_4039_horn", "type": "for-x", "tint": [235, 126, 124] },
+  "uniequip_001_firwhl": {
+    "operatorId": "char_493_firwhl",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_firwhl": {
+    "operatorId": "char_493_firwhl",
+    "type": "for-x",
+    "tint": [235, 126, 124]
+  },
+  "uniequip_001_ashlok": {
+    "operatorId": "char_431_ashlok",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ashlok": {
+    "operatorId": "char_431_ashlok",
+    "type": "for-x",
+    "tint": [235, 126, 124]
+  },
+  "uniequip_001_delphn": {
+    "operatorId": "char_4110_delphn",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_delphn": {
+    "operatorId": "char_4110_delphn",
+    "type": "msc-y",
+    "tint": [195, 87, 85]
+  },
+  "uniequip_001_vrdant": {
+    "operatorId": "char_4107_vrdant",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_vrdant": {
+    "operatorId": "char_4107_vrdant",
+    "type": "pum-y",
+    "tint": [181, 138, 78]
+  },
+  "uniequip_003_phenxi": {
+    "operatorId": "char_300_phenxi",
+    "type": "art-x",
+    "tint": [201, 97, 94]
+  },
+  "uniequip_004_ebnhlz": {
+    "operatorId": "char_4046_ebnhlz",
+    "type": "msc-d",
+    "tint": [233, 103, 100]
+  },
+  "uniequip_001_mudrok": {
+    "operatorId": "char_311_mudrok",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mudrok": {
+    "operatorId": "char_311_mudrok",
+    "type": "uny-x",
+    "tint": [212, 165, 103]
+  },
+  "uniequip_001_judge": {
+    "operatorId": "char_4065_judge",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_judge": {
+    "operatorId": "char_4065_judge",
+    "type": "uny-x",
+    "tint": [212, 165, 103]
+  },
+  "uniequip_001_hpsts": {
+    "operatorId": "char_163_hpsts",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hpsts": {
+    "operatorId": "char_163_hpsts",
+    "type": "uny-x",
+    "tint": [212, 165, 103]
+  },
+  "uniequip_001_lessng": {
+    "operatorId": "char_4011_lessng",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lessng": {
+    "operatorId": "char_4011_lessng",
+    "type": "dre-x",
+    "tint": [183, 79, 77]
+  },
+  "uniequip_001_baslin": {
+    "operatorId": "char_4109_baslin",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_baslin": {
+    "operatorId": "char_4109_baslin",
+    "type": "gua-y",
+    "tint": [172, 135, 83]
+  },
+  "uniequip_003_bpipe": { "operatorId": "char_222_bpipe", "type": "chg-y", "tint": [193, 82, 79] },
+  "uniequip_003_nearl2": {
+    "operatorId": "char_1014_nearl2",
+    "type": "dre-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_gdglow": {
+    "operatorId": "char_377_gdglow",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_gdglow": {
+    "operatorId": "char_377_gdglow",
+    "type": "fun-x",
+    "tint": [235, 116, 114]
+  },
+  "uniequip_001_rockr": {
+    "operatorId": "char_4040_rockr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rockr": {
+    "operatorId": "char_4040_rockr",
+    "type": "fun-x",
+    "tint": [235, 116, 114]
+  },
+  "uniequip_001_kjera": {
+    "operatorId": "char_4013_kjera",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kjera": {
+    "operatorId": "char_4013_kjera",
+    "type": "fun-y",
+    "tint": [234, 104, 100]
+  },
+  "uniequip_001_malist": {
+    "operatorId": "char_4054_malist",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_malist": {
+    "operatorId": "char_4054_malist",
+    "type": "fun-y",
+    "tint": [234, 104, 100]
+  },
+  "uniequip_001_cammou": {
+    "operatorId": "char_328_cammou",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cammou": {
+    "operatorId": "char_328_cammou",
+    "type": "fun-y",
+    "tint": [234, 104, 100]
+  },
+  "uniequip_001_blkkgt": {
+    "operatorId": "char_4116_blkkgt",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_blkkgt": {
+    "operatorId": "char_4116_blkkgt",
+    "type": "swo-x",
+    "tint": [193, 91, 89]
+  },
+  "uniequip_001_reed2": {
+    "operatorId": "char_1020_reed2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_reed2": {
+    "operatorId": "char_1020_reed2",
+    "type": "inc-x",
+    "tint": [74, 160, 207]
+  },
+  "uniequip_001_hbisc2": {
+    "operatorId": "char_1024_hbisc2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hbisc2": {
+    "operatorId": "char_1024_hbisc2",
+    "type": "inc-x",
+    "tint": [74, 160, 207]
+  },
+  "uniequip_001_vendla": {
+    "operatorId": "char_494_vendla",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_vendla": {
+    "operatorId": "char_494_vendla",
+    "type": "inc-x",
+    "tint": [74, 160, 207]
+  },
+  "uniequip_003_billro": {
+    "operatorId": "char_426_billro",
+    "type": "plx-y",
+    "tint": [233, 125, 121]
+  },
+  "uniequip_003_weedy": {
+    "operatorId": "char_400_weedy",
+    "type": "pus-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_lisa": { "operatorId": "char_358_lisa", "type": "dec-y", "tint": [128, 128, 128] },
+  "uniequip_003_lmlee": {
+    "operatorId": "char_322_lmlee",
+    "type": "mer-y",
+    "tint": [233, 125, 121]
+  },
+  "uniequip_001_chyue": {
+    "operatorId": "char_2024_chyue",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chyue": {
+    "operatorId": "char_2024_chyue",
+    "type": "fgt-x",
+    "tint": [216, 172, 114]
+  },
+  "uniequip_001_shu": {
+    "operatorId": "char_2025_shu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_shu": { "operatorId": "char_2025_shu", "type": "gua-x", "tint": [67, 128, 163] },
+  "uniequip_001_zuole": {
+    "operatorId": "char_4121_zuole",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_zuole": {
+    "operatorId": "char_4121_zuole",
+    "type": "sbl-x",
+    "tint": [231, 185, 121]
+  },
+  "uniequip_001_grabds": {
+    "operatorId": "char_4122_grabds",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_grabds": {
+    "operatorId": "char_4122_grabds",
+    "type": "dec-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_wanqin": {
+    "operatorId": "char_4119_wanqin",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_wanqin": {
+    "operatorId": "char_4119_wanqin",
+    "type": "bea-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_f12yin": {
+    "operatorId": "char_264_f12yin",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_f12yin": {
+    "operatorId": "char_264_f12yin",
+    "type": "fgt-y",
+    "tint": [234, 117, 114]
+  },
+  "uniequip_001_dagda": {
+    "operatorId": "char_157_dagda",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_dagda": {
+    "operatorId": "char_157_dagda",
+    "type": "fgt-y",
+    "tint": [234, 117, 114]
+  },
+  "uniequip_001_tiger": {
+    "operatorId": "char_155_tiger",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tiger": {
+    "operatorId": "char_155_tiger",
+    "type": "fgt-y",
+    "tint": [234, 117, 114]
+  },
+  "uniequip_001_flint": {
+    "operatorId": "char_415_flint",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_flint": {
+    "operatorId": "char_415_flint",
+    "type": "fgt-y",
+    "tint": [234, 117, 114]
+  },
+  "uniequip_001_jaksel": {
+    "operatorId": "char_347_jaksel",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_jaksel": {
+    "operatorId": "char_347_jaksel",
+    "type": "fgt-x",
+    "tint": [216, 172, 114]
+  },
+  "uniequip_001_brownb": {
+    "operatorId": "char_137_brownb",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_brownb": {
+    "operatorId": "char_137_brownb",
+    "type": "fgt-y",
+    "tint": [234, 117, 114]
+  },
+  "uniequip_001_rfalcn": {
+    "operatorId": "char_4023_rfalcn",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rfalcn": {
+    "operatorId": "char_4023_rfalcn",
+    "type": "sol-y",
+    "tint": [158, 192, 85]
+  },
+  "uniequip_001_jesca2": {
+    "operatorId": "char_1034_jesca2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_jesca2": {
+    "operatorId": "char_1034_jesca2",
+    "type": "spt-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_liskam": {
+    "operatorId": "char_107_liskam",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_liskam": {
+    "operatorId": "char_107_liskam",
+    "type": "spt-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_blitz": {
+    "operatorId": "char_457_blitz",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_blitz": {
+    "operatorId": "char_457_blitz",
+    "type": "spt-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_ela": {
+    "operatorId": "char_4123_ela",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ela": { "operatorId": "char_4123_ela", "type": "trp-d", "tint": [128, 128, 128] },
+  "uniequip_001_fuze": {
+    "operatorId": "char_4126_fuze",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_fuze": { "operatorId": "char_4126_fuze", "type": "cen-y", "tint": [230, 186, 122] },
+  "uniequip_001_iana": {
+    "operatorId": "char_4124_iana",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_iana": { "operatorId": "char_4124_iana", "type": "pum-x", "tint": [183, 81, 78] },
+  "uniequip_001_rdoc": {
+    "operatorId": "char_4125_rdoc",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rdoc": { "operatorId": "char_4125_rdoc", "type": "ins-y", "tint": [128, 128, 128] },
+  "uniequip_003_ash": { "operatorId": "char_456_ash", "type": "mar-x", "tint": [196, 76, 74] },
+  "uniequip_001_mlyss": {
+    "operatorId": "char_249_mlyss",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mlyss": {
+    "operatorId": "char_249_mlyss",
+    "type": "tac-x",
+    "tint": [214, 167, 103]
+  },
+  "uniequip_001_vigil": {
+    "operatorId": "char_427_vigil",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_vigil": {
+    "operatorId": "char_427_vigil",
+    "type": "tac-x",
+    "tint": [214, 167, 103]
+  },
+  "uniequip_001_blkngt": {
+    "operatorId": "char_476_blkngt",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_blkngt": {
+    "operatorId": "char_476_blkngt",
+    "type": "tac-x",
+    "tint": [214, 167, 103]
+  },
+  "uniequip_001_bstalk": {
+    "operatorId": "char_452_bstalk",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bstalk": {
+    "operatorId": "char_452_bstalk",
+    "type": "tac-y",
+    "tint": [223, 109, 105]
+  },
+  "uniequip_001_ascln": {
+    "operatorId": "char_4132_ascln",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ascln": {
+    "operatorId": "char_4132_ascln",
+    "type": "amb-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_aroma": {
+    "operatorId": "char_446_aroma",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aroma": {
+    "operatorId": "char_446_aroma",
+    "type": "bla-x",
+    "tint": [233, 109, 106]
+  },
+  "uniequip_001_luton": {
+    "operatorId": "char_4130_luton",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_luton": {
+    "operatorId": "char_4130_luton",
+    "type": "uny-x",
+    "tint": [212, 165, 103]
+  },
+  "uniequip_003_heyak": {
+    "operatorId": "char_4027_heyak",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_001_svrash": {
+    "operatorId": "char_172_svrash",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_svrash": {
+    "operatorId": "char_172_svrash",
+    "type": "lor-x",
+    "tint": [223, 94, 90]
+  },
+  "uniequip_001_thorns": {
+    "operatorId": "char_293_thorns",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_thorns": {
+    "operatorId": "char_293_thorns",
+    "type": "lor-x",
+    "tint": [223, 94, 90]
+  },
+  "uniequip_001_qiubai": {
+    "operatorId": "char_4082_qiubai",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_qiubai": {
+    "operatorId": "char_4082_qiubai",
+    "type": "lor-x",
+    "tint": [223, 94, 90]
+  },
+  "uniequip_001_whitew": {
+    "operatorId": "char_140_whitew",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_whitew": {
+    "operatorId": "char_140_whitew",
+    "type": "lor-x",
+    "tint": [223, 94, 90]
+  },
+  "uniequip_001_leto": {
+    "operatorId": "char_194_leto",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_leto": { "operatorId": "char_194_leto", "type": "lor-y", "tint": [222, 102, 99] },
+  "uniequip_001_ayer": {
+    "operatorId": "char_294_ayer",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ayer": { "operatorId": "char_294_ayer", "type": "lor-x", "tint": [223, 94, 90] },
+  "uniequip_001_spikes": {
+    "operatorId": "char_271_spikes",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_spikes": {
+    "operatorId": "char_271_spikes",
+    "type": "lor-y",
+    "tint": [222, 102, 99]
+  },
+  "uniequip_001_frostl": {
+    "operatorId": "char_193_frostl",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_frostl": {
+    "operatorId": "char_193_frostl",
+    "type": "lor-x",
+    "tint": [223, 94, 90]
+  },
+  "uniequip_001_lolxh": {
+    "operatorId": "char_4067_lolxh",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lolxh": {
+    "operatorId": "char_4067_lolxh",
+    "type": "lor-y",
+    "tint": [222, 102, 99]
+  },
+  "uniequip_001_fang2": {
+    "operatorId": "char_1036_fang2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_fang2": {
+    "operatorId": "char_1036_fang2",
+    "type": "chg-x",
+    "tint": [126, 157, 61]
+  },
+  "uniequip_001_logos": {
+    "operatorId": "char_4133_logos",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_logos": {
+    "operatorId": "char_4133_logos",
+    "type": "ccr-d",
+    "tint": [219, 118, 115]
+  },
+  "uniequip_001_wisdel": {
+    "operatorId": "char_1035_wisdel",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_wisdel": {
+    "operatorId": "char_1035_wisdel",
+    "type": "bom-x",
+    "tint": [235, 127, 124]
+  },
+  "uniequip_001_amiya3": {
+    "operatorId": "char_002_amiya",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_amiya3": {
+    "operatorId": "char_002_amiya",
+    "type": "inc-x",
+    "tint": [74, 160, 207]
+  },
+  "uniequip_001_coldst": {
+    "operatorId": "char_4104_coldst",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_coldst": {
+    "operatorId": "char_4104_coldst",
+    "type": "hun-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_judge": {
+    "operatorId": "char_4065_judge",
+    "type": "uny-y",
+    "tint": [220, 125, 122]
+  },
+  "uniequip_003_glady": {
+    "operatorId": "char_474_glady",
+    "type": "hok-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_haini": {
+    "operatorId": "char_4079_haini",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_haini": {
+    "operatorId": "char_4079_haini",
+    "type": "umd-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_ray": {
+    "operatorId": "char_4117_ray",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ray": { "operatorId": "char_4117_ray", "type": "hun-x", "tint": [128, 128, 128] },
+  "uniequip_001_udflow": {
+    "operatorId": "char_4137_udflow",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_udflow": {
+    "operatorId": "char_4137_udflow",
+    "type": "spt-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_ifrit": {
+    "operatorId": "char_134_ifrit",
+    "type": "bla-d",
+    "tint": [219, 107, 104]
+  },
+  "uniequip_001_chen2": {
+    "operatorId": "char_1013_chen2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chen2": {
+    "operatorId": "char_1013_chen2",
+    "type": "rpr-x",
+    "tint": [218, 118, 114]
+  },
+  "uniequip_001_aosta": {
+    "operatorId": "char_346_aosta",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aosta": {
+    "operatorId": "char_346_aosta",
+    "type": "rpr-x",
+    "tint": [218, 118, 114]
+  },
+  "uniequip_001_excu": {
+    "operatorId": "char_279_excu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_excu": { "operatorId": "char_279_excu", "type": "rpr-x", "tint": [218, 118, 114] },
+  "uniequip_001_pinecn": {
+    "operatorId": "char_440_pinecn",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_pinecn": {
+    "operatorId": "char_440_pinecn",
+    "type": "rpr-x",
+    "tint": [218, 118, 114]
+  },
+  "uniequip_001_mitm": {
+    "operatorId": "char_4147_mitm",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mitm": { "operatorId": "char_4147_mitm", "type": "tac-y", "tint": [223, 109, 105] },
+  "uniequip_003_mostma": {
+    "operatorId": "char_213_mostma",
+    "type": "spc-x",
+    "tint": [185, 85, 82]
+  },
+  "uniequip_003_swire2": {
+    "operatorId": "char_1033_swire2",
+    "type": "mer-y",
+    "tint": [233, 125, 121]
+  },
+  "uniequip_004_kalts": {
+    "operatorId": "char_003_kalts",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_004_phatom": {
+    "operatorId": "char_250_phatom",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_001_lasher": {
+    "operatorId": "char_4140_lasher",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lasher": {
+    "operatorId": "char_4140_lasher",
+    "type": "sum-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_agoat2": {
+    "operatorId": "char_1016_agoat2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_agoat2": {
+    "operatorId": "char_1016_agoat2",
+    "type": "wdm-x",
+    "tint": [83, 155, 193]
+  },
+  "uniequip_001_harold": {
+    "operatorId": "char_4114_harold",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_harold": {
+    "operatorId": "char_4114_harold",
+    "type": "wdm-x",
+    "tint": [83, 155, 193]
+  },
+  "uniequip_001_mberry": {
+    "operatorId": "char_473_mberry",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mberry": {
+    "operatorId": "char_473_mberry",
+    "type": "wdm-x",
+    "tint": [83, 155, 193]
+  },
+  "uniequip_001_glider": {
+    "operatorId": "char_449_glider",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_glider": {
+    "operatorId": "char_449_glider",
+    "type": "wdm-x",
+    "tint": [83, 155, 193]
+  },
+  "uniequip_001_chnut": {
+    "operatorId": "char_4041_chnut",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chnut": {
+    "operatorId": "char_4041_chnut",
+    "type": "wdm-x",
+    "tint": [83, 155, 193]
+  },
+  "uniequip_003_cgbird": {
+    "operatorId": "char_179_cgbird",
+    "type": "rin-y",
+    "tint": [74, 136, 169]
+  },
+  "uniequip_001_marcil": {
+    "operatorId": "char_4141_marcil",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_marcil": {
+    "operatorId": "char_4141_marcil",
+    "type": "spc-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_laios": {
+    "operatorId": "char_4142_laios",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_laios": {
+    "operatorId": "char_4142_laios",
+    "type": "dre-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_chilc": {
+    "operatorId": "char_4144_chilc",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chilc": {
+    "operatorId": "char_4144_chilc",
+    "type": "age-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_sensi": {
+    "operatorId": "char_4143_sensi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sensi": {
+    "operatorId": "char_4143_sensi",
+    "type": "gua-y",
+    "tint": [172, 135, 83]
+  },
+  "uniequip_001_hodrer": {
+    "operatorId": "char_4088_hodrer",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hodrer": {
+    "operatorId": "char_4088_hodrer",
+    "type": "cru-x",
+    "tint": [84, 157, 195]
+  },
+  "uniequip_001_ulpia": {
+    "operatorId": "char_4145_ulpia",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ulpia": {
+    "operatorId": "char_4145_ulpia",
+    "type": "cru-x",
+    "tint": [84, 157, 195]
+  },
+  "uniequip_001_chimes": {
+    "operatorId": "char_4083_chimes",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chimes": {
+    "operatorId": "char_4083_chimes",
+    "type": "cru-x",
+    "tint": [84, 157, 195]
+  },
+  "uniequip_001_quartz": {
+    "operatorId": "char_4063_quartz",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_quartz": {
+    "operatorId": "char_4063_quartz",
+    "type": "cru-x",
+    "tint": [84, 157, 195]
+  },
+  "uniequip_003_irene": { "operatorId": "char_4009_irene", "type": "swo-x", "tint": [193, 91, 89] },
+  "uniequip_003_ironmn": {
+    "operatorId": "char_4072_ironmn",
+    "type": "cra-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_heidi": {
+    "operatorId": "char_4045_heidi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_heidi": { "operatorId": "char_4045_heidi", "type": "bar-x", "tint": [217, 99, 96] },
+  "uniequip_003_horn": { "operatorId": "char_4039_horn", "type": "for-y", "tint": [218, 124, 122] },
+  "uniequip_001_cathy": {
+    "operatorId": "char_4162_cathy",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cathy": {
+    "operatorId": "char_4162_cathy",
+    "type": "cra-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_sora": {
+    "operatorId": "char_101_sora",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sora": { "operatorId": "char_101_sora", "type": "bar-x", "tint": [217, 99, 96] },
+  "uniequip_001_cetsyr": {
+    "operatorId": "char_4134_cetsyr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cetsyr": {
+    "operatorId": "char_4134_cetsyr",
+    "type": "bar-x",
+    "tint": [217, 99, 96]
+  },
+  "uniequip_001_skadi2": {
+    "operatorId": "char_1012_skadi2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_skadi2": {
+    "operatorId": "char_1012_skadi2",
+    "type": "bar-x",
+    "tint": [217, 99, 96]
+  },
+  "uniequip_001_cello": {
+    "operatorId": "char_245_cello",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cello": { "operatorId": "char_245_cello", "type": "rit-x", "tint": [224, 99, 96] },
+  "uniequip_001_threye": {
+    "operatorId": "char_4102_threye",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_threye": {
+    "operatorId": "char_4102_threye",
+    "type": "rit-x",
+    "tint": [224, 99, 96]
+  },
+  "uniequip_001_bobb": {
+    "operatorId": "char_487_bobb",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_bobb": { "operatorId": "char_487_bobb", "type": "rit-x", "tint": [224, 99, 96] },
+  "uniequip_001_whitw2": {
+    "operatorId": "char_1038_whitw2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_whitw2": {
+    "operatorId": "char_1038_whitw2",
+    "type": "fun-x",
+    "tint": [235, 116, 114]
+  },
+  "uniequip_001_vulpis": {
+    "operatorId": "char_4026_vulpis",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_vulpis": {
+    "operatorId": "char_4026_vulpis",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_crosly": {
+    "operatorId": "char_1502_crosly",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_crosly": {
+    "operatorId": "char_1502_crosly",
+    "type": "exe-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_talr": {
+    "operatorId": "char_4155_talr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_talr": { "operatorId": "char_4155_talr", "type": "mer-x", "tint": [128, 128, 128] },
+  "uniequip_003_lessng": {
+    "operatorId": "char_4011_lessng",
+    "type": "dre-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_004_aglina": {
+    "operatorId": "char_291_aglina",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_003_rosmon": {
+    "operatorId": "char_391_rosmon",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_001_acnipe": {
+    "operatorId": "char_611_acnipe",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acnipe": {
+    "operatorId": "char_611_acnipe",
+    "type": "mar-x",
+    "tint": [196, 76, 74]
+  },
+  "uniequip_001_acspec": {
+    "operatorId": "char_615_acspec",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acspec": {
+    "operatorId": "char_615_acspec",
+    "type": "exe-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_acguad": {
+    "operatorId": "char_609_acguad",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acguad": {
+    "operatorId": "char_609_acguad",
+    "type": "dre-x",
+    "tint": [183, 79, 77]
+  },
+  "uniequip_001_acfend": {
+    "operatorId": "char_610_acfend",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acfend": {
+    "operatorId": "char_610_acfend",
+    "type": "pro-x",
+    "tint": [167, 127, 77]
+  },
+  "uniequip_001_acsupo": {
+    "operatorId": "char_614_acsupo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acsupo": {
+    "operatorId": "char_614_acsupo",
+    "type": "dec-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_accast": {
+    "operatorId": "char_612_accast",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_accast": {
+    "operatorId": "char_612_accast",
+    "type": "spc-x",
+    "tint": [185, 85, 82]
+  },
+  "uniequip_001_acpion": {
+    "operatorId": "char_608_acpion",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acpion": {
+    "operatorId": "char_608_acpion",
+    "type": "sol-x",
+    "tint": [226, 176, 103]
+  },
+  "uniequip_001_acmedc": {
+    "operatorId": "char_613_acmedc",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acmedc": {
+    "operatorId": "char_613_acmedc",
+    "type": "phy-x",
+    "tint": [85, 166, 211]
+  },
+  "uniequip_001_surtr": {
+    "operatorId": "char_350_surtr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_surtr": {
+    "operatorId": "char_350_surtr",
+    "type": "aft-x",
+    "tint": [220, 110, 108]
+  },
+  "uniequip_001_vvana": {
+    "operatorId": "char_4098_vvana",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_vvana": {
+    "operatorId": "char_4098_vvana",
+    "type": "aft-d",
+    "tint": [219, 114, 109]
+  },
+  "uniequip_001_siege2": {
+    "operatorId": "char_1019_siege2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_siege2": {
+    "operatorId": "char_1019_siege2",
+    "type": "aft-x",
+    "tint": [220, 110, 108]
+  },
+  "uniequip_001_amiya2": {
+    "operatorId": "char_002_amiya",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_amiya2": {
+    "operatorId": "char_002_amiya",
+    "type": "aft-x",
+    "tint": [220, 110, 108]
+  },
+  "uniequip_001_sidero": {
+    "operatorId": "char_333_sidero",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sidero": {
+    "operatorId": "char_333_sidero",
+    "type": "aft-y",
+    "tint": [219, 115, 115]
+  },
+  "uniequip_001_astesi": {
+    "operatorId": "char_274_astesi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_astesi": {
+    "operatorId": "char_274_astesi",
+    "type": "aft-y",
+    "tint": [219, 115, 115]
+  },
+  "uniequip_001_frncat": {
+    "operatorId": "char_185_frncat",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_frncat": {
+    "operatorId": "char_185_frncat",
+    "type": "aft-x",
+    "tint": [220, 110, 108]
+  },
+  "uniequip_001_rosesa": {
+    "operatorId": "char_4163_rosesa",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rosesa": {
+    "operatorId": "char_4163_rosesa",
+    "type": "rin-x",
+    "tint": [80, 135, 166]
+  },
+  "uniequip_003_angel": { "operatorId": "char_103_angel", "type": "mar-y", "tint": [186, 91, 89] },
+  "uniequip_001_pepe": {
+    "operatorId": "char_4058_pepe",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_pepe": { "operatorId": "char_4058_pepe", "type": "ham-x", "tint": [221, 110, 106] },
+  "uniequip_001_odda": {
+    "operatorId": "char_4131_odda",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_odda": { "operatorId": "char_4131_odda", "type": "ham-x", "tint": [221, 110, 106] },
+  "uniequip_001_xingzh": {
+    "operatorId": "char_4172_xingzh",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_xingzh": {
+    "operatorId": "char_4172_xingzh",
+    "type": "bls-x",
+    "tint": [78, 164, 209]
+  },
+  "uniequip_003_lin": { "operatorId": "char_4080_lin", "type": "plx-y", "tint": [233, 125, 121] },
+  "uniequip_003_zuole": {
+    "operatorId": "char_4121_zuole",
+    "type": "sbl-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_chyue": {
+    "operatorId": "char_2024_chyue",
+    "type": "fgt-y",
+    "tint": [234, 117, 114]
+  },
+  "uniequip_001_nowell": {
+    "operatorId": "char_4173_nowell",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nowell": {
+    "operatorId": "char_4173_nowell",
+    "type": "wah-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_004_dusk": { "operatorId": "char_2015_dusk", "type": "isw-a", "tint": [147, 122, 200] },
+  "uniequip_004_zumama": {
+    "operatorId": "char_416_zumama",
+    "type": "ra-a",
+    "tint": [141, 115, 198]
+  },
+  "uniequip_001_etlchi": {
+    "operatorId": "char_4010_etlchi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_etlchi": {
+    "operatorId": "char_4010_etlchi",
+    "type": "rea-x",
+    "tint": [79, 164, 210]
+  },
+  "uniequip_001_thorn2": {
+    "operatorId": "char_1039_thorn2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_thorn2": {
+    "operatorId": "char_1039_thorn2",
+    "type": "alc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_tinman": {
+    "operatorId": "char_4151_tinman",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tinman": {
+    "operatorId": "char_4151_tinman",
+    "type": "alc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_wulfen": {
+    "operatorId": "char_4171_wulfen",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_wulfen": {
+    "operatorId": "char_4171_wulfen",
+    "type": "trp-y",
+    "tint": [233, 109, 105]
+  },
+  "uniequip_003_gnosis": {
+    "operatorId": "char_206_gnosis",
+    "type": "umd-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_vigil": {
+    "operatorId": "char_427_vigil",
+    "type": "tac-y",
+    "tint": [223, 109, 105]
+  },
+  "uniequip_003_sleach": {
+    "operatorId": "char_479_sleach",
+    "type": "bea-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_bgsnow": {
+    "operatorId": "char_4055_bgsnow",
+    "type": "arc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_ines": {
+    "operatorId": "char_4087_ines",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ines": { "operatorId": "char_4087_ines", "type": "age-y", "tint": [128, 128, 128] },
+  "uniequip_001_ctable": {
+    "operatorId": "char_497_ctable",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_ctable": {
+    "operatorId": "char_497_ctable",
+    "type": "age-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_surfer": {
+    "operatorId": "char_4052_surfer",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_surfer": {
+    "operatorId": "char_4052_surfer",
+    "type": "age-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_alanna": {
+    "operatorId": "char_4178_alanna",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_alanna": {
+    "operatorId": "char_4178_alanna",
+    "type": "cra-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_logos": {
+    "operatorId": "char_4133_logos",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_003_mudrok": {
+    "operatorId": "char_311_mudrok",
+    "type": "uny-y",
+    "tint": [220, 125, 122]
+  },
+  "uniequip_001_puzzle": {
+    "operatorId": "char_4017_puzzle",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_puzzle": {
+    "operatorId": "char_4017_puzzle",
+    "type": "age-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_slent2": {
+    "operatorId": "char_1031_slent2",
+    "type": "bls-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_mlynar": {
+    "operatorId": "char_4064_mlynar",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mlynar": {
+    "operatorId": "char_4064_mlynar",
+    "type": "lib-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_takila": {
+    "operatorId": "char_486_takila",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_takila": {
+    "operatorId": "char_486_takila",
+    "type": "lib-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_wscoot": {
+    "operatorId": "char_445_wscoot",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_wscoot": {
+    "operatorId": "char_445_wscoot",
+    "type": "lib-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_mlyss": {
+    "operatorId": "char_249_mlyss",
+    "type": "tac-y",
+    "tint": [223, 109, 105]
+  },
+  "uniequip_003_thorns": {
+    "operatorId": "char_293_thorns",
+    "type": "lor-d",
+    "tint": [222, 105, 103]
+  },
+  "uniequip_004_mizuki": {
+    "operatorId": "char_437_mizuki",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_004_archet": {
+    "operatorId": "char_332_archet",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_003_crosly": {
+    "operatorId": "char_1502_crosly",
+    "type": "exe-y",
+    "tint": [180, 86, 83]
+  },
+  "uniequip_001_angel2": {
+    "operatorId": "char_1041_angel2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_angel2": {
+    "operatorId": "char_1041_angel2",
+    "type": "gee-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_lemuen": {
+    "operatorId": "char_4193_lemuen",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_lemuen": {
+    "operatorId": "char_4193_lemuen",
+    "type": "dea-y",
+    "tint": [188, 78, 76]
+  },
+  "uniequip_001_rmixer": {
+    "operatorId": "char_4194_rmixer",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_rmixer": {
+    "operatorId": "char_4194_rmixer",
+    "type": "spt-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_phatm2": {
+    "operatorId": "char_1042_phatm2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_phatm2": {
+    "operatorId": "char_1042_phatm2",
+    "type": "rit-x",
+    "tint": [224, 99, 96]
+  },
+  "uniequip_001_necras": {
+    "operatorId": "char_450_necras",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_necras": {
+    "operatorId": "char_450_necras",
+    "type": "soc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_tecno": {
+    "operatorId": "char_4164_tecno",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tecno": {
+    "operatorId": "char_4164_tecno",
+    "type": "soc-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_ascln": {
+    "operatorId": "char_4132_ascln",
+    "type": "amb-y",
+    "tint": [227, 180, 110]
+  },
+  "uniequip_003_f12yin": {
+    "operatorId": "char_264_f12yin",
+    "type": "fgt-x",
+    "tint": [216, 172, 114]
+  },
+  "uniequip_003_doroth": {
+    "operatorId": "char_4048_doroth",
+    "type": "trp-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_radian": {
+    "operatorId": "char_4195_radian",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_radian": {
+    "operatorId": "char_4195_radian",
+    "type": "so-a",
+    "tint": [147, 115, 205]
+  },
+  "uniequip_001_reckpr": {
+    "operatorId": "char_4196_reckpr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_reckpr": {
+    "operatorId": "char_4196_reckpr",
+    "type": "phy-x",
+    "tint": [85, 166, 211]
+  },
+  "uniequip_001_leizi2": {
+    "operatorId": "char_1043_leizi2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_leizi2": {
+    "operatorId": "char_1043_leizi2",
+    "type": "lib-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_typhon": {
+    "operatorId": "char_2012_typhon",
+    "type": "sie-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_gdglow": {
+    "operatorId": "char_377_gdglow",
+    "type": "fun-y",
+    "tint": [234, 104, 100]
+  },
+  "uniequip_003_gvial2": {
+    "operatorId": "char_1026_gvial2",
+    "type": "cen-y",
+    "tint": [230, 186, 122]
+  },
+  "uniequip_001_kichi": {
+    "operatorId": "char_4203_kichi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kichi": {
+    "operatorId": "char_4203_kichi",
+    "type": "rpr-x",
+    "tint": [218, 118, 114]
+  },
+  "uniequip_001_nymph": {
+    "operatorId": "char_4146_nymph",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nymph": {
+    "operatorId": "char_4146_nymph",
+    "type": "pri-x",
+    "tint": [221, 111, 106]
+  },
+  "uniequip_001_blaze2": {
+    "operatorId": "char_1040_blaze2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_blaze2": {
+    "operatorId": "char_1040_blaze2",
+    "type": "pri-x",
+    "tint": [221, 111, 106]
+  },
+  "uniequip_001_christ": {
+    "operatorId": "char_4198_christ",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_christ": {
+    "operatorId": "char_4198_christ",
+    "type": "pri-x",
+    "tint": [221, 111, 106]
+  },
+  "uniequip_001_kaitou": {
+    "operatorId": "char_499_kaitou",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_kaitou": {
+    "operatorId": "char_499_kaitou",
+    "type": "pri-x",
+    "tint": [221, 111, 106]
+  },
+  "uniequip_001_warmy": {
+    "operatorId": "char_4081_warmy",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_warmy": {
+    "operatorId": "char_4081_warmy",
+    "type": "pri-x",
+    "tint": [221, 111, 106]
+  },
+  "uniequip_003_chen2": {
+    "operatorId": "char_1013_chen2",
+    "type": "rpr-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_004_swire2": {
+    "operatorId": "char_1033_swire2",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_003_pepe": { "operatorId": "char_4058_pepe", "type": "ra-a", "tint": [141, 115, 198] },
+  "uniequip_001_haruka": {
+    "operatorId": "char_4202_haruka",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_haruka": {
+    "operatorId": "char_4202_haruka",
+    "type": "bls-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_oblvns": {
+    "operatorId": "char_4182_oblvns",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_oblvns": {
+    "operatorId": "char_4182_oblvns",
+    "type": "lor-y",
+    "tint": [222, 102, 99]
+  },
+  "uniequip_001_amoris": {
+    "operatorId": "char_4185_amoris",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_amoris": {
+    "operatorId": "char_4185_amoris",
+    "type": "ham-x",
+    "tint": [221, 110, 106]
+  },
+  "uniequip_001_dolris": {
+    "operatorId": "char_4184_dolris",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_dolris": {
+    "operatorId": "char_4184_dolris",
+    "type": "bar-x",
+    "tint": [217, 99, 96]
+  },
+  "uniequip_001_tmoris": {
+    "operatorId": "char_4186_tmoris",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tmoris": {
+    "operatorId": "char_4186_tmoris",
+    "type": "amb-y",
+    "tint": [227, 180, 110]
+  },
+  "uniequip_001_mortis": {
+    "operatorId": "char_4183_mortis",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mortis": {
+    "operatorId": "char_4183_mortis",
+    "type": "pum-y",
+    "tint": [181, 138, 78]
+  },
+  "uniequip_003_huang": {
+    "operatorId": "char_017_huang",
+    "type": "cen-y",
+    "tint": [230, 186, 122]
+  },
+  "uniequip_003_cello": {
+    "operatorId": "char_245_cello",
+    "type": "rit-y",
+    "tint": [219, 112, 108]
+  },
+  "uniequip_001_wintim": {
+    "operatorId": "char_4208_wintim",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_wintim": {
+    "operatorId": "char_4208_wintim",
+    "type": "age-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_branch": {
+    "operatorId": "char_4207_branch",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_branch": {
+    "operatorId": "char_4207_branch",
+    "type": "uny-x",
+    "tint": [212, 165, 103]
+  },
+  "uniequip_001_mantra": {
+    "operatorId": "char_4204_mantra",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mantra": {
+    "operatorId": "char_4204_mantra",
+    "type": "pri-x",
+    "tint": [221, 111, 106]
+  },
+  "uniequip_003_radian": {
+    "operatorId": "char_4195_radian",
+    "type": "so-b",
+    "tint": [146, 115, 204]
+  },
+  "uniequip_001_narant": {
+    "operatorId": "char_4138_narant",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_narant": {
+    "operatorId": "char_4138_narant",
+    "type": "lps-x",
+    "tint": [218, 122, 119]
+  },
+  "uniequip_001_brigid": {
+    "operatorId": "char_4177_brigid",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_brigid": {
+    "operatorId": "char_4177_brigid",
+    "type": "lps-x",
+    "tint": [218, 122, 119]
+  },
+  "uniequip_001_caper": {
+    "operatorId": "char_4100_caper",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_caper": {
+    "operatorId": "char_4100_caper",
+    "type": "lps-x",
+    "tint": [218, 122, 119]
+  },
+  "uniequip_003_excu2": {
+    "operatorId": "char_1032_excu2",
+    "type": "rea-y",
+    "tint": [221, 106, 102]
+  },
+  "uniequip_003_amgoat": {
+    "operatorId": "char_180_amgoat",
+    "type": "ccr-y",
+    "tint": [232, 103, 100]
+  },
+  "uniequip_001_sbell2": {
+    "operatorId": "char_1046_sbell2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sbell2": {
+    "operatorId": "char_1046_sbell2",
+    "type": "plx-y",
+    "tint": [233, 125, 121]
+  },
+  "uniequip_004_heyak": {
+    "operatorId": "char_4027_heyak",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_004_gnosis": {
+    "operatorId": "char_206_gnosis",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_001_halo2": {
+    "operatorId": "char_1047_halo2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_halo2": {
+    "operatorId": "char_1047_halo2",
+    "type": "dec-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_akkord": {
+    "operatorId": "char_4051_akkord",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_akkord": {
+    "operatorId": "char_4051_akkord",
+    "type": "bla-x",
+    "tint": [233, 109, 106]
+  },
+  "uniequip_003_siege2": {
+    "operatorId": "char_1019_siege2",
+    "type": "aft-y",
+    "tint": [219, 115, 115]
+  },
+  "uniequip_001_durnar": {
+    "operatorId": "char_260_durnar",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_durnar": {
+    "operatorId": "char_260_durnar",
+    "type": "ast-x",
+    "tint": [219, 120, 117]
+  },
+  "uniequip_001_pianst": {
+    "operatorId": "char_4047_pianst",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_pianst": {
+    "operatorId": "char_4047_pianst",
+    "type": "ast-x",
+    "tint": [219, 120, 117]
+  },
+  "uniequip_001_asbest": {
+    "operatorId": "char_378_asbest",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_asbest": {
+    "operatorId": "char_378_asbest",
+    "type": "ast-x",
+    "tint": [219, 120, 117]
+  },
+  "uniequip_001_aprot2": {
+    "operatorId": "char_4025_aprot2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aprot2": {
+    "operatorId": "char_4025_aprot2",
+    "type": "ast-x",
+    "tint": [219, 120, 117]
+  },
+  "uniequip_001_hsgma2": {
+    "operatorId": "char_1044_hsgma2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hsgma2": {
+    "operatorId": "char_1044_hsgma2",
+    "type": "ast-x",
+    "tint": [219, 120, 117]
+  },
+  "uniequip_001_snhunt": {
+    "operatorId": "char_4211_snhunt",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_snhunt": {
+    "operatorId": "char_4211_snhunt",
+    "type": "hun-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_pithst": {
+    "operatorId": "char_616_pithst",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_pithst": {
+    "operatorId": "char_616_pithst",
+    "type": "rit-x",
+    "tint": [224, 99, 96]
+  },
+  "uniequip_001_sharp2": {
+    "operatorId": "char_617_sharp2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_sharp2": {
+    "operatorId": "char_617_sharp2",
+    "type": "lor-x",
+    "tint": [223, 94, 90]
+  },
+  "uniequip_001_monstr": {
+    "operatorId": "char_4179_monstr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_monstr": {
+    "operatorId": "char_4179_monstr",
+    "type": "xah-x",
+    "tint": [84, 156, 195]
+  },
+  "uniequip_001_peper": {
+    "operatorId": "char_4071_peper",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_peper": {
+    "operatorId": "char_4071_peper",
+    "type": "xah-x",
+    "tint": [84, 156, 195]
+  },
+  "uniequip_001_papyrs": {
+    "operatorId": "char_4139_papyrs",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_papyrs": {
+    "operatorId": "char_4139_papyrs",
+    "type": "xah-x",
+    "tint": [84, 156, 195]
+  },
+  "uniequip_001_nasti": {
+    "operatorId": "char_4212_nasti",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_nasti": {
+    "operatorId": "char_4212_nasti",
+    "type": "cra-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_ray": { "operatorId": "char_4117_ray", "type": "hun-y", "tint": [223, 100, 96] },
+  "uniequip_001_titi": {
+    "operatorId": "char_4056_titi",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_titi": { "operatorId": "char_4056_titi", "type": "inc-x", "tint": [74, 160, 207] },
+  "uniequip_001_flwr2": {
+    "operatorId": "char_1022_flwr2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_flwr2": {
+    "operatorId": "char_1022_flwr2",
+    "type": "bls-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_varkis": {
+    "operatorId": "char_4166_varkis",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_varkis": {
+    "operatorId": "char_4166_varkis",
+    "type": "cen-y",
+    "tint": [230, 186, 122]
+  },
+  "uniequip_003_vvana": {
+    "operatorId": "char_4098_vvana",
+    "type": "aft-y",
+    "tint": [219, 115, 115]
+  },
+  "uniequip_003_etlchi": {
+    "operatorId": "char_4010_etlchi",
+    "type": "rea-y",
+    "tint": [221, 106, 102]
+  },
+  "uniequip_003_poca": { "operatorId": "char_197_poca", "type": "sie-y", "tint": [128, 128, 128] },
+  "uniequip_003_hodrer": {
+    "operatorId": "char_4088_hodrer",
+    "type": "cru-y",
+    "tint": [220, 110, 108]
+  },
+  "uniequip_001_wang": {
+    "operatorId": "char_2027_wang",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_wang": { "operatorId": "char_2027_wang", "type": "trp-x", "tint": [128, 128, 128] },
+  "uniequip_001_chen3": {
+    "operatorId": "char_1050_chen3",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_chen3": {
+    "operatorId": "char_1050_chen3",
+    "type": "aft-x",
+    "tint": [220, 110, 108]
+  },
+  "uniequip_001_ju": { "operatorId": "char_4221_ju", "type": "original", "tint": [128, 128, 128] },
+  "uniequip_002_ju": { "operatorId": "char_4221_ju", "type": "sie-x", "tint": [233, 107, 104] },
+  "uniequip_001_yu": { "operatorId": "char_2026_yu", "type": "original", "tint": [128, 128, 128] },
+  "uniequip_002_yu": { "operatorId": "char_2026_yu", "type": "prp-x", "tint": [217, 123, 121] },
+  "uniequip_001_philae": {
+    "operatorId": "char_4148_philae",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_philae": {
+    "operatorId": "char_4148_philae",
+    "type": "prp-x",
+    "tint": [217, 123, 121]
+  },
+  "uniequip_001_cairn": {
+    "operatorId": "char_4214_cairn",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_cairn": {
+    "operatorId": "char_4214_cairn",
+    "type": "prp-x",
+    "tint": [217, 123, 121]
+  },
+  "uniequip_004_irene": {
+    "operatorId": "char_4009_irene",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_004_pasngr": {
+    "operatorId": "char_472_pasngr",
+    "type": "ra-a",
+    "tint": [141, 115, 198]
+  },
+  "uniequip_001_demetr": {
+    "operatorId": "char_4037_demetr",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_demetr": {
+    "operatorId": "char_4037_demetr",
+    "type": "fgt-y",
+    "tint": [234, 117, 114]
+  },
+  "uniequip_001_liesel": {
+    "operatorId": "char_4031_liesel",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_liesel": {
+    "operatorId": "char_4031_liesel",
+    "type": "spc-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_agoat2": {
+    "operatorId": "char_1016_agoat2",
+    "type": "wdm-y",
+    "tint": [91, 159, 196]
+  },
+  "uniequip_003_haak": { "operatorId": "char_225_haak", "type": "gee-y", "tint": [128, 128, 128] },
+  "uniequip_003_jesca2": {
+    "operatorId": "char_1034_jesca2",
+    "type": "spt-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_headb2": {
+    "operatorId": "char_1051_headb2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_headb2": {
+    "operatorId": "char_1051_headb2",
+    "type": "ham-x",
+    "tint": [221, 110, 106]
+  },
+  "uniequip_001_turdus": {
+    "operatorId": "char_4224_turdus",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_turdus": {
+    "operatorId": "char_4224_turdus",
+    "type": "xah-x",
+    "tint": [84, 156, 195]
+  },
+  "uniequip_001_botany": {
+    "operatorId": "char_4223_botany",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_botany": {
+    "operatorId": "char_4223_botany",
+    "type": "rit-x",
+    "tint": [224, 99, 96]
+  },
+  "uniequip_003_surtr": {
+    "operatorId": "char_350_surtr",
+    "type": "aft-y",
+    "tint": [219, 115, 115]
+  },
+  "uniequip_003_nymph": {
+    "operatorId": "char_4146_nymph",
+    "type": "pri-y",
+    "tint": [220, 110, 107]
+  },
+  "uniequip_003_skadi2": {
+    "operatorId": "char_1012_skadi2",
+    "type": "bar-y",
+    "tint": [212, 167, 100]
+  },
+  "uniequip_001_veen": {
+    "operatorId": "char_4226_veen",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_veen": { "operatorId": "char_4226_veen", "type": "msc-y", "tint": [195, 87, 85] },
+  "uniequip_001_tanya": {
+    "operatorId": "char_4225_tanya",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tanya": {
+    "operatorId": "char_4225_tanya",
+    "type": "prp-x",
+    "tint": [217, 123, 121]
+  },
+  "uniequip_001_closur": {
+    "operatorId": "char_4228_closur",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_closur": {
+    "operatorId": "char_4228_closur",
+    "type": "tac-x",
+    "tint": [214, 167, 103]
+  },
+  "uniequip_003_blkkgt": {
+    "operatorId": "char_4116_blkkgt",
+    "type": "swo-y",
+    "tint": [186, 97, 94]
+  },
+  "uniequip_003_rmixer": {
+    "operatorId": "char_4194_rmixer",
+    "type": "spt-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_texas2": {
+    "operatorId": "char_1028_texas2",
+    "type": "exe-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_004_typhon": {
+    "operatorId": "char_2012_typhon",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_004_ghost2": {
+    "operatorId": "char_1023_ghost2",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_001_catap2": {
+    "operatorId": "char_1049_catap2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_catap2": {
+    "operatorId": "char_1049_catap2",
+    "type": "mcn-x",
+    "tint": [222, 114, 110]
+  },
+  "uniequip_001_orchd2": {
+    "operatorId": "char_1048_orchd2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_orchd2": {
+    "operatorId": "char_1048_orchd2",
+    "type": "arc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_yato2": { "operatorId": "char_1029_yato2", "type": "exe-y", "tint": [180, 86, 83] },
+  "uniequip_003_narant": {
+    "operatorId": "char_4138_narant",
+    "type": "lps-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_vulpis": {
+    "operatorId": "char_4026_vulpis",
+    "type": "sol-y",
+    "tint": [158, 192, 85]
+  },
+  "uniequip_001_aphris": {
+    "operatorId": "char_4229_aphris",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aphris": {
+    "operatorId": "char_4229_aphris",
+    "type": "bla-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_blaze2": {
+    "operatorId": "char_1040_blaze2",
+    "type": "pri-y",
+    "tint": [220, 110, 107]
+  },
+  "uniequip_003_reed2": { "operatorId": "char_1020_reed2", "type": "inc-y", "tint": [221, 99, 96] },
+  "uniequip_001_mcnist": {
+    "operatorId": "char_4230_mcnist",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_mcnist": {
+    "operatorId": "char_4230_mcnist",
+    "type": "so-a",
+    "tint": [147, 115, 205]
+  },
+  "uniequip_001_thumpy": {
+    "operatorId": "char_4235_thumpy",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_thumpy": {
+    "operatorId": "char_4235_thumpy",
+    "type": "prp-x",
+    "tint": [217, 123, 121]
+  },
+  "uniequip_001_jcinta": {
+    "operatorId": "char_4237_jcinta",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_jcinta": {
+    "operatorId": "char_4237_jcinta",
+    "type": "bea-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_tmslot": {
+    "operatorId": "char_4236_tmslot",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_tmslot": {
+    "operatorId": "char_4236_tmslot",
+    "type": "fun-x",
+    "tint": [235, 116, 114]
+  },
+  "uniequip_004_phenxi": {
+    "operatorId": "char_300_phenxi",
+    "type": "isw-a",
+    "tint": [147, 122, 200]
+  },
+  "uniequip_004_gvial2": {
+    "operatorId": "char_1026_gvial2",
+    "type": "ra-a",
+    "tint": [141, 115, 198]
+  },
+  "uniequip_001_acrbot": {
+    "operatorId": "char_618_acrbot",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_acrbot": {
+    "operatorId": "char_618_acrbot",
+    "type": "uny-x",
+    "tint": [212, 165, 103]
+  },
+  "uniequip_001_makoto": {
+    "operatorId": "char_4217_makoto",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_makoto": {
+    "operatorId": "char_4217_makoto",
+    "type": "pum-y",
+    "tint": [181, 138, 78]
+  },
+  "uniequip_001_aigis": {
+    "operatorId": "char_4218_aigis",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_aigis": {
+    "operatorId": "char_4218_aigis",
+    "type": "brk-x",
+    "tint": [221, 137, 105]
+  },
+  "uniequip_001_yukari": {
+    "operatorId": "char_4219_yukari",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_yukari": {
+    "operatorId": "char_4219_yukari",
+    "type": "ran-x",
+    "tint": [221, 141, 111]
+  },
+  "uniequip_003_qiubai": {
+    "operatorId": "char_4082_qiubai",
+    "type": "lor-y",
+    "tint": [222, 102, 99]
+  },
+  "uniequip_001_toledo": {
+    "operatorId": "char_393_toledo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_toledo": {
+    "operatorId": "char_393_toledo",
+    "type": "umd-y",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_hbound": {
+    "operatorId": "char_4232_hbound",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_hbound": {
+    "operatorId": "char_4232_hbound",
+    "type": "alc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_003_ulpia": {
+    "operatorId": "char_4145_ulpia",
+    "type": "cru-y",
+    "tint": [220, 110, 108]
+  },
+  "uniequip_003_shu": { "operatorId": "char_2025_shu", "type": "gua-y", "tint": [172, 135, 83] },
+  "uniequip_001_dminon": {
+    "operatorId": "char_4246_dminon",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_dminon": {
+    "operatorId": "char_4246_dminon",
+    "type": "amb-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_004_horn": { "operatorId": "char_4039_horn", "type": "isw-a", "tint": [147, 122, 200] },
+  "uniequip_001_caledo": {
+    "operatorId": "char_4169_caledo",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_caledo": {
+    "operatorId": "char_4169_caledo",
+    "type": "prp-x",
+    "tint": [217, 123, 121]
+  },
+  "uniequip_001_svash2": {
+    "operatorId": "char_1045_svash2",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_svash2": {
+    "operatorId": "char_1045_svash2",
+    "type": "csr-x",
+    "tint": [148, 181, 84]
+  },
+  "uniequip_001_makiri": {
+    "operatorId": "char_4199_makiri",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_makiri": {
+    "operatorId": "char_4199_makiri",
+    "type": "csr-x",
+    "tint": [148, 181, 84]
+  },
+  "uniequip_003_halo2": {
+    "operatorId": "char_1047_halo2",
+    "type": "dec-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_004_mlyss": { "operatorId": "char_249_mlyss", "type": "tac-d", "tint": [220, 100, 98] },
+  "uniequip_001_alga": {
+    "operatorId": "char_4245_alga",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_alga": { "operatorId": "char_4245_alga", "type": "ins-x", "tint": [195, 91, 89] },
+  "uniequip_003_lemuen": {
+    "operatorId": "char_4193_lemuen",
+    "type": "dea-x",
+    "tint": [190, 83, 81]
+  },
+  "uniequip_003_thorn2": {
+    "operatorId": "char_1039_thorn2",
+    "type": "alc-y",
+    "tint": [221, 110, 107]
+  },
+  "uniequip_001_morphs": {
+    "operatorId": "char_4152_morphs",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_morphs": {
+    "operatorId": "char_4152_morphs",
+    "type": "soc-x",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_001_renatu": {
+    "operatorId": "char_4241_renatu",
+    "type": "original",
+    "tint": [128, 128, 128]
+  },
+  "uniequip_002_renatu": {
+    "operatorId": "char_4241_renatu",
+    "type": "inc-x",
+    "tint": [74, 160, 207]
+  }
+}

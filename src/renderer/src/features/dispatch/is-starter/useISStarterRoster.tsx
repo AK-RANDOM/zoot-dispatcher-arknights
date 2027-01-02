@@ -9,7 +9,7 @@ export default function useISStarterRoster() {
   const [keptSlots, setKeptSlots] = useState([false, false, false])
   const [keptSquad, setKeptSquad] = useState(false)
   const [keptVouchers, setKeptVouchers] = useState(false)
-  const [revision, setRevision] = useState(0)
+  const [revision, setRevision] = useState([0, 0, 0])
   const [generatedAt, setGeneratedAt] = useState<Date | null>(null)
   const history = useRef<ISOpeningSquadHistoryRecorder | null>(null)
   if (!history.current) history.current = new ISOpeningSquadHistoryRecorder(saveSquadHistoryEntry)

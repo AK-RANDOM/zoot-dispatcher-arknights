@@ -1,6 +1,7 @@
 import { watchArtwork } from '../artwork/artworkUrls'
 import { skinAppearance } from '../../../../shared/artwork/portraits'
-import { useEffect, useMemo, useState } from 'react'
+import { PreloadArtwork, preloadArtwork } from '../artwork/preloadArtwork'
+import { useContext, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import type { ImportedArknightsAccount } from '../../../../shared/account/arknightsAccount'
 import { importedAccountEquippedSkinId } from '../../../../shared/account/arknightsAccountReconciliation'
 import type { Operator, ReleaseServer } from '../../../../shared/operators/operator'
@@ -256,6 +257,7 @@ function useResolvedOperatorAppearance(operator: Operator, override?: Appearance
 
 export function useOperatorAppearanceImage(operator: Operator, override?: AppearanceOverride) {
   const { choice, resolved } = useResolvedOperatorAppearance(operator, override)
+  const preload = useContext(PreloadArtwork)
   const [artwork, setArtwork] = useState<{
     operator: Operator
     resolved: ResolvedOperatorAppearanceChoice
@@ -263,7 +265,7 @@ export function useOperatorAppearanceImage(operator: Operator, override?: Appear
     usingPortrait: boolean
   } | null>(null)
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     let active = true
     let usingPortrait = true
     const load = async () => {
@@ -287,14 +289,15 @@ export function useOperatorAppearanceImage(operator: Operator, override?: Appear
       usingPortrait = false
       return window.desktop.getOperatorImage(operator.id)
     }
-    const release = watchArtwork(load(), (imageUrl) =>
-      setArtwork({ operator, resolved, imageUrl, usingPortrait }),
-    )
+    const release = watchArtwork(load(), (imageUrl) => {
+      if (preload) preloadArtwork(imageUrl)
+      setArtwork({ operator, resolved, imageUrl, usingPortrait })
+    })
     return () => {
       active = false
       release()
     }
-  }, [operator, resolved])
+  }, [operator, resolved, preload])
 
   const current = artwork?.operator === operator && artwork.resolved === resolved ? artwork : null
   return {
@@ -309,12 +312,17 @@ export function useOperatorAppearanceAvatar(
   operator: Operator,
   override?: AppearanceOverride,
   enabled = true,
-): { imageUrl: string | null; choice: OperatorAppearanceChoice } {
+): { imageUrl: string | null; choice: OperatorAppearanceChoice; loading: boolean } {
   const { choice, resolved } = useResolvedOperatorAppearance(operator, override)
-  const [imageUrl, setImageUrl] = useState<string | null>(null)
+  const preload = useContext(PreloadArtwork)
+  const [avatar, setAvatar] = useState<{
+    operator: Operator
+    resolved: string
+    imageUrl: string | null
+  } | null>(null)
 
-  useEffect(() => {
-    setImageUrl(null)
+  useLayoutEffect(() => {
+    setAvatar(null)
     if (!enabled) return
     let active = true
     const load = async () => {
@@ -335,12 +343,17 @@ export function useOperatorAppearanceAvatar(
       }
       return active && !avatar ? window.desktop.getOperatorImage(operator.id) : avatar
     }
-    const release = watchArtwork(load(), setImageUrl)
+    const release = watchArtwork(load(), (imageUrl) => {
+      if (preload) preloadArtwork(imageUrl)
+      setAvatar({ operator, resolved, imageUrl })
+    })
     return () => {
       active = false
       release()
     }
-  }, [operator, resolved, enabled])
+  }, [operator, resolved, enabled, preload])
 
-  return { imageUrl: enabled ? imageUrl : null, choice }
+  const current =
+    enabled && avatar?.operator === operator && avatar.resolved === resolved ? avatar : null
+  return { imageUrl: current?.imageUrl ?? null, choice, loading: enabled && !current }
 }

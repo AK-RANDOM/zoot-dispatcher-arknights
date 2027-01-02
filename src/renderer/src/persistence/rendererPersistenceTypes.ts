@@ -30,6 +30,8 @@ export interface RendererPersistenceState {
   version: typeof RENDERER_PERSISTENCE_VERSION
   theme: AppTheme
   interfaceLocale: string
+  standardLoadout: { skills: boolean; modules: boolean; special: boolean }
+  cardReveal: 'click' | 'hover'
   operatorPreferences: OperatorPreferences
   squadPresets: StoredSquadPreset[]
   dailyChallengeLog: DailyChallengeLogEntry[]

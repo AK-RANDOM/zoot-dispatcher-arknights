@@ -38,12 +38,10 @@ describe('Curate operator appearance picker', () => {
     expect(panelSource).toContain('.sort(compareSkinsByRelease)')
   })
 
-  it('uses the same responsive square grid for default art and outfits', () => {
+  it('keeps default art and outfit columns at least as wide as the minicards', () => {
     expect(styleSource).toContain('width: min(470px, 100%)')
-    expect(styleSource).toContain(
-      'grid-template-columns: repeat(auto-fill, minmax(max(76px, 25% - 6px), 1fr))',
-    )
-    expect(styleSource).toContain('.pool-appearance-grid {')
+    const grid = styleSource.match(/\.pool-appearance-grid\s*\{([^}]*)\}/)?.[1]
+    expect(grid).toContain('grid-template-columns: repeat(auto-fill, 100px)')
     expect(styleSource).toContain('aspect-ratio: 1')
     expect(panelSource).toContain('pool-appearance-scroll')
     expect(styleSource).toContain('.pool-appearance-random')

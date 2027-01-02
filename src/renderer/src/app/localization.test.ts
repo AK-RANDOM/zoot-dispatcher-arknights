@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest'
-import { interfaceLocale, translator } from '../../../shared/localization/interfaceText'
+import {
+  interfaceLanguages,
+  interfaceLocale,
+  translator,
+} from '../../../shared/localization/interfaceText'
 import {
   displayEvents,
   displayOperators,
@@ -20,14 +24,15 @@ describe('Display-only localization', () => {
       interfaceLocale: 'id',
       operatorPreferences: { version: 7, gameLocale: 'jp', metadataRegion: 'cn' },
     })
+    expect(interfaceLanguages.map(({ id }) => id)).not.toContain('id')
     expect(saved).toMatchObject({
-      interfaceLocale: 'id',
+      interfaceLocale: 'en',
       operatorPreferences: { gameLocale: 'jp', metadataRegion: 'cn' },
     })
     expect(normalizeRendererPersistence({ version: 1 }).interfaceLocale).toBe('en')
     expect(interfaceLocale('__proto__')).toBe('en')
     expect(translator('id')('daily.side', { event: '潮汐の下', code: 'SS' })).toBe(
-      'Cerita Sampingan SS: 潮汐の下',
+      'Side Story SS: 潮汐の下',
     )
     expect(translator('missing')('mode.garrison')).toBe('Garrison')
     expect(translator('en')('settings.sync')).toBe('Sync account outfits')

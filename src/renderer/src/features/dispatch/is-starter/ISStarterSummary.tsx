@@ -1,3 +1,5 @@
+import useISStarterMinicards from './useISStarterMinicards'
+import RollSlot from '../../../components/operators/RollSlot'
 import { isVoucherSetArtUrl } from '../../../../../shared/is-starter/isStarter'
 import {
   GameArt,
@@ -24,6 +26,7 @@ export default function ISStarterSummary({
   date?: string
   opening: OpeningDisplay & Pick<SquadShareResult, 'members'>
 }) {
+  const compact = useISStarterMinicards()
   const { theme, squad, voucher, members, costs } = opening
   const day = date ? parseChallengeDate(date) : null
   return (
@@ -53,7 +56,9 @@ export default function ISStarterSummary({
             <span className="eyebrow">Squad</span>
             <strong>{squad.name}</strong>
           </div>
-          <OpeningSquadDetails squad={squad} />
+          <RollSlot roll={forImage ? undefined : date}>
+            <OpeningSquadDetails squad={squad} />
+          </RollSlot>
         </div>
         <div className="is-opening__recruitment">
           <div className="daily-opening-heading">
@@ -71,16 +76,19 @@ export default function ISStarterSummary({
             >
               {members.map((op, i) => (
                 <div className="squad-slot" key={i}>
-                  {op ? (
-                    <OpeningOperator
-                      forImage={forImage}
-                      op={op}
-                      revision={date ?? theme.id}
-                      cost={costs[i]}
-                    />
-                  ) : (
-                    <span role="status">Operator data unavailable</span>
-                  )}
+                  <RollSlot roll={forImage ? undefined : date}>
+                    {op ? (
+                      <OpeningOperator
+                        compact={compact}
+                        forImage={forImage}
+                        op={op}
+                        revision={date ?? theme.id}
+                        cost={costs[i]}
+                      />
+                    ) : (
+                      <span role="status">Operator data unavailable</span>
+                    )}
+                  </RollSlot>
                 </div>
               ))}
             </div>

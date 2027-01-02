@@ -1,4 +1,5 @@
 import { useState, type ReactNode } from 'react'
+import { useRollReady } from '../../../components/operators/RollSlot'
 import ScrollText from '../../../components/common/ScrollText'
 import {
   isSquadArtUrl,
@@ -13,13 +14,25 @@ import OperatorCard from '../../../components/operators/OperatorCard'
 import OperatorPadlock from '../../../components/operators/OperatorPadlock'
 import useOverflowScroll from '../../../hooks/useOverflowScroll'
 import './ISStarterPage.css'
+import { useCardDesign } from '../../../persistence/cardDesignPreferences'
+import hopeIcon from '../../../assets/hope.webp'
 
 export function GameArt({ src, alt }: { src: string; alt: string }): React.JSX.Element {
   const [failed, setFailed] = useState(false)
+  const [loaded, setLoaded] = useState(false)
+  useRollReady(loaded || failed)
   return failed ? (
     <span className="is-opening__art-unavailable">Artwork unavailable</span>
   ) : (
-    <MirroredImage src={src} alt={alt} draggable={false} onError={() => setFailed(true)} />
+    <MirroredImage
+      fetchPriority="high"
+      loading="eager"
+      onLoad={() => setLoaded(true)}
+      src={src}
+      alt={alt}
+      draggable={false}
+      onError={() => setFailed(true)}
+    />
   )
 }
 
@@ -62,6 +75,7 @@ export function OpeningSquadDetails({ squad }: { squad: ISOpeningSquad }) {
   )
 }
 export function OpeningOperator({
+  compact,
   op,
   revision,
   actions,
@@ -69,6 +83,7 @@ export function OpeningOperator({
   forImage = false,
   cost,
 }: {
+  compact: boolean
   op: Operator
   revision: number | string
   actions?: ReactNode
@@ -76,25 +91,42 @@ export function OpeningOperator({
   forImage?: boolean
   cost: number
 }) {
+  const locked = useCardDesign() === 'locked'
   return (
     <OperatorCard
+      forceCompact={compact && !forImage}
+      showLoadout={false}
       operator={op}
       showPersonalProgression={!forImage && !isISTemporaryOperator(op)}
       scrollName={!forImage}
-      replayOnRandomize={!forImage}
+      replayOnRandomize={!forImage && !kept}
       animationKey={revision}
       overlay={actions}
-      topRightAdornment={
-        <span className="draft-operator-economy-cluster is-opening__card-badges">
-          {kept && <OperatorPadlock />}
-          <span
-            className="draft-operator-price draft-operator-price--neutral is-opening__hope-cost"
-            aria-label={`${cost} Hope`}
-            title={`${cost} Hope`}
-          >
+      info={
+        locked ? (
+          <span className="locked-card-hope" aria-label={`${cost} Hope`}>
+            <img src={hopeIcon} alt="" />
             {cost}
           </span>
-        </span>
+        ) : undefined
+      }
+      topRightAdornment={
+        locked ? (
+          kept ? (
+            <OperatorPadlock />
+          ) : undefined
+        ) : (
+          <span className="draft-operator-economy-cluster is-opening__card-badges">
+            {kept && <OperatorPadlock />}
+            <span
+              className="draft-operator-price draft-operator-price--neutral is-opening__hope-cost"
+              aria-label={`${cost} Hope`}
+              title={`${cost} Hope`}
+            >
+              {cost}
+            </span>
+          </span>
+        )
       }
     />
   )

@@ -25,6 +25,8 @@ export default function SquadResultGrid({
           {operator ? (
             <>
               <OperatorCard
+                forceCompact={!forImage && result.mode === 'Draft Mode'}
+                showLoadout={result.mode !== 'Draft Mode' && result.mode !== 'IS Opening'}
                 responsiveCompact={!forImage}
                 operator={operator}
                 replayOnRandomize={false}

@@ -111,6 +111,9 @@ describe('Arknights account sync parser', () => {
                 evolvePhase: 2,
                 skin: '',
                 currentTmpl: 'char_1037_amiya3',
+                defaultSkillIndex: 0,
+                skills: [{ skillId: 'skchr_amiya3_1', specializeLevel: 2 }],
+                currentEquip: null,
                 tmpl: {
                   char_002_amiya: { skin: 'char_002_amiya#2' },
                   char_1001_amiya2: { skin: 'char_1001_amiya2#2' },
@@ -148,6 +151,8 @@ describe('Arknights account sync parser', () => {
           },
           {
             formId: 'char_1037_amiya3',
+            selectedSkill: { id: 'skchr_amiya3_1', mastery: 2 },
+            equippedModule: null,
             level: 80,
             elite: 2,
             equippedSkinId: 'char_1037_amiya3#2',

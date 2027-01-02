@@ -1,3 +1,6 @@
+import { createElement } from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import DraftForfeitContent from './DraftForfeitContent'
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 
@@ -18,4 +21,18 @@ describe('Draft Hold and Forfeit artwork', () => {
     expect(styles).toContain('.draft-forfeit-surface__body {\n  position: relative;\n  z-index: 2;')
     expect(styles).toContain('.draft-hold-surface__body {\n  position: relative;\n  z-index: 2;')
   })
+})
+
+it('keeps the Forfeit label strip and ZOOT without a price on the locked slot', () => {
+  const html = renderToStaticMarkup(
+    createElement(DraftForfeitContent, {
+      forfeited: true,
+      artwork: createElement('img', { alt: 'lock' }),
+    }),
+  )
+  expect(html).toContain('draft-forfeit-surface__body')
+  expect(html).toContain('<strong>Forfeited</strong>')
+  expect(html).toContain('ZOOT')
+  expect(html).not.toContain('draft-operator-price')
+  expect(html).not.toContain('End this round')
 })

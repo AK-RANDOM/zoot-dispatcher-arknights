@@ -1,3 +1,12 @@
+:root {
+  --compact-squad-height: 142px;
+}
+
+:root .garrison-stage-editor :is(.draft-squad-slot, .garrison-stage-editor-thirteenth) {
+  height: var(--compact-squad-height);
+  aspect-ratio: auto;
+}
+
 /* Curate-sized dispatch cards. Desktop and exported squad images keep portraits. */
 :where(:root[data-compact-cards='true']) {
   .squad-panel {
@@ -11,7 +20,7 @@
     width: 100%;
     min-width: 0;
     grid-template-columns: repeat(var(--compact-squad-columns, 6), var(--compact-squad-card-size));
-    grid-template-rows: repeat(var(--compact-squad-rows, 2), var(--compact-squad-card-size));
+    grid-template-rows: repeat(var(--compact-squad-rows, 2), var(--compact-squad-height, 100px));
     grid-auto-flow: column;
     gap: 6px;
     justify-content: center;
@@ -23,7 +32,7 @@
   .squad-grid--responsive .disabled-slot,
   .squad-grid--responsive .slot-locked-card {
     width: var(--compact-squad-card-size);
-    height: var(--compact-squad-card-size);
+    height: var(--compact-squad-height, 100px);
     min-height: 0;
     aspect-ratio: 1;
     border-radius: var(--operator-card-radius, 4px);
@@ -95,10 +104,8 @@
   }
 
   .draft-decision-plane {
-    --draft-card-gap: 6px;
     --draft-min-card-width: 100px;
     --draft-max-card-width: 100px;
-    gap: 6px;
   }
 
   .squad-grid--responsive .squad-slot > .slot-class-constraint-indicator,
@@ -154,12 +161,6 @@
     justify-content: center;
   }
 
-  .draft-panel .draft-decision-plane {
-    display: flex;
-    max-width: calc(var(--draft-strip-count) * 100px + (var(--draft-strip-count) - 1) * 6px);
-    gap: 6px;
-  }
-
   .draft-decision-plane :is(.draft-decision-group--offers, .draft-decision-side-rail) {
     width: auto;
   }
@@ -169,7 +170,7 @@
     height: 100px;
   }
 
-  .draft-decision-plane .draft-forfeit-surface,
+  .draft-panel .draft-forfeit-surface,
   .draft-decision-plane .draft-hold-surface {
     box-sizing: border-box;
     width: 100px;
@@ -206,7 +207,7 @@
     align-content: center;
   }
 
-  .draft-decision-plane .draft-forfeit-surface__body strong,
+  .draft-panel .draft-forfeit-surface__body strong,
   .draft-decision-plane .draft-hold-surface strong {
     font-size: 0.6rem;
   }
@@ -232,7 +233,7 @@
   .draft-squad-grid {
     width: 100%;
     grid-template-columns: repeat(var(--compact-squad-columns, 6), var(--compact-squad-card-size));
-    grid-template-rows: repeat(var(--compact-squad-rows, 2), var(--compact-squad-card-size));
+    grid-template-rows: repeat(var(--compact-squad-rows, 2), var(--compact-squad-height, 100px));
     grid-auto-flow: column;
     gap: 6px;
   }

@@ -750,6 +750,14 @@ html:has(.garrison-dispatch-ribbon) {
   grid-template-rows: auto auto minmax(76px, 1fr) auto;
 }
 
+.garrison-squad-method-dialog:not(:has(.garrison-squad-method-name)) {
+  grid-template-rows: auto minmax(76px, 1fr) auto;
+}
+.garrison-squad-method-dialog h3:has(+ .garrison-squad-methods) {
+  margin: 0;
+  padding-bottom: 16px;
+  overflow-wrap: anywhere;
+}
 .garrison-squad-methods {
   grid-auto-rows: max-content;
   overflow-y: auto;
@@ -763,7 +771,10 @@ html:has(.garrison-dispatch-ribbon) {
   gap: 10px;
 }
 
-.garrison-squad-method-name {
+.garrison-squad-method-dialog .garrison-squad-method-name {
+  width: 100%;
+  justify-self: stretch;
+  grid-template-columns: minmax(0, 1fr);
   margin-block: 16px;
 }
 

@@ -1,5 +1,6 @@
 import { type Operator, type OperatorClass } from '../../../../../shared/operators/operator'
 import {
+  IS_RANDOM_VOUCHER_SET_ID,
   generateISOpening,
   randomChoice,
   isOpeningDifficultyLabel,
@@ -58,7 +59,7 @@ type Dependencies = {
   setError: React.Dispatch<React.SetStateAction<{ area: Area; message: string } | null>>
   setGeneratedAt: React.Dispatch<React.SetStateAction<Date | null>>
   setKeptSlots: React.Dispatch<React.SetStateAction<boolean[]>>
-  setRevision: React.Dispatch<React.SetStateAction<number>>
+  setRevision: React.Dispatch<React.SetStateAction<number[]>>
   setSelected: React.Dispatch<
     React.SetStateAction<(import('../../../../../shared/operators/operator').Operator | null)[]>
   >
@@ -158,7 +159,9 @@ export default function useISStarterActions({
     captureOpening(result.operators, 'generate', resultSquadId, resultVoucherSetId)
     setGeneratedAt(new Date())
     setSelected(result.operators)
-    setRevision((value) => value + 1)
+    setRevision((values) =>
+      values.map((value, index) => (fixedOperatorIds[index] ? value : value + 1)),
+    )
     clearError()
     onMessage(`${theme.name}: starting squad randomized.`)
   }
@@ -208,7 +211,7 @@ export default function useISStarterActions({
     setKeptSlots((slots) => slots.map((value, index) => (index === slot ? keep : value)))
     setGeneratedAt(new Date())
     setSelected(current.map((value, index) => (index === slot ? op : value)))
-    setRevision((value) => value + 1)
+    setRevision((values) => values.map((value, index) => (index === slot ? value + 1 : value)))
     clearError()
   }
   const clearOperator = (slot: number, clearVoucher = false): void => {
@@ -325,6 +328,7 @@ export default function useISStarterActions({
     setKeptSlots([false, false, false])
     setVoucherChoices(['', '', ''])
     setVoucherSetId(id)
+    if (id !== IS_RANDOM_VOUCHER_SET_ID) setRevision((values) => values.map((value) => value + 1))
     clearError()
     return true
   }

@@ -70,7 +70,11 @@ export default function DailyChallengePage({
     typeof window !== 'undefined' &&
     new URLSearchParams(window.location.search).has('preview') &&
     ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname)
-  const availableThrough = localPreview ? lastChallengeDate : today
+  const availableThrough = localPreview
+    ? isMode
+      ? (isDailyDates.at(-1) ?? lastChallengeDate)
+      : lastChallengeDate
+    : today
   const standardDate =
     selected && challengeAvailable(selected, availableThrough)
       ? selected
@@ -103,7 +107,7 @@ export default function DailyChallengePage({
           condition: challenge.condition ?? '',
           modifiers: challenge.modifiers,
           mapUrl: dailyChallengeMapUrl(challenge.map),
-          bosses: challenge.bosses.map((boss) => boss.name),
+          bosses: [],
         },
       }
     : null
@@ -152,7 +156,7 @@ export default function DailyChallengePage({
       </nav>
       <section className="panel squad-panel daily-challenge-panel" aria-label={t('nav.daily')}>
         {!date ? (
-          <p>IS Daily Challenges begin on 23 December 2026 at 18:00 Jakarta time.</p>
+          <p>IS Daily Challenges begin on 1 January 2027 at 18:00 Jakarta time.</p>
         ) : (
           <>
             <DailyChallengeCalendar
@@ -192,7 +196,7 @@ export default function DailyChallengePage({
                 <p>{t('daily.unavailable')}</p>
               )
             ) : (
-              <DailyChallengeStage key={challenge.date} challenge={canonical}>
+              <DailyChallengeStage challenge={canonical}>
                 <DailyChallengeSquad challenge={challenge} operators={operators} />
               </DailyChallengeStage>
             )}

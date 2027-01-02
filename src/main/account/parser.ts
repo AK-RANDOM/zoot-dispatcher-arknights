@@ -7,6 +7,8 @@ import {
   type ImportedOperatorProgress,
 } from '../../shared/account/arknightsAccount'
 
+import { parseOperatorLoadout } from '../../shared/account/operatorLoadout'
+
 const OPERATOR_ID_PATTERN = /^char_[a-z0-9_]+$/i
 const MAX_ID_LENGTH = 192
 const MAX_ACCOUNT_FIELD_LENGTH = 192
@@ -73,6 +75,17 @@ function parseFormProgress(
   warnings: string[],
 ): ImportedOperatorFormProgress | null {
   const merged = { ...baseEntry, ...formEntry }
+  // A form can share progression without sharing the active form's skill or module.
+  const activeId =
+    baseEntry.currentTmpl ?? baseEntry.tmplId ?? baseEntry.charId ?? baseEntry.char_id
+  const loadout = parseOperatorLoadout(formEntry)
+  if (formId === activeId) {
+    const active = parseOperatorLoadout(baseEntry)
+    if (!('skills' in formEntry || 'defaultSkillIndex' in formEntry) && active.selectedSkill)
+      loadout.selectedSkill = active.selectedSkill
+    if (!('currentEquip' in formEntry) && active.equippedModule !== undefined)
+      loadout.equippedModule = active.equippedModule
+  }
   const level = readLevel(merged['level'])
   const elite = readElite(merged['evolvePhase'] ?? merged['phase'])
   if (level === null || elite === null) {
@@ -93,6 +106,7 @@ function parseFormProgress(
 
   return {
     formId,
+    ...loadout,
     level,
     elite,
     ...(equippedSkinId ? { equippedSkinId } : {}),
@@ -169,6 +183,7 @@ function parseOperators(chars: JsonRecord, warnings: string[]): ImportedOperator
     }
 
     const operator: ImportedOperatorProgress = {
+      ...(amiyaState.forms ? {} : parseOperatorLoadout(rawEntry)),
       operatorId,
       level,
       elite,

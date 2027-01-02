@@ -1,11 +1,12 @@
+import DraftForfeitContent from './DraftForfeitContent'
+import RollSlot, { useRollReady } from '../../../components/operators/RollSlot'
+import '../../../components/dispatch/SquadResultGrid.css'
 import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
-import { useRef } from 'react'
+import { useState, useRef } from 'react'
 import type { DraftState } from '../../../../../shared/draft/draft'
 import type { Operator } from '../../../../../shared/operators/operator'
 import ClassIcon from '../../../components/common/ClassIcon'
 import { FactionIcon } from '../../../components/filters/FilterAssetIcon'
-import SquadResultGrid from '../../../components/dispatch/SquadResultGrid'
-import type { SquadShareResult } from '../../../components/sharing/squadShare'
 import { useOperatorAppearanceAvatar } from '../../../components/common/operatorAppearance'
 import { useImportedArknightsAccount } from '../../../persistence/arknightsAccountState'
 import { importedAccountOperatorState } from '../../../../../shared/account/arknightsAccountReconciliation'
@@ -18,6 +19,9 @@ import './DraftSquadGrid.css'
 import useCompactDispatchViewport from '../../../hooks/useCompactDispatchViewport'
 import useWrappedOperatorName from '../../../hooks/useWrappedOperatorName'
 import MiniOperatorCard from '../../../components/operators/MiniOperatorCard'
+import OperatorCard from '../../../components/operators/OperatorCard'
+import { useCardDesign } from '../../../persistence/cardDesignPreferences'
+import LockedOperatorCard from '../../../components/operators/LockedOperatorCard'
 
 const openSlotIconUrl = new URL('../../../assets/draft/open-slot-icon.png', import.meta.url).href
 const lockedSlotIconUrl = new URL('../../../assets/draft/locked-slot-icon.png', import.meta.url)
@@ -25,7 +29,6 @@ const lockedSlotIconUrl = new URL('../../../assets/draft/locked-slot-icon.png', 
 
 interface DraftSquadGridProps {
   state: DraftState
-  completedAt?: Date | null
   operators: readonly Operator[]
 }
 
@@ -33,13 +36,42 @@ export function DraftEmptySlotFrame({
   slotNumber,
   variant,
   label,
+  compact = true,
+  overlay,
 }: {
   slotNumber: number
   variant: 'valid' | 'invalid' | 'locked'
   label?: string
+  compact?: boolean
+  overlay?: React.ReactNode
 }): React.JSX.Element {
   const title = variant === 'valid' ? 'Open' : variant === 'locked' ? 'Locked' : 'Unavailable'
   const iconUrl = variant === 'valid' ? openSlotIconUrl : lockedSlotIconUrl
+  const design = useCardDesign()
+
+  if (design === 'locked')
+    return (
+      <LockedOperatorCard
+        compact={compact}
+        overlay={overlay}
+        label={label ?? title}
+        specialArtwork={
+          <>
+            <img src={iconUrl} alt="" />
+            <span className="locked-card-slot-number">{slotNumber}</span>
+          </>
+        }
+        info={
+          variant === 'valid' || variant === 'locked' ? (
+            <span className="locked-card-placeholder" aria-hidden="true">
+              ZOOT
+            </span>
+          ) : (
+            <span>Capacity</span>
+          )
+        }
+      />
+    )
 
   return (
     <div
@@ -60,7 +92,23 @@ export function DraftRosterAvatar({
   operator: Operator
   mini?: boolean
 }): React.JSX.Element {
-  const { imageUrl } = useOperatorAppearanceAvatar(operator)
+  const design = useCardDesign()
+  const { imageUrl, loading } = useOperatorAppearanceAvatar(
+    operator,
+    undefined,
+    design !== 'locked',
+  )
+  const [settled, setSettled] = useState<string | null>(null)
+  useRollReady(design !== 'locked' && !loading && (!imageUrl || settled === imageUrl))
+  const avatar = imageUrl ? (
+    <img
+      src={imageUrl}
+      alt=""
+      draggable={false}
+      onLoad={() => setSettled(imageUrl)}
+      onError={() => setSettled(imageUrl)}
+    />
+  ) : null
   const compact = useCompactDispatchViewport() || mini
   const viewportRef = useRef<HTMLSpanElement>(null)
   const textRef = useRef<HTMLSpanElement>(null)
@@ -72,6 +120,15 @@ export function DraftRosterAvatar({
     ? importedAccountOperatorState(importedAccount, operator.id)
     : null
 
+  if (design === 'locked')
+    return (
+      <OperatorCard
+        forceCompact
+        operator={operator}
+        replayOnRandomize={false}
+        showLoadout={false}
+      />
+    )
   return (
     <div
       className={`draft-squad-avatar${compact ? ' mini-operator-card-host' : ''}`}
@@ -83,22 +140,14 @@ export function DraftRosterAvatar({
       {compact ? (
         <MiniOperatorCard
           operator={operator}
-          artwork={
-            imageUrl ? (
-              <img src={imageUrl} alt="" draggable={false} />
-            ) : (
-              <span aria-hidden="true">{operator.name.slice(0, 1)}</span>
-            )
-          }
+          artwork={avatar ?? <span aria-hidden="true">{operator.name.slice(0, 1)}</span>}
         />
       ) : (
         <>
           {operator.faction.main && (
             <FactionIcon id={operator.faction.main} className="draft-squad-avatar__faction-logo" />
           )}
-          {imageUrl ? (
-            <img src={imageUrl} alt="" draggable={false} />
-          ) : (
+          {avatar ?? (
             <span className="draft-squad-avatar__fallback" aria-hidden="true">
               {operator.name.slice(0, 1)}
             </span>
@@ -132,17 +181,11 @@ export function DraftRosterAvatar({
 
 export default function DraftSquadGrid({
   state,
-  completedAt,
   operators,
 }: DraftSquadGridProps): React.JSX.Element {
   const operatorById = operatorIndex(operators).byId
   const squad = resolveDraftSquadPresentation(state)
   const finalized = state.status === 'complete'
-  const shareResult: SquadShareResult = {
-    mode: 'Draft Mode',
-    generatedAt: completedAt ?? new Date(),
-    members: state.draftedOperatorIds.map((id) => operatorById.get(id) ?? null),
-  }
 
   return (
     <section
@@ -155,34 +198,53 @@ export default function DraftSquadGrid({
         </div>
       )}
 
-      {finalized ? (
-        <div className="draft-finalized-squad-grid">
-          <SquadResultGrid result={shareResult} />
-        </div>
-      ) : (
-        <div className="draft-squad-layout">
-          <div className="draft-squad-grid" aria-label="Selected squad slots">
-            {squad.slots.map((slot) => {
-              const operator = slot.operatorId ? (operatorById.get(slot.operatorId) ?? null) : null
-              return (
-                <div
-                  className={`draft-squad-slot draft-squad-slot--${slot.state}`}
-                  key={slot.slotNumber}
-                  aria-label={`Squad slot ${slot.slotNumber}: ${
-                    operator ? operator.name : slot.state === 'valid' ? 'open' : 'unavailable'
-                  }`}
-                >
+      <div className="draft-squad-layout">
+        <div className="draft-squad-grid" aria-label="Selected squad slots">
+          {squad.slots.map((slot) => {
+            const operator = slot.operatorId ? (operatorById.get(slot.operatorId) ?? null) : null
+            const forfeited = slot.state === 'invalid' && slot.slotNumber <= state.targetSize
+            return (
+              <div
+                className={`draft-squad-slot draft-squad-slot--${slot.state}`}
+                key={slot.slotNumber}
+                aria-label={`Squad slot ${slot.slotNumber}: ${
+                  operator
+                    ? operator.name
+                    : forfeited
+                      ? 'forfeited'
+                      : slot.state === 'valid'
+                        ? 'open'
+                        : 'unavailable'
+                }`}
+              >
+                <RollSlot roll={operator?.id ?? (forfeited ? 'forfeited' : undefined)}>
                   {operator ? (
                     <DraftRosterAvatar operator={operator} mini />
+                  ) : forfeited ? (
+                    <div className="draft-forfeit-surface" inert>
+                      <DraftForfeitContent
+                        forfeited
+                        artwork={
+                          <img
+                            className="draft-action-artwork"
+                            src={lockedSlotIconUrl}
+                            alt=""
+                            draggable={false}
+                          />
+                        }
+                      />
+                    </div>
+                  ) : finalized ? (
+                    <div className="squad-result-empty" />
                   ) : (
                     <DraftEmptySlotFrame slotNumber={slot.slotNumber} variant={slot.state} />
                   )}
-                </div>
-              )
-            })}
-          </div>
+                </RollSlot>
+              </div>
+            )
+          })}
         </div>
-      )}
+      </div>
     </section>
   )
 }

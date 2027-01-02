@@ -1,18 +1,26 @@
 .draft-decision-plane {
-  --draft-card-gap: 12px;
   --draft-min-card-width: 140px;
   --draft-max-card-width: 174px;
   display: flex;
   flex-wrap: wrap;
   width: 100%;
   max-width: calc(
-    var(--draft-strip-count) * (var(--draft-max-card-width) + var(--draft-card-gap)) -
-      var(--draft-card-gap) + 8px
+    var(--draft-strip-count) * (var(--draft-max-card-width) + var(--draft-card-gap)) - 2 *
+      var(--draft-card-gap) + var(--draft-hold-gap)
   );
   align-items: flex-start;
   justify-content: center;
-  gap: var(--draft-card-gap) 20px;
+  gap: var(--draft-card-gap) var(--draft-hold-gap);
   margin: 0 auto 12px;
+}
+
+/* Draft always uses fixed minicards, independently of viewport or design preference. */
+.app-shell .draft-decision-plane {
+  --draft-min-card-width: 100px;
+  --draft-max-card-width: 100px;
+}
+.app-shell .draft-decision-group .locked-operator-card {
+  width: 100px;
 }
 
 .draft-decision-group {
@@ -289,7 +297,6 @@
   height: 20px;
   padding: 0 4px;
   border-radius: 5px 0 0 5px;
-  color: #e2bd74;
   background: var(--progression-background);
   font-size: 13px;
   font-weight: 900;
@@ -298,12 +305,6 @@
 .operator-card--mini .draft-hold-upkeep {
   height: 16px;
   font-size: 12px;
-}
-.draft-hold-upkeep--neutral {
-  color: #b7b7bd;
-}
-.draft-hold-upkeep--rebate {
-  color: #79d99a;
 }
 
 .draft-hold-surface--empty {
@@ -317,7 +318,6 @@
 :where(:root[data-compact-cards='false']) {
   .app-shell .draft-decision-plane {
     display: flex;
-    gap: var(--draft-card-gap);
   }
 
   .app-shell .draft-decision-plane :is(.draft-decision-group--offers, .draft-decision-side-rail) {

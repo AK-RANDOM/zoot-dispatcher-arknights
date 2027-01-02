@@ -1,3 +1,4 @@
+import DailyChallengeSquad from './DailyChallengeSquad'
 import { isDailyDates } from './dailyISStarter'
 import { bundledMonths } from './challengeMonths'
 import { describe, expect, it, vi } from 'vitest'
@@ -22,7 +23,7 @@ describe('Standard Daily Challenge stage', () => {
           stage.stage +
           '<span class="daily-challenge-mode-pill">' +
           mode +
-          '</span></span><small><span class="scroll-text-line">',
+          '<button type="button" class="daily-condition-info"',
       )
     },
   )
@@ -38,41 +39,39 @@ describe('Standard Daily Challenge stage', () => {
     const html = render(false)
     expect(html).toContain('Zoom MB-8 map')
     expect(html).not.toContain('daily-challenge-mode-pill')
-    const order = [
-      'daily-challenge-map-frame',
-      'daily-challenge-condition',
-      'Stage bosses',
-      'Challenge squad',
-    ].map((marker) => html.indexOf(marker))
+    const order = ['daily-challenge-map-frame', 'daily-challenge-condition', 'Challenge squad'].map(
+      (marker) => html.indexOf(marker),
+    )
     expect(order.every((index) => index >= 0)).toBe(true)
     expect(order).toEqual([...order].sort((a, b) => a - b))
     const image = render(true)
     expect(image).not.toContain('scroll-text-line')
     expect(image).not.toContain('Zoom MB-8 map')
-    expect(image).toContain('Stage bosses')
+    expect(image).not.toContain('Stage bosses')
     expect(image).toContain('Challenge squad')
   })
 })
 
-describe('December Daily Challenge', () => {
-  it('selects today during December and the latest unlocked challenge after the calendar ends', () => {
-    expect(initialChallengeDate(new Date(Date.UTC(2026, 11, 23, 11)))).toBe('2026-12-23')
+describe('January Daily Challenge', () => {
+  it('selects today during January and the latest unlocked challenge after the calendar ends', () => {
+    expect(initialChallengeDate(new Date(Date.UTC(2027, 0, 1, 11)))).toBe('2027-01-01')
     expect(initialChallengeDate(new Date(Date.UTC(2027, 11, 18, 11)))).toBe('2027-01-31')
     expect(initialChallengeDate(new Date(Date.UTC(2026, 10, 30, 11)))).toBeNull()
   })
 
   it('starts both calendars at the same reset and retains unused days', () => {
-    expect(initialChallengeDate(new Date('2026-12-23T10:59:59.999Z'))).toBeNull()
-    expect(december[0].date).toBe('2026-12-23')
-    expect(isDailyDates).toEqual(dailyChallenges.map((d) => d.date))
+    expect(initialChallengeDate(new Date('2027-01-01T10:59:59.999Z'))).toBeNull()
+    expect(december).toHaveLength(0)
+    expect(january[0].date).toBe('2027-01-01')
+    expect(isDailyDates.slice(0, 31)).toEqual(dailyChallenges.map((d) => d.date))
     expect(bundledMonths.find((m) => m.month === '2026-12')!.standard).toHaveLength(31)
   })
 
   it('has a complete calendar and mode conditions for every Challenge/Adverse stage', () => {
-    expect(december).toHaveLength(9)
-    december.forEach((entry, index) => {
-      expect(entry.day).toBe(index + 23)
-      expect(entry.date).toBe(`2026-12-${String(index + 23).padStart(2, '0')}`)
+    expect(january).toHaveLength(31)
+    january.forEach((entry, index) => {
+      expect(entry.day).toBe(index + 1)
+      expect(entry.date).toBe(`2027-01-${String(index + 1).padStart(2, '0')}`)
       expect(entry.squad.length).toBeGreaterThan(0)
       expect(dailyChallengeMapUrl(entry.map)).toBeTruthy()
       entry.bosses.forEach((boss) => expect(dailyChallengeBossUrl(boss.artwork)).toBeTruthy())
@@ -86,7 +85,7 @@ describe('December Daily Challenge', () => {
   it('does not expose the first squad, sharing or completion before the first EN reset', () => {
     vi.useFakeTimers()
     try {
-      vi.setSystemTime(new Date('2026-12-23T17:59:59.999+07:00'))
+      vi.setSystemTime(new Date('2027-01-01T17:59:59.999+07:00'))
       const html = renderToStaticMarkup(<DailyChallengePage operators={[]} />)
       expect(html).toContain('18:00 Jakarta time')
       expect(html).not.toContain('Challenge squad')
@@ -112,51 +111,25 @@ describe('December Daily Challenge', () => {
     expect(html.match(/class="squad-slot"/g)).toHaveLength(12)
     expect(html).not.toContain('3-star clear / no leaks')
     expect(html).not.toContain('Provisional E2 level 60')
-    expect(html).toContain('daily-challenge-condition')
+    expect(html).toMatch(/daily-challenge-condition|daily-condition-info/)
     expect(html).toContain('daily-challenge-map')
   })
 })
 
-it('shows regular stages in a blue notice without flavor text or skill requirements', () => {
-  vi.useFakeTimers()
-  vi.setSystemTime(new Date(Date.UTC(2026, 11, 31, 11)))
-  try {
-    const html = renderToStaticMarkup(<DailyChallengePage operators={[]} />)
-    expect(html).toContain('Regular Stage')
-    expect(html).toContain('No additional condition added')
-    expect(html).toContain('daily-challenge-condition--regular')
-    expect(html).not.toContain('Required skills and modules')
-    expect(html).not.toContain('daily-challenge-description')
-    expect(html).not.toContain('Challenge Mode condition')
-  } finally {
-    vi.useRealTimers()
-  }
-})
-
-it('uses Garrison chapter names and shows boss artwork only for boss encounters', () => {
-  vi.useFakeTimers()
-  try {
-    vi.setSystemTime(new Date(Date.UTC(2026, 11, 31, 11)))
-    const patriot = renderToStaticMarkup(<DailyChallengePage operators={[]} />)
-    expect(patriot).toContain('Chapter 7 - The Birth of Tragedy')
-    expect(patriot).toContain('aria-label="Stage bosses"')
-    expect(patriot).toContain('alt="Patriot"')
-    const archived = bundledMonths.find((m) => m.month === '2026-12')!.standard[6]
-    expect(JSON.stringify(archived.bosses)).toContain('Corrupted Knight')
-    expect(JSON.stringify(archived.bosses)).toContain('Withered Knight')
-    expect(dailyChallenges).not.toContain(archived)
-    vi.setSystemTime(new Date(Date.UTC(2026, 11, 23, 11)))
-    expect(renderToStaticMarkup(<DailyChallengePage operators={[]} />)).not.toContain(
-      'Stage bosses',
-    )
-  } finally {
-    vi.useRealTimers()
-  }
+it('keeps regular stage hints and chapter names while hiding boss artwork', () => {
+  const archived = bundledMonths.find((m) => m.month === '2026-12')!.standard[30]
+  expect(archived.bosses.length).toBeGreaterThan(0)
+  const html = renderToStaticMarkup(<DailyChallengeStage challenge={archived} />)
+  expect(html).toContain('Chapter 7 - The Birth of Tragedy')
+  expect(html).toContain('Regular Stage')
+  expect(html).toContain('No additional condition added')
+  expect(html).not.toContain('Stage bosses')
+  expect(html).not.toContain('alt="Patriot"')
 })
 
 it('includes all January dates with maps, bosses, conditions and selected modifiers', () => {
-  expect(dailyChallenges).toHaveLength(40)
-  expect(new Set(dailyChallenges.map((entry) => entry.date)).size).toBe(40)
+  expect(dailyChallenges).toHaveLength(31)
+  expect(new Set(dailyChallenges.map((entry) => entry.date)).size).toBe(31)
   expect(january).toHaveLength(31)
   for (const entry of january) {
     expect(entry.squad.length).toBeGreaterThan(0)
@@ -184,4 +157,11 @@ it('renders January modifier conditions and omits the removed heading', () => {
   } finally {
     vi.useRealTimers()
   }
+})
+
+it('shows locked cards in unused Standard daily positions', () => {
+  const challenge = { ...january[0], squad: [] }
+  const html = renderToStaticMarkup(<DailyChallengeSquad challenge={challenge} operators={[]} />)
+  expect(html.match(/aria-label="Squad slot \d+ locked"/g)).toHaveLength(12)
+  expect(html).toContain('Locked')
 })

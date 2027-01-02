@@ -24,7 +24,9 @@ describe('Draft square appearance avatars', () => {
     expect(squadSource).toContain(
       "import { useOperatorAppearanceAvatar } from '../../../components/common/operatorAppearance'",
     )
-    expect(squadSource).toContain('const { imageUrl } = useOperatorAppearanceAvatar(operator)')
+    expect(squadSource).toMatch(
+      /useOperatorAppearanceAvatar\(\s*operator,\s*undefined,\s*design !== 'locked'/,
+    )
     expect(squadSource).not.toContain('useOperatorAppearanceImage')
   })
 

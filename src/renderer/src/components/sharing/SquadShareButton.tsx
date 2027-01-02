@@ -53,9 +53,10 @@ function ShareText({ result }: { result: SquadShareResult }): React.JSX.Element 
 }
 
 async function captureSquadImage(node: HTMLElement): Promise<Blob> {
-  const [{ toBlob }, { default: archivo }] = await Promise.all([
+  const [{ toBlob }, { default: archivo }, { default: endfield }] = await Promise.all([
     import('html-to-image'),
     import('../../assets/Archivo-Variable.ttf?inline'),
+    import('../../assets/EndfieldByButan.ttf?inline'),
   ])
   const images = [...node.querySelectorAll('img')]
   const decoded = await Promise.allSettled(images.map((image) => image.decode()))
@@ -70,6 +71,10 @@ async function captureSquadImage(node: HTMLElement): Promise<Blob> {
       src: url("${archivo}") format('truetype');
       font-weight: 100 900;
       font-stretch: 62% 125%;
+    }
+    @font-face {
+      font-family: LockedEndfield;
+      src: url("${endfield}") format('truetype');
     }`,
     fetchRequestInit: { signal: AbortSignal.timeout(20_000) },
     filter: (child) => !(child instanceof HTMLImageElement && failed.has(child)),

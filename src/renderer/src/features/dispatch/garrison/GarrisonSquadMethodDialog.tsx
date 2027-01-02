@@ -23,16 +23,20 @@ export default function GarrisonSquadMethodDialog({
           onMouseDown={(event) => event.stopPropagation()}
         >
           <h3 id="garrison-squad-method-title">
-            {includeManual ? 'Create Garrison squad' : 'Generate Garrison squad'}
+            {includeManual
+              ? 'Create Garrison squad'
+              : 'Generate Garrison squad · ' + (stage.name.trim() || 'Untitled Stage')}
           </h3>
-          <label className="garrison-squad-method-name">
-            Stage name
-            <input
-              autoFocus
-              value={stage.name}
-              onChange={(event) => onNameChange(event.target.value)}
-            />
-          </label>
+          {includeManual && (
+            <label className="garrison-squad-method-name">
+              Stage name
+              <input
+                autoFocus
+                value={stage.name}
+                onChange={(event) => onNameChange(event.target.value)}
+              />
+            </label>
+          )}
           <div className="garrison-squad-methods">
             {includeManual && (
               <button type="button" className="secondary-button" onClick={() => onSelect('manual')}>

@@ -1,3 +1,4 @@
+import { useRollReady } from './RollSlot'
 import useTouchCardActions from '../../hooks/useTouchCardActions'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
 import type { Operator } from '../../../../shared/operators/operator'
@@ -15,6 +16,8 @@ import MiniOperatorCard from './MiniOperatorCard'
 import useWrappedOperatorName from '../../hooks/useWrappedOperatorName'
 import OperatorEliteLevel, { UnownedOperatorIndicator } from './OperatorEliteLevel'
 import './OperatorCard.css'
+import { useCardDesign } from '../../persistence/cardDesignPreferences'
+import LockedOperatorCard from './LockedOperatorCard'
 
 interface OperatorCardProps {
   forceCompact?: boolean
@@ -27,10 +30,23 @@ interface OperatorCardProps {
   replayOnRandomize?: boolean
   showPersonalProgression?: boolean
   scrollName?: boolean
+  info?: ReactNode
+  generatedLoadout?: import('../../features/dispatch/standard/standardLoadouts').RolledLoadout
+  showLoadout?: boolean
 }
 
 export default function OperatorCard(props: OperatorCardProps): React.JSX.Element {
   const smallViewport = useCompactDispatchViewport()
+  const design = useCardDesign()
+  if (design === 'locked') {
+    return (
+      <LockedOperatorCard
+        {...props}
+        showLoadout={props.showLoadout ?? props.variant !== 'draft-compact'}
+        compact={props.forceCompact || (props.responsiveCompact && smallViewport)}
+      />
+    )
+  }
   return props.forceCompact || (props.responsiveCompact && smallViewport) ? (
     <CompactOperatorCard {...props} />
   ) : (
@@ -47,7 +63,6 @@ function CompactOperatorCard(props: OperatorCardProps): React.JSX.Element {
       artwork={{
         ...avatar,
         usingPortrait: false,
-        loading: avatar.imageUrl === null,
       }}
     />
   )
@@ -64,6 +79,7 @@ function OperatorCardBody({
   operator,
   variant = 'standard',
   topRightAdornment,
+  info,
   overlay,
   animationKey = 0,
   replayOnRandomize = true,
@@ -75,6 +91,10 @@ function OperatorCardBody({
 }): React.JSX.Element {
   const { imageUrl, usingPortrait, loading, choice: artworkPreference } = artwork
   const [failedImageUrl, setFailedImageUrl] = useState<string | null>(null)
+  const [loadedImageUrl, setLoadedImageUrl] = useState<string | null>(null)
+  useRollReady(
+    !loading && (!imageUrl || loadedImageUrl === imageUrl || failedImageUrl === imageUrl),
+  )
   const importedAccount = useImportedArknightsAccount() ?? null
   const preferences = loadOperatorPreferences()
   const showAccountProgression =
@@ -117,6 +137,7 @@ function OperatorCardBody({
         src={imageUrl}
         alt=""
         draggable={false}
+        onLoad={() => setLoadedImageUrl(imageUrl)}
         onError={() => setFailedImageUrl(imageUrl)}
       />
     ) : (
@@ -162,8 +183,11 @@ function OperatorCardBody({
         </>
       )}
 
-      {topRightAdornment && (
-        <div className="operator-card__top-right-adornment">{topRightAdornment}</div>
+      {(topRightAdornment || info) && (
+        <div className="operator-card__top-right-adornment">
+          {topRightAdornment}
+          {info}
+        </div>
       )}
 
       {overlay && <div className="operator-card__overlay">{overlay}</div>}

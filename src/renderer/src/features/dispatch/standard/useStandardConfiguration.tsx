@@ -1,3 +1,4 @@
+import { readRendererPersistence } from '../../../persistence/rendererPersistenceStorage'
 import { useSetupDraft } from '../draft/useSetupDraft'
 
 import { useState } from 'react'
@@ -32,11 +33,13 @@ export default function useStandardConfiguration({
     squadBoundsAreSimple(liveConstraints) ? 'simple' : 'advanced',
   )
   const [livePresetId, commitPresetId] = useState('builtin:none')
+  const [liveLoadout, commitLoadout] = useState(() => readRendererPersistence().standardLoadout)
   const setup = useSetupDraft({
     constraints: liveConstraints,
     presets: savedPresets,
     mode: liveMode,
     chain: liveChainMode,
+    loadout: liveLoadout,
     preset: livePresetId,
   })
   const [constraints, onConstraintsChange] = setup.field('constraints', (update) =>
@@ -45,6 +48,7 @@ export default function useStandardConfiguration({
   const [userPresets, setUserPresets] = setup.field('presets', savePresets)
   const [constraintMode, setConstraintMode] = setup.field('mode', commitMode)
   const [chainMode, setChainMode] = setup.field('chain', commitChainMode)
+  const [loadout, setLoadout] = setup.field('loadout', commitLoadout)
   const showChainHistory = Boolean(setup.draft && chainMode)
   const [selectedPresetId, setSelectedPresetId] = setup.field('preset', commitPresetId)
   const onMessage = setup.draft ? setup.setNotice : reportMessage
@@ -56,6 +60,10 @@ export default function useStandardConfiguration({
   return {
     advancedConstraints,
     chainMode,
+    loadout,
+    setLoadout,
+    liveLoadout,
+    commitLoadout,
     commitMode,
     commitPresetId,
     constraintMode,

@@ -5,10 +5,13 @@ import { draftConfirmationCopy } from './draftConfirmation'
 const read = (name: string): string => readFileSync(new URL(name, import.meta.url), 'utf8')
 
 describe('Draft execution polish', () => {
-  it('adds semantic spacing before Hold and Forfeit', () => {
+  it('keeps a fixed 16px gap before Hold', () => {
     const css = read('./DraftDecisionPlane.css')
-    expect(css).toContain('.draft-decision-side-rail {')
-    expect(css).toContain('gap: var(--draft-card-gap) 20px;')
+    expect(read('./DraftDecisionPlane.tsx')).toContain(
+      "configuration.actionRules.hold.enabled ? '16px'",
+    )
+    expect(css.split('}')[0]).toContain('gap: var(--draft-card-gap) var(--draft-hold-gap);')
+    expect(css).toContain('gap: var(--draft-card-gap);')
   })
 
   it('places Release inside the Held operator overlay below Pick', () => {
@@ -103,4 +106,21 @@ describe('Draft execution polish', () => {
     expect(app).toContain('targetSize={DEFAULT_DRAFT_TARGET_SIZE}')
     expect(app).not.toContain('targetSize={constraints.squadSize}')
   })
+})
+
+it('keeps offers mounted between rounds and starts only round one with empty operator cards', () => {
+  for (const file of ['./DraftDecisionPlane.tsx', './DraftSessionView.tsx']) {
+    const source = read(file)
+    expect(source).toMatch(/initialContent=\{\s*state.roundNumber === 1/)
+    expect(source).toContain('<DraftEmptyOffer />')
+    expect(source).not.toContain("key={state.roundNumber + ':' + index}")
+  }
+  expect(read('./DraftSquadGrid.tsx')).not.toContain('initialContent')
+})
+
+it('keeps the Draft economy summary out of General', () => {
+  const view = read('./DraftSessionView.tsx')
+  expect(view).not.toContain('DraftFeatureSummary')
+  expect(view).toContain('<DraftProbabilitySummary')
+  expect(view).toContain('content: economy && <DraftEconomySummary')
 })

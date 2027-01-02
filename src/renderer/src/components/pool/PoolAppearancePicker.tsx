@@ -1,11 +1,13 @@
 import { watchArtwork } from '../artwork/artworkUrls'
 import { useEffect, useRef, useState } from 'react'
-import type { CSSProperties } from 'react'
+import type { Operator } from '../../../../shared/operators/operator'
+import type { CSSProperties, ReactNode } from 'react'
 import { importedAccountOwnsSkin } from '../../../../shared/account/arknightsAccountReconciliation'
 import type { ReleaseServer } from '../../../../shared/operators/operator'
 import { skinDisplayName, skinAvailableInRegion } from '../../../../shared/artwork/skinMetadata'
 import { appearanceChoiceForOperator, resolveAccountAppearance } from '../common/operatorAppearance'
-import MiniOperatorCard from '../operators/MiniOperatorCard'
+import { EliteIcon } from '../operators/OperatorEliteLevel'
+import LockedOperatorCard from '../operators/LockedOperatorCard'
 import ModalLayer from '../common/ModalLayer'
 
 const AMIYA_CASTER_ID = 'char_002_amiya'
@@ -115,13 +117,11 @@ function defaultArtChoice(defaultArt, index, count, operatorId) {
   if (index === count - 1) return 'e2'
   return `skin:${defaultArt.id}`
 }
-function defaultArtDisplayLabel(operatorId, defaultArt, choice, fallbackLabel) {
-  if (operatorId === AMIYA_CASTER_ID && defaultArt.phase !== undefined) {
-    return `Elite ${defaultArt.phase}`
-  }
-  if (choice === 'e1') return 'Elite 1'
-  if (choice === 'e2') return 'Elite 2'
-  return fallbackLabel
+function defaultArtElite(operatorId, art, choice): 0 | 1 | 2 | undefined {
+  if (operatorId === AMIYA_CASTER_ID && art.phase !== undefined) return art.phase
+  if (choice === 'e1') return 1
+  if (choice === 'e2') return 2
+  return undefined
 }
 export function randomOutfitChoice(
   operator,
@@ -145,13 +145,45 @@ export function randomOutfitChoice(
   ]
   return choices[Math.floor(random() * choices.length)]
 }
-function AppearanceArt({ operator, selected, children }) {
+function AppearanceArt({
+  operator,
+  selected,
+  children,
+  elite,
+  skinName,
+}: {
+  operator: Operator
+  selected: boolean
+  children: ReactNode
+  elite?: 0 | 1 | 2
+  skinName?: string
+}) {
+  const label = elite === undefined ? skinName : 'Elite ' + elite
   return (
-    <span className="pool-appearance-art mini-operator-card-host" data-rarity={operator.rarity}>
-      <MiniOperatorCard operator={operator} artwork={children} />
+    <span className="pool-appearance-art pool-appearance-art--locked">
+      <LockedOperatorCard
+        compact
+        operator={operator}
+        artwork={children}
+        showPersonalProgression={false}
+        showLoadout={false}
+        placeholder={
+          label && (
+            <span className="pool-skin-label">
+              {elite !== undefined && (
+                <span aria-hidden="true">
+                  <EliteIcon elite={elite} />
+                </span>
+              )}
+              <ScrollingOutfitName text={label} />
+            </span>
+          )
+        }
+      />
       {selected && (
-        <span className="pool-appearance-equipped" aria-hidden="true">
+        <span className="pool-appearance-equipped" aria-label="Selected artwork">
           <svg
+            aria-hidden="true"
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -222,7 +254,7 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
               {defaultArts.length > 0
                 ? defaultArts.map((art, index) => {
                     const choice = defaultArtChoice(art, index, defaultArts.length, operator.id)
-                    const displayLabel = defaultArtDisplayLabel(operator.id, art, choice, art.label)
+                    const elite = defaultArtElite(operator.id, art, choice)
                     return (
                       <button
                         key={art.id}
@@ -231,12 +263,14 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
                         aria-pressed={selected === choice}
                         onClick={() => onChoose(choice)}
                       >
-                        <AppearanceArt operator={operator} selected={selected === choice}>
-                          <AppearanceAvatar avatarId={art.avatarId} fallbackLabel={displayLabel} />
+                        <AppearanceArt
+                          operator={operator}
+                          selected={selected === choice}
+                          elite={elite}
+                          skinName={art.label}
+                        >
+                          <AppearanceAvatar avatarId={art.avatarId} fallbackLabel={art.label} />
                         </AppearanceArt>
-                        <span className="pool-appearance-tile__copy">
-                          <strong>{displayLabel}</strong>
-                        </span>
                       </button>
                     )
                   })
@@ -249,12 +283,13 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
                         aria-pressed={selected === choice}
                         onClick={() => onChoose(choice)}
                       >
-                        <AppearanceArt operator={operator} selected={selected === choice}>
+                        <AppearanceArt
+                          operator={operator}
+                          selected={selected === choice}
+                          elite={choice === 'e1' ? 1 : 2}
+                        >
                           <PromotionChoiceAvatar operatorId={operator.id} promotionArt={choice} />
                         </AppearanceArt>
-                        <span className="pool-appearance-tile__copy">
-                          <strong>{choice === 'e1' ? 'Elite 1' : 'Elite 2'}</strong>
-                        </span>
                       </button>
                     ),
                   )}
@@ -283,7 +318,14 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
                         aria-pressed={selected === choice}
                         onClick={() => onChoose(choice)}
                       >
-                        <AppearanceArt operator={operator} selected={selected === choice}>
+                        <AppearanceArt
+                          operator={operator}
+                          selected={selected === choice}
+                          skinName={
+                            skinDisplayName(skin, preferences.gameLocale) +
+                            (artVariant === 2 ? ' #2' : '')
+                          }
+                        >
                           <OutfitChoiceAvatar
                             operatorId={operator.id}
                             skinId={skin.id}
@@ -291,14 +333,8 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
                             fallbackLabel="?"
                           />
                         </AppearanceArt>
-                        <span className="pool-appearance-tile__copy">
-                          <ScrollingOutfitName
-                            text={
-                              skinDisplayName(skin, preferences.gameLocale) +
-                              (artVariant === 2 ? ' #2' : '')
-                            }
-                          />
-                          {importedAccount && (
+                        {importedAccount && (
+                          <span className="pool-appearance-tile__copy">
                             <small
                               className={
                                 importedAccountOwnsSkin(importedAccount, skin.id)
@@ -310,8 +346,8 @@ function AppearancePicker({ operator, preferences, importedAccount, onChoose, on
                                 ? 'Owned'
                                 : 'Not Owned'}
                             </small>
-                          )}
-                        </span>
+                          </span>
+                        )}
                       </button>
                     )
                   })}

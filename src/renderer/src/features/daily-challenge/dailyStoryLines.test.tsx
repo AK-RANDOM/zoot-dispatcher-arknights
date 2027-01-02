@@ -1,8 +1,9 @@
-import { expect, it, vi } from 'vitest'
+import { expect, it } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { dailyStoryLine } from './dailyStoryLines'
 import { dailyChallenges } from './dailyChallenges'
-import DailyChallengePage from './DailyChallengePage'
+import DailyChallengeStage from './DailyChallengeStage'
+import { bundledMonths } from './challengeMonths'
 
 it('provides a valid story-line icon for every published daily challenge', () => {
   for (const challenge of dailyChallenges) {
@@ -20,13 +21,8 @@ it('uses the game story-map assignments for events and main chapters', () => {
 })
 
 it('shows the curator event and mode label above the stage', () => {
-  vi.useFakeTimers()
-  vi.setSystemTime(new Date(Date.UTC(2026, 11, 29, 11)))
-  try {
-    const html = renderToStaticMarkup(<DailyChallengePage operators={[]} />)
-    expect(html).toContain('Side Story KA: ')
-    expect(html.indexOf('Maria Nearl')).toBeLessThan(html.indexOf('<h3>'))
-  } finally {
-    vi.useRealTimers()
-  }
+  const stage = bundledMonths.find((m) => m.month === '2026-12')!.standard[28]
+  const html = renderToStaticMarkup(<DailyChallengeStage challenge={stage} />)
+  expect(html).toContain('Side Story KA: ')
+  expect(html.indexOf('Maria Nearl')).toBeLessThan(html.indexOf('<h3>'))
 })

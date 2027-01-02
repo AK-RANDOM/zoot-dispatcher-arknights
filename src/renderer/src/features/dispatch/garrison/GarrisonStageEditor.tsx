@@ -13,6 +13,9 @@ import OperatorSelector, {
 import { DraftEmptySlotFrame, DraftRosterAvatar } from '../draft/DraftSquadGrid'
 import ModalLayer from '../../../components/common/ModalLayer'
 import GarrisonActionIcon from './GarrisonActionIcon'
+import RollSlot from '../../../components/operators/RollSlot'
+import OperatorCard from '../../../components/operators/OperatorCard'
+import { useCardDesign } from '../../../persistence/cardDesignPreferences'
 
 const PRIMARY_SLOT_COUNT = GARRISON_STAGE_CAPACITY - 1
 
@@ -48,6 +51,7 @@ export default function GarrisonStageEditor({
   onGenerate: () => void
 }): React.JSX.Element {
   const [editingSlotIndex, setEditingSlotIndex] = useState<number | null>(null)
+  const cardDesign = useCardDesign()
   const operatorById = operatorIndex(operators).byId
   const editingOperatorId =
     editingSlotIndex === null ? null : (stage.operatorIds[editingSlotIndex] ?? null)
@@ -121,8 +125,14 @@ export default function GarrisonStageEditor({
     stage.operatorIds,
   ])
 
+  // Only direct edits roll. Removing a slot can shift the entire remaining roster.
+  const [edits, setEdits] = useState<Record<number, number>>({})
   const replaceSlot = (slotIndex: number, operatorId: string): void => {
     if (operatorOptions.find((option) => option.operator.id === operatorId)?.disabled) return
+    const target = Math.min(slotIndex, stage.operatorIds.length)
+    if (stage.operatorIds[target] !== operatorId) {
+      setEdits((previous) => ({ ...previous, [target]: (previous[target] ?? 0) + 1 }))
+    }
     const next = [...stage.operatorIds]
     if (slotIndex < next.length) next[slotIndex] = operatorId
     else next.push(operatorId)
@@ -152,6 +162,37 @@ export default function GarrisonStageEditor({
     const operatorId = stage.operatorIds[slotIndex]
     const operator = operatorId ? (operatorById.get(operatorId) ?? null) : null
     const slotNumber = slotIndex + 1
+
+    if (cardDesign === 'locked') {
+      const actions = (
+        <div className="draft-operator-actions">
+          <button type="button" onClick={() => openSlot(slotIndex)}>
+            {operatorId ? 'Modify' : 'Add'}
+          </button>
+          {operatorId && (
+            <button type="button" onClick={() => clearSlot(slotIndex)}>
+              Clear
+            </button>
+          )}
+        </div>
+      )
+      return (
+        <div className="draft-squad-slot garrison-stage-slot" key={slotNumber}>
+          <RollSlot roll={String(edits[slotIndex] ?? 0)}>
+            {operator ? (
+              <OperatorCard forceCompact operator={operator} overlay={actions} />
+            ) : (
+              <DraftEmptySlotFrame
+                slotNumber={slotNumber}
+                variant="valid"
+                label={operatorId || undefined}
+                overlay={actions}
+              />
+            )}
+          </RollSlot>
+        </div>
+      )
+    }
 
     return (
       <div

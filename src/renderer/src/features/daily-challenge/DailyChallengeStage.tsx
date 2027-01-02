@@ -3,13 +3,64 @@ import { useStageText } from './stageLanguage'
 import useTouchCardActions from '../../hooks/useTouchCardActions'
 import useImageRecovery from '../../hooks/useImageRecovery'
 import ScrollText from '../../components/common/ScrollText'
-import { useRef, type ReactNode } from 'react'
+import { useState, useRef, type ReactNode } from 'react'
 import { dailyStoryLine } from './dailyStoryLines'
 import { dailyChallengeMapUrl } from './dailyChallengeMaps'
-import { dailyChallengeBossUrl } from './dailyChallengeBosses'
+import RollSlot, { useRollReady } from '../../components/operators/RollSlot'
+
 import type { dailyChallenges } from './dailyChallenges'
 import './DailyChallengePage.css'
 
+function StageMap({ map, stage }: { map: ReturnType<typeof useImageRecovery>; stage: string }) {
+  const [loaded, setLoaded] = useState(false)
+  useRollReady(!map.src || loaded)
+  return map.src ? (
+    <img
+      className="daily-challenge-map"
+      fetchPriority="high"
+      loading="eager"
+      {...map}
+      onLoad={() => setLoaded(true)}
+      alt={stage + ' map layout'}
+    />
+  ) : (
+    <span className="daily-challenge-map-unavailable">Artwork unavailable</span>
+  )
+}
+function ConditionInfo({ text, label }: { text: string; label: string }) {
+  const [open, setOpen] = useState(false)
+  return (
+    <button
+      type="button"
+      className="daily-condition-info"
+      aria-label={label}
+      aria-expanded={open}
+      aria-describedby="daily-condition-text"
+      onPointerEnter={(e) => {
+        if (e.pointerType === 'mouse') setOpen(true)
+      }}
+      onPointerLeave={(e) => {
+        if (e.pointerType === 'mouse') setOpen(false)
+      }}
+      onClick={(e) =>
+        setOpen(
+          e.detail && e.nativeEvent instanceof PointerEvent && e.nativeEvent.pointerType === 'mouse'
+            ? true
+            : !open,
+        )
+      }
+      onBlur={() => setOpen(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') setOpen(false)
+      }}
+    >
+      i
+      <span role="tooltip" id="daily-condition-text" hidden={!open}>
+        {text}
+      </span>
+    </button>
+  )
+}
 export default function DailyChallengeStage({
   challenge: canonical,
   children,
@@ -35,41 +86,28 @@ export default function DailyChallengeStage({
         : challenge.eventTitle
   const details = (
     <>
-      <div
-        className={`validation-box daily-challenge-condition${challenge.condition ? '' : ' daily-challenge-condition--regular'}`}
-      >
-        <h4>
-          {challenge.condition
-            ? challenge.mode === 'Adverse'
-              ? t('daily.adverse')
-              : t('daily.challenge')
-            : t('daily.regular')}
-        </h4>
-        <p>{challenge.condition || t('daily.regularHint')}</p>
-        {challenge.modifiers.length > 0 && (
-          <ul className="daily-challenge-modifiers" aria-label="Selected stage modifiers">
-            {challenge.modifiers.map((modifier) => (
-              <li key={modifier.id}>
-                <strong>{modifier.label}:</strong> {modifier.text}
-              </li>
-            ))}
-          </ul>
-        )}
-      </div>
-      {challenge.bosses.length > 0 && (
-        <section className="daily-challenge-bosses" aria-label="Stage bosses">
-          <div className="daily-challenge-boss-list">
-            {challenge.bosses.map((boss) => (
-              <div className="daily-challenge-boss" key={boss.id}>
-                <img src={dailyChallengeBossUrl(boss.artwork)} alt={boss.name} />
-                <div className="daily-challenge-boss-info">
-                  <h4>{t('daily.boss')}</h4>
-                  <p>{boss.name}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
+      {(forImage || !challenge.condition) && (
+        <div
+          className={`validation-box daily-challenge-condition${challenge.condition ? '' : ' daily-challenge-condition--regular'}`}
+        >
+          <h4>
+            {challenge.condition
+              ? challenge.mode === 'Adverse'
+                ? t('daily.adverse')
+                : t('daily.challenge')
+              : t('daily.regular')}
+          </h4>
+          <p>{challenge.condition || t('daily.regularHint')}</p>
+        </div>
+      )}
+      {challenge.modifiers.length > 0 && (
+        <ul className="daily-challenge-modifiers" aria-label="Selected stage modifiers">
+          {challenge.modifiers.map((modifier) => (
+            <li key={modifier.id}>
+              <strong>{modifier.label}:</strong> {modifier.text}
+            </li>
+          ))}
+        </ul>
       )}
     </>
   )
@@ -108,7 +146,18 @@ export default function DailyChallengeStage({
               <span className="daily-challenge-stage-id">
                 {challenge.stage}
                 {(challenge.mode === 'Challenge' || challenge.mode === 'Adverse') && (
-                  <span className="daily-challenge-mode-pill">{challenge.mode}</span>
+                  <span className="daily-challenge-mode-pill">
+                    {challenge.mode}
+                    {!forImage && challenge.condition && (
+                      <ConditionInfo
+                        key={challenge.date}
+                        label={
+                          challenge.mode === 'Adverse' ? t('daily.adverse') : t('daily.challenge')
+                        }
+                        text={challenge.condition}
+                      />
+                    )}
+                  </span>
                 )}
               </span>
               <small>
@@ -122,15 +171,9 @@ export default function DailyChallengeStage({
         <div className="daily-challenge-media-row">
           <div className="daily-challenge-stage-info">
             <div ref={mapRef} {...mapActions} className="daily-challenge-map-frame">
-              {map.src ? (
-                <img
-                  className="daily-challenge-map"
-                  {...map}
-                  alt={challenge.stage + ' map layout'}
-                />
-              ) : (
-                <span className="daily-challenge-map-unavailable">Artwork unavailable</span>
-              )}
+              <RollSlot roll={forImage ? undefined : challenge.date}>
+                <StageMap map={map} stage={challenge.stage} />
+              </RollSlot>
               {canZoom && (
                 <div className="daily-challenge-map-actions draft-operator-actions">
                   <button

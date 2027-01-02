@@ -1,3 +1,4 @@
+import { useCardDesign } from '../../persistence/cardDesignPreferences'
 import ClassIcon from '../common/ClassIcon'
 import type { SlotConstraint } from '../../../../shared/squad/constraints'
 import {
@@ -82,6 +83,7 @@ export default function SlotClassConstraintIndicator({
 }): React.JSX.Element | null {
   const items = buildSlotClassIndicatorItems(constraint, operators, classes)
   const smallViewport = useCompactDispatchViewport()
+  const design = useCardDesign()
   if (items.length === 0) return null
 
   const { visible, overflow } = splitSlotClassIndicatorItems(items, maxVisible)
@@ -106,7 +108,10 @@ export default function SlotClassConstraintIndicator({
           key={operatorClass}
           className={`slot-class-constraint-item${subclassCount !== null ? ' is-subfiltered' : ''}`}
         >
-          <ClassIcon operatorClass={operatorClass} variant={smallViewport ? 'simple' : 'regular'} />
+          <ClassIcon
+            operatorClass={operatorClass}
+            variant={smallViewport && design !== 'locked' ? 'simple' : 'regular'}
+          />
           {subclassCount !== null && (
             <span className="slot-class-constraint-subcount" aria-hidden="true">
               {subclassCount}

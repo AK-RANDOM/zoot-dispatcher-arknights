@@ -1,3 +1,6 @@
+import DraftForfeitContent from './DraftForfeitContent'
+import DraftEmptyOffer from './DraftEmptyOffer'
+import RollSlot, { useRollReady } from '../../../components/operators/RollSlot'
 import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import type { CSSProperties } from 'react'
 import type {
@@ -29,6 +32,7 @@ interface DraftDecisionPlaneProps {
 }
 
 function DraftActionArtwork({ variant }: { variant: 'hold' | 'forfeit' }): React.JSX.Element {
+  useRollReady(true)
   return (
     <img
       className="draft-action-artwork"
@@ -57,17 +61,10 @@ function ForfeitSurface({
       title={presentation.blockReasonLabel ? `${label}. ${presentation.blockReasonLabel}` : label}
       onClick={onForfeit}
     >
-      <DraftActionArtwork variant="forfeit" />
-      <span
-        className={`draft-operator-price draft-operator-price--${presentation.economy.tone}`}
-        aria-hidden="true"
-      >
-        {presentation.economy.amount}
-      </span>
-      <span className="draft-forfeit-surface__body">
-        <strong>Forfeit</strong>
-        <span>End this round without taking an operator.</span>
-      </span>
+      <DraftForfeitContent
+        artwork={<DraftActionArtwork variant="forfeit" />}
+        economy={presentation.economy}
+      />
     </button>
   )
 }
@@ -101,7 +98,10 @@ export default function DraftDecisionPlane({
   const sideCardCount = (configuration.actionRules.hold.enabled ? 1 : 0) + (forfeit ? 1 : 0)
   const offerCardCount = Math.max(1, offeredOperators.length)
   const stripCardCount = offerCardCount + sideCardCount
-  const planeStyle = { '--draft-strip-count': stripCardCount } as CSSProperties
+  const planeStyle = {
+    '--draft-strip-count': stripCardCount,
+    '--draft-hold-gap': configuration.actionRules.hold.enabled ? '16px' : 'var(--draft-card-gap)',
+  } as CSSProperties
   const offersGroupStyle = {
     '--draft-group-count': offerCardCount,
   } as CSSProperties
@@ -117,7 +117,7 @@ export default function DraftDecisionPlane({
         style={offersGroupStyle}
       >
         <div className="draft-decision-offer-grid">
-          {offeredOperators.map((operator) => {
+          {offeredOperators.map((operator, index) => {
             const presentation = resolveDraftOperatorPresentation(
               state,
               operators,
@@ -126,13 +126,18 @@ export default function DraftDecisionPlane({
             )
             const holdAction = presentation.hold?.action
             return (
-              <DraftOperatorCard
-                key={operator.id}
-                operator={operator}
-                presentation={presentation}
-                onPick={() => onPick(operator.id)}
-                onHold={holdAction ? () => onAction(holdAction) : undefined}
-              />
+              <RollSlot
+                key={index}
+                initialContent={state.roundNumber === 1 ? <DraftEmptyOffer /> : null}
+                roll={`${state.roundNumber}:${state.rerollsRemaining}:${operator.id}`}
+              >
+                <DraftOperatorCard
+                  operator={operator}
+                  presentation={presentation}
+                  onPick={() => onPick(operator.id)}
+                  onHold={holdAction ? () => onAction(holdAction) : undefined}
+                />
+              </RollSlot>
             )
           })}
         </div>
@@ -158,32 +163,37 @@ export default function DraftDecisionPlane({
               className="draft-decision-group draft-decision-group--held"
               aria-label="Held operator"
             >
-              {heldOperator ? (
-                <DraftOperatorCard
-                  operator={heldOperator}
-                  presentation={resolveDraftOperatorPresentation(
-                    state,
-                    operators,
-                    heldOperator,
-                    configuration,
-                  )}
-                  currentUpkeep={holdPresentation?.currentUpkeep ?? null}
-                  showHold={false}
-                  onPick={() => onAction({ type: 'pick', operatorId: heldOperator.id })}
-                  releasePresentation={releaseHold}
-                  onRelease={releaseHold ? () => onAction(releaseHold.action) : undefined}
-                />
-              ) : (
-                <div
-                  className="draft-hold-surface draft-hold-surface--empty"
-                  aria-label="Hold: empty"
-                >
-                  <DraftActionArtwork variant="hold" />
-                  <span className="draft-hold-surface__body">
-                    <strong>Hold</strong>
-                  </span>
-                </div>
-              )}
+              <RollSlot roll={heldOperator?.id ?? 'vacant'}>
+                {heldOperator ? (
+                  <DraftOperatorCard
+                    operator={heldOperator}
+                    presentation={resolveDraftOperatorPresentation(
+                      state,
+                      operators,
+                      heldOperator,
+                      configuration,
+                    )}
+                    currentUpkeep={holdPresentation?.currentUpkeep ?? null}
+                    showHold={false}
+                    onPick={() => onAction({ type: 'pick', operatorId: heldOperator.id })}
+                    releasePresentation={releaseHold}
+                    onRelease={releaseHold ? () => onAction(releaseHold.action) : undefined}
+                  />
+                ) : (
+                  <div
+                    className="draft-hold-surface draft-hold-surface--empty"
+                    aria-label="Hold: empty"
+                  >
+                    <DraftActionArtwork variant="hold" />
+                    <span className="draft-hold-surface__body">
+                      <strong>Hold</strong>
+                      <span className="locked-card-placeholder" aria-hidden="true">
+                        ZOOT
+                      </span>
+                    </span>
+                  </div>
+                )}
+              </RollSlot>
             </section>
           )}
           {forfeit && (

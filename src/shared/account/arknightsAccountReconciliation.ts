@@ -4,6 +4,7 @@ import type {
   ImportedOperatorProgress,
 } from './arknightsAccount'
 import type { OperatorDataset } from '../operators/operator'
+import { normalizeOperatorLoadout, type ImportedOperatorLoadout } from './operatorLoadout'
 
 export type ReconciledArknightsSkinAppearance = 'default' | `skin:${string}`
 
@@ -13,7 +14,7 @@ export interface ReconciledArknightsSkinIdentity {
   appearance: ReconciledArknightsSkinAppearance
 }
 
-export interface ImportedAccountOperatorState {
+export interface ImportedAccountOperatorState extends ImportedOperatorLoadout {
   operatorId: string
   level: number
   elite: 0 | 1 | 2
@@ -41,6 +42,7 @@ function stateFromOperator(progress: ImportedOperatorProgress): ImportedAccountO
     elite: progress.elite,
     equippedSkinId: progress.equippedSkinId,
     source: 'operator',
+    ...normalizeOperatorLoadout(progress),
   }
 }
 
@@ -51,6 +53,7 @@ function stateFromForm(form: ImportedOperatorFormProgress): ImportedAccountOpera
     elite: form.elite,
     equippedSkinId: form.equippedSkinId,
     source: 'form',
+    ...normalizeOperatorLoadout(form),
   }
 }
 

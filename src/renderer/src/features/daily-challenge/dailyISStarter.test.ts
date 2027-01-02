@@ -7,15 +7,15 @@ import { shiftChallengeDate } from './dailyChallenges'
 
 const calendar = bundledMonths.flatMap((month) => month.is)
 
-it('uses the IS7 launch dates and the locked January lineup, with fixed vouchers', () => {
+it('starts the IS7 sequence on January 1 and the locked January lineup, with fixed vouchers', () => {
   expect(isDailyDates).toEqual([
-    ...Array.from({ length: 9 }, (_, i) => shiftChallengeDate('2026-12-23', i)),
-    ...Array.from({ length: 31 }, (_, i) => shiftChallengeDate('2027-01-01', i)),
+    ...Array.from({ length: 9 }, (_, i) => shiftChallengeDate('2027-01-01', i)),
+    ...Array.from({ length: 31 }, (_, i) => shiftChallengeDate('2027-01-10', i)),
   ])
   expect(calendar[0].operators).toContain('char_4229_aphris')
-  expect(dailyOpening('2026-12-31', [])?.squad.name).toBe('Geological Investigation Squad')
+  expect(dailyOpening('2027-01-09', [])?.squad.name).toBe('Geological Investigation Squad')
   for (const d of calendar) {
-    const opening = dailyOpening(d.date, [])!
+    const opening = dailyOpening(shiftChallengeDate(d.date, 9), [])!
     expect(opening.classes).toHaveLength(3)
     expect(d.operators).toHaveLength(3)
     if (d.date.startsWith('2026')) expect(opening.theme.number).toBe(7)
@@ -23,8 +23,8 @@ it('uses the IS7 launch dates and the locked January lineup, with fixed vouchers
   }
 })
 it('resolves the reserve in the reshuffled opening and shares the date without setup controls', () => {
-  const date = '2027-01-19'
-  const team = calendar.find((d) => d.date === date)!.operators
+  const date = '2027-01-28'
+  const team = calendar.find((d) => shiftChallengeDate(d.date, 9) === date)!.operators
   expect(team[0]).toBe('char_504_rguard')
   const operators = team.slice(1).map(
     (id) =>

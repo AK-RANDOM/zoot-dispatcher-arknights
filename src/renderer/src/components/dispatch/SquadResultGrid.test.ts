@@ -7,15 +7,18 @@ import type { SquadShareResult } from '../sharing/squadShare'
 
 vi.mock('../operators/OperatorCard', () => ({
   default: ({
+    forceCompact,
     operator,
     showPersonalProgression,
     scrollName,
   }: {
+    forceCompact: boolean
     operator: Operator
     showPersonalProgression: boolean
     scrollName: boolean
   }) =>
     createElement('article', {
+      'data-compact': String(forceCompact),
       'data-operator': operator.id,
       'data-progression': String(showPersonalProgression),
       'data-scroll-name': String(scrollName),
@@ -43,6 +46,8 @@ describe('shared finalized squad grid', () => {
     const image = renderToStaticMarkup(
       createElement(SquadResultGrid, { result: squad, forImage: true }),
     )
+    expect(screen).toContain('data-compact="true"')
+    expect(image).toContain('data-compact="false"')
     expect(screen).toContain('data-progression="true"')
     expect(screen).toContain('data-scroll-name="true"')
     expect(image).toContain('data-progression="false"')

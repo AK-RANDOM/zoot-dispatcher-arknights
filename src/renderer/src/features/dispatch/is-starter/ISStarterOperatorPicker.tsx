@@ -9,27 +9,16 @@ import ClassPickerOption from '../../../components/common/ClassPickerOption'
 type Model = ReturnType<typeof import('./useISStarterSession').default>
 type Props = Pick<
   Model,
-  | 'classes'
-  | 'clearError'
-  | 'current'
-  | 'operatorOptions'
-  | 'selectOperator'
-  | 'setKeptSlots'
-  | 'setPicker'
-  | 'setSelected'
-  | 'setVoucherChoices'
+  'classes' | 'clearError' | 'selectVoucher' | 'operatorOptions' | 'selectOperator' | 'setPicker'
 > & { picker: NonNullable<Model['picker']> }
 export default function ISStarterOperatorPicker({
   classes,
   clearError,
-  current,
+  selectVoucher,
   operatorOptions,
   picker,
   selectOperator,
-  setKeptSlots,
   setPicker,
-  setSelected,
-  setVoucherChoices,
 }: Props): React.JSX.Element {
   return (
     <ModalLayer labelledBy="is-opening-picker-title" onCancel={() => setPicker(null)}>
@@ -66,13 +55,7 @@ export default function ISStarterOperatorPicker({
                   aria-label={value}
                   type="button"
                   onClick={() => {
-                    setVoucherChoices((values) =>
-                      values.map((c, i) => (i === picker.slot ? value : c)),
-                    )
-                    setSelected(current.map((op, i) => (i === picker.slot ? null : op)))
-                    setKeptSlots((slots) =>
-                      slots.map((value, i) => (i === picker.slot ? false : value)),
-                    )
+                    selectVoucher(picker.slot, value)
                     setPicker(null)
                     clearError()
                   }}

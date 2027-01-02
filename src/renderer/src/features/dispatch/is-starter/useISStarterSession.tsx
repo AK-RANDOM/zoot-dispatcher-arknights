@@ -6,7 +6,11 @@ import { ActionError, useActionError } from '../../../components/common/ActionEr
 import { useState } from 'react'
 
 import type { HistoryContext } from '../../../../../shared/history/squadHistory'
-import { type Operator, type ReleaseServer } from '../../../../../shared/operators/operator'
+import {
+  type Operator,
+  type OperatorClass,
+  type ReleaseServer,
+} from '../../../../../shared/operators/operator'
 import {
   IS_RANDOM_VOUCHER_SET_ID,
   IS_VOUCHER_CLASSES,
@@ -238,6 +242,12 @@ export default function useISStarterSession({
     reportError,
     rerollOperator,
     revision,
+    selectVoucher: (slot: number, value: OperatorClass) => {
+      setVoucherChoices((values) => values.map((c, index) => (index === slot ? value : c)))
+      setSelected(current.map((op, index) => (index === slot ? null : op)))
+      setKeptSlots((values) => values.map((kept, index) => (index === slot ? false : kept)))
+      setRevision((values) => values.map((n, index) => (index === slot ? n + 1 : n)))
+    },
     selectOperator,
     selectedStrategy,
     setHopeInput,
@@ -246,10 +256,8 @@ export default function useISStarterSession({
     setKeptVouchers,
     setPending,
     setPicker,
-    setSelected,
     setSetupError,
     setSquadId,
-    setVoucherChoices,
     setVoucherSetId,
     setupError,
     showResult,

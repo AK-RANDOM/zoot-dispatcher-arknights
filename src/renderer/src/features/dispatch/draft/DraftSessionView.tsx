@@ -1,9 +1,10 @@
+import DraftEmptyOffer from './DraftEmptyOffer'
+import RollSlot from '../../../components/operators/RollSlot'
 import { operatorIndex } from '../../../../../shared/operators/operatorIndex'
 import { ActionError } from '../../../components/common/ActionError'
 import DraftEconomySummary from './DraftEconomySummary'
 import DraftOperatorPrices from './DraftOperatorPrices'
 import type { DraftRulebookExecutionResolution } from '../../../../../shared/draft/draftRulebookExecution'
-import DraftFeatureSummary from './DraftFeatureSummary'
 import type { SetupActions } from '../../../components/dispatch/DispatchSetupPanel'
 import ClearSquadButton from '../../../components/dispatch/ClearSquadButton'
 import DispatchSetupPanel from '../../../components/dispatch/DispatchSetupPanel'
@@ -28,13 +29,17 @@ import DraftDecisionPlane from './DraftDecisionPlane'
 import DraftConfirmationDialog from './DraftConfirmationDialog'
 import DraftProbabilitySummary from './DraftProbabilitySummary'
 import OperatorCard from '../../../components/operators/OperatorCard'
+import './DraftMinicards.css'
 import DraftSquadGrid from './DraftSquadGrid'
 import { resolveDraftStatusPresentation } from './draftPresentation'
 import SquadShareButton from '../../../components/sharing/SquadShareButton'
 import type { SquadShareResult } from '../../../components/sharing/squadShare'
 import { buildDraftHistoryRounds, draftHistoryActionLabel } from './draftHistoryPresentation'
 import { draftConfirmationCopy, type DraftConfirmationIntent } from './draftConfirmation'
-import { useDraftActionConfirmationPreference } from './draftConfirmationPreferences'
+import {
+  setDraftActionConfirmationPreference,
+  useDraftActionConfirmationPreference,
+} from './draftConfirmationPreferences'
 import CompactOperatorAvatar from '../../../components/operators/CompactOperatorAvatar'
 
 const historyForfeitIconUrl = new URL('../../../assets/draft/forfeit-icon.png', import.meta.url)
@@ -241,6 +246,7 @@ export default function DraftSessionView({
         }
       : null
   const confirmationMode = useDraftActionConfirmationPreference()
+  const [dismissForever, setDismissForever] = useState(false)
   const [runConfirmed, setRunConfirmed] = useState(false)
   const needsConfirmation = (): boolean =>
     shouldConfirmDraftAction(confirmationMode, runConfirmed, hasConfirmedDraftAppSession())
@@ -321,12 +327,15 @@ export default function DraftSessionView({
   }
 
   const cancelPendingConfirmation = (): void => {
+    setDismissForever(false)
     setPendingConfirmation(null)
   }
 
   const confirmPendingAction = (): void => {
     if (!pendingConfirmation) return
     const { execute } = pendingConfirmation
+    if (dismissForever) setDraftActionConfirmationPreference('never')
+    setDismissForever(false)
     setPendingConfirmation(null)
     if (confirmationMode === 'run') setRunConfirmed(true)
     if (confirmationMode === 'session') markDraftAppSessionConfirmed()
@@ -430,9 +439,6 @@ export default function DraftSessionView({
             }
           />
         )}
-        {validationErrors.length === 0 && (
-          <DraftFeatureSummary rulebook={previewRulebook ?? rulebook} />
-        )}
       </DispatchSetupPanel>
 
       {validationErrors.length > 0 && (
@@ -479,12 +485,22 @@ export default function DraftSessionView({
       ) : (
         <>
           <div className="draft-offer-grid">
-            {state.currentOfferIds.map((operatorId) => {
+            {state.currentOfferIds.map((operatorId, index) => {
               const operator = operatorById.get(operatorId)
               if (!operator) return null
               return (
-                <article className="draft-candidate-card" key={operator.id}>
-                  <OperatorCard operator={operator} />
+                <article className="draft-candidate-card" key={index}>
+                  <RollSlot
+                    initialContent={state.roundNumber === 1 ? <DraftEmptyOffer /> : null}
+                    roll={`${state.roundNumber}:${state.rerollsRemaining}:${operator.id}`}
+                  >
+                    <OperatorCard
+                      forceCompact
+                      showLoadout={false}
+                      replayOnRandomize
+                      operator={operator}
+                    />
+                  </RollSlot>
                   <button
                     type="button"
                     className="draft-candidate__action"
@@ -498,18 +514,19 @@ export default function DraftSessionView({
           </div>
         </>
       )}
-      {state && configuration && onAction && (
-        <DraftSquadGrid state={state} completedAt={completedAt} operators={operators} />
-      )}
+      {state && configuration && onAction && <DraftSquadGrid state={state} operators={operators} />}
       {state?.status === 'complete' && (
         <DraftHistoryTable state={state} operatorById={operatorById} />
       )}
       {pendingConfirmation && (
         <DraftConfirmationDialog
-          copy={draftConfirmationCopy(pendingConfirmation.intent)}
-          suppressSession={false}
-          onSuppressSessionChange={() => {}}
-          allowSuppression={false}
+          copy={{
+            ...draftConfirmationCopy(pendingConfirmation.intent),
+            suppressionLabel: "Don't ask again for future Draft actions",
+          }}
+          suppressSession={dismissForever}
+          onSuppressSessionChange={setDismissForever}
+          allowSuppression
           onCancel={cancelPendingConfirmation}
           onConfirm={confirmPendingAction}
         />

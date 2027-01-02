@@ -40,6 +40,12 @@ describe('IS Opening Randomize All availability', () => {
     expect(html).toContain('aria-label="Randomize operators"')
   })
 
+  it('keeps initial squad and voucher placeholders still', () => {
+    const html = renderOpening(true)
+    expect(html.match(/class="roll-slot"/g)).toHaveLength(4)
+    expect(html).not.toContain('locked-card-wipe')
+  })
+
   it('waits until operator data is ready', () => {
     expect(randomizeAllButton(false)).toContain('disabled')
   })

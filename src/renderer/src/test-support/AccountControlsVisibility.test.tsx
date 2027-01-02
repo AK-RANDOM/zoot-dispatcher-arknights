@@ -109,10 +109,10 @@ function renderCurate() {
     />,
   )
 }
-function renderPicker() {
+function renderPicker(artOperator = operator) {
   return renderToStaticMarkup(
     <AppearancePicker
-      operator={operator}
+      operator={artOperator}
       preferences={preferences}
       importedAccount={account.snapshot}
       onChoose={noop}
@@ -190,9 +190,37 @@ describe('account-dependent controls', () => {
     expect(renderCurate()).toContain('<option value="accountState" selected="">Account State')
     const picker = renderPicker()
     expect(picker).not.toContain('Account equipped')
-    expect(picker).toMatch(
-      /pool-appearance-tile is-selected[^]*?pool-appearance-equipped[^]*?Test outfit/,
-    )
+    const selected = picker
+      .split('</button>')
+      .find((tile) => tile.includes('pool-appearance-tile is-selected'))
+    expect(selected).toContain('pool-appearance-equipped')
+    expect(selected).toContain('Test outfit')
     expect(picker).toContain('Owned')
+  })
+})
+
+it.each([
+  ['char_test', [0, 2], [1, 2]],
+  ['char_002_amiya', [0, 1, 2], [0, 1, 2]],
+  ['char_1001_amiya2', [2], [2]],
+  ['char_1037_amiya3', [2], [2]],
+] as const)('pairs default art labels with elite icons for %s', (id, phases, expected) => {
+  vi.stubGlobal('window', { desktop: { platform: 'win32' } })
+  account.snapshot = null
+  const html = renderPicker({
+    ...operator,
+    id,
+    defaultArts: phases.map((phase) => ({
+      phase,
+      id: id + '#' + phase,
+      avatarId: id,
+      portraitId: id,
+      label: 'Default',
+    })),
+  })
+  const tiles = html.split('</button>').filter((t) => t.includes('pool-skin-label'))
+  expected.forEach((elite, index) => {
+    expect(tiles[index]).toContain('alt="E' + elite + '"')
+    expect(tiles[index]).toContain('>Elite ' + elite + '<')
   })
 })

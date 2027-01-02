@@ -1,0 +1,160 @@
+:root {
+  --draft-fixed-height: 142px;
+  --draft-card-gap: 6px;
+}
+.app-shell .draft-decision-plane {
+  --draft-min-card-width: 100px;
+  --draft-max-card-width: 100px;
+}
+.app-shell
+  :is(.draft-decision-plane, .draft-squad-slot)
+  :is(.draft-hold-surface, .draft-forfeit-surface) {
+  width: 100px;
+  min-width: 100px;
+  max-width: 100px;
+  height: var(--draft-fixed-height);
+  aspect-ratio: auto;
+  padding: 0;
+  overflow: hidden;
+}
+.app-shell :is(.draft-decision-plane, .draft-squad-slot) :is(.draft-action-artwork) {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  top: 28px;
+  left: 29px;
+  object-fit: contain;
+}
+.app-shell
+  :is(.draft-decision-plane, .draft-squad-slot)
+  :is(.draft-hold-surface__body, .draft-forfeit-surface__body) {
+  position: absolute;
+  top: auto;
+  bottom: 4px;
+  left: 0;
+  right: 0;
+  height: 36px;
+  padding: 0 5px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  flex-direction: column;
+  background: var(--theme-panel, #171719);
+}
+.app-shell
+  :is(.draft-decision-plane, .draft-squad-slot)
+  :is(.draft-hold-surface__body, .draft-forfeit-surface__body)
+  > span:not(.locked-card-placeholder) {
+  display: none;
+}
+.app-shell .draft-decision-plane .draft-forfeit-surface > .draft-operator-price {
+  position: absolute;
+  z-index: 3;
+  padding: 0;
+  gap: 3px;
+  align-items: baseline;
+  line-height: 18px;
+  top: auto;
+  bottom: 4px;
+  right: 5px;
+  background: transparent;
+  font-size: 11px;
+  height: 18px;
+}
+.app-shell .draft-decision-plane .draft-forfeit-surface > .draft-operator-price::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: #f4a13b;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  transform: translate(-0.75px, 0.25px);
+}
+:root
+  :is(.draft-decision-plane, .draft-squad-slot)
+  :is(.draft-hold-surface__body, .draft-forfeit-surface__body) {
+  background: linear-gradient(
+    var(--theme-panel, #171719) 50%,
+    color-mix(in srgb, var(--theme-panel, #171719) 92%, var(--theme-text, #f3f3f3)) 50%
+  );
+}
+:root
+  :is(.draft-decision-plane, .draft-squad-slot)
+  :is(.draft-hold-surface__body, .draft-forfeit-surface__body)
+  strong {
+  font:
+    700 11px/18px Archivo,
+    sans-serif;
+  font-stretch: 85%;
+}
+.draft-panel .draft-selected-squad {
+  container: draft-roster / inline-size;
+}
+.app-shell .draft-panel .draft-squad-grid {
+  width: 100%;
+  grid-template-columns: repeat(var(--compact-squad-columns, 6), 100px);
+  grid-template-rows: repeat(var(--compact-squad-rows, 2), var(--draft-fixed-height));
+  grid-auto-flow: column;
+  gap: var(--draft-card-gap);
+  justify-content: center;
+}
+@container draft-roster (width < 630px) {
+  .draft-selected-squad :is(.draft-squad-grid, .squad-grid, .draft-roster-heading) {
+    --compact-squad-columns: 4;
+    --compact-squad-rows: 3;
+  }
+}
+@container draft-roster (width < 418px) {
+  .draft-selected-squad :is(.draft-squad-grid, .squad-grid, .draft-roster-heading) {
+    --compact-squad-columns: 3;
+    --compact-squad-rows: 4;
+  }
+}
+@container draft-roster (width < 312px) {
+  .draft-selected-squad :is(.draft-squad-grid, .squad-grid, .draft-roster-heading) {
+    --compact-squad-columns: 2;
+    --compact-squad-rows: 6;
+  }
+}
+@container draft-roster (width < 206px) {
+  .draft-selected-squad :is(.draft-squad-grid, .squad-grid, .draft-roster-heading) {
+    --compact-squad-columns: 1;
+    --compact-squad-rows: 12;
+  }
+}
+.app-shell .draft-panel .draft-squad-slot {
+  width: 100px;
+  height: var(--draft-fixed-height);
+  aspect-ratio: auto;
+}
+.app-shell .draft-panel .draft-squad-slot__frame {
+  box-sizing: border-box;
+}
+
+.draft-panel .draft-squad-slot .squad-result-empty {
+  height: var(--draft-fixed-height);
+}
+
+.app-shell
+  :is(.draft-decision-plane, .draft-squad-slot)
+  :is(.draft-hold-surface__body, .draft-forfeit-surface__body) {
+  gap: 0;
+  --locked-row: 18px;
+}
+.app-shell
+  :is(.draft-decision-plane, .draft-squad-slot .draft-forfeit-surface)
+  .locked-card-placeholder {
+  display: block;
+  font:
+    400 12px/18px LockedEndfield,
+    sans-serif;
+  letter-spacing: 0.6px;
+  color: #62666d;
+}
+
+.draft-panel .draft-roster-heading {
+  width: min(
+    100%,
+    calc(var(--compact-squad-columns, 6) * (100px + var(--draft-card-gap)) - var(--draft-card-gap))
+  );
+  margin-inline: auto;
+}

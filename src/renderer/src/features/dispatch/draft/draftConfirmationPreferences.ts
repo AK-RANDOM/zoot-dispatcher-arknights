@@ -28,7 +28,7 @@ export function useDraftActionConfirmationPreference(): DraftConfirmationMode {
   useEffect(() => {
     const onChanged = (event: Event): void => {
       const next = (event as CustomEvent<DraftConfirmationMode>).detail
-      if (['action', 'run', 'session', 'never'].includes(next)) setEnabled(next)
+      if (['run', 'session', 'never'].includes(next)) setEnabled(next)
     }
     window.addEventListener(DRAFT_CONFIRMATION_PREFERENCE_EVENT, onChanged)
     return () => window.removeEventListener(DRAFT_CONFIRMATION_PREFERENCE_EVENT, onChanged)

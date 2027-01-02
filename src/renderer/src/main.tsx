@@ -3,7 +3,6 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './app/App'
 import { InterfaceLanguage } from './app/interfaceLanguage'
-import ViewportBadge from './app/ViewportBadge'
 import { AppDialogProvider } from './app/AppDialogs'
 import { browserApi } from './platform/browser/browserApi'
 import './styles/styles.css'
@@ -29,7 +28,6 @@ if (!window.desktop) {
     <InterfaceLanguage>
       <AppDialogProvider>
         <App />
-        {import.meta.env.DEV && <ViewportBadge />}
       </AppDialogProvider>
     </InterfaceLanguage>
   )

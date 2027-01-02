@@ -115,7 +115,9 @@ export default function LockedSlotCard({
       data-rarity={presentation.operator.rarity}
       style={
         {
-          '--slot-rarity-strip': slotConstraintGradient(presentation.rarities, 90),
+          '--slot-rarity-strip': presentation.rarities.length
+            ? slotConstraintGradient(presentation.rarities, 270)
+            : undefined,
         } as CSSProperties
       }
       aria-label={`Squad slot ${slot}, locked to ${presentation.operator.name}`}

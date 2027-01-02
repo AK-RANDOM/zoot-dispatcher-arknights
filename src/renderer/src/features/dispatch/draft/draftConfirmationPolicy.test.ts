@@ -2,16 +2,16 @@ import { describe, expect, it } from 'vitest'
 import { normalizeDraftConfirmationMode, shouldConfirmDraftAction } from './draftConfirmationPolicy'
 
 describe('Draft confirmation frequency', () => {
-  it('migrates the old on/off setting and preserves all four modes', () => {
-    expect(normalizeDraftConfirmationMode(undefined, true)).toBe('action')
+  it('migrates the old on/off setting and preserves supported modes', () => {
+    expect(normalizeDraftConfirmationMode(undefined, true)).toBe('run')
     expect(normalizeDraftConfirmationMode(undefined, false)).toBe('never')
-    for (const mode of ['action', 'run', 'session', 'never'] as const) {
+    for (const mode of ['run', 'session', 'never'] as const) {
       expect(normalizeDraftConfirmationMode(mode, false)).toBe(mode)
     }
   })
 
-  it('confirms every action regardless of previous confirmations', () => {
-    expect(shouldConfirmDraftAction('action', true, true)).toBe(true)
+  it('migrates every-action preferences to once per run', () => {
+    expect(normalizeDraftConfirmationMode('action')).toBe('run')
   })
 
   it('asks again for a new run, even when this app session was confirmed', () => {

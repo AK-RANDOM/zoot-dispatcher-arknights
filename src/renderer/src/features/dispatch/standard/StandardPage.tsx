@@ -1,3 +1,5 @@
+import { useCardDesign } from '../../../persistence/cardDesignPreferences'
+import RollSlot from '../../../components/operators/RollSlot'
 import StandardSetupPanel from './StandardSetupPanel'
 
 import { ActionError } from '../../../components/common/ActionError'
@@ -58,6 +60,7 @@ export default function StandardPage({
 
   garrisonDispatch?: GarrisonDispatchControls
 }): React.JSX.Element {
+  const lockedDesign = useCardDesign() === 'locked'
   const {
     actionError,
     advancedConstraints,
@@ -89,6 +92,10 @@ export default function StandardPage({
     editingSlot,
     filtersRef,
     generatedAt,
+    assignments,
+    loadout,
+    setLoadout,
+    rollKeys,
     importedAccount,
     keepableSlots,
     keptSlots,
@@ -203,6 +210,8 @@ export default function StandardPage({
           setChainPoolView={setChainPoolView}
           setKeptSlots={setKeptSlots}
           setSelectedPresetId={setSelectedPresetId}
+          loadout={loadout}
+          setLoadout={setLoadout}
           setup={setup}
           showChainHistory={showChainHistory}
           showingExhausted={showingExhausted}
@@ -241,85 +250,105 @@ export default function StandardPage({
                 : null
             return (
               <div className={`squad-slot${!inRange ? ' squad-slot--disabled' : ''}`} key={slot}>
-                {!inRange ? (
-                  <UnavailableOperatorCard slot={slot} />
-                ) : operator ? (
-                  <OperatorCard
-                    responsiveCompact
-                    operator={operator}
-                    replayOnRandomize={!kept && !(locked && useBatchReroll)}
-                    topRightAdornment={
-                      locked || kept ? (
-                        <OperatorPadlock constrained={locked} />
-                      ) : batchWarning ? (
-                        <BatchRerollWarning reason={batchWarning} />
-                      ) : undefined
-                    }
-                    overlay={
-                      <div className="draft-operator-actions">
-                        {singleWarning && (
-                          <span
-                            className="standard-squad-single-reroll-reason"
-                            id={singleWarningId}
+                <RollSlot
+                  roll={
+                    operator
+                      ? operator.id + ':' + rollKeys[index]
+                      : lockedPresentation
+                        ? 'locked:' + lockedPresentation.operator.id
+                        : 'vacant'
+                  }
+                >
+                  {!inRange ? (
+                    <UnavailableOperatorCard slot={slot} />
+                  ) : operator ? (
+                    <OperatorCard
+                      responsiveCompact
+                      operator={operator}
+                      generatedLoadout={assignments[index]}
+                      animationKey={rollKeys[index]}
+                      replayOnRandomize={!kept && !(locked && useBatchReroll)}
+                      topRightAdornment={
+                        locked || kept ? (
+                          <OperatorPadlock constrained={locked} />
+                        ) : batchWarning ? (
+                          <BatchRerollWarning reason={batchWarning} />
+                        ) : undefined
+                      }
+                      overlay={
+                        <div className="draft-operator-actions">
+                          {singleWarning && (
+                            <span
+                              className="standard-squad-single-reroll-reason"
+                              id={singleWarningId}
+                            >
+                              {singleWarning}
+                            </span>
+                          )}
+                          <button
+                            type="button"
+                            className="draft-operator-action draft-operator-action--pick"
+                            aria-label={`Reroll ${operator.name}`}
+                            aria-describedby={singleWarning ? singleWarningId : undefined}
+                            disabled={rolling || !canReroll}
+                            title={
+                              kept
+                                ? 'Release to reroll'
+                                : canReroll || singleWarning
+                                  ? undefined
+                                  : 'No eligible replacement'
+                            }
+                            onClick={() => rerollSquad(index)}
                           >
-                            {singleWarning}
-                          </span>
-                        )}
-                        <button
-                          type="button"
-                          className="draft-operator-action draft-operator-action--pick"
-                          aria-label={`Reroll ${operator.name}`}
-                          aria-describedby={singleWarning ? singleWarningId : undefined}
-                          disabled={rolling || !canReroll}
-                          title={
-                            kept
-                              ? 'Turn off Keep to reroll'
-                              : canReroll || singleWarning
-                                ? undefined
-                                : 'No eligible replacement'
-                          }
-                          onClick={() => rerollSquad(index)}
-                        >
-                          Reroll
-                        </button>
-                        <button
-                          type="button"
-                          className="draft-operator-action"
-                          aria-label={`Keep ${operator.name}`}
-                          aria-pressed={kept}
-                          disabled={rolling || locked}
-                          onClick={() =>
-                            setKeptSlots((current) =>
-                              current.includes(index)
-                                ? current.filter((slotIndex) => slotIndex !== index)
-                                : [...current, index],
-                            )
-                          }
-                        >
-                          Keep
-                        </button>
-                      </div>
-                    }
-                  />
-                ) : lockedPresentation ? (
-                  <LockedSlotCard
-                    presentation={lockedPresentation}
-                    constraint={slotConstraint}
-                    operators={indicatorOperators}
-                    slot={slot}
-                    onModify={() => setEditingSlot(index)}
-                    onReset={() => resetSlotConstraint(index)}
-                  />
-                ) : (
-                  <RandomOperatorCard
-                    slot={slot}
-                    constraint={slotConstraint}
-                    constrained={constrained}
-                    onModify={() => setEditingSlot(index)}
-                    onReset={() => resetSlotConstraint(index)}
-                  />
-                )}
-                {inRange && constrained && !operator && !lockedPresentation && (
+                            Reroll
+                          </button>
+                          <button
+                            type="button"
+                            className="draft-operator-action"
+                            aria-label={`${kept ? 'Release' : 'Keep'} ${operator.name}`}
+                            aria-pressed={kept}
+                            disabled={rolling || locked}
+                            onClick={() =>
+                              setKeptSlots((current) =>
+                                current.includes(index)
+                                  ? current.filter((slotIndex) => slotIndex !== index)
+                                  : [...current, index],
+                              )
+                            }
+                          >
+                            {kept ? 'Release' : 'Keep'}
+                          </button>
+                        </div>
+                      }
+                    />
+                  ) : lockedPresentation ? (
+                    <LockedSlotCard
+                      presentation={lockedPresentation}
+                      constraint={slotConstraint}
+                      operators={indicatorOperators}
+                      slot={slot}
+                      onModify={() => setEditingSlot(index)}
+                      onReset={() => resetSlotConstraint(index)}
+                    />
+                  ) : (
+                    <RandomOperatorCard
+                      indicator={
+                        lockedDesign && constrained ? (
+                          <SlotClassConstraintIndicator
+                            constraint={slotConstraint}
+                            operators={indicatorOperators}
+                          />
+                        ) : null
+                      }
+                      slot={slot}
+                      constraint={slotConstraint}
+                      constrained={constrained}
+                      onModify={() => setEditingSlot(index)}
+                      onReset={() => resetSlotConstraint(index)}
+                    />
+                  )}
+                </RollSlot>
+                {!lockedDesign && inRange && constrained && !operator && !lockedPresentation && (
                   <SlotClassConstraintIndicator
                     constraint={slotConstraint}
                     operators={indicatorOperators}
