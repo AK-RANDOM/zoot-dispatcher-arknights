@@ -24,7 +24,7 @@ jobs:
       - run: npm ci
       - run: npm run data:update
       - run: npm run data:validate
-      - run: npm run typecheck
+      # npm run build includes both TypeScript targets.
       - run: npm run lint
       - run: npm test
       - name: Build raw Windows Electron directory
@@ -47,10 +47,7 @@ jobs:
           if ($process.ExitCode -ne 0) {
             throw "Raw Windows application exited with code $($process.ExitCode)."
           }
-          $report = Get-Content -LiteralPath $env:AKR_SMOKE_REPORT -Raw | ConvertFrom-Json
-          if (-not $report.packaged -or $report.build.applicationCommit -ne $env:GITHUB_SHA -or $report.build.sourceDirty -or $report.info.packageId -ne $report.build.packageId -or $report.artworkId -ne $report.build.artworkId) {
-            throw 'Raw Windows provenance does not match this source/data/artwork selection.'
-          }
+          node --experimental-transform-types scripts/verification/check-build.mts --windows "$env:AKR_SMOKE_REPORT"
       - uses: actions/upload-artifact@v7
         with:
           name: windows-raw-electron
@@ -70,10 +67,7 @@ jobs:
           $process = Start-Process -FilePath $app.FullName -PassThru -WindowStyle Hidden
           if (-not $process.WaitForExit(60000)) { $process.Kill(); throw 'Portable smoke test timed out.' }
           if ($process.ExitCode -ne 0) { throw "Portable smoke test exited $($process.ExitCode)." }
-          $report = Get-Content -LiteralPath $env:AKR_SMOKE_REPORT -Raw | ConvertFrom-Json
-          if (-not $report.packaged -or $report.build.applicationCommit -ne $env:GITHUB_SHA -or $report.build.sourceDirty -or $report.info.packageId -ne $report.build.packageId -or $report.artworkId -ne $report.build.artworkId -or $report.catalogs.Count -ne 10) {
-            throw 'Portable provenance does not match this source/data/artwork selection.'
-          }
+          node --experimental-transform-types scripts/verification/check-build.mts --windows "$env:AKR_SMOKE_REPORT"
       - uses: actions/upload-artifact@v7
         if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main'
         with:
@@ -84,7 +78,11 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref == 'refs/heads/dev' || github.ref == 'refs/heads/main'
+    # A dev-only push still runs the full Windows build and smoke checks.
+    if: >-
+      github.ref == 'refs/heads/main' ||
+      (github.ref == 'refs/heads/dev' &&
+       (github.event_name != 'push' || !contains(github.event.head_commit.message, '[dev only]')))
     needs: windows
     runs-on: ubuntu-latest
     permissions:

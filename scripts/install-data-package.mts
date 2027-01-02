@@ -1,3 +1,4 @@
+import { cliOptions } from './lib/cliOptions.ts'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
@@ -7,17 +8,12 @@ import {
   ARTWORK_MIRROR_BASE,
   validateArtworkManifest,
   validateArtworkPointer,
-} from '../src/shared/artworkManifest.ts'
+} from '../src/shared/artwork/artworkManifest.ts'
 import { mkdir, writeFile } from 'node:fs/promises'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-function option(name: string): string | undefined {
-  const index = args.indexOf(name)
-  if (index < 0) return undefined
-  if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error(`${name} needs a value`)
-  return args[index + 1]
-}
+const { option } = cliOptions(args)
 async function main() {
   const info = await bundleSelectedData(root, {
     store: option('--store') ?? process.env['AKR_DATA_STORE'],

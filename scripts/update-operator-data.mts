@@ -5,25 +5,25 @@ import {
   mirroredArtworkUrl,
   validateArtworkManifest,
   validMirroredBytes,
-} from '../src/shared/artworkManifest.ts'
+} from '../src/shared/artwork/artworkManifest.ts'
 import { fileURLToPath } from 'node:url'
-import { UPSTREAM, validateOperatorDataset } from '../src/shared/operatorData.ts'
+import { UPSTREAM, validateOperatorDataset } from '../src/shared/operators/operatorData.ts'
 import {
   fetchAndBuildOperatorDataset,
   fetchLatestOperatorDatasetSources,
   operatorDatasetSourcesEqual,
   operatorDatasetNeedsPipelineRefresh,
-} from '../src/shared/operatorDataPipeline.ts'
+} from '../src/shared/data-pipeline/operatorDataPipeline.ts'
 import {
   CLASS_ICON_FILES,
   factionIconFile,
   subclassIconFile,
-} from '../src/shared/operatorAssets.ts'
+} from '../src/shared/operators/operatorAssets.ts'
 import {
   OPERATOR_DATASET_SCHEMA_VERSION,
   type OperatorDataset,
   type OperatorDatasetSources,
-} from '../src/shared/operator.ts'
+} from '../src/shared/operators/operator.ts'
 
 const projectRoot = join(dirname(fileURLToPath(import.meta.url)), '..')
 const outputDir = join(projectRoot, 'resources', 'bundled-data', 'operators')
@@ -33,7 +33,9 @@ const subclassIconDir = join(outputDir, 'subclass-icons')
 const factionIconDir = join(outputDir, 'faction-icons')
 const uiAssetsOnly = process.argv.includes('--ui-assets-only')
 const force = process.argv.includes('--force')
-const PIPELINE_FETCH_OPTIONS = { userAgent: 'arknights-randomizer-data-updater' } as const
+const PIPELINE_FETCH_OPTIONS = {
+  userAgent: 'arknights-randomizer-data-updater',
+} as const
 
 async function currentDatasetState(): Promise<{
   schemaVersion: unknown
@@ -97,7 +99,10 @@ async function downloadNamedAssets(
         )
           return { filename, ok: true }
         const response = await fetch(
-          mirroredArtworkUrl({ ...entry, mirrorRevision: manifest.mirrorRevision }),
+          mirroredArtworkUrl({
+            ...entry,
+            mirrorRevision: manifest.mirrorRevision,
+          }),
           {
             headers: { 'User-Agent': 'arknights-randomizer-data-updater' },
             signal: AbortSignal.timeout(60_000),

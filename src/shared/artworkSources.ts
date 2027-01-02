@@ -1,4 +1,4 @@
-import { artworkReference } from './artworkManifest.ts'
+import { artworkReference } from './artwork/artworkManifest.ts'
 /** Owned mirror selection for reproducible builds; runtime manifest checks advance independently. */
 export const ARTWORK_SOURCE = {
   repository: 'AK-RANDOM/zoot-artwork',

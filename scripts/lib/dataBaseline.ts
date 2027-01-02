@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto'
-import { gameLocales, type OperatorDataset } from '../../src/shared/operator.ts'
-import { localizeOperatorDataset } from '../../src/shared/gameLocalization.ts'
+import { gameLocales, type OperatorDataset } from '../../src/shared/operators/operator.ts'
+import { localizeOperatorDataset } from '../../src/shared/operators/gameLocalization.ts'
 
 export function operatorBehaviorSnapshot(value: OperatorDataset) {
   return {
@@ -110,7 +110,12 @@ export function compareJson(
       })
   }
   visit(before, after, '')
-  return { equal: changeCount === 0, changeCount, changes, truncated: changeCount > changes.length }
+  return {
+    equal: changeCount === 0,
+    changeCount,
+    changes,
+    truncated: changeCount > changes.length,
+  }
 }
 
 export interface BaselineRequest {

@@ -4,10 +4,35 @@ import { createHash } from 'node:crypto'
 import * as fs from 'node:fs/promises'
 import { join } from 'node:path'
 import { setTimeout as sleep } from 'node:timers/promises'
-import type { DataPackageInputSnapshot } from '../../src/shared/dataPackage.ts'
+import type { DataPackageInputSnapshot } from '../../src/shared/data-package/dataPackage.ts'
 
 export const DATA_PIN_PATH = 'src/shared/dataPackagePin.ts'
 export const ARTWORK_PIN_PATH = 'src/shared/artworkSources.ts'
+
+/** Branches own their layout. Reject ambiguity rather than updating a stale duplicate. */
+export async function branchFilePath(
+  root: string,
+  current: string,
+  legacy: string,
+): Promise<string> {
+  const present: string[] = []
+  for (const path of [current, legacy]) {
+    try {
+      if ((await fs.stat(join(root, path))).isFile()) present.push(path)
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
+    }
+  }
+  if (present.length !== 1) throw new Error(`Expected one branch-owned file: ${current}, ${legacy}`)
+  return present[0]
+}
+
+export async function dataSelectionPaths(root: string) {
+  return {
+    data: await branchFilePath(root, DATA_PIN_PATH, 'src/shared/data-package/dataPackagePin.ts'),
+    artwork: await branchFilePath(root, ARTWORK_PIN_PATH, 'src/shared/artwork/artworkSources.ts'),
+  }
+}
 const SELECTION_KEYS = ['packageId', 'artifactSha256', 'artifactBytes', 'snapshotSha256'] as const
 export interface DataSelection {
   packageId: string
@@ -142,7 +167,9 @@ export async function publishedDatesChanged(
   for (let offset = 0; offset < 50_000; offset += 500) {
     const url = new URL(template)
     url.searchParams.set('offset', String(offset))
-    const response = await fetchImpl(url.href, { signal: AbortSignal.timeout(120_000) })
+    const response = await fetchImpl(url.href, {
+      signal: AbortSignal.timeout(120_000),
+    })
     if (!response.ok) throw new Error(`PRTS check failed (${response.status}).`)
     const bytes = new Uint8Array(await response.arrayBuffer())
     const body = JSON.parse(new TextDecoder('utf-8', { fatal: true }).decode(bytes))
@@ -175,13 +202,19 @@ export async function publishedDatesChanged(
 }
 
 export async function writeDataSelection(root: string, selection: DataSelection): Promise<void> {
-  const path = join(root, DATA_PIN_PATH)
+  const path = join(
+    root,
+    await branchFilePath(root, DATA_PIN_PATH, 'src/shared/data-package/dataPackagePin.ts'),
+  )
   const source = await fs.readFile(path, 'utf8')
   const next = replaceDataSelection(source, selection)
   if (next !== source) await fs.writeFile(path, next)
 }
 
-export function readArtworkSelection(source: string): { repository: string; revision: string } {
+export function readArtworkSelection(source: string): {
+  repository: string
+  revision: string
+} {
   const repositories = [
     ...source.matchAll(/^\s*repository: '([A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+)',\s*$/gm),
   ]
@@ -306,7 +339,10 @@ export async function waitForArtworkMirror(options: {
     // GitHub may retain stale queued entries. A retry has a new start but its original creation date.
     const runs = (body.workflow_runs ?? [])
       .filter((run) => run.head_branch === 'main')
-      .map((run) => ({ ...run, started: Date.parse(run.run_started_at ?? run.created_at) }))
+      .map((run) => ({
+        ...run,
+        started: Date.parse(run.run_started_at ?? run.created_at),
+      }))
       .filter((run) => run.started >= Date.parse(options.since))
       .sort((a, b) => b.started - a.started)
     const latest = runs[0]
@@ -328,7 +364,10 @@ export async function writeArtworkRevision(
   repository: string,
   revision: string,
 ): Promise<void> {
-  const path = join(root, ARTWORK_PIN_PATH)
+  const path = join(
+    root,
+    await branchFilePath(root, ARTWORK_PIN_PATH, 'src/shared/artwork/artworkSources.ts'),
+  )
   const source = await fs.readFile(path, 'utf8')
   const next = replaceArtworkRevision(source, repository, revision)
   if (next !== source) await fs.writeFile(path, next)

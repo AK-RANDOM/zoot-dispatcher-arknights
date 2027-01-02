@@ -1,0 +1,8317 @@
+{
+  "stages": {
+    "a001_01": {
+      "name": "하이 눈",
+      "event": "act13d2"
+    },
+    "a001_02": {
+      "name": "눈치",
+      "event": "act13d2"
+    },
+    "a001_03": {
+      "name": "뜻밖의 여정",
+      "event": "act13d2"
+    },
+    "a001_04": {
+      "name": "공범 증언",
+      "event": "act13d2"
+    },
+    "a001_05": {
+      "name": "각자의 의견",
+      "event": "act13d2"
+    },
+    "a001_06": {
+      "name": "골든 트라이앵글",
+      "event": "act13d2"
+    },
+    "a001_ex01": {
+      "name": "진정한 용기",
+      "event": "act13d2"
+    },
+    "a001_ex02": {
+      "name": "노인을 위한 나라는 없다",
+      "event": "act13d2"
+    },
+    "a001_ex03": {
+      "name": "늑대와 함께 춤을",
+      "event": "act13d2"
+    },
+    "a001_ex04": {
+      "name": "카시미어의 보석",
+      "event": "act13d2",
+      "challenge": "아군 원거리 유닛 배치 코스트 3배 증가"
+    },
+    "a001_ex05": {
+      "name": "역마차",
+      "event": "act13d2",
+      "challenge": "모든 적의 공격 속도 대폭 증가"
+    },
+    "a001_ex06": {
+      "name": "원스 어폰 어 타임 인 웨스트",
+      "event": "act13d2",
+      "challenge": "장애물 배치 코스트 3배 증가"
+    },
+    "a003_01": {
+      "name": "메이드 인 볼케이노",
+      "event": "act11d7"
+    },
+    "a003_02": {
+      "name": "쇼 머스트 고 온",
+      "event": "act11d7"
+    },
+    "a003_03": {
+      "name": "레이스",
+      "event": "act11d7"
+    },
+    "a003_04": {
+      "name": "히 이즈 더 챔피온",
+      "event": "act11d7"
+    },
+    "a003_05": {
+      "name": "돈 스탑 미 나우",
+      "event": "act11d7"
+    },
+    "a003_06": {
+      "name": "킬러 퀸",
+      "event": "act11d7"
+    },
+    "a003_07": {
+      "name": "해머 투 폴",
+      "event": "act11d7"
+    },
+    "a003_08": {
+      "name": "시에스타 랩소디",
+      "event": "act11d7"
+    },
+    "a003_ex01": {
+      "name": "워밍 업",
+      "event": "act11d7",
+      "challenge": "적 원거리 유닛의 사거리 대폭 증가"
+    },
+    "a003_ex02": {
+      "name": "그랜드 오픈",
+      "event": "act11d7",
+      "challenge": "적 유닛의 방어력 대폭 증가"
+    },
+    "a003_ex03": {
+      "name": "인터뷰 타임",
+      "event": "act11d7",
+      "challenge": "적 유닛의 공격 속도 대폭 증가"
+    },
+    "a003_ex04": {
+      "name": "점입가경",
+      "event": "act11d7",
+      "challenge": "메딕 오퍼레이터의 배치 코스트가 3배로 증가"
+    },
+    "a003_ex05": {
+      "name": "클라이맥스",
+      "event": "act11d7",
+      "challenge": "배치 코스트의 자연 회복 속도가 3분의 2 감소"
+    },
+    "a003_ex06": {
+      "name": "퍼펙트 엔딩",
+      "event": "act11d7",
+      "challenge": "배치 가능한 장애물 수량이 절반으로 감소"
+    },
+    "a003_f01": {
+      "name": "워터슬라이드",
+      "event": "act11d7"
+    },
+    "a003_f02": {
+      "name": "후룸라이드",
+      "event": "act11d7"
+    },
+    "a003_f03": {
+      "name": "회전목마",
+      "event": "act11d7"
+    },
+    "a003_f04": {
+      "name": "볼케이노 클라임",
+      "event": "act11d7"
+    },
+    "act10d5_01": {
+      "name": "사면매복",
+      "event": "act10d5",
+      "challenge": "모든 적의 무게가 대폭 상승"
+    },
+    "act10d5_02": {
+      "name": "평행선",
+      "event": "act10d5",
+      "challenge": "아군 유닛의 스킬 발동 시 소모 SP 대폭 상승"
+    },
+    "act10d5_03": {
+      "name": "물결",
+      "event": "act10d5",
+      "challenge": "모든 적의 HP 대폭 증가"
+    },
+    "act10d5_04": {
+      "name": "백 미터 전속질주",
+      "event": "act10d5",
+      "challenge": "모든 적의 이동 속도 증가"
+    },
+    "act10d5_05": {
+      "name": "돌파구",
+      "event": "act10d5",
+      "challenge": "<폭파돌격병>의 스플래시 대미지 배율이 100% 까지 상승"
+    },
+    "act10d5_06": {
+      "name": "너덜너덜한 옷차림",
+      "event": "act10d5",
+      "challenge": "<스컬슈레더>와 <산성 원석충>의 공격 범위 확대"
+    },
+    "act10d5_07": {
+      "name": "하늘에서 온 손님",
+      "event": "act10d5",
+      "challenge": "적의 공격 범위 대폭 확대"
+    },
+    "act10mini_01": {
+      "name": "버려진 통로",
+      "event": "act10mini",
+      "challenge": "적 추가 등장"
+    },
+    "act10mini_02": {
+      "name": "비밀창고",
+      "event": "act10mini",
+      "challenge": "전장 내 7개 위치에 아군 유닛 배치 불가, 모든 적의 HP 대폭 증가"
+    },
+    "act10mini_03": {
+      "name": "보일 클럽",
+      "event": "act10mini",
+      "challenge": "아군 유닛의 공격력 감소"
+    },
+    "act10mini_04": {
+      "name": "도적 무리",
+      "event": "act10mini",
+      "challenge": "전장 내 1개 위치에 아군 유닛 배치 불가, 분쇄돌격병 리더의 HP 대폭 증가"
+    },
+    "act10mini_05": {
+      "name": "갈비탕 골목",
+      "event": "act10mini",
+      "challenge": "살카즈 마검사가 은신 효과 획득"
+    },
+    "act10mini_06": {
+      "name": "베시린 상회",
+      "event": "act10mini",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "act10mini_07": {
+      "name": "바타예프 술공장",
+      "event": "act10mini",
+      "challenge": "모든 적의 스탯 상승, 이동 속도 감소"
+    },
+    "act10mini_08": {
+      "name": "웨스트 스파이어 콘클라베",
+      "event": "act10mini",
+      "challenge": "라이타니엔 위스퍼의 '축음기' 쟁탈 속도 상승"
+    },
+    "act10mini_09": {
+      "name": "화이트헛 술집",
+      "event": "act10mini"
+    },
+    "act10mini_10": {
+      "name": "반값 골동품 가게",
+      "event": "act10mini"
+    },
+    "act11d0_01": {
+      "name": "함구불언",
+      "event": "act11d0"
+    },
+    "act11d0_02": {
+      "name": "반란의 전초",
+      "event": "act11d0"
+    },
+    "act11d0_03": {
+      "name": "불타는 대의회탑",
+      "event": "act11d0"
+    },
+    "act11d0_04": {
+      "name": "복수의 영혼",
+      "event": "act11d0"
+    },
+    "act11d0_05": {
+      "name": "윈터위습 엘레지",
+      "event": "act11d0"
+    },
+    "act11d0_06": {
+      "name": "만연하는 분노",
+      "event": "act11d0"
+    },
+    "act11d0_07": {
+      "name": "무너지는 공든 탑",
+      "event": "act11d0"
+    },
+    "act11d0_08": {
+      "name": "달빛의 몰락",
+      "event": "act11d0"
+    },
+    "act11d0_ex01": {
+      "name": "담장을 지켜라",
+      "event": "act11d0",
+      "challenge": "스테이지 내 인원을 배치할 수 없는 구역이 4칸 생성"
+    },
+    "act11d0_ex02": {
+      "name": "걸음을 멈추다",
+      "event": "act11d0",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act11d0_ex03": {
+      "name": "작은 마을의 변경",
+      "event": "act11d0",
+      "challenge": "모든 아군의 최대 저지 수 1 감소"
+    },
+    "act11d0_ex04": {
+      "name": "선율이 흐르는 전장",
+      "event": "act11d0",
+      "challenge": "모든 아군의 공격력 대폭 감소"
+    },
+    "act11d0_ex05": {
+      "name": "집중 방어",
+      "event": "act11d0",
+      "challenge": "라이타니엔 콰이어의 공격력 및 '축음기' 쟁탈 효과가 대폭 상승"
+    },
+    "act11d0_ex06": {
+      "name": "광장 전투",
+      "event": "act11d0",
+      "challenge": "전투 시작 후 적이 '축음기' 2대 추가 점령, <마법 거대 석상>과 <머드락 소대 행동팀장>의 HP 대폭 증가"
+    },
+    "act11d0_ex07": {
+      "name": "별도 계산",
+      "event": "act11d0",
+      "challenge": "아군 오퍼레이터 방어력 대폭 감소"
+    },
+    "act11d0_ex08": {
+      "name": "먼 곳을 바라보다",
+      "event": "act11d0",
+      "challenge": "참여 가능 오퍼레이터 수 최대 10명"
+    },
+    "act11d0_mo01": {
+      "name": "월루몽드",
+      "event": "act11d0"
+    },
+    "act11d0_s01": {
+      "name": "세 개의 거상",
+      "event": "act11d0",
+      "challenge": "지정된 오퍼레이터로 작전 진행"
+    },
+    "act11d0_s02": {
+      "name": "애도",
+      "event": "act11d0",
+      "challenge": "지정된 오퍼레이터로 작전 진행"
+    },
+    "act11d0_tr01": {
+      "name": "장치를 쟁탈하라",
+      "event": "act11d0"
+    },
+    "act11mini_01": {
+      "name": "혹한의 땅",
+      "event": "act11mini",
+      "challenge": "모든 적의 HP 대폭 증가"
+    },
+    "act11mini_02": {
+      "name": "연극 관람",
+      "event": "act11mini",
+      "challenge": "아군 유닛의 저지 가능 수 -1"
+    },
+    "act11mini_03": {
+      "name": "모래바람",
+      "event": "act11mini",
+      "challenge": "이동식 전술 격납고의 위치 변경"
+    },
+    "act11mini_04": {
+      "name": "마지막 라주라이트",
+      "event": "act11mini",
+      "challenge": "로이와 모니크의 공격 속도 증가"
+    },
+    "act11mini_05": {
+      "name": "바캉스",
+      "event": "act11mini",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act11mini_06": {
+      "name": "산 넘고 물 건너",
+      "event": "act11mini",
+      "challenge": "아군 유닛의 최대 HP 감소"
+    },
+    "act11mini_07": {
+      "name": "이렇게 된 이상",
+      "event": "act11mini",
+      "challenge": "모든 적의 HP 대폭 증가"
+    },
+    "act11mini_08": {
+      "name": "만인의 주목",
+      "event": "act11mini",
+      "challenge": "적 추가 등장"
+    },
+    "act12d0_01": {
+      "name": "낙하물",
+      "event": "act12d0"
+    },
+    "act12d0_02": {
+      "name": "굵기 차이",
+      "event": "act12d0"
+    },
+    "act12d0_03": {
+      "name": "옛날",
+      "event": "act12d0"
+    },
+    "act12d0_04": {
+      "name": "기계 짐승의 울음소리",
+      "event": "act12d0"
+    },
+    "act12d0_05": {
+      "name": "저마다의 장점",
+      "event": "act12d0"
+    },
+    "act12d0_06": {
+      "name": "해후",
+      "event": "act12d0"
+    },
+    "act12d0_07": {
+      "name": "먼저 온 손님",
+      "event": "act12d0"
+    },
+    "act12d0_08": {
+      "name": "가비알의 주먹",
+      "event": "act12d0"
+    },
+    "act12d0_09": {
+      "name": "이스케이프 더 정글",
+      "event": "act12d0"
+    },
+    "act12d0_ex01": {
+      "name": "성동격서",
+      "event": "act12d0",
+      "challenge": "티아카우 워몽거가 은신 효과 획득"
+    },
+    "act12d0_ex02": {
+      "name": "배회",
+      "event": "act12d0",
+      "challenge": "티아카우 투창병 리더의 공격 속도가 감소하지만 공격력 대폭 증가"
+    },
+    "act12d0_ex03": {
+      "name": "잔뜩 자란 거대 버섯",
+      "event": "act12d0",
+      "challenge": "아군 HP 대폭 감소"
+    },
+    "act12d0_ex04": {
+      "name": "양쪽을 다 막아내라",
+      "event": "act12d0",
+      "challenge": "적의 마법 저항력 상승"
+    },
+    "act12d0_ex05": {
+      "name": "나뭇잎 함정",
+      "event": "act12d0",
+      "challenge": "배치 가능 인원수 2 감소"
+    },
+    "act12d0_ex06": {
+      "name": "홍수",
+      "event": "act12d0",
+      "challenge": "배치 가능한 '로도스 아일랜드 임시 직원' 수량 -6, 적의 특수 능력이 무효화되지 않음"
+    },
+    "act12d0_ex07": {
+      "name": "부드러운 지형",
+      "event": "act12d0",
+      "challenge": "디펜더 오퍼레이터 사용 금지"
+    },
+    "act12d0_ex08": {
+      "name": "종횡무진",
+      "event": "act12d0",
+      "challenge": "전장 내 7개 위치에 아군 유닛 배치 불가, 적의 특수 능력이 효과를 잃지 않음"
+    },
+    "act12d0_tr01": {
+      "name": "거대 버섯",
+      "event": "act12d0"
+    },
+    "act12mini_01": {
+      "name": "좁은 길 우회",
+      "event": "act12mini",
+      "challenge": "런디니움 수성 부포 출현\n<런디니움 수성 부포> 에너지 공급이 완료되면 저지 가능 수가 가장 높은 아군 유닛 및 그 주변에 피아식별 없이 트루 대미지를 입힘"
+    },
+    "act12mini_02": {
+      "name": "배회",
+      "event": "act12mini",
+      "challenge": "적 추가 등장"
+    },
+    "act12mini_03": {
+      "name": "불빛을 향한 쓴웃음",
+      "event": "act12mini",
+      "challenge": "양초의 기사 비비아나의 공격력 증가"
+    },
+    "act12mini_04": {
+      "name": "서프라이즈",
+      "event": "act12mini",
+      "challenge": "적의 HP 증가"
+    },
+    "act12mini_05": {
+      "name": "흔하디흔한",
+      "event": "act12mini",
+      "challenge": "아군 유닛의 저지 가능 수 감소"
+    },
+    "act12mini_06": {
+      "name": "자승자박",
+      "event": "act12mini",
+      "challenge": "기동 장갑을 활성화하는 데 필요한 실험 산물 수량 감소"
+    },
+    "act12mini_07": {
+      "name": "앞길 왜곡",
+      "event": "act12mini",
+      "challenge": "모든 아군 유닛의 HP 감소"
+    },
+    "act12mini_08": {
+      "name": "틈새 생존",
+      "event": "act12mini",
+      "challenge": "적 추가 등장"
+    },
+    "act12mini_s01": {
+      "name": "뽑을 필요 없는 검",
+      "event": "act12mini"
+    },
+    "act12mini_s02": {
+      "name": "행로",
+      "event": "act12mini"
+    },
+    "act12side_01": {
+      "name": "뜻밖의 입선",
+      "event": "act12side"
+    },
+    "act12side_02": {
+      "name": "제1라운드",
+      "event": "act12side"
+    },
+    "act12side_03": {
+      "name": "불의를 향해 뽑은 총",
+      "event": "act12side"
+    },
+    "act12side_04": {
+      "name": "철인 삼종",
+      "event": "act12side"
+    },
+    "act12side_05": {
+      "name": "고난 속 역전",
+      "event": "act12side"
+    },
+    "act12side_06": {
+      "name": "맹렬한 추격",
+      "event": "act12side"
+    },
+    "act12side_07": {
+      "name": "해변의 저지",
+      "event": "act12side"
+    },
+    "act12side_08": {
+      "name": "상륙 작전",
+      "event": "act12side"
+    },
+    "act12side_09": {
+      "name": "용쟁쥐투",
+      "event": "act12side"
+    },
+    "act12side_ex01": {
+      "name": "8번 번화가",
+      "event": "act12side",
+      "challenge": "웨이브 캐스터와 웨이브 리더의 공격 범위 확대"
+    },
+    "act12side_ex02": {
+      "name": "눈부신 해변",
+      "event": "act12side",
+      "challenge": "갑판장과 갑판장 모터보트의 공격력 및 최대 HP 증가"
+    },
+    "act12side_ex03": {
+      "name": "숨바꼭질",
+      "event": "act12side",
+      "challenge": "스테이지 내 3개 위치에 아군 유닛 배치 불가, '연'의 공격 딜레이 단축"
+    },
+    "act12side_ex04": {
+      "name": "하구",
+      "event": "act12side",
+      "challenge": "디펜더 오퍼레이터 배치 코스트 4배로 증가"
+    },
+    "act12side_ex05": {
+      "name": "해변 전망대",
+      "event": "act12side",
+      "challenge": "무인 폭발정의 폭발 대미지 증가"
+    },
+    "act12side_ex06": {
+      "name": "해변 파티",
+      "event": "act12side",
+      "challenge": "밀물로 인한 아군의 침식 손상 증가"
+    },
+    "act12side_ex07": {
+      "name": "인공 파도",
+      "event": "act12side",
+      "challenge": "스테이지 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act12side_ex08": {
+      "name": "밀고 당기기",
+      "event": "act12side",
+      "challenge": "아군 유닛의 최대 HP 50% 감소"
+    },
+    "act12side_mo01": {
+      "name": "도솔레스 북부 교외",
+      "event": "act12side"
+    },
+    "act12side_s01": {
+      "name": "귀신이 곡할 노릇",
+      "event": "act12side",
+      "challenge": "아군 유닛의 저지 가능 수 -1"
+    },
+    "act12side_s02": {
+      "name": "용쥐상박",
+      "event": "act12side",
+      "challenge": "무인 폭발정의 HP 감소 속도 대폭 감소, 적군의 기본 스탯 대폭 상승"
+    },
+    "act12side_s03": {
+      "name": "옛 친구 재회",
+      "event": "act12side",
+      "challenge": "특제 수상 플랫폼 설치 불가"
+    },
+    "act12side_s04": {
+      "name": "마지막 조사",
+      "event": "act12side",
+      "challenge": "갑판장의 HP 증가, '수식' 상태에서 더 이상 HP가 소모되지 않음"
+    },
+    "act12side_tr01": {
+      "name": "도솔레스 입성",
+      "event": "act12side"
+    },
+    "act12side_tr02": {
+      "name": "독 안에 든 쥐",
+      "event": "act12side"
+    },
+    "act13d0_01": {
+      "name": "슬로우 쿠킹",
+      "event": "act13d0",
+      "challenge": "독가스 대미지 대폭 증가"
+    },
+    "act13d0_02": {
+      "name": "무모한 용기",
+      "event": "act13d0",
+      "challenge": "캐스터 리더가 은신 효과 획득"
+    },
+    "act13d0_03": {
+      "name": "꿈의 레이싱 트랙",
+      "event": "act13d0",
+      "challenge": "배치 가능 오퍼레이터 수 1 감소"
+    },
+    "act13d0_04": {
+      "name": "속임수",
+      "event": "act13d0",
+      "challenge": "적의 방어력 대폭 증가"
+    },
+    "act13d0_05": {
+      "name": "환상의 열정",
+      "event": "act13d0",
+      "challenge": "로도스 아일랜드 임시 직원 사용 불가"
+    },
+    "act13d0_06": {
+      "name": "불타는 들판",
+      "event": "act13d0",
+      "challenge": "적의 최대 생명력 증가"
+    },
+    "act13d0_07": {
+      "name": "쇄도",
+      "event": "act13d0",
+      "challenge": "유령과 유령 리더의 최대 생명력 상승"
+    },
+    "act13d0_08": {
+      "name": "난공불락",
+      "event": "act13d0",
+      "challenge": "적 추가 등장"
+    },
+    "act13d5_01": {
+      "name": "앨런 테크놀러지",
+      "event": "act13d5"
+    },
+    "act13d5_02": {
+      "name": "로어 가드",
+      "event": "act13d5"
+    },
+    "act13d5_03": {
+      "name": "로즈 미디어 그룹",
+      "event": "act13d5"
+    },
+    "act13d5_04": {
+      "name": "글로리어스 실드 공업",
+      "event": "act13d5"
+    },
+    "act13d5_05": {
+      "name": "스워마 식품",
+      "event": "act13d5"
+    },
+    "act13d5_06": {
+      "name": "블루이어 와인셀러",
+      "event": "act13d5"
+    },
+    "act13d5_07": {
+      "name": "미에슈코 그룹",
+      "event": "act13d5"
+    },
+    "act13d5_08": {
+      "name": "상업연합회",
+      "event": "act13d5"
+    },
+    "act13d5_ex01": {
+      "name": "통신 테스트",
+      "event": "act13d5",
+      "challenge": "모든 적 체력 상승"
+    },
+    "act13d5_ex02": {
+      "name": "대칭 빙하",
+      "event": "act13d5",
+      "challenge": "오리지늄 얼음 결정의 방출 시간이 단축된다"
+    },
+    "act13d5_ex03": {
+      "name": "회원 통로",
+      "event": "act13d5",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act13d5_ex04": {
+      "name": "퇴로차단",
+      "event": "act13d5",
+      "challenge": "블러드보일 정예 기사단원의 체력 대폭 상승"
+    },
+    "act13d5_ex05": {
+      "name": "소리없는 합창",
+      "event": "act13d5",
+      "challenge": "전투 시작 후 적이 '축음기' 2대 점령"
+    },
+    "act13d5_ex06": {
+      "name": "폭탄미궁",
+      "event": "act13d5",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act13d5_ex07": {
+      "name": "왼손의 싸움",
+      "event": "act13d5",
+      "challenge": "<랩터>의 공격 범위 대폭 확대"
+    },
+    "act13d5_ex08": {
+      "name": "오래된 대결",
+      "event": "act13d5",
+      "challenge": "전장 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act13d5_tr01": {
+      "name": "모의 경기",
+      "event": "act13d5"
+    },
+    "act13mini_01": {
+      "name": "붕괴 위험",
+      "event": "act13mini",
+      "challenge": "적의 무게가 대폭 상승"
+    },
+    "act13mini_02": {
+      "name": "예기치 못한 위협",
+      "event": "act13mini",
+      "challenge": "디펜더, 스페셜리스트 오퍼레이터의 배치 코스트가 2배로 변경"
+    },
+    "act13mini_03": {
+      "name": "갈림길에서의 방황",
+      "event": "act13mini",
+      "challenge": "살카즈 마검사 리더가 살카즈 저주술사로 변경"
+    },
+    "act13mini_04": {
+      "name": "네온사인의 밤",
+      "event": "act13mini",
+      "challenge": "폭력배가 은신 효과 획득"
+    },
+    "act13mini_05": {
+      "name": "일당백",
+      "event": "act13mini",
+      "challenge": "어벤져의 공격력 대폭 증가"
+    },
+    "act13mini_06": {
+      "name": "빗속의 신기루",
+      "event": "act13mini",
+      "challenge": "진지한 '아야오'의 HP 대폭 증가"
+    },
+    "act13mini_07": {
+      "name": "눈길 주의",
+      "event": "act13mini",
+      "challenge": "빙폭 원석충의 특수 능력이 효과를 잃지 않음"
+    },
+    "act13mini_08": {
+      "name": "하늘을 가로질러",
+      "event": "act13mini",
+      "challenge": "<발리스타> 대미지 증가"
+    },
+    "act13mini_s01": {
+      "name": "아근 사수 작전",
+      "event": "act13mini"
+    },
+    "act13side_01": {
+      "name": "금잔화",
+      "event": "act13side"
+    },
+    "act13side_02": {
+      "name": "죽어가는 가시",
+      "event": "act13side"
+    },
+    "act13side_03": {
+      "name": "준비 중",
+      "event": "act13side"
+    },
+    "act13side_04": {
+      "name": "시의 모습",
+      "event": "act13side"
+    },
+    "act13side_05": {
+      "name": "여론의 무서움",
+      "event": "act13side"
+    },
+    "act13side_06": {
+      "name": "포위된 자",
+      "event": "act13side"
+    },
+    "act13side_07": {
+      "name": "꿈의 여운",
+      "event": "act13side"
+    },
+    "act13side_08": {
+      "name": "최후의 케식",
+      "event": "act13side"
+    },
+    "act13side_09": {
+      "name": "탄식",
+      "event": "act13side"
+    },
+    "act13side_10": {
+      "name": "빛의 기사",
+      "event": "act13side"
+    },
+    "act13side_ex01": {
+      "name": "도시 괴담",
+      "event": "act13side",
+      "challenge": "아군 유닛의 최대 HP 감소"
+    },
+    "act13side_ex02": {
+      "name": "합리적 추측",
+      "event": "act13side",
+      "challenge": "아머레스 유니온 암살자 리더의 공격력 누적 속도 상승"
+    },
+    "act13side_ex03": {
+      "name": "재활용",
+      "event": "act13side",
+      "challenge": "전장 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act13side_ex04": {
+      "name": "자유 거래",
+      "event": "act13side",
+      "challenge": "가드 및 디펜더 오퍼레이터 배치 코스트 3배로 증가"
+    },
+    "act13side_ex05": {
+      "name": "열성 팬",
+      "event": "act13side",
+      "challenge": "기사 훈장 수량 감소, 배치 코스트 자연 회복 속도 감소"
+    },
+    "act13side_ex06": {
+      "name": "행위예술",
+      "event": "act13side",
+      "challenge": "모든 적의 공격력 증가"
+    },
+    "act13side_ex07": {
+      "name": "후원 친목회",
+      "event": "act13side",
+      "challenge": "일개미 및 일개미 리더 HP 대폭 증가"
+    },
+    "act13side_ex08": {
+      "name": "단독 인터뷰",
+      "event": "act13side",
+      "challenge": "피 서린 칼날의 공격력과 HP 증가"
+    },
+    "act13side_s01": {
+      "name": "연합회 비밀 통로",
+      "event": "act13side",
+      "challenge": "적 추가 등장"
+    },
+    "act13side_s02": {
+      "name": "챔피언 거리",
+      "event": "act13side",
+      "challenge": "기사 훈장 수량 감소, 모든 적의 기본 스탯 상승"
+    },
+    "act13side_s03": {
+      "name": "노바 주둔지",
+      "event": "act13side",
+      "challenge": "노바 기사단 멤버의 스킬 쿨타임 단축 및 최대 HP 대폭 증가"
+    },
+    "act13side_s04": {
+      "name": "적색 성배 주둔지",
+      "event": "act13side",
+      "challenge": "적 추가 등장"
+    },
+    "act13side_s05": {
+      "name": "아머레스 유니온 거점",
+      "event": "act13side",
+      "challenge": "모니크, 로이 및 부하들의 공격 속도 증가"
+    },
+    "act13side_tr01": {
+      "name": "도시의 빛",
+      "event": "act13side"
+    },
+    "act13side_tr02": {
+      "name": "기사 건달",
+      "event": "act13side"
+    },
+    "act14mini_01": {
+      "name": "미완의 여정",
+      "event": "act14mini",
+      "challenge": "적의 HP 대폭 증가"
+    },
+    "act14mini_02": {
+      "name": "멈출 수 없는 돌진",
+      "event": "act14mini",
+      "challenge": "적 추가 등장"
+    },
+    "act14mini_03": {
+      "name": "차오른 물",
+      "event": "act14mini",
+      "challenge": "<깊은 수역>에서 적이 더 이상 HP를 소모하지 않음"
+    },
+    "act14mini_04": {
+      "name": "진퇴양난",
+      "event": "act14mini",
+      "challenge": "<아발리스트>가 은신 효과 획득"
+    },
+    "act14mini_05": {
+      "name": "멈춤과 행진",
+      "event": "act14mini",
+      "challenge": "<살카즈 숙주 백부장>의 공격력 증가"
+    },
+    "act14mini_06": {
+      "name": "고갈",
+      "event": "act14mini",
+      "challenge": "<살카즈 후예 보급차>가 환생의 피조물에 대한 공격력 증가 효과 상승"
+    },
+    "act14mini_07": {
+      "name": "툰드라의 바위",
+      "event": "act14mini",
+      "challenge": "<제국 정예 선봉>의 공격력 및 HP 증가"
+    },
+    "act14mini_08": {
+      "name": "전쟁의 불길",
+      "event": "act14mini",
+      "challenge": "<'황제의 칼날'>이 [국가]를 시전하는데 필요한 HP 감소량 하락"
+    },
+    "act14mini_s01": {
+      "name": "유유히 흐르는 강",
+      "event": "act14mini"
+    },
+    "act14mini_s02": {
+      "name": "아득히 먼 산길",
+      "event": "act14mini"
+    },
+    "act14side_01": {
+      "name": "불편한 만남",
+      "event": "act14side"
+    },
+    "act14side_02": {
+      "name": "분쟁 조율",
+      "event": "act14side"
+    },
+    "act14side_03": {
+      "name": "사람 속은 모른다",
+      "event": "act14side"
+    },
+    "act14side_04": {
+      "name": "진리를 구하기 위해",
+      "event": "act14side"
+    },
+    "act14side_05": {
+      "name": "사냥터",
+      "event": "act14side"
+    },
+    "act14side_06": {
+      "name": "갈림길",
+      "event": "act14side"
+    },
+    "act14side_07": {
+      "name": "쇄빙",
+      "event": "act14side"
+    },
+    "act14side_08": {
+      "name": "체크메이트",
+      "event": "act14side"
+    },
+    "act14side_ex01": {
+      "name": "고립된 폰",
+      "event": "act14side",
+      "challenge": "빙원 사냥꾼 리더의 공격력 증가, 공격 속도 감소"
+    },
+    "act14side_ex02": {
+      "name": "오버익스텐션",
+      "event": "act14side",
+      "challenge": "빙원 가디언 사망 시 광역 대미지 대폭 증가"
+    },
+    "act14side_ex03": {
+      "name": "앙파상",
+      "event": "act14side",
+      "challenge": "모든 적의 공격 속도 증가"
+    },
+    "act14side_ex04": {
+      "name": "더블 폰",
+      "event": "act14side",
+      "challenge": "빙원 캐스터 리더의 무게 증가, HP 증가, 빙결 면역"
+    },
+    "act14side_ex05": {
+      "name": "디스커버드 체크",
+      "event": "act14side",
+      "challenge": "더 많은 빙원 가디언이 등장하며, 빙원 가디언의 HP 증가"
+    },
+    "act14side_ex06": {
+      "name": "뒤처진 폰",
+      "event": "act14side",
+      "challenge": "배치 코스트 회복 속도 감소"
+    },
+    "act14side_ex07": {
+      "name": "스모머드 메이트",
+      "event": "act14side",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "act14side_ex08": {
+      "name": "퀸스 갬빗",
+      "event": "act14side",
+      "challenge": "데겐블레허의 [신속 살해] 이동 거리와 대미지 증가, 쿨타임 감소"
+    },
+    "act14side_tr01": {
+      "name": "미끄럼 주의",
+      "event": "act14side"
+    },
+    "act14side_tr02": {
+      "name": "용빙술",
+      "event": "act14side"
+    },
+    "act15d0_01": {
+      "name": "밀회",
+      "event": "act15d0"
+    },
+    "act15d0_02": {
+      "name": "다른 시각",
+      "event": "act15d0"
+    },
+    "act15d0_03": {
+      "name": "첫 피습",
+      "event": "act15d0"
+    },
+    "act15d0_04": {
+      "name": "용감, 무모",
+      "event": "act15d0"
+    },
+    "act15d0_05": {
+      "name": "위험한 거래",
+      "event": "act15d0"
+    },
+    "act15d0_06": {
+      "name": "계획 세우기",
+      "event": "act15d0"
+    },
+    "act15d0_07": {
+      "name": "배반",
+      "event": "act15d0"
+    },
+    "act15d0_08": {
+      "name": "격전의 최후",
+      "event": "act15d0"
+    },
+    "act15d0_ex01": {
+      "name": "대혼전",
+      "event": "act15d0",
+      "challenge": "구속 장치 방향 변경"
+    },
+    "act15d0_ex02": {
+      "name": "삼면초가",
+      "event": "act15d0",
+      "challenge": "아발리스트 죄수 리더 <은신> 효과 획득"
+    },
+    "act15d0_ex03": {
+      "name": "시공 구멍",
+      "event": "act15d0",
+      "challenge": "전장 내 구속 장치 수량 감소"
+    },
+    "act15d0_ex04": {
+      "name": "감옥 보도",
+      "event": "act15d0",
+      "challenge": "거한 죄수의 공격 속도 대폭 증가"
+    },
+    "act15d0_ex05": {
+      "name": "앞뒤로 만난 적",
+      "event": "act15d0",
+      "challenge": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "act15d0_ex06": {
+      "name": "공장",
+      "event": "act15d0",
+      "challenge": "아군 최대 생명력 대폭 감소"
+    },
+    "act15d0_ex07": {
+      "name": "공사 중",
+      "event": "act15d0",
+      "challenge": "아군 오퍼레이터 방어력 대폭 감소"
+    },
+    "act15d0_ex08": {
+      "name": "선착순",
+      "event": "act15d0",
+      "challenge": "적 추가 등장"
+    },
+    "act15d0_tr01": {
+      "name": "수갑과 춤",
+      "event": "act15d0"
+    },
+    "act15d5_01": {
+      "name": "이상한 모임",
+      "event": "act15d5",
+      "challenge": "산성 원석충의 사거리 증가"
+    },
+    "act15d5_02": {
+      "name": "강풍",
+      "event": "act15d5",
+      "challenge": "3개 위치에 아군 유닛 배치 불가"
+    },
+    "act15d5_03": {
+      "name": "치명적 실수",
+      "event": "act15d5",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act15d5_04": {
+      "name": "전술 조합",
+      "event": "act15d5",
+      "challenge": "크라운슬레이어의 무게 등급 대폭 상승, 스컬슈레더 생명력 대폭 상승"
+    },
+    "act15d5_05": {
+      "name": "제창",
+      "event": "act15d5",
+      "challenge": "특수전 캐스터 은신 효과 획득"
+    },
+    "act15d5_06": {
+      "name": "영광스러운 지원",
+      "event": "act15d5",
+      "challenge": "적군 유닛의 마법 저항 대폭 증가"
+    },
+    "act15d5_07": {
+      "name": "진지 사수",
+      "event": "act15d5",
+      "challenge": "윈터위습 블러드위치, 마스터 윈터위습 블러드위치의 이동 속도 증가"
+    },
+    "act15d5_08": {
+      "name": "소통은 원활하게",
+      "event": "act15d5",
+      "challenge": "배치 가능 유닛 한도 2 감소"
+    },
+    "act15mini_01": {
+      "name": "번영과 성장",
+      "event": "act15mini",
+      "challenge": "배치 코스트 회복 속도 감소"
+    },
+    "act15mini_02": {
+      "name": "국경 순찰",
+      "event": "act15mini",
+      "challenge": "<제국 아틸러리 타게티어>의 최대 HP 증가"
+    },
+    "act15mini_03": {
+      "name": "무질서한 축포",
+      "event": "act15mini",
+      "challenge": "적의 공격 속도 증가"
+    },
+    "act15mini_04": {
+      "name": "암중모색",
+      "event": "act15mini",
+      "challenge": "배치 가능 유닛 수 2 감소"
+    },
+    "act15mini_05": {
+      "name": "얼어붙은 통각",
+      "event": "act15mini",
+      "challenge": "<빙원 광전사>의 공격력, 방어력 증가"
+    },
+    "act15mini_06": {
+      "name": "옛 노래",
+      "event": "act15mini",
+      "challenge": "아군 유닛의 재배치 시간 증가"
+    },
+    "act15mini_07": {
+      "name": "법칙 위반",
+      "event": "act15mini",
+      "challenge": "<네온사인>의 수량, 위치 변경"
+    },
+    "act15mini_08": {
+      "name": "빛을 향한 탐색",
+      "event": "act15mini",
+      "challenge": "<'순교자', 안도아인> [빛 받은 고행]의 회피 효과 상승"
+    },
+    "act15mini_s01": {
+      "name": "툰드라의 경계",
+      "event": "act15mini"
+    },
+    "act15mini_s02": {
+      "name": "비자연적 감각",
+      "event": "act15mini"
+    },
+    "act15side_01": {
+      "name": "요괴",
+      "event": "act15side"
+    },
+    "act15side_02": {
+      "name": "찾을 곳이 없다",
+      "event": "act15side"
+    },
+    "act15side_03": {
+      "name": "빛과 그림자",
+      "event": "act15side"
+    },
+    "act15side_04": {
+      "name": "촛불을 들다",
+      "event": "act15side"
+    },
+    "act15side_05": {
+      "name": "물건과 사람",
+      "event": "act15side"
+    },
+    "act15side_06": {
+      "name": "전설",
+      "event": "act15side"
+    },
+    "act15side_07": {
+      "name": "난국",
+      "event": "act15side"
+    },
+    "act15side_08": {
+      "name": "집념",
+      "event": "act15side"
+    },
+    "act15side_09": {
+      "name": "쉐이 형상",
+      "event": "act15side"
+    },
+    "act15side_ex01": {
+      "name": "상촉 입성",
+      "event": "act15side",
+      "challenge": "모룽 처치 후 출현하는 목제 인장의 수량 상승"
+    },
+    "act15side_ex02": {
+      "name": "촉도난",
+      "event": "act15side",
+      "challenge": "적의 HP 대폭 증가 (치창의 본체 미포함)"
+    },
+    "act15side_ex03": {
+      "name": "오래된 가게",
+      "event": "act15side",
+      "challenge": "치창의 본체를 처치하는 데 필요한 공격 횟수 증가"
+    },
+    "act15side_ex04": {
+      "name": "찻집",
+      "event": "act15side",
+      "challenge": "아군 유닛의 최대 HP 저하"
+    },
+    "act15side_ex05": {
+      "name": "양지부",
+      "event": "act15side",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "act15side_ex06": {
+      "name": "국경의 요새",
+      "event": "act15side",
+      "challenge": "가드, 캐스터 오퍼레이터의 배치 코스트 증가"
+    },
+    "act15side_ex07": {
+      "name": "심일봉",
+      "event": "act15side",
+      "challenge": "적 추가 등장"
+    },
+    "act15side_ex08": {
+      "name": "망수평",
+      "event": "act15side",
+      "challenge": "도깨비불 처치에 필요한 공격 횟수 증가"
+    },
+    "act16d5_01": {
+      "name": "깨어남",
+      "event": "act16d5"
+    },
+    "act16d5_02": {
+      "name": "묵량",
+      "event": "act16d5"
+    },
+    "act16d5_03": {
+      "name": "해를 향해",
+      "event": "act16d5"
+    },
+    "act16d5_04": {
+      "name": "전당포 사장",
+      "event": "act16d5"
+    },
+    "act16d5_05": {
+      "name": "보잘것없는 산",
+      "event": "act16d5"
+    },
+    "act16d5_06": {
+      "name": "그림 속",
+      "event": "act16d5"
+    },
+    "act16d5_07": {
+      "name": "좋고 나쁨",
+      "event": "act16d5"
+    },
+    "act16d5_08": {
+      "name": "큰 꿈",
+      "event": "act16d5"
+    },
+    "act16d5_09": {
+      "name": "꽃구경",
+      "event": "act16d5"
+    },
+    "act16d5_10": {
+      "name": "시",
+      "event": "act16d5"
+    },
+    "act16d5_ex01": {
+      "name": "조화",
+      "event": "act16d5",
+      "challenge": "아군 원거리 오퍼레이터 HP 대폭 감소"
+    },
+    "act16d5_ex02": {
+      "name": "질투",
+      "event": "act16d5",
+      "challenge": "복잡한 '뚜'의 특수 공격 시전 빈도 상승"
+    },
+    "act16d5_ex03": {
+      "name": "진법",
+      "event": "act16d5",
+      "challenge": "황홀한 '더이'의 이동 속도 대폭 증가"
+    },
+    "act16d5_ex04": {
+      "name": "미적 감각",
+      "event": "act16d5",
+      "challenge": "황홀한 '더이'의 HP 대폭 증가"
+    },
+    "act16d5_ex05": {
+      "name": "잔도",
+      "event": "act16d5",
+      "challenge": "아군 오퍼레이터 저지 가능 수 -2"
+    },
+    "act16d5_ex06": {
+      "name": "문지기",
+      "event": "act16d5",
+      "challenge": "아군 근거리 오퍼레이터 공격 속도가 감소하지만, 방어력이 상승한다. 전장 내 장애물 3개 추가 설치"
+    },
+    "act16d5_ex07": {
+      "name": "길을 헤매다",
+      "event": "act16d5",
+      "challenge": "전장 내 9개 위치에 아군 유닛 배치 불가"
+    },
+    "act16d5_ex08": {
+      "name": "규율",
+      "event": "act16d5",
+      "challenge": "같은 속성 유닛 공격 시 아군 공격력 대폭 감소"
+    },
+    "act16d5_tr01": {
+      "name": "잠꼬대",
+      "event": "act16d5"
+    },
+    "act16mini_01": {
+      "name": "양방향 통풍",
+      "event": "act16mini",
+      "challenge": "캐스터 오퍼레이터 배치 금지"
+    },
+    "act16mini_02": {
+      "name": "용융 채굴",
+      "event": "act16mini",
+      "challenge": "전장 내 7개 위치에 아군 유닛 배치 불가"
+    },
+    "act16mini_03": {
+      "name": "불안전 탈출구",
+      "event": "act16mini",
+      "challenge": "훈련용 글룸핀서, 훈련용 흉폭한 글룸핀서의 공격력 대폭 증가"
+    },
+    "act16mini_04": {
+      "name": "지반 동결 공법",
+      "event": "act16mini",
+      "challenge": "제한조건:\n모든 아군 유닛의 방어력 50% 감소"
+    },
+    "act16mini_05": {
+      "name": "기폭의 자유면",
+      "event": "act16mini",
+      "challenge": "모든 아군 유닛의 공격력 감소"
+    },
+    "act16mini_06": {
+      "name": "최소 저항선",
+      "event": "act16mini",
+      "challenge": "'더이'가 처치된 후 발생하는 폭발 대미지 대폭 증가"
+    },
+    "act16mini_07": {
+      "name": "암석 견인",
+      "event": "act16mini",
+      "challenge": "트리케라비스트가 더 사나워짐"
+    },
+    "act16mini_08": {
+      "name": "주요 수송통로",
+      "event": "act16mini",
+      "challenge": "'월장진'이 더 많이 등장하고 은신 효과 획득"
+    },
+    "act16mini_s01": {
+      "name": "동굴탈출로프 사용지침",
+      "event": "act16mini"
+    },
+    "act16mini_s02": {
+      "name": "승강대 주의사항",
+      "event": "act16mini"
+    },
+    "act16side_01": {
+      "name": "등잔 밑이 어둡다",
+      "event": "act16side"
+    },
+    "act16side_02": {
+      "name": "산책 시간",
+      "event": "act16side"
+    },
+    "act16side_03": {
+      "name": "혼혈",
+      "event": "act16side"
+    },
+    "act16side_04": {
+      "name": "위령성당",
+      "event": "act16side"
+    },
+    "act16side_05": {
+      "name": "장례식",
+      "event": "act16side"
+    },
+    "act16side_06": {
+      "name": "위령곡",
+      "event": "act16side"
+    },
+    "act16side_07": {
+      "name": "빛과 그림자",
+      "event": "act16side"
+    },
+    "act16side_08": {
+      "name": "그림자와 잿빛",
+      "event": "act16side"
+    },
+    "act16side_ex01": {
+      "name": "초코 쿠키",
+      "event": "act16side",
+      "challenge": "패스파인더 정예 스나이퍼의 탄약 공격력이 대폭 상승"
+    },
+    "act16side_ex02": {
+      "name": "한정 몽블랑",
+      "event": "act16side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act16side_ex03": {
+      "name": "딸기 선데이",
+      "event": "act16side",
+      "challenge": "적군이 모든 <'젤라토 머신'> 선점"
+    },
+    "act16side_ex04": {
+      "name": "캐러멜 푸딩",
+      "event": "act16side",
+      "challenge": "<'젤라토 머신'>의 HP 대폭 증가"
+    },
+    "act16side_ex05": {
+      "name": "롤케이크",
+      "event": "act16side",
+      "challenge": "정교한 캔디 카트의 폭발 마법 대미지 증가"
+    },
+    "act16side_ex06": {
+      "name": "밀크 아이스크림",
+      "event": "act16side",
+      "challenge": "편성 가능 인원 최대 8명"
+    },
+    "act16side_ex07": {
+      "name": "애플파이",
+      "event": "act16side",
+      "challenge": "적 추가 등장"
+    },
+    "act16side_ex08": {
+      "name": "레이어드 케이크",
+      "event": "act16side",
+      "challenge": "'빛 받은 고행' 범위 내 모든 적이 받는 물리 및 마법 대미지 대폭 감소"
+    },
+    "act16side_tr01": {
+      "name": "디저트 타임",
+      "event": "act16side"
+    },
+    "act17d0_01": {
+      "name": "외근 기록",
+      "event": "act17d0"
+    },
+    "act17d0_02": {
+      "name": "수비 범위 확대",
+      "event": "act17d0"
+    },
+    "act17d0_03": {
+      "name": "안전가옥 공방전",
+      "event": "act17d0"
+    },
+    "act17d0_04": {
+      "name": "현장 정리",
+      "event": "act17d0"
+    },
+    "act17d0_05": {
+      "name": "물자 회수 계획",
+      "event": "act17d0"
+    },
+    "act17d0_06": {
+      "name": "아미르 저택 공방전",
+      "event": "act17d0"
+    },
+    "act17d0_07": {
+      "name": "벙커 방어선",
+      "event": "act17d0"
+    },
+    "act17d0_08": {
+      "name": "침투 작전",
+      "event": "act17d0"
+    },
+    "act17d0_ex01": {
+      "name": "무리",
+      "event": "act17d0",
+      "challenge": "<오리지뉴턴트 꼭두각시>가 격파되었을 때 분열하는 <오리지뉴턴트 생물> 수 증가"
+    },
+    "act17d0_ex02": {
+      "name": "전장의 압력",
+      "event": "act17d0",
+      "challenge": "<토석 구조물>의 HP 감소"
+    },
+    "act17d0_ex03": {
+      "name": "매복전",
+      "event": "act17d0",
+      "challenge": "<'레드마크' 정예 침투자>의 이동 속도 증가"
+    },
+    "act17d0_ex04": {
+      "name": "폭파 전술",
+      "event": "act17d0",
+      "challenge": "아군 유닛의 공격력 대폭 감소"
+    },
+    "act17d0_ex05": {
+      "name": "지형의 우세",
+      "event": "act17d0",
+      "challenge": "전장 내 2개의 <토석 구조물>이 플레이 시작과 동시에 폐기"
+    },
+    "act17d0_ex06": {
+      "name": "반매복",
+      "event": "act17d0",
+      "challenge": "<오리지뉴턴트 α> 은신 효과 획득"
+    },
+    "act17d0_ex07": {
+      "name": "요새",
+      "event": "act17d0",
+      "challenge": "<홀로그램 환영 MK2>의 공격력과 HP 대폭 증가"
+    },
+    "act17d0_ex08": {
+      "name": "또 하나의 가능성",
+      "event": "act17d0",
+      "challenge": "전장 내 5개 위치에 아군 유닛 배치 불가"
+    },
+    "act17d0_tr01": {
+      "name": "사르곤 암석 사막",
+      "event": "act17d0"
+    },
+    "act17mini_01": {
+      "name": "옥문: 광란의 모래언덕",
+      "event": "act17mini",
+      "challenge": "진형파괴병이 진형파괴병 리더로 변경"
+    },
+    "act17mini_02": {
+      "name": "오르치무가: 지하 탐험",
+      "event": "act17mini",
+      "challenge": "일부 폭도가 유령으로 변경"
+    },
+    "act17mini_03": {
+      "name": "소렌토: 패밀리 모임",
+      "event": "act17mini",
+      "challenge": "패밀리 전용 세단이 처치당할 시 더 많은 패밀리 병사가 내림"
+    },
+    "act17mini_04": {
+      "name": "도솔레스: 해변의 보물찾기",
+      "event": "act17mini",
+      "challenge": "갑판장이 '수식' 상태에서 HP가 감소하지 않음"
+    },
+    "act17mini_05": {
+      "name": "하이버리: 민병 훈련",
+      "event": "act17mini",
+      "challenge": "런디니움 방위군 자주포 2대의 초기 위치 변경"
+    },
+    "act17mini_06": {
+      "name": "시에스타: 구름 위 파티",
+      "event": "act17mini",
+      "challenge": "적 추가 등장"
+    },
+    "act17mini_07": {
+      "name": "노포트: 재건 작업",
+      "event": "act17mini",
+      "challenge": "살카즈 후예 개조 보급차의 재능 효과 2배로 증가"
+    },
+    "act17mini_08": {
+      "name": "'도솔레스 위기 탈출'",
+      "event": "act17mini",
+      "challenge": "'연'의 HP와 공격력 대폭 증가"
+    },
+    "act17mini_s01": {
+      "name": "카즈델: 의식주 문제 해결 후",
+      "event": "act17mini"
+    },
+    "act17mini_s02": {
+      "name": "카즈델: 정신적 구축",
+      "event": "act17mini"
+    },
+    "act17side_01": {
+      "name": "중심 광장",
+      "event": "act17side"
+    },
+    "act17side_02": {
+      "name": "광장남로",
+      "event": "act17side"
+    },
+    "act17side_03": {
+      "name": "조용한 산책로",
+      "event": "act17side"
+    },
+    "act17side_04": {
+      "name": "등대 입구",
+      "event": "act17side"
+    },
+    "act17side_05": {
+      "name": "등대 관제실",
+      "event": "act17side"
+    },
+    "act17side_06": {
+      "name": "중앙 통로",
+      "event": "act17side"
+    },
+    "act17side_07": {
+      "name": "황금빛 회랑",
+      "event": "act17side"
+    },
+    "act17side_08": {
+      "name": "관측실",
+      "event": "act17side"
+    },
+    "act17side_09": {
+      "name": "신호등",
+      "event": "act17side"
+    },
+    "act17side_10": {
+      "name": "의례 광장",
+      "event": "act17side"
+    },
+    "act17side_ex01": {
+      "name": "첫 상륙",
+      "event": "act17side",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act17side_ex02": {
+      "name": "황무지 여정",
+      "event": "act17side",
+      "challenge": "배치 코스트 자연 회복 속도 감소"
+    },
+    "act17side_ex03": {
+      "name": "대변인",
+      "event": "act17side",
+      "challenge": "장애물의 재배치 시간 증가"
+    },
+    "act17side_ex04": {
+      "name": "웅장한 궁전",
+      "event": "act17side",
+      "challenge": "적 추가 등장"
+    },
+    "act17side_ex05": {
+      "name": "어리석은 자의 배",
+      "event": "act17side",
+      "challenge": "적의 최대 생명력 증가"
+    },
+    "act17side_ex06": {
+      "name": "멀리서 본 등대",
+      "event": "act17side",
+      "challenge": "7개 위치에 아군 유닛 배치 불가"
+    },
+    "act17side_ex07": {
+      "name": "위기의 항구",
+      "event": "act17side",
+      "challenge": "부영양의 분출자가 은신 효과 획득"
+    },
+    "act17side_ex08": {
+      "name": "고요함의 단편",
+      "event": "act17side",
+      "challenge": "신탁 도살자, 위매니의 의지의 공격력, 방어력, HP 증가"
+    },
+    "act17side_s01_a": {
+      "name": "깨뜨리지 못한 국면",
+      "event": "act17side"
+    },
+    "act17side_s01_b": {
+      "name": "실현하지 못한 포부",
+      "event": "act17side"
+    },
+    "act17side_s02_a": {
+      "name": "선택하지 못한 길",
+      "event": "act17side"
+    },
+    "act17side_s02_b": {
+      "name": "만나지 못한 사람",
+      "event": "act17side"
+    },
+    "act17side_s03_a": {
+      "name": "다하지 못한 책임",
+      "event": "act17side"
+    },
+    "act17side_s03_b": {
+      "name": "풀지 못한 원한",
+      "event": "act17side"
+    },
+    "act17side_s04_a": {
+      "name": "닿지 못한 꿈",
+      "event": "act17side"
+    },
+    "act17side_s04_b": {
+      "name": "이루지 못한 소망",
+      "event": "act17side"
+    },
+    "act17side_s05": {
+      "name": "한 차례의 죽음",
+      "event": "act17side"
+    },
+    "act17side_tr01": {
+      "name": "징벌군 전초기지",
+      "event": "act17side"
+    },
+    "act18d0_01": {
+      "name": "레드혼 마을 주변",
+      "event": "act18d0"
+    },
+    "act18d0_02": {
+      "name": "오아시스의 천둥",
+      "event": "act18d0"
+    },
+    "act18d0_03": {
+      "name": "선인장 언덕",
+      "event": "act18d0"
+    },
+    "act18d0_04": {
+      "name": "크라잉 샌드 저지전",
+      "event": "act18d0"
+    },
+    "act18d0_05": {
+      "name": "리프스팁의 땅",
+      "event": "act18d0"
+    },
+    "act18d0_06": {
+      "name": "파디샤의 꿈",
+      "event": "act18d0"
+    },
+    "act18d0_07": {
+      "name": "고향",
+      "event": "act18d0"
+    },
+    "act18d0_08": {
+      "name": "폭설 전야",
+      "event": "act18d0"
+    },
+    "act18d0_ex01": {
+      "name": "짐승 무리 전술",
+      "event": "act18d0",
+      "challenge": "이동식 전술 격납고의 위치 변경"
+    },
+    "act18d0_ex02": {
+      "name": "이중 작전",
+      "event": "act18d0",
+      "challenge": "'모루' B타입의 HP 대폭 증가"
+    },
+    "act18d0_ex03": {
+      "name": "원거리 공격",
+      "event": "act18d0",
+      "challenge": "적 추가 등장"
+    },
+    "act18d0_ex04": {
+      "name": "문을 부수고 들어가다",
+      "event": "act18d0",
+      "challenge": "'파편', '파편' U타입, '모루', '모루' B타입의 자동 퇴각 시간 대폭 지연"
+    },
+    "act18d0_ex05": {
+      "name": "집중 공격 지원",
+      "event": "act18d0",
+      "challenge": "배치 가능 유닛 한도 1 감소"
+    },
+    "act18d0_ex06": {
+      "name": "팀장",
+      "event": "act18d0",
+      "challenge": "이동식 전술 격납고의 위치 변경"
+    },
+    "act18d0_ex07": {
+      "name": "훈련 만전",
+      "event": "act18d0",
+      "challenge": "'파편' U타입의 공격력 증가, 공격 범위 대폭 확대"
+    },
+    "act18d0_ex08": {
+      "name": "제국의 그림자처럼",
+      "event": "act18d0",
+      "challenge": "전장 내 7개 위치에 아군 유닛 배치 불가"
+    },
+    "act18d0_tr01": {
+      "name": "공중 지원 대응 훈련",
+      "event": "act18d0"
+    },
+    "act18d3_01": {
+      "name": "침입자",
+      "event": "act18d3"
+    },
+    "act18d3_02": {
+      "name": "가수",
+      "event": "act18d3"
+    },
+    "act18d3_03": {
+      "name": "외부자",
+      "event": "act18d3"
+    },
+    "act18d3_04": {
+      "name": "바다",
+      "event": "act18d3"
+    },
+    "act18d3_05": {
+      "name": "버려진 사람",
+      "event": "act18d3"
+    },
+    "act18d3_06": {
+      "name": "식욕 부진",
+      "event": "act18d3"
+    },
+    "act18d3_07": {
+      "name": "수호자",
+      "event": "act18d3"
+    },
+    "act18d3_08": {
+      "name": "친족",
+      "event": "act18d3"
+    },
+    "act18d3_09": {
+      "name": "광신도",
+      "event": "act18d3"
+    },
+    "act18d3_ex01": {
+      "name": "용솟음",
+      "event": "act18d3",
+      "challenge": "모든 적의 최대 HP와 공격력 증가"
+    },
+    "act18d3_ex02": {
+      "name": "빠른 실패",
+      "event": "act18d3",
+      "challenge": "배치 코스트 자연 회복 속도 감소"
+    },
+    "act18d3_ex03": {
+      "name": "투서기기",
+      "event": "act18d3",
+      "challenge": "모든 아군의 최대 HP 감소"
+    },
+    "act18d3_ex04": {
+      "name": "붕괴의 경계선",
+      "event": "act18d3",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "act18d3_ex05": {
+      "name": "끝없는 번성",
+      "event": "act18d3",
+      "challenge": "부영양의 수확자의 공격력 및 부여한 범위 신경 손상 상승"
+    },
+    "act18d3_ex06": {
+      "name": "날카로운 발톱",
+      "event": "act18d3",
+      "challenge": "부영양의 수확자의 최대 HP와 방어력 대폭 증가"
+    },
+    "act18d3_ex07": {
+      "name": "불과 물",
+      "event": "act18d3",
+      "challenge": "첫 발언자의 최대 HP 증가, 공격 범위 확대"
+    },
+    "act18d3_ex08": {
+      "name": "자발적 의지",
+      "event": "act18d3",
+      "challenge": "전장 내 2개의 응급처치 시설 제거"
+    },
+    "act18d3_tr01": {
+      "name": "악화된 통증",
+      "event": "act18d3"
+    },
+    "act18mini_01": {
+      "name": "작열하는 바람",
+      "event": "act18mini",
+      "challenge": "<오리지늄 오염 구역>의 위치 변경"
+    },
+    "act18mini_02": {
+      "name": "장작으로 태어나",
+      "event": "act18mini",
+      "challenge": "더블린 불꽃 전사 추가 등장"
+    },
+    "act18mini_03": {
+      "name": "불타버린 잡초",
+      "event": "act18mini",
+      "challenge": "전장에 3개 갈대밭이 불타는 갈대밭으로 변경"
+    },
+    "act18mini_04": {
+      "name": "괴물의 비명",
+      "event": "act18mini",
+      "challenge": "죄악의 키메라가 모독의 키메라로 변경"
+    },
+    "act18mini_05": {
+      "name": "안식 불가",
+      "event": "act18mini",
+      "challenge": "전장에 <활성 오리지늄 폭풍> 출현"
+    },
+    "act18mini_06": {
+      "name": "고통의 행군",
+      "event": "act18mini",
+      "challenge": "배치 가능한 장애물 수량이 2개 감소"
+    },
+    "act18mini_07": {
+      "name": "솟구치는 피",
+      "event": "act18mini",
+      "challenge": "모든 살카즈 본가드가 은신 효과 획득"
+    },
+    "act18mini_08": {
+      "name": "피의 교향곡",
+      "event": "act18mini",
+      "challenge": "모든 살카즈 본가드가 처치당하면 블러드 앰버 2개 추가 생성"
+    },
+    "act18mini_s01": {
+      "name": "쇠붙이 실격",
+      "event": "act18mini"
+    },
+    "act18mini_s02": {
+      "name": "피와 살의 폭주",
+      "event": "act18mini"
+    },
+    "act18side_01": {
+      "name": "트리치 트라치 폴카",
+      "event": "act18side"
+    },
+    "act18side_02": {
+      "name": "열정, 또는 비창",
+      "event": "act18side"
+    },
+    "act18side_03": {
+      "name": "마탄의 사수",
+      "event": "act18side"
+    },
+    "act18side_04": {
+      "name": "놀람",
+      "event": "act18side"
+    },
+    "act18side_05": {
+      "name": "월광",
+      "event": "act18side"
+    },
+    "act18side_06": {
+      "name": "죽음의 무도",
+      "event": "act18side"
+    },
+    "act18side_07": {
+      "name": "정화된 밤",
+      "event": "act18side"
+    },
+    "act18side_08": {
+      "name": "운명",
+      "event": "act18side"
+    },
+    "act18side_ex01": {
+      "name": "모노포니",
+      "event": "act18side",
+      "challenge": "가드 및 디펜더 오퍼레이터 사용 금지"
+    },
+    "act18side_ex02": {
+      "name": "변주곡",
+      "event": "act18side",
+      "challenge": "아군 유닛의 공격력 감소"
+    },
+    "act18side_ex03": {
+      "name": "트라이앵글",
+      "event": "act18side",
+      "challenge": "검은 원석충 및 검은 원석충 α가 고에너지 원석충으로 교체"
+    },
+    "act18side_ex04": {
+      "name": "양손 연습",
+      "event": "act18side",
+      "challenge": "적 추가 등장"
+    },
+    "act18side_ex05": {
+      "name": "겹박자",
+      "event": "act18side",
+      "challenge": "적의 공격 속도 증가"
+    },
+    "act18side_ex06": {
+      "name": "4도 화음",
+      "event": "act18side",
+      "challenge": "편성 가능 인원 최대 7명"
+    },
+    "act18side_ex07": {
+      "name": "미뉴에트",
+      "event": "act18side",
+      "challenge": "적의 HP 증가"
+    },
+    "act18side_ex08": {
+      "name": "벗어난 마침",
+      "event": "act18side",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "act18side_tr01": {
+      "name": "Op. 599",
+      "event": "act18side"
+    },
+    "act18side_tr02": {
+      "name": "Op. 849",
+      "event": "act18side"
+    },
+    "act19mini_01": {
+      "name": "구동즉색",
+      "event": "act19mini",
+      "challenge": "적 추가 등장"
+    },
+    "act19mini_02": {
+      "name": "구이즉패",
+      "event": "act19mini",
+      "challenge": "'더이'의 이동 속도 대폭 증가"
+    },
+    "act19mini_03": {
+      "name": "구하즉실",
+      "event": "act19mini",
+      "challenge": "<논밭>의 병해가 입히는 대미지 증가"
+    },
+    "act19mini_04": {
+      "name": "구이즉란",
+      "event": "act19mini",
+      "challenge": "필드무스와 필드무스 비적의 HP 및 이동 속도 대폭 증가"
+    },
+    "act19mini_05": {
+      "name": "구완즉지",
+      "event": "act19mini",
+      "challenge": "아군 근거리 유닛의 저지 가능 수 -1, 원거리 유닛의 저지 가능 수 +1"
+    },
+    "act19mini_06": {
+      "name": "구속즉탐",
+      "event": "act19mini",
+      "challenge": "배치 가능 인원수 -2"
+    },
+    "act19mini_07": {
+      "name": "구퇴즉망",
+      "event": "act19mini",
+      "challenge": "<양수기>를 보유하지 않음"
+    },
+    "act19mini_08": {
+      "name": "구진즉폭",
+      "event": "act19mini",
+      "challenge": "'즈자이'의 [파질이출] 보호막이 흡수하는 대미지 증가, [경천위지]의 대미지 대폭 증가"
+    },
+    "act19mini_s01": {
+      "name": "유구즉고",
+      "event": "act19mini"
+    },
+    "act19mini_s02": {
+      "name": "막향외구",
+      "event": "act19mini"
+    },
+    "act19side_01": {
+      "name": "트리마운츠 가도",
+      "event": "act19side"
+    },
+    "act19side_02": {
+      "name": "개척자 오두막",
+      "event": "act19side"
+    },
+    "act19side_03": {
+      "name": "기동 장갑",
+      "event": "act19side"
+    },
+    "act19side_04": {
+      "name": "사람 없는 골목",
+      "event": "act19side"
+    },
+    "act19side_05": {
+      "name": "도로시의 약속",
+      "event": "act19side"
+    },
+    "act19side_06": {
+      "name": "단꿈에서 깨어나",
+      "event": "act19side"
+    },
+    "act19side_07": {
+      "name": "광기의 신호",
+      "event": "act19side"
+    },
+    "act19side_08": {
+      "name": "마음속 연결고리",
+      "event": "act19side"
+    },
+    "act19side_ex01": {
+      "name": "정확도",
+      "event": "act19side",
+      "challenge": "아군 유닛의 최대 HP 감소"
+    },
+    "act19side_ex02": {
+      "name": "검증법",
+      "event": "act19side",
+      "challenge": "추가 <R 시리즈 기동 장갑> 출현"
+    },
+    "act19side_ex03": {
+      "name": "매트릭스 효과",
+      "event": "act19side",
+      "challenge": "<R 시리즈 기동 장갑>의 위치 변경"
+    },
+    "act19side_ex04": {
+      "name": "정밀도",
+      "event": "act19side",
+      "challenge": "가드, 디펜더 오퍼레이터의 배치 코스트가 2배로 증가"
+    },
+    "act19side_ex05": {
+      "name": "선택적",
+      "event": "act19side",
+      "challenge": "적의 HP 대폭 증가"
+    },
+    "act19side_ex06": {
+      "name": "허용 한계",
+      "event": "act19side",
+      "challenge": "아군 유닛 방어력 대폭 하락"
+    },
+    "act19side_ex07": {
+      "name": "선별법",
+      "event": "act19side",
+      "challenge": "도로시가 은신 효과 획득"
+    },
+    "act19side_ex08": {
+      "name": "최종 실험",
+      "event": "act19side",
+      "challenge": "적 추가 등장"
+    },
+    "act19side_s01": {
+      "name": "괴로운 마음",
+      "event": "act19side"
+    },
+    "act19side_s02": {
+      "name": "답답한 가슴",
+      "event": "act19side"
+    },
+    "act19side_tr01": {
+      "name": "실험 기지 복도",
+      "event": "act19side"
+    },
+    "act1bossrush_01": {
+      "name": "무한 작열과 강력 파괴",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_02": {
+      "name": "권토중래",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_03": {
+      "name": "휘몰아치는 모래폭풍",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_04": {
+      "name": "이념 투쟁",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_fin04": {
+      "name": "이념 투쟁",
+      "event": "act1bossrush"
+    },
+    "act1break_01": {
+      "name": "좌충우돌",
+      "event": "act1break"
+    },
+    "act1break_02": {
+      "name": "교통 차단",
+      "event": "act1break"
+    },
+    "act1break_03": {
+      "name": "요란한 파도",
+      "event": "act1break"
+    },
+    "act1break_04": {
+      "name": "기계 일반화의 오류",
+      "event": "act1break"
+    },
+    "act1break_05": {
+      "name": "정지즉사",
+      "event": "act1break"
+    },
+    "act1break_06": {
+      "name": "2차 굽기",
+      "event": "act1break"
+    },
+    "act1break_07": {
+      "name": "과채 잡탕",
+      "event": "act1break"
+    },
+    "act1break_08": {
+      "name": "구조적 사고",
+      "event": "act1break"
+    },
+    "act1break_09": {
+      "name": "무너진 모래성",
+      "event": "act1break"
+    },
+    "act1break_10": {
+      "name": "환영 행렬",
+      "event": "act1break"
+    },
+    "act1break_11": {
+      "name": "한서 불문",
+      "event": "act1break"
+    },
+    "act1break_12": {
+      "name": "존재성 논증",
+      "event": "act1break"
+    },
+    "act1break_h01": {
+      "name": "넘치는 열정",
+      "event": "act1break"
+    },
+    "act1break_h02": {
+      "name": "굴러가는 바퀴",
+      "event": "act1break"
+    },
+    "act1break_h03": {
+      "name": "생각의 그림자",
+      "event": "act1break"
+    },
+    "act1break_h04": {
+      "name": "제한성 원리",
+      "event": "act1break"
+    },
+    "act1break_sp01": {
+      "name": "느긋함의 미학",
+      "event": "act1break"
+    },
+    "act1break_sp02": {
+      "name": "방심은 금물",
+      "event": "act1break"
+    },
+    "act1break_sp03": {
+      "name": "화력 엄호",
+      "event": "act1break"
+    },
+    "act1break_sp04": {
+      "name": "설치류 출동",
+      "event": "act1break"
+    },
+    "act1break_sp05": {
+      "name": "광란의 설치류",
+      "event": "act1break"
+    },
+    "act1break_sp06": {
+      "name": "골라 먹기",
+      "event": "act1break"
+    },
+    "act1break_sp07": {
+      "name": "투자 수익",
+      "event": "act1break"
+    },
+    "act1break_sp08": {
+      "name": "벤처 투자",
+      "event": "act1break"
+    },
+    "act1break_sp09": {
+      "name": "피곤함",
+      "event": "act1break"
+    },
+    "act1break_sp10": {
+      "name": "분주함",
+      "event": "act1break"
+    },
+    "act1break_sp11": {
+      "name": "폭발 현장",
+      "event": "act1break"
+    },
+    "act1break_sp12": {
+      "name": "주술 연습",
+      "event": "act1break"
+    },
+    "act1break_sp13": {
+      "name": "주술 공연",
+      "event": "act1break"
+    },
+    "act1break_sp14": {
+      "name": "막다른 길",
+      "event": "act1break"
+    },
+    "act1break_sp15": {
+      "name": "여지",
+      "event": "act1break"
+    },
+    "act1break_sp16": {
+      "name": "살길",
+      "event": "act1break"
+    },
+    "act1lock_a-01": {
+      "name": "새벽의 땅 - 인식",
+      "event": "act1lock"
+    },
+    "act1lock_a-02": {
+      "name": "새벽의 땅 - 이상",
+      "event": "act1lock"
+    },
+    "act1lock_a-03": {
+      "name": "새벽의 땅 - 느낌",
+      "event": "act1lock"
+    },
+    "act1lock_a-04": {
+      "name": "새벽의 땅 - 속성",
+      "event": "act1lock"
+    },
+    "act1lock_b-01": {
+      "name": "백주의 땅 - 처세",
+      "event": "act1lock"
+    },
+    "act1lock_b-02": {
+      "name": "백주의 땅 - 환상",
+      "event": "act1lock"
+    },
+    "act1lock_b-03": {
+      "name": "백주의 땅 - 생각",
+      "event": "act1lock"
+    },
+    "act1lock_b-04": {
+      "name": "백주의 땅 - 고수",
+      "event": "act1lock"
+    },
+    "act1lock_c-01": {
+      "name": "황혼의 비경",
+      "event": "act1lock"
+    },
+    "act1vecb_01": {
+      "name": "바람의 주먹",
+      "event": "act1vecb"
+    },
+    "act1vecb_02": {
+      "name": "저온 징조",
+      "event": "act1vecb"
+    },
+    "act1vecb_03": {
+      "name": "중압",
+      "event": "act1vecb"
+    },
+    "act1vecb_04": {
+      "name": "망치와 창",
+      "event": "act1vecb"
+    },
+    "act1vecb_05": {
+      "name": "각골명심",
+      "event": "act1vecb"
+    },
+    "act1vecb_06": {
+      "name": "먼 곳의 침입",
+      "event": "act1vecb"
+    },
+    "act1vecb_07": {
+      "name": "붉은 얼음",
+      "event": "act1vecb"
+    },
+    "act1vecb_08": {
+      "name": "생각의 틈새",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp01": {
+      "name": "정글 정상",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp02": {
+      "name": "무뢰한의 포위",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp03": {
+      "name": "주술의 얽힘",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp04": {
+      "name": "방패 요새",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp05": {
+      "name": "헤타이로이 그림자",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp06": {
+      "name": "양조장 영웅",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp07": {
+      "name": "이질적 무리",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp08": {
+      "name": "포화의 수렁",
+      "event": "act1vecb"
+    },
+    "act20mini_01": {
+      "name": "박수갈채 너머",
+      "event": "act20mini",
+      "challenge": "초기에 <발리스타> 추가 생성"
+    },
+    "act20mini_02": {
+      "name": "와인잔 속의 기포",
+      "event": "act20mini",
+      "challenge": "일부 시칠리안이 패밀리 병사로 변경"
+    },
+    "act20mini_03": {
+      "name": "언약의 예술",
+      "event": "act20mini",
+      "challenge": "아발리스트의 공격력 증가"
+    },
+    "act20mini_04": {
+      "name": "술이 깬 후",
+      "event": "act20mini",
+      "challenge": "도당 방어자의 HP 대폭 증가"
+    },
+    "act20mini_05": {
+      "name": "열매의 과거",
+      "event": "act20mini",
+      "challenge": "웨이브 캐스터가 웨이브 캐스터 쾌속정으로 변경"
+    },
+    "act20mini_06": {
+      "name": "가격 책정",
+      "event": "act20mini",
+      "challenge": "패밀리 리더의 범위 내에서 적이 처치당하면 '벤데타'가 추가로 증가"
+    },
+    "act20mini_07": {
+      "name": "가벼운 배낭",
+      "event": "act20mini",
+      "challenge": "초기에 <특제 수상 플랫폼> 추가 생성"
+    },
+    "act20mini_08": {
+      "name": "진입 허가",
+      "event": "act20mini",
+      "challenge": "<발리스타> 추가 생성 및 <발리스타>의 대미지 증가"
+    },
+    "act20mini_s01": {
+      "name": "새로운 바람",
+      "event": "act20mini"
+    },
+    "act20mini_s02": {
+      "name": "신뢰받는 자",
+      "event": "act20mini"
+    },
+    "act20side_01": {
+      "name": "몰입식 체험",
+      "event": "act20side"
+    },
+    "act20side_02": {
+      "name": "낙하",
+      "event": "act20side"
+    },
+    "act20side_03": {
+      "name": "기담괴론",
+      "event": "act20side"
+    },
+    "act20side_04": {
+      "name": "'그레이트 아쿠아핏'",
+      "event": "act20side"
+    },
+    "act20side_05": {
+      "name": "전속력 돌진",
+      "event": "act20side"
+    },
+    "act20side_06": {
+      "name": "투쟁-도피 반응",
+      "event": "act20side"
+    },
+    "act20side_07": {
+      "name": "살아가는 법",
+      "event": "act20side"
+    },
+    "act20side_08": {
+      "name": "금속 냄새",
+      "event": "act20side"
+    },
+    "act20side_09": {
+      "name": "돔 위에서",
+      "event": "act20side"
+    },
+    "act20side_ex01": {
+      "name": "삼거리",
+      "event": "act20side",
+      "challenge": "적 추가 등장"
+    },
+    "act20side_ex02": {
+      "name": "냉기 개방",
+      "event": "act20side",
+      "challenge": "적의 HP 대폭 증가"
+    },
+    "act20side_ex03": {
+      "name": "장사진",
+      "event": "act20side",
+      "challenge": "적 추가 등장"
+    },
+    "act20side_ex04": {
+      "name": "자리싸움",
+      "event": "act20side",
+      "challenge": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "act20side_ex05": {
+      "name": "불청객",
+      "event": "act20side",
+      "challenge": "일개미 리더의 HP 대폭 증가"
+    },
+    "act20side_ex06": {
+      "name": "연속 커브",
+      "event": "act20side",
+      "challenge": "적군 유닛의 이동 속도 대폭 증가"
+    },
+    "act20side_ex07": {
+      "name": "위험물 운반",
+      "event": "act20side",
+      "challenge": "스피리츠급 웨이크어퍼의 능력 지속 시간 대폭 상승"
+    },
+    "act20side_ex08": {
+      "name": "이상적인 도시",
+      "event": "act20side",
+      "challenge": "전장 내 9개 위치에 아군 유닛 배치 불가"
+    },
+    "act20side_mo01": {
+      "name": "파티의 절정",
+      "event": "act20side"
+    },
+    "act20side_s01": {
+      "name": "복직 전",
+      "event": "act20side",
+      "challenge": "주류 팬클럽 회원의 능력 지속 시간 대폭 상승, 적 추가 등장"
+    },
+    "act20side_s02": {
+      "name": "장애물 제거",
+      "event": "act20side",
+      "challenge": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "act20side_s03": {
+      "name": "초를 친다",
+      "event": "act20side",
+      "challenge": "경기용 비치 카, 스피리츠급 웨이크어퍼가 은신 효과 획득"
+    },
+    "act20side_s04": {
+      "name": "간소화 작업",
+      "event": "act20side",
+      "challenge": "'물욕 대항자'가 제2형태에서 받는 기절 시간이 대폭 감소"
+    },
+    "act20side_sp01": {
+      "name": "엑시비션 트랙",
+      "event": "act20side"
+    },
+    "act20side_sp02": {
+      "name": "얼티메이트 트랙",
+      "event": "act20side"
+    },
+    "act20side_tr01": {
+      "name": "트렌드 세터",
+      "event": "act20side"
+    },
+    "act21side_01": {
+      "name": "소리 없는 비",
+      "event": "act21side"
+    },
+    "act21side_02": {
+      "name": "명예로운 자",
+      "event": "act21side"
+    },
+    "act21side_03": {
+      "name": "공공의 적",
+      "event": "act21side"
+    },
+    "act21side_04": {
+      "name": "괴로운 밤의 천둥",
+      "event": "act21side"
+    },
+    "act21side_05": {
+      "name": "불변의 법칙",
+      "event": "act21side"
+    },
+    "act21side_06": {
+      "name": "과거의 수치",
+      "event": "act21side"
+    },
+    "act21side_07": {
+      "name": "망각 불가",
+      "event": "act21side"
+    },
+    "act21side_08": {
+      "name": "위여누란",
+      "event": "act21side"
+    },
+    "act21side_09": {
+      "name": "문명의 거짓",
+      "event": "act21side"
+    },
+    "act21side_10": {
+      "name": "'늑대 군주'",
+      "event": "act21side"
+    },
+    "act21side_ex01": {
+      "name": "조용해진 소나기",
+      "event": "act21side",
+      "challenge": "시라쿠사 평민 수량 감소"
+    },
+    "act21side_ex02": {
+      "name": "끝이 없는 장마",
+      "event": "act21side",
+      "challenge": "적 추가 등장"
+    },
+    "act21side_ex03": {
+      "name": "다가오는 폭우",
+      "event": "act21side",
+      "challenge": "가드, 디펜더, 스페셜리스트 오퍼레이터 저지 가능 수 -1"
+    },
+    "act21side_ex04": {
+      "name": "어둠의 폭풍우",
+      "event": "act21side",
+      "challenge": "패밀리 럭셔리 세단의 공격력 대폭 증가"
+    },
+    "act21side_ex05": {
+      "name": "사전 방비",
+      "event": "act21side",
+      "challenge": "패밀리 정예 석궁병, 패밀리 정예 캐스터의 공격 범위 대폭 확대"
+    },
+    "act21side_ex06": {
+      "name": "빗속의 서리",
+      "event": "act21side",
+      "challenge": "전장 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act21side_ex07": {
+      "name": "한밤중의 빗소리",
+      "event": "act21side",
+      "challenge": "아군 오퍼레이터 및 소환물의 재배치 시간 100% 연장"
+    },
+    "act21side_ex08": {
+      "name": "한풀 꺾인 비",
+      "event": "act21side",
+      "challenge": "시라쿠사 평민 수량 감소"
+    },
+    "act21side_s01": {
+      "name": "암살",
+      "event": "act21side",
+      "challenge": "적 추가 등장"
+    },
+    "act21side_s02": {
+      "name": "계획",
+      "event": "act21side",
+      "challenge": "강경한 패밀리 리더의 범위 내에서 적이 처치당하면 '벤데타'가 추가로 증가"
+    },
+    "act21side_s03": {
+      "name": "복수",
+      "event": "act21side",
+      "challenge": "패밀리 어둠의 멸살자의 공격 범위 대폭 확대"
+    },
+    "act21side_s04": {
+      "name": "현상",
+      "event": "act21side",
+      "challenge": "적 추가 등장"
+    },
+    "act21side_s05": {
+      "name": "참회",
+      "event": "act21side",
+      "challenge": "'늑대 군주'가 제2형태에서 공격력 대폭 증가"
+    },
+    "act21side_tr01": {
+      "name": "이에는 이",
+      "event": "act21side"
+    },
+    "act22side_01": {
+      "name": "탈출과 추격",
+      "event": "act22side"
+    },
+    "act22side_02": {
+      "name": "불행의 재회",
+      "event": "act22side"
+    },
+    "act22side_03": {
+      "name": "풀더미에 점화",
+      "event": "act22side"
+    },
+    "act22side_04": {
+      "name": "작열하는 꿈",
+      "event": "act22side"
+    },
+    "act22side_05": {
+      "name": "축복의 노래",
+      "event": "act22side"
+    },
+    "act22side_06": {
+      "name": "아무도 모른다",
+      "event": "act22side"
+    },
+    "act22side_07": {
+      "name": "생령의 불꽃",
+      "event": "act22side"
+    },
+    "act22side_08": {
+      "name": "그녀의 그림자",
+      "event": "act22side"
+    },
+    "act22side_ex01": {
+      "name": "진창길",
+      "event": "act22side",
+      "challenge": "적의 HP 대폭 증가"
+    },
+    "act22side_ex02": {
+      "name": "야간 순찰",
+      "event": "act22side",
+      "challenge": "더블린 정예 석궁병의 공격력 대폭 증가"
+    },
+    "act22side_ex03": {
+      "name": "회상에 잠긴 자",
+      "event": "act22side",
+      "challenge": "더블린 정예 불꽃 전사의 공격력 대폭 증가"
+    },
+    "act22side_ex04": {
+      "name": "불빛의 도래",
+      "event": "act22side",
+      "challenge": "전장에 추가로 1개 갈대밭이 불타는 갈대밭으로 변경"
+    },
+    "act22side_ex05": {
+      "name": "죽을 때까지",
+      "event": "act22side",
+      "challenge": "불타는 갈대밭의 마법 대미지와 소각 손상 상승"
+    },
+    "act22side_ex06": {
+      "name": "신생",
+      "event": "act22side",
+      "challenge": "더블린 정예 불꽃 가디언의 공격력 대폭 증가"
+    },
+    "act22side_ex07": {
+      "name": "귀혼대",
+      "event": "act22side",
+      "challenge": "더블린 정예 불꽃 가디언 및 '교관'이 은신 효과 획득"
+    },
+    "act22side_ex08": {
+      "name": "그녀의 불길",
+      "event": "act22side",
+      "challenge": "전장에 6개 갈대밭이 불타는 갈대밭으로 변경"
+    },
+    "act22side_tr01": {
+      "name": "축축한 땅",
+      "event": "act22side"
+    },
+    "act22side_tr02": {
+      "name": "만연",
+      "event": "act22side"
+    },
+    "act23side_01": {
+      "name": "변방에 찾아온 봄",
+      "event": "act23side"
+    },
+    "act23side_02": {
+      "name": "사막의 모래바람",
+      "event": "act23side"
+    },
+    "act23side_03": {
+      "name": "나무는 여전하거늘",
+      "event": "act23side"
+    },
+    "act23side_04": {
+      "name": "그립지 않은 과거",
+      "event": "act23side"
+    },
+    "act23side_05": {
+      "name": "폭풍전야",
+      "event": "act23side"
+    },
+    "act23side_06": {
+      "name": "쓸쓸한 가을꽃",
+      "event": "act23side"
+    },
+    "act23side_07": {
+      "name": "'병풍위'",
+      "event": "act23side"
+    },
+    "act23side_08": {
+      "name": "공전의 만남",
+      "event": "act23side"
+    },
+    "act23side_09": {
+      "name": "겨울의 갈무리",
+      "event": "act23side"
+    },
+    "act23side_ex01": {
+      "name": "방상괘명",
+      "event": "act23side",
+      "challenge": "산해중 두목, 산해중 밀사의 공격력 증가"
+    },
+    "act23side_ex02": {
+      "name": "개업 대길",
+      "event": "act23side",
+      "challenge": "<방호벽 바리케이드> 추가 출현"
+    },
+    "act23side_ex03": {
+      "name": "들끓는 피",
+      "event": "act23side",
+      "challenge": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "act23side_ex04": {
+      "name": "사막의 물레방아",
+      "event": "act23side",
+      "challenge": "전장 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act23side_ex05": {
+      "name": "옹성에서 취해",
+      "event": "act23side",
+      "challenge": "적의 공격 속도 증가"
+    },
+    "act23side_ex06": {
+      "name": "다시 성루에 올라",
+      "event": "act23side",
+      "challenge": "'쇄벽', 산해중 무법자의 방어력 대폭 증가"
+    },
+    "act23side_ex07": {
+      "name": "북소리가 사라져",
+      "event": "act23side",
+      "challenge": "'월장진'의 HP 증가"
+    },
+    "act23side_ex08": {
+      "name": "쉐이에게 물어",
+      "event": "act23side",
+      "challenge": "아군 유닛 저지 가능 수 -1, 망경의 HP 증가"
+    },
+    "act23side_tr01": {
+      "name": "변방의 외딴 도시",
+      "event": "act23side"
+    },
+    "act24side_01": {
+      "name": "숲속의 성가신 녀석",
+      "event": "act24side"
+    },
+    "act24side_02": {
+      "name": "단단한 반석",
+      "event": "act24side"
+    },
+    "act24side_03": {
+      "name": "정면 공격",
+      "event": "act24side"
+    },
+    "act24side_04": {
+      "name": "하늘을 가르는 깃털",
+      "event": "act24side"
+    },
+    "act24side_05": {
+      "name": "미개한 난동자",
+      "event": "act24side"
+    },
+    "act24side_06": {
+      "name": "비행 금지 구역",
+      "event": "act24side"
+    },
+    "act24side_07": {
+      "name": "송곳의 가시",
+      "event": "act24side"
+    },
+    "act24side_08": {
+      "name": "간사한 자, 자업자득",
+      "event": "act24side"
+    },
+    "act24side_09": {
+      "name": "결전! 타오르는 사냥혼!",
+      "event": "act24side"
+    },
+    "act24side_ex01": {
+      "name": "산지의 진동",
+      "event": "act24side",
+      "challenge": "적 추가 등장"
+    },
+    "act24side_ex02": {
+      "name": "숲속 대폭동",
+      "event": "act24side",
+      "challenge": "폭염 원석충의 HP 대폭 증가, 적 추가 등장"
+    },
+    "act24side_ex03": {
+      "name": "단단한 부딪힘",
+      "event": "act24side",
+      "challenge": "아머 클로비스트와 하드록 크라운비스트 비약점이 부위의 피격 대미지 더욱 감소"
+    },
+    "act24side_ex04": {
+      "name": "추락 주의",
+      "event": "act24side",
+      "challenge": "적의 공격 속도 감소, 단 HP와 공격력 대폭 증가\n<열펌프 통로> 일정 시간마다 위에 있는 아군과 적군에 대미지 부여"
+    },
+    "act24side_ex05": {
+      "name": "통행금지",
+      "event": "act24side",
+      "challenge": "아군 유닛 저지 가능 수 -1, 적 추가 등장"
+    },
+    "act24side_ex06": {
+      "name": "고지에 오르는 험난한 길",
+      "event": "act24side",
+      "challenge": "사나운 샤프파울비스트의 HP, 공격력 증가, 전장 내 15개 위치에 아군 유닛 배치 불가"
+    },
+    "act24side_ex07": {
+      "name": "영웅의 탄생",
+      "event": "act24side",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가, 적 추가 등장"
+    },
+    "act24side_ex08": {
+      "name": "횃불은 대지를 불태우고",
+      "event": "act24side",
+      "challenge": "리오레우스의 HP, 공격력 증가, 수렵 도구의 재배치 시간 대폭 증가"
+    },
+    "act24side_s01": {
+      "name": "극한 격투 연회",
+      "event": "act24side"
+    },
+    "act24side_tr01": {
+      "name": "습격! 하늘의 왕자!",
+      "event": "act24side"
+    },
+    "act25side_01": {
+      "name": "자욱한 안개",
+      "event": "act25side"
+    },
+    "act25side_02": {
+      "name": "흔적도 없이",
+      "event": "act25side"
+    },
+    "act25side_03": {
+      "name": "무대 위, 무대 아래",
+      "event": "act25side"
+    },
+    "act25side_04": {
+      "name": "일파만파",
+      "event": "act25side"
+    },
+    "act25side_05": {
+      "name": "유암화명",
+      "event": "act25side"
+    },
+    "act25side_06": {
+      "name": "집결",
+      "event": "act25side"
+    },
+    "act25side_07": {
+      "name": "공중누각",
+      "event": "act25side"
+    },
+    "act25side_08": {
+      "name": "과거와 현재의 만남",
+      "event": "act25side"
+    },
+    "act25side_09": {
+      "name": "원한과 갈등",
+      "event": "act25side"
+    },
+    "act25side_10": {
+      "name": "별 사이에 흩어져",
+      "event": "act25side"
+    },
+    "act25side_ex01": {
+      "name": "떠보기",
+      "event": "act25side",
+      "challenge": "적의 HP 대폭 증가"
+    },
+    "act25side_ex02": {
+      "name": "미래 전쟁",
+      "event": "act25side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act25side_ex03": {
+      "name": "병행",
+      "event": "act25side",
+      "challenge": "적 추가 등장"
+    },
+    "act25side_ex04": {
+      "name": "막다른 길",
+      "event": "act25side",
+      "challenge": "배치 가능 인원수 -2"
+    },
+    "act25side_ex05": {
+      "name": "과태료",
+      "event": "act25side",
+      "challenge": "아군 유닛 저지 가능 수 -1"
+    },
+    "act25side_ex06": {
+      "name": "요충지",
+      "event": "act25side",
+      "challenge": "'교차로' 프로토타입의 공격력 대폭 증가"
+    },
+    "act25side_ex07": {
+      "name": "전선 시뮬레이션",
+      "event": "act25side",
+      "challenge": "아군 유닛의 공격력 및 최대 HP 대폭 감소"
+    },
+    "act25side_ex08": {
+      "name": "쓸쓸한 빛",
+      "event": "act25side",
+      "challenge": "디펜더 및 가드 오퍼레이터 배치 코스트 3배로 증가"
+    },
+    "act25side_s01_a": {
+      "name": "피겨 스케이팅 α",
+      "event": "act25side"
+    },
+    "act25side_s01_b": {
+      "name": "피겨 스케이팅 β",
+      "event": "act25side"
+    },
+    "act25side_s02_a": {
+      "name": "참호 α",
+      "event": "act25side"
+    },
+    "act25side_s02_b": {
+      "name": "참호 β",
+      "event": "act25side"
+    },
+    "act25side_s03_a": {
+      "name": "랠리 α",
+      "event": "act25side"
+    },
+    "act25side_s03_b": {
+      "name": "랠리 β",
+      "event": "act25side"
+    },
+    "act25side_s04": {
+      "name": "신성 폭발",
+      "event": "act25side",
+      "challenge": "별의 고리 주변 8칸의 아군 유닛의 공격 속도 대폭 감소, 별의 고리마다 크리스틴에게 제공하는 대미지 감소 효과 상승"
+    },
+    "act25side_sp01": {
+      "name": "벼랑 끝",
+      "event": "act25side"
+    },
+    "act25side_sp02": {
+      "name": "임전무퇴",
+      "event": "act25side"
+    },
+    "act25side_tr01": {
+      "name": "첨단 건물",
+      "event": "act25side"
+    },
+    "act25side_tr02": {
+      "name": "첨단 공정",
+      "event": "act25side"
+    },
+    "act26side_01": {
+      "name": "나의 영광스러운 고향",
+      "event": "act26side"
+    },
+    "act26side_02": {
+      "name": "생명의 운하",
+      "event": "act26side"
+    },
+    "act26side_03": {
+      "name": "어찌 빈손으로 돌아가리",
+      "event": "act26side"
+    },
+    "act26side_04": {
+      "name": "너를 위해 목숨을 버렸거늘",
+      "event": "act26side"
+    },
+    "act26side_05": {
+      "name": "주님은 성전에 계시니",
+      "event": "act26side"
+    },
+    "act26side_06": {
+      "name": "한밤중의 노랫소리",
+      "event": "act26side"
+    },
+    "act26side_07": {
+      "name": "사랑으로 연결",
+      "event": "act26side"
+    },
+    "act26side_08": {
+      "name": "주님을 따르리라",
+      "event": "act26side"
+    },
+    "act26side_ex01": {
+      "name": "일제히 기도",
+      "event": "act26side",
+      "challenge": "모든 적의 HP 대폭 증가"
+    },
+    "act26side_ex02": {
+      "name": "집으로 인도하소서",
+      "event": "act26side",
+      "challenge": "디펜더 및 서포터 오퍼레이터 사용 금지"
+    },
+    "act26side_ex03": {
+      "name": "만세 반석",
+      "event": "act26side",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "act26side_ex04": {
+      "name": "고행의 땅",
+      "event": "act26side",
+      "challenge": "전장에 <무너진 담장>이 2개 추가 출현"
+    },
+    "act26side_ex05": {
+      "name": "높은 곳을 향하여",
+      "event": "act26side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act26side_ex06": {
+      "name": "죄인을 포용하리",
+      "event": "act26side",
+      "challenge": "황야의 강도 정예가 은신 효과 획득"
+    },
+    "act26side_ex07": {
+      "name": "완전한 사랑",
+      "event": "act26side",
+      "challenge": "전장에 <무너진 담장>이 1개 추가 출현"
+    },
+    "act26side_ex08": {
+      "name": "서쪽으로 지는 석양",
+      "event": "act26side",
+      "challenge": "낙석이 아군 유닛에 입히는 대미지 대폭 증가"
+    },
+    "act26side_tr01": {
+      "name": "기도하기 좋은 날",
+      "event": "act26side"
+    },
+    "act26side_tr02": {
+      "name": "완전한 평안",
+      "event": "act26side"
+    },
+    "act27side_01": {
+      "name": "귀가 길어?",
+      "event": "act27side"
+    },
+    "act27side_02": {
+      "name": "어린이",
+      "event": "act27side"
+    },
+    "act27side_03": {
+      "name": "손가락의 집",
+      "event": "act27side"
+    },
+    "act27side_04": {
+      "name": "바다로 나간 선원",
+      "event": "act27side"
+    },
+    "act27side_05": {
+      "name": "무지개 한 곡 뽑겠습니다",
+      "event": "act27side"
+    },
+    "act27side_06": {
+      "name": "숲속 오두막",
+      "event": "act27side"
+    },
+    "act27side_07": {
+      "name": "내 어깨에 기대 울려무나",
+      "event": "act27side"
+    },
+    "act27side_08": {
+      "name": "사랑의 노래",
+      "event": "act27side"
+    },
+    "act27side_ex01": {
+      "name": "황금과 장미",
+      "event": "act27side",
+      "challenge": "모든 적의 HP 증가"
+    },
+    "act27side_ex02": {
+      "name": "가벼운 여행",
+      "event": "act27side",
+      "challenge": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "act27side_ex03": {
+      "name": "지저분한 도시",
+      "event": "act27side",
+      "challenge": "<증기 사이다>의 배치 코스트가 대폭 상승"
+    },
+    "act27side_ex04": {
+      "name": "출항",
+      "event": "act27side",
+      "challenge": "적 추가 등장"
+    },
+    "act27side_ex05": {
+      "name": "병 속의 세월",
+      "event": "act27side",
+      "challenge": "패션가의 '바람개비행사'의 이동 속도 대폭 증가"
+    },
+    "act27side_ex06": {
+      "name": "목화밭",
+      "event": "act27side",
+      "challenge": "도시의 '회오리바람돌이'의 대미지 대폭 증가"
+    },
+    "act27side_ex07": {
+      "name": "고향 떠나 오백 리",
+      "event": "act27side",
+      "challenge": "패션가 '별똥별술사'의 공격 속도 대폭 증가"
+    },
+    "act27side_ex08": {
+      "name": "상록수",
+      "event": "act27side",
+      "challenge": "돌리, '양의 군주'가 부유 모드에서 스킬을 더 자주 시전"
+    },
+    "act27side_mo01": {
+      "name": "집으로 데려다주는 시골길",
+      "event": "act27side"
+    },
+    "act27side_s01": {
+      "name": "천천히 동쪽으로 항행",
+      "event": "act27side",
+      "challenge": "도시의 '회오리바람돌이'의 대미지 대폭 증가"
+    },
+    "act27side_s02": {
+      "name": "남쪽은 비 오지 않는다",
+      "event": "act27side",
+      "challenge": "<증기 사이다>의 HP 대폭 증가"
+    },
+    "act27side_s03": {
+      "name": "나는 서쪽을 향하고 있다",
+      "event": "act27side",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act27side_s04": {
+      "name": "북쪽 국경의 숲",
+      "event": "act27side",
+      "challenge": "일부 적이 변경"
+    },
+    "act27side_s05": {
+      "name": "답은 바람 속에",
+      "event": "act27side",
+      "challenge": "돌리, '양의 군주'가 부유 단계에서 몽글몽글 보호막 수치 증가"
+    },
+    "act27side_sp01": {
+      "name": "메리의 몽글몽글",
+      "event": "act27side"
+    },
+    "act27side_sp02": {
+      "name": "산골짜기 작은 농부",
+      "event": "act27side"
+    },
+    "act27side_sp03": {
+      "name": "어기어기여차",
+      "event": "act27side"
+    },
+    "act27side_tr01": {
+      "name": "검은 양",
+      "event": "act27side"
+    },
+    "act27side_tr02": {
+      "name": "손뼉 치며 짝짜꿍",
+      "event": "act27side"
+    },
+    "act28side_01": {
+      "name": "고독의 땅",
+      "event": "act28side"
+    },
+    "act28side_02": {
+      "name": "이중 보험",
+      "event": "act28side"
+    },
+    "act28side_03": {
+      "name": "함정",
+      "event": "act28side"
+    },
+    "act28side_04": {
+      "name": "결석자",
+      "event": "act28side"
+    },
+    "act28side_05": {
+      "name": "의혹의 그림자",
+      "event": "act28side"
+    },
+    "act28side_06": {
+      "name": "사냥꾼의 밤",
+      "event": "act28side"
+    },
+    "act28side_07": {
+      "name": "과열",
+      "event": "act28side"
+    },
+    "act28side_08": {
+      "name": "과거와의 작별",
+      "event": "act28side"
+    },
+    "act28side_ex01": {
+      "name": "그립",
+      "event": "act28side",
+      "challenge": "<폐열 분출구>의 피격 시 SP 회복 효율 하락"
+    },
+    "act28side_ex02": {
+      "name": "세이프티 오프",
+      "event": "act28side",
+      "challenge": "<폐열 분출구>의 분출 딜레이 대폭 증가"
+    },
+    "act28side_ex03": {
+      "name": "코킹",
+      "event": "act28side",
+      "challenge": "<폐열 분출구> 추가 생성"
+    },
+    "act28side_ex04": {
+      "name": "에임",
+      "event": "act28side",
+      "challenge": "<폐열 분출구>의 피격 시 SP 회복 효율 하락, 초기 SP 감소"
+    },
+    "act28side_ex05": {
+      "name": "트리거",
+      "event": "act28side",
+      "challenge": "<폐열 분출구> 추가 생성"
+    },
+    "act28side_ex06": {
+      "name": "리코일",
+      "event": "act28side",
+      "challenge": "복사에너지 원석충 α가 사망 시 전장 내 모든 적군이 더 많은 에너지 획득"
+    },
+    "act28side_ex07": {
+      "name": "파이어",
+      "event": "act28side",
+      "challenge": "<폐열 분출구> 추가 생성"
+    },
+    "act28side_ex08": {
+      "name": "히트",
+      "event": "act28side",
+      "challenge": "'클립' 클리프의 스킬 사용 빈도 증가"
+    },
+    "act28side_tr01": {
+      "name": "도시'열'전",
+      "event": "act28side"
+    },
+    "act29side_01": {
+      "name": "찬송가 '맑은 하늘의 노래'",
+      "event": "act29side"
+    },
+    "act29side_02": {
+      "name": "서곡 '보초병'",
+      "event": "act29side"
+    },
+    "act29side_03": {
+      "name": "연습곡 '기우'",
+      "event": "act29side"
+    },
+    "act29side_04": {
+      "name": "랩소디 '절망'",
+      "event": "act29side"
+    },
+    "act29side_05": {
+      "name": "소나타 '가을'",
+      "event": "act29side"
+    },
+    "act29side_06": {
+      "name": "왈츠 '가면'",
+      "event": "act29side"
+    },
+    "act29side_07": {
+      "name": "협주곡 '부활'",
+      "event": "act29side"
+    },
+    "act29side_08": {
+      "name": "야상곡 '보이지 않는 고탑'",
+      "event": "act29side"
+    },
+    "act29side_09": {
+      "name": "환상곡 '해답'",
+      "event": "act29side"
+    },
+    "act29side_10": {
+      "name": "미사 '군왕'",
+      "event": "act29side"
+    },
+    "act29side_ex01": {
+      "name": "프레스토",
+      "event": "act29side",
+      "challenge": "전장 내 1개 위치에 아군 유닛 배치 불가"
+    },
+    "act29side_ex02": {
+      "name": "대위법",
+      "event": "act29side",
+      "challenge": "<파멸의 상> 재배치 시간 증가"
+    },
+    "act29side_ex03": {
+      "name": "도약",
+      "event": "act29side",
+      "challenge": "<조화 장치>에 단일 방향 실드 생성"
+    },
+    "act29side_ex04": {
+      "name": "음렬주의",
+      "event": "act29side",
+      "challenge": "모든 적의 공격력 대폭 증가"
+    },
+    "act29side_ex05": {
+      "name": "협화음",
+      "event": "act29side",
+      "challenge": "<조화 장치>에 단일 방향 실드 생성"
+    },
+    "act29side_ex06": {
+      "name": "술식 전위",
+      "event": "act29side",
+      "challenge": "위치킹 악단 트럼페터의 HP와 공격력이 대폭 상승"
+    },
+    "act29side_ex07": {
+      "name": "무조성",
+      "event": "act29side",
+      "challenge": "위치킹 악단 지휘자의 공격력이 대폭 상승"
+    },
+    "act29side_ex08": {
+      "name": "영원한 주제",
+      "event": "act29side",
+      "challenge": "헤르쿤프트쇼른, '위치킹'의 [나태에 대한 징벌] 시전 빈도 증가, '나태의 인' 파괴에 필요한 공격 횟수 증가"
+    },
+    "act29side_s01": {
+      "name": "지휘자",
+      "event": "act29side",
+      "challenge": "스페셜리스트 오퍼레이터 사용 금지"
+    },
+    "act29side_s02": {
+      "name": "관악단",
+      "event": "act29side",
+      "challenge": "격앙 변주 상태에서 위치킹 악단 클라리네티스트의 이동 속도가 추가 상승"
+    },
+    "act29side_s03": {
+      "name": "알현의 길",
+      "event": "act29side",
+      "challenge": "위치킹 악단 첼리스트의 HP 대폭 증가, 침울 변주 상태에서 실드의 대미지 반사량이 대폭 증가"
+    },
+    "act29side_s04": {
+      "name": "육중주",
+      "event": "act29side",
+      "challenge": "<조화 장치>의 SP 소모량 증가"
+    },
+    "act29side_s05": {
+      "name": "알현실",
+      "event": "act29side",
+      "challenge": "헤르쿤프트쇼른, '위치킹'이 제1형태에서의 순간 이동 딜레이 대폭 감소"
+    },
+    "act29side_tr01": {
+      "name": "지휘 요령",
+      "event": "act29side"
+    },
+    "act29side_tr02": {
+      "name": "창작 기법",
+      "event": "act29side"
+    },
+    "act2bossrush_01": {
+      "name": "곤경에 처한 죄수",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_02": {
+      "name": "큰 덩치와 꼬맹이",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_03": {
+      "name": "땅을 가르는 강타",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_04": {
+      "name": "땡볕 그늘",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_fin04": {
+      "name": "땡볕 그늘",
+      "event": "act2bossrush"
+    },
+    "act2break_01": {
+      "name": "이쪽을 위로",
+      "event": "act2break"
+    },
+    "act2break_02": {
+      "name": "고심박 추격",
+      "event": "act2break"
+    },
+    "act2break_03": {
+      "name": "구불구불한 외길",
+      "event": "act2break"
+    },
+    "act2break_04": {
+      "name": "공간의 사각지대",
+      "event": "act2break"
+    },
+    "act2break_05": {
+      "name": "한 줄기 승기",
+      "event": "act2break"
+    },
+    "act2break_06": {
+      "name": "잿빛 행진단",
+      "event": "act2break"
+    },
+    "act2break_07": {
+      "name": "유광층 아래",
+      "event": "act2break"
+    },
+    "act2break_08": {
+      "name": "펄스 차단술",
+      "event": "act2break"
+    },
+    "act2break_09": {
+      "name": "긴급탈출",
+      "event": "act2break"
+    },
+    "act2break_10": {
+      "name": "흩어지는 소란",
+      "event": "act2break"
+    },
+    "act2break_11": {
+      "name": "외부인 접근 금지",
+      "event": "act2break"
+    },
+    "act2break_12": {
+      "name": "차원 교란",
+      "event": "act2break"
+    },
+    "act2break_h01": {
+      "name": "가변 방정식",
+      "event": "act2break"
+    },
+    "act2break_h02": {
+      "name": "19번 차선",
+      "event": "act2break"
+    },
+    "act2break_h03": {
+      "name": "자율 적응의 역설",
+      "event": "act2break"
+    },
+    "act2break_h04": {
+      "name": "인지 박리 경계",
+      "event": "act2break"
+    },
+    "act2break_sp01": {
+      "name": "자신만의 원칙",
+      "event": "act2break"
+    },
+    "act2break_sp02": {
+      "name": "물귀원주",
+      "event": "act2break"
+    },
+    "act2break_sp03": {
+      "name": "마음속의 샘",
+      "event": "act2break"
+    },
+    "act2break_sp04": {
+      "name": "끊이지 않는 이명",
+      "event": "act2break"
+    },
+    "act2break_sp05": {
+      "name": "오염 위기",
+      "event": "act2break"
+    },
+    "act2break_sp06": {
+      "name": "광란의 돌진",
+      "event": "act2break"
+    },
+    "act2break_sp07": {
+      "name": "횃불 같은 혜안",
+      "event": "act2break"
+    },
+    "act2break_sp08": {
+      "name": "남원북철",
+      "event": "act2break"
+    },
+    "act2break_sp09": {
+      "name": "뼈를 에는 고난",
+      "event": "act2break"
+    },
+    "act2break_sp10": {
+      "name": "택배 괴담",
+      "event": "act2break"
+    },
+    "act2break_sp11": {
+      "name": "죽음을 향한 존재",
+      "event": "act2break"
+    },
+    "act2break_sp12": {
+      "name": "협공",
+      "event": "act2break"
+    },
+    "act2break_sp13": {
+      "name": "지나친 열정",
+      "event": "act2break"
+    },
+    "act2break_sp14": {
+      "name": "물갈이",
+      "event": "act2break"
+    },
+    "act2break_sp15": {
+      "name": "수도동귀",
+      "event": "act2break"
+    },
+    "act2break_sp16": {
+      "name": "치명적인 빛과 그림자",
+      "event": "act2break"
+    },
+    "act30side_01": {
+      "name": "주의사항",
+      "event": "act30side"
+    },
+    "act30side_02": {
+      "name": "동차이몽",
+      "event": "act30side"
+    },
+    "act30side_03": {
+      "name": "임시 정차",
+      "event": "act30side"
+    },
+    "act30side_04": {
+      "name": "원상 복구",
+      "event": "act30side"
+    },
+    "act30side_05": {
+      "name": "무임승차?",
+      "event": "act30side"
+    },
+    "act30side_06": {
+      "name": "재발권!",
+      "event": "act30side"
+    },
+    "act30side_07": {
+      "name": "제동 불가",
+      "event": "act30side"
+    },
+    "act30side_08": {
+      "name": "극한 속도",
+      "event": "act30side"
+    },
+    "act30side_ex01": {
+      "name": "침목",
+      "event": "act30side",
+      "challenge": "적의 이동 속도 대폭 증가"
+    },
+    "act30side_ex02": {
+      "name": "신호등",
+      "event": "act30side",
+      "challenge": "가드, 디펜더, 스페셜리스트 오퍼레이터의 저지 가능 수 -1"
+    },
+    "act30side_ex03": {
+      "name": "대피",
+      "event": "act30side",
+      "challenge": "'방문단 방패병 리더'의 특성 최대 중첩 횟수 증가"
+    },
+    "act30side_ex04": {
+      "name": "차단기",
+      "event": "act30side",
+      "challenge": "뱅가드, 가드, 디펜더의 배치 코스트가 2배로 증가"
+    },
+    "act30side_ex05": {
+      "name": "굽이진 선로",
+      "event": "act30side",
+      "challenge": "초기에 적 추가 등장"
+    },
+    "act30side_ex06": {
+      "name": "건널목",
+      "event": "act30side",
+      "challenge": "'슬리핑 마운틴 버든비스트'의 초기 위치 변경"
+    },
+    "act30side_ex07": {
+      "name": "갈림길",
+      "event": "act30side",
+      "challenge": "스테이지 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act30side_ex08": {
+      "name": "순환선",
+      "event": "act30side",
+      "challenge": "<부싯돌>의 코스트가 20으로 증가"
+    },
+    "act30side_tr01": {
+      "name": "안전선",
+      "event": "act30side"
+    },
+    "act31side_01": {
+      "name": "대황성으로",
+      "event": "act31side"
+    },
+    "act31side_02": {
+      "name": "신농제",
+      "event": "act31side"
+    },
+    "act31side_03": {
+      "name": "이른 망종",
+      "event": "act31side"
+    },
+    "act31side_04": {
+      "name": "농사에 관해",
+      "event": "act31side"
+    },
+    "act31side_05": {
+      "name": "비단 짓기",
+      "event": "act31side"
+    },
+    "act31side_06": {
+      "name": "붉은 노을",
+      "event": "act31side"
+    },
+    "act31side_07": {
+      "name": "사계를 꿈꾸며",
+      "event": "act31side"
+    },
+    "act31side_08": {
+      "name": "씨앗 파종",
+      "event": "act31side"
+    },
+    "act31side_09": {
+      "name": "열매 수확",
+      "event": "act31side"
+    },
+    "act31side_ex01": {
+      "name": "땅고르기",
+      "event": "act31side",
+      "challenge": "전장 내 <양수기> 방향 변화"
+    },
+    "act31side_ex02": {
+      "name": "싹틔우기",
+      "event": "act31side",
+      "challenge": "강력한 필드무스의 HP 대폭 증가"
+    },
+    "act31side_ex03": {
+      "name": "모종 기르기",
+      "event": "act31side",
+      "challenge": "일부 논밭이 초기에 병해 오염을 받음"
+    },
+    "act31side_ex04": {
+      "name": "모내기",
+      "event": "act31side",
+      "challenge": "'우디엔'이 병해에 오염된 논밭 위에 있을 시, 입히는 마법 대미지 증가"
+    },
+    "act31side_ex05": {
+      "name": "물 대기",
+      "event": "act31side",
+      "challenge": "적 추가 등장"
+    },
+    "act31side_ex06": {
+      "name": "거름주기",
+      "event": "act31side",
+      "challenge": "<양수기>를 보유하지 않음"
+    },
+    "act31side_ex07": {
+      "name": "해충 방지",
+      "event": "act31side",
+      "challenge": "'추훼이' 및 '옌앙'이 처치될 시 부여하는 병해 오염이 대폭 증가"
+    },
+    "act31side_ex08": {
+      "name": "수확",
+      "event": "act31side",
+      "challenge": "일부 논밭이 초기에 병해 오염을 받음"
+    },
+    "act31side_mo01": {
+      "name": "《쟁천시》",
+      "event": "act31side"
+    },
+    "act31side_s01": {
+      "name": "유전물질 저장고",
+      "event": "act31side",
+      "challenge": "일부 논밭이 초기에 병해 오염을 받음"
+    },
+    "act31side_s02": {
+      "name": "농원 작업장",
+      "event": "act31side",
+      "challenge": "<차단 밸브>의 보유량 감소"
+    },
+    "act31side_s03": {
+      "name": "환경 관측소",
+      "event": "act31side",
+      "challenge": "적 추가 등장"
+    },
+    "act31side_s04": {
+      "name": "육종 실험실",
+      "event": "act31side",
+      "challenge": "'수이'가 베틀 북 발동에 필요한 병해 정도의 한계치 대폭 감소"
+    },
+    "act31side_tr01": {
+      "name": "농사의 주의 사항",
+      "event": "act31side"
+    },
+    "act31side_tr02": {
+      "name": "물길",
+      "event": "act31side"
+    },
+    "act32side_01": {
+      "name": "테마 전시회",
+      "event": "act32side"
+    },
+    "act32side_02": {
+      "name": "비대칭 정원",
+      "event": "act32side"
+    },
+    "act32side_03": {
+      "name": "가면 무도회장",
+      "event": "act32side"
+    },
+    "act32side_04": {
+      "name": "비전통 예술 공간",
+      "event": "act32side"
+    },
+    "act32side_05": {
+      "name": "소방 통로",
+      "event": "act32side"
+    },
+    "act32side_06": {
+      "name": "반 예술 운동",
+      "event": "act32side"
+    },
+    "act32side_07": {
+      "name": "비상구",
+      "event": "act32side"
+    },
+    "act32side_08": {
+      "name": "점프",
+      "event": "act32side"
+    },
+    "act32side_ex01": {
+      "name": "발코니",
+      "event": "act32side",
+      "challenge": "전장 내 5개 위치에 아군 유닛 배치 불가"
+    },
+    "act32side_ex02": {
+      "name": "전망 회랑",
+      "event": "act32side",
+      "challenge": "오리지늄 폭발물 추가 출현, 상단 바리케이드가 미보강 상태"
+    },
+    "act32side_ex03": {
+      "name": "파손된 벽",
+      "event": "act32side",
+      "challenge": "'용맹한 척탄병'이 추가 등장"
+    },
+    "act32side_ex04": {
+      "name": "임시 차단",
+      "event": "act32side",
+      "challenge": "초기 배치 코스트가 증가, 단 배치 코스트가 자동으로 회복되지 않음"
+    },
+    "act32side_ex05": {
+      "name": "교차된 잔해",
+      "event": "act32side",
+      "challenge": "'용맹한 척탄병'이 추가 등장"
+    },
+    "act32side_ex06": {
+      "name": "위험물 창고",
+      "event": "act32side",
+      "challenge": "가드, 스페셜리스트의 배치 코스트가 2배로 증가"
+    },
+    "act32side_ex07": {
+      "name": "특별 전시 구역",
+      "event": "act32side",
+      "challenge": "'마테오의 근위병'이 저지당하고 있지 않을 때 받는 물리 및 마법 대미지 감소"
+    },
+    "act32side_ex08": {
+      "name": "양발 착지",
+      "event": "act32side",
+      "challenge": "정예 적 추가 등장"
+    },
+    "act32side_mo01": {
+      "name": "현장 직격",
+      "event": "act32side"
+    },
+    "act32side_tr01": {
+      "name": "“순서대로 입장하세요”",
+      "event": "act32side"
+    },
+    "act33side_01": {
+      "name": "원대한 이상",
+      "event": "act33side"
+    },
+    "act33side_02": {
+      "name": "운명은 어디에",
+      "event": "act33side"
+    },
+    "act33side_03": {
+      "name": "소리 없는 파열",
+      "event": "act33side"
+    },
+    "act33side_04": {
+      "name": "기나긴 여행",
+      "event": "act33side"
+    },
+    "act33side_05": {
+      "name": "격변의 봉화",
+      "event": "act33side"
+    },
+    "act33side_06": {
+      "name": "깜빡이는 등불",
+      "event": "act33side"
+    },
+    "act33side_07": {
+      "name": "나타난 그림자",
+      "event": "act33side"
+    },
+    "act33side_08": {
+      "name": "카운트다운",
+      "event": "act33side"
+    },
+    "act33side_09": {
+      "name": "종지부",
+      "event": "act33side"
+    },
+    "act33side_10": {
+      "name": "안녕, 잘 있어",
+      "event": "act33side"
+    },
+    "act33side_ex01": {
+      "name": "배낭을 정리하며",
+      "event": "act33side",
+      "challenge": "살카즈 소드캐스터 추가 등장"
+    },
+    "act33side_ex02": {
+      "name": "마음을 가다듬고",
+      "event": "act33side",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act33side_ex03": {
+      "name": "뿔을 잘라",
+      "event": "act33side",
+      "challenge": "방랑 용병 '편물공' 추가 등장"
+    },
+    "act33side_ex04": {
+      "name": "시체를 감싸",
+      "event": "act33side",
+      "challenge": "바운티 헌터 '대기사'의 공격력, HP 대폭 증가"
+    },
+    "act33side_ex05": {
+      "name": "황무지를 건너",
+      "event": "act33side",
+      "challenge": "배치 가능 인원수가 6으로 감소"
+    },
+    "act33side_ex06": {
+      "name": "장애물을 뛰어넘어",
+      "event": "act33side",
+      "challenge": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "act33side_ex07": {
+      "name": "함선에 올라",
+      "event": "act33side",
+      "challenge": "자유 용병 '리드 기타'의 공격력, HP 대폭 증가"
+    },
+    "act33side_ex08": {
+      "name": "죽음을 향해",
+      "event": "act33side",
+      "challenge": "장애물의 배치 코스트 대폭 상승"
+    },
+    "act33side_mo01": {
+      "name": "거리 청소",
+      "event": "act33side"
+    },
+    "act33side_s01": {
+      "name": "암살 시뮬레이션 작전 - 1",
+      "event": "act33side",
+      "challenge": "방랑 용병 '편물공' 추가 등장, 방랑 용병 '편물공'의 HP 대폭 증가"
+    },
+    "act33side_s02": {
+      "name": "암살 시뮬레이션 작전 - 2",
+      "event": "act33side",
+      "challenge": "전장 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act33side_s03": {
+      "name": "암살 시뮬레이션 작전 - 3",
+      "event": "act33side",
+      "challenge": "주술 발리스타의 레벨 증가"
+    },
+    "act33side_s04": {
+      "name": "암살 시뮬레이션 작전 - 4",
+      "event": "act33side",
+      "challenge": "전장 내 5개 위치에 아군 유닛 배치 불가"
+    },
+    "act33side_tr01": {
+      "name": "카즈델 작전 훈련",
+      "event": "act33side"
+    },
+    "act34side_01": {
+      "name": "첫 번째 접촉",
+      "event": "act34side"
+    },
+    "act34side_02": {
+      "name": "평의식 환영",
+      "event": "act34side"
+    },
+    "act34side_03": {
+      "name": "흩날리는 해설처럼",
+      "event": "act34side"
+    },
+    "act34side_04": {
+      "name": "희생과 대가",
+      "event": "act34side"
+    },
+    "act34side_05": {
+      "name": "불치의 운명",
+      "event": "act34side"
+    },
+    "act34side_06": {
+      "name": "에기르 실격",
+      "event": "act34side"
+    },
+    "act34side_07": {
+      "name": "역사로부터",
+      "event": "act34side"
+    },
+    "act34side_08": {
+      "name": "“존속이란?”",
+      "event": "act34side"
+    },
+    "act34side_09": {
+      "name": "문명의 보루",
+      "event": "act34side"
+    },
+    "act34side_ex01": {
+      "name": "치욕 기둥 - 무의미한 분쟁",
+      "event": "act34side",
+      "challenge": "적 추가 등장"
+    },
+    "act34side_ex02": {
+      "name": "기념 제단 - 에기르의 평화",
+      "event": "act34side",
+      "challenge": "이형의 사육자의 공격 속도, 이동 속도, HP 증가"
+    },
+    "act34side_ex03": {
+      "name": "사우나 - 지식 교류의 장",
+      "event": "act34side",
+      "challenge": "일부 적이 변경"
+    },
+    "act34side_ex04": {
+      "name": "용암 다리 - 맨틀의 맥박",
+      "event": "act34side",
+      "challenge": "초기에 적 추가 등장"
+    },
+    "act34side_ex05": {
+      "name": "수맥 중추 - 해류 분수",
+      "event": "act34side",
+      "challenge": "초기의 증식 갑각 수량 감소"
+    },
+    "act34side_ex06": {
+      "name": "탐사 기지 - 수수께끼의 문",
+      "event": "act34side",
+      "challenge": "'저주받은 자'의 공격력, HP 증가"
+    },
+    "act34side_ex07": {
+      "name": "유전자 저장고 - 만물의 전당",
+      "event": "act34side",
+      "challenge": "전장 내 1개 위치에 아군 유닛 배치 불가"
+    },
+    "act34side_ex08": {
+      "name": "마르투스의 투지장",
+      "event": "act34side",
+      "challenge": "마르투스, '시본'이 [진화 유도] 발동 시 입히는 신경 손상이 대폭 증가, [인성의 죄수] 발동 빈도 증가"
+    },
+    "act34side_tr01": {
+      "name": "비콘 설치 훈련",
+      "event": "act34side"
+    },
+    "act35side_01": {
+      "name": "축제 전야",
+      "event": "act35side"
+    },
+    "act35side_02": {
+      "name": "박물관 특별 작전",
+      "event": "act35side"
+    },
+    "act35side_03": {
+      "name": "그랜드 바자르의 약속",
+      "event": "act35side"
+    },
+    "act35side_04": {
+      "name": "가보, 황금 슬리퍼",
+      "event": "act35side"
+    },
+    "act35side_05": {
+      "name": "유물도 출근",
+      "event": "act35side"
+    },
+    "act35side_06": {
+      "name": "과거의 안개",
+      "event": "act35side"
+    },
+    "act35side_07": {
+      "name": "애완동물?",
+      "event": "act35side"
+    },
+    "act35side_08": {
+      "name": "모래의 끝자락",
+      "event": "act35side"
+    },
+    "act35side_09": {
+      "name": "과거와의 작별",
+      "event": "act35side"
+    },
+    "act35side_ex01": {
+      "name": "도둑과 수취인",
+      "event": "act35side",
+      "challenge": "배치 가능한 장애물 수량이 대폭 감소"
+    },
+    "act35side_ex02": {
+      "name": "깨진 거울",
+      "event": "act35side",
+      "challenge": "결정의 정화 효율 대폭 하락"
+    },
+    "act35side_ex03": {
+      "name": "한 줌의 보석",
+      "event": "act35side",
+      "challenge": "'통통 외발자전거'의 공격 속도 대폭 증가"
+    },
+    "act35side_ex04": {
+      "name": "도난당한 지갑",
+      "event": "act35side",
+      "challenge": "초기에 '통통 외발자전거' 추가 등장"
+    },
+    "act35side_ex05": {
+      "name": "불운한 병사",
+      "event": "act35side",
+      "challenge": "일개미 리더 추가 등장"
+    },
+    "act35side_ex06": {
+      "name": "가짜 파디샤",
+      "event": "act35side",
+      "challenge": "풍정 구역 대형 수레가 <은신> 효과 획득"
+    },
+    "act35side_ex07": {
+      "name": "광기의 애완동물",
+      "event": "act35side",
+      "challenge": "결정의 정화 효율 대폭 하락"
+    },
+    "act35side_ex08": {
+      "name": "왕관 없는 왕과 순례자",
+      "event": "act35side",
+      "challenge": "스페셜리스트 오퍼레이터 사용 금지"
+    },
+    "act35side_mo01": {
+      "name": "평온을 찾기를",
+      "event": "act35side"
+    },
+    "act35side_s01": {
+      "name": "신생 속 철학 전승",
+      "event": "act35side",
+      "challenge": "결정이 '미오, 열정적인 시험관'에 제공하는 버프 효과 대폭 증가, 파손된 대형 그릇의 HP 손실 감소"
+    },
+    "act35side_s02": {
+      "name": "풍요 속에 피어나는 정신",
+      "event": "act35side",
+      "challenge": "파손된 대형 그릇의 이동 경로 변경, 전장 내 2개 위치에 아군 유닛 배치 불가"
+    },
+    "act35side_s03": {
+      "name": "펜 끝에 맺힌 미래",
+      "event": "act35side",
+      "challenge": "'통통 외발자전거'가 <은신> 효과 획득, 전장 내 1개 위치에 아군 유닛 배치 불가"
+    },
+    "act35side_s04": {
+      "name": "수사에 흐르는 희망",
+      "event": "act35side",
+      "challenge": "결정 위에 배치된 유닛의 공격 속도가 추가로 감소"
+    },
+    "act35side_tr01": {
+      "name": "경비대의 훈련",
+      "event": "act35side"
+    },
+    "act36side_01": {
+      "name": "원석충 농장",
+      "event": "act36side"
+    },
+    "act36side_02": {
+      "name": "정글 해독 스튜",
+      "event": "act36side"
+    },
+    "act36side_03": {
+      "name": "황금 당근",
+      "event": "act36side"
+    },
+    "act36side_04": {
+      "name": "꼬치구이와 예언",
+      "event": "act36side"
+    },
+    "act36side_05": {
+      "name": "회음도",
+      "event": "act36side"
+    },
+    "act36side_06": {
+      "name": "해물 모둠",
+      "event": "act36side"
+    },
+    "act36side_07": {
+      "name": "건강한 간식",
+      "event": "act36side"
+    },
+    "act36side_08": {
+      "name": "로도스 아일랜드 구내식당",
+      "event": "act36side"
+    },
+    "act36side_ex01": {
+      "name": "과일 대수확",
+      "event": "act36side",
+      "challenge": "공복 상태에서 소모하는 HP 증가, 적의 HP 대폭 증가"
+    },
+    "act36side_ex02": {
+      "name": "활력 샐러드",
+      "event": "act36side",
+      "challenge": "<폭주 식인꽃> 추가 등장"
+    },
+    "act36side_ex03": {
+      "name": "믹스 젤리",
+      "event": "act36side",
+      "challenge": "<간이 사육 원석충>, <정밀 사육 원석충>이 은신 효과 획득"
+    },
+    "act36side_ex04": {
+      "name": "냉동 뷔페",
+      "event": "act36side",
+      "challenge": "공복 상태에서 소모하는 HP 증가"
+    },
+    "act36side_ex05": {
+      "name": "술고래 파티",
+      "event": "act36side",
+      "challenge": "초기에 <과일 원석충>이 등장하지 않음"
+    },
+    "act36side_ex06": {
+      "name": "껍데기 속 바다",
+      "event": "act36side",
+      "challenge": "적의 HP와 공격력 대폭 증가, 식사에 필요한 식재료 양 대폭 증가"
+    },
+    "act36side_ex07": {
+      "name": "대지의 맛",
+      "event": "act36side",
+      "challenge": "도로 장애물 출현"
+    },
+    "act36side_ex08": {
+      "name": "식신은 누구",
+      "event": "act36side",
+      "challenge": "<'케오베로스'>가 폭주 상태에서 공격력, 이동 속도 대폭 증가"
+    },
+    "act36side_tr01": {
+      "name": "미식 가이드",
+      "event": "act36side"
+    },
+    "act37side_01": {
+      "name": "증오의 잔재",
+      "event": "act37side"
+    },
+    "act37side_02": {
+      "name": "고질병의 굴레",
+      "event": "act37side"
+    },
+    "act37side_03": {
+      "name": "의회의 표결",
+      "event": "act37side"
+    },
+    "act37side_04": {
+      "name": "알코올과 플라시보",
+      "event": "act37side"
+    },
+    "act37side_05": {
+      "name": "고철과 리벳",
+      "event": "act37side"
+    },
+    "act37side_06": {
+      "name": "'만찬 선언'",
+      "event": "act37side"
+    },
+    "act37side_07": {
+      "name": "녹슨 왕관",
+      "event": "act37side"
+    },
+    "act37side_08": {
+      "name": "전화로 재주조된 검",
+      "event": "act37side"
+    },
+    "act37side_09": {
+      "name": "영웅의 엔딩",
+      "event": "act37side"
+    },
+    "act37side_ex01": {
+      "name": "성벽 기동 작전",
+      "event": "act37side",
+      "challenge": "모든 적이 등장 시 미장착 칼날 소지"
+    },
+    "act37side_ex02": {
+      "name": "비밀 통로 돌격",
+      "event": "act37side",
+      "challenge": "'지역 자치대' 대장의 공격력 증가, <은신> 효과 획득"
+    },
+    "act37side_ex03": {
+      "name": "제단 긴급 철거",
+      "event": "act37side",
+      "challenge": "'지역 자치대' 대장의 공격력 증가"
+    },
+    "act37side_ex04": {
+      "name": "통신 주파수 교란",
+      "event": "act37side",
+      "challenge": "'밀스카' 조직 정예 용병과 대용량 물자 수송선의 최대 HP 증가"
+    },
+    "act37side_ex05": {
+      "name": "공장 원료 확보",
+      "event": "act37side",
+      "challenge": "전장의 일부 군수공장 지령 플랫폼이 사라짐"
+    },
+    "act37side_ex06": {
+      "name": "중앙 구역 정면충돌",
+      "event": "act37side",
+      "challenge": "'고글'파 싸움꾼 등장 시 충격식 아츠 유닛 소지"
+    },
+    "act37side_ex07": {
+      "name": "'안식각 작전'",
+      "event": "act37side",
+      "challenge": "전장에 대용량 물자 수송선 추가 등장, 일부 대용량 물자 수송선의 등장 위치 변경"
+    },
+    "act37side_ex08": {
+      "name": "왕좌 앞에서",
+      "event": "act37side",
+      "challenge": "'알리스테어, 제국의 여광'의 공격 범위가 전장 전체로 확대"
+    },
+    "act37side_tr01": {
+      "name": "물자 난제",
+      "event": "act37side"
+    },
+    "act38side_01": {
+      "name": "방황",
+      "event": "act38side"
+    },
+    "act38side_02": {
+      "name": "경로 선택",
+      "event": "act38side"
+    },
+    "act38side_03": {
+      "name": "북적이는 불청객",
+      "event": "act38side"
+    },
+    "act38side_04": {
+      "name": "품위 있는 손님",
+      "event": "act38side"
+    },
+    "act38side_05": {
+      "name": "“새 삶을 위하여”",
+      "event": "act38side"
+    },
+    "act38side_06": {
+      "name": "“복수는 나의 것”",
+      "event": "act38side"
+    },
+    "act38side_07": {
+      "name": "개막 시간",
+      "event": "act38side"
+    },
+    "act38side_08": {
+      "name": "정의로운 가시",
+      "event": "act38side"
+    },
+    "act38side_09": {
+      "name": "늑대와 무리",
+      "event": "act38side"
+    },
+    "act38side_10": {
+      "name": "총성",
+      "event": "act38side"
+    },
+    "act38side_ex01": {
+      "name": "간식 배송",
+      "event": "act38side",
+      "challenge": "<불꽃 발사기>의 HP 대폭 감소"
+    },
+    "act38side_ex02": {
+      "name": "열정적인 행진",
+      "event": "act38side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act38side_ex03": {
+      "name": "놀이 마켓",
+      "event": "act38side",
+      "challenge": "<퍼레이드 간식 카트>의 공격력 대폭 증가"
+    },
+    "act38side_ex04": {
+      "name": "슬럼가 골목",
+      "event": "act38side",
+      "challenge": "아군 유닛의 저지 가능 수 -1"
+    },
+    "act38side_ex05": {
+      "name": "불꽃 행진곡",
+      "event": "act38side",
+      "challenge": "초기에 <'맛집 직배송'> 등장"
+    },
+    "act38side_ex06": {
+      "name": "순회 거리",
+      "event": "act38side",
+      "challenge": "<불꽃 발사기> 도화선의 불씨가 약화"
+    },
+    "act38side_ex07": {
+      "name": "불꽃놀이 전망대",
+      "event": "act38side",
+      "challenge": "초기에 <프로 경연자>의 이동 경로 변경"
+    },
+    "act38side_ex08": {
+      "name": "카르네발레 주인공",
+      "event": "act38side",
+      "challenge": "아군 유닛의 재배치 시간 연장"
+    },
+    "act38side_s01": {
+      "name": "끝없는 장난",
+      "event": "act38side",
+      "challenge": "모든 <'맛집 직배송'>이 <'광란의 만취'>로 변경, 아군 유닛의 저지 가능 수 -1"
+    },
+    "act38side_s02": {
+      "name": "터무니없는 공모",
+      "event": "act38side",
+      "challenge": "모든 <퍼레이드 재즈 연주가>가 <'맛집 직배송'>으로 변경"
+    },
+    "act38side_s03": {
+      "name": "황급한 발걸음",
+      "event": "act38side",
+      "challenge": "<불꽃 발사기> 도화선의 연소 속도 감소"
+    },
+    "act38side_s04": {
+      "name": "게임 오버",
+      "event": "act38side",
+      "challenge": "전장에 <퍼레이드 간식 카트> 추가 등장"
+    },
+    "act38side_s05": {
+      "name": "쓸쓸한 커튼콜",
+      "event": "act38side",
+      "challenge": "전장에 <열정 무용단 리드댄서> 추가 등장, 모든 <프로 경연자>가 <퍼레이드 간식 카트>로 변경"
+    },
+    "act38side_sp01": {
+      "name": "시범 불꽃놀이",
+      "event": "act38side"
+    },
+    "act38side_sp02": {
+      "name": "즉흥 불꽃놀이",
+      "event": "act38side"
+    },
+    "act38side_sp03": {
+      "name": "카르네발레 불꽃놀이",
+      "event": "act38side"
+    },
+    "act38side_tr01": {
+      "name": "《불꽃놀이 유의사항》",
+      "event": "act38side"
+    },
+    "act39side_01": {
+      "name": "창백한 바다에 매달려",
+      "event": "act39side"
+    },
+    "act39side_02": {
+      "name": "다리 절단 치료법",
+      "event": "act39side"
+    },
+    "act39side_03": {
+      "name": "핏빛 춤사위",
+      "event": "act39side"
+    },
+    "act39side_04": {
+      "name": "재회의 우연",
+      "event": "act39side"
+    },
+    "act39side_05": {
+      "name": "과거의 등불을 끄고",
+      "event": "act39side"
+    },
+    "act39side_06": {
+      "name": "퇴로가 타고 있다면",
+      "event": "act39side"
+    },
+    "act39side_07": {
+      "name": "나의 나침반",
+      "event": "act39side"
+    },
+    "act39side_08": {
+      "name": "목격, 정복, 정의",
+      "event": "act39side"
+    },
+    "act39side_ex01": {
+      "name": "아론의 옛터",
+      "event": "act39side",
+      "challenge": "모험을 즐기는 선원이 은신 효과 획득"
+    },
+    "act39side_ex02": {
+      "name": "내륙항의 유적",
+      "event": "act39side",
+      "challenge": "염괴포의 공격력 대폭 증가"
+    },
+    "act39side_ex03": {
+      "name": "소금 꽃밭",
+      "event": "act39side",
+      "challenge": "모든 적의 HP 대폭 증가"
+    },
+    "act39side_ex04": {
+      "name": "린수의 들판",
+      "event": "act39side",
+      "challenge": "전장에 공포의 요리사 2명 추가 등장"
+    },
+    "act39side_ex05": {
+      "name": "별하늘의 거울",
+      "event": "act39side",
+      "challenge": "공포의 요리사가 감소하는 물리 및 마법 대미지 비율 증가"
+    },
+    "act39side_ex06": {
+      "name": "염린의 무덤",
+      "event": "act39side",
+      "challenge": "디펜더 및 스페셜리스트 오퍼레이터 사용 금지"
+    },
+    "act39side_ex07": {
+      "name": "소금배의 잔해",
+      "event": "act39side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act39side_ex08": {
+      "name": "소금 바다의 끝",
+      "event": "act39side",
+      "challenge": "미성의 갑판장이 '모험을 즐기는 선원'을 더 자주 소환"
+    },
+    "act39side_tr01": {
+      "name": "해적의 기본 소양",
+      "event": "act39side"
+    },
+    "act3bossrush_01": {
+      "name": "적자생존",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_02": {
+      "name": "공포와 핏빛",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_03": {
+      "name": "가늠할 수 없는 심연",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_04": {
+      "name": "독실한 신자의 앞길",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_fin04": {
+      "name": "독실한 신자의 앞길",
+      "event": "act3bossrush"
+    },
+    "act40side_01": {
+      "name": "일청이백",
+      "event": "act40side"
+    },
+    "act40side_02": {
+      "name": "탕과점",
+      "event": "act40side"
+    },
+    "act40side_03": {
+      "name": "유발차면",
+      "event": "act40side"
+    },
+    "act40side_04": {
+      "name": "설리홍",
+      "event": "act40side"
+    },
+    "act40side_05": {
+      "name": "제호탕",
+      "event": "act40side"
+    },
+    "act40side_06": {
+      "name": "승육화방",
+      "event": "act40side"
+    },
+    "act40side_07": {
+      "name": "오성판",
+      "event": "act40side"
+    },
+    "act40side_08": {
+      "name": "금옥장심",
+      "event": "act40side"
+    },
+    "act40side_09": {
+      "name": "장수면",
+      "event": "act40side"
+    },
+    "act40side_ex01": {
+      "name": "신맛",
+      "event": "act40side",
+      "challenge": "전장에 '포식' 추가 등장"
+    },
+    "act40side_ex02": {
+      "name": "단맛",
+      "event": "act40side",
+      "challenge": "전장에 피오샹 추가 등장"
+    },
+    "act40side_ex03": {
+      "name": "쓴맛",
+      "event": "act40side",
+      "challenge": "배치 가능한 장애물 수량 대폭 감소"
+    },
+    "act40side_ex04": {
+      "name": "매운맛",
+      "event": "act40side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act40side_ex05": {
+      "name": "짠맛",
+      "event": "act40side",
+      "challenge": "'내면' 추가 등장"
+    },
+    "act40side_ex06": {
+      "name": "감칠맛",
+      "event": "act40side",
+      "challenge": "자오차이 추가 등장"
+    },
+    "act40side_ex07": {
+      "name": "떫은맛",
+      "event": "act40side",
+      "challenge": "<화로> 및 <버려진 화로>의 위치 변경, 일부 적이 변경"
+    },
+    "act40side_ex08": {
+      "name": "백가지 맛",
+      "event": "act40side",
+      "challenge": "<화로>의 SP 소모량 증가"
+    },
+    "act40side_mo01": {
+      "name": "삼시세끼",
+      "event": "act40side"
+    },
+    "act40side_s01": {
+      "name": "돌잔치",
+      "event": "act40side",
+      "challenge": "'폐식'의 소환 스킬 쿨타임 감소"
+    },
+    "act40side_s02": {
+      "name": "결혼 피로연",
+      "event": "act40side",
+      "challenge": "서포터, 스페셜리스트 오퍼레이터 배치 코스트 3배로 증가"
+    },
+    "act40side_s03": {
+      "name": "생신잔치",
+      "event": "act40side",
+      "challenge": "'황폐의 시련'이 입히는 대미지 증가"
+    },
+    "act40side_s04": {
+      "name": "추도 연회",
+      "event": "act40side",
+      "challenge": "무위의 HP 증가"
+    },
+    "act40side_tr01": {
+      "name": "비취흑옥",
+      "event": "act40side"
+    },
+    "act41side_01": {
+      "name": "첫 페이지를 넘기며",
+      "event": "act41side"
+    },
+    "act41side_02": {
+      "name": "그저 이별일 뿐",
+      "event": "act41side"
+    },
+    "act41side_03": {
+      "name": "혼란과 충동",
+      "event": "act41side"
+    },
+    "act41side_04": {
+      "name": "과거의 스텝",
+      "event": "act41side"
+    },
+    "act41side_05": {
+      "name": "불길 속",
+      "event": "act41side"
+    },
+    "act41side_06": {
+      "name": "길을 잃은 자",
+      "event": "act41side"
+    },
+    "act41side_07": {
+      "name": "등불을 태우는 자",
+      "event": "act41side"
+    },
+    "act41side_08": {
+      "name": "밤의 끝자락",
+      "event": "act41side"
+    },
+    "act41side_ex01": {
+      "name": "장막의 반대쪽",
+      "event": "act41side",
+      "challenge": "전장에 <빈 껍데기>가 등장하지 않음"
+    },
+    "act41side_ex02": {
+      "name": "모닥불 점괘",
+      "event": "act41side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act41side_ex03": {
+      "name": "봄날의 행진",
+      "event": "act41side",
+      "challenge": "길잡이 풀이 <은신> 효과 획득"
+    },
+    "act41side_ex04": {
+      "name": "창가의 인형",
+      "event": "act41side",
+      "challenge": "지형 및 등장하는 적이 변경"
+    },
+    "act41side_ex05": {
+      "name": "5월의 나무",
+      "event": "act41side",
+      "challenge": "전장에 <방패와 벽> 4개 추가 출현"
+    },
+    "act41side_ex06": {
+      "name": "노래 부를 때",
+      "event": "act41side",
+      "challenge": "<방패와 벽>의 초기 위치 변경"
+    },
+    "act41side_ex07": {
+      "name": "화관",
+      "event": "act41side",
+      "challenge": "전장 내 5개 위치에 아군 유닛 배치 불가"
+    },
+    "act41side_ex08": {
+      "name": "왕관",
+      "event": "act41side",
+      "challenge": "전장에 <방패와 벽> 2개 추가 출현"
+    },
+    "act41side_tr01": {
+      "name": "안개 너머의 소리",
+      "event": "act41side"
+    },
+    "act42side_01": {
+      "name": "질서",
+      "event": "act42side"
+    },
+    "act42side_02": {
+      "name": "기도",
+      "event": "act42side"
+    },
+    "act42side_03": {
+      "name": "미사",
+      "event": "act42side"
+    },
+    "act42side_04": {
+      "name": "가르침",
+      "event": "act42side"
+    },
+    "act42side_05": {
+      "name": "어우러짐",
+      "event": "act42side"
+    },
+    "act42side_06": {
+      "name": "고해",
+      "event": "act42side"
+    },
+    "act42side_07": {
+      "name": "장례",
+      "event": "act42side"
+    },
+    "act42side_08": {
+      "name": "순례",
+      "event": "act42side"
+    },
+    "act42side_09": {
+      "name": "해석",
+      "event": "act42side"
+    },
+    "act42side_10": {
+      "name": "탄생",
+      "event": "act42side"
+    },
+    "act42side_ex01": {
+      "name": "산크타 생태원",
+      "event": "act42side",
+      "challenge": "모든 적의 마법 저항 증가"
+    },
+    "act42side_ex02": {
+      "name": "달콤한 꿈의 대회당",
+      "event": "act42side",
+      "challenge": "<'산크타의 긍지'>의 HP 증가"
+    },
+    "act42side_ex03": {
+      "name": "만인 성찬소",
+      "event": "act42side",
+      "challenge": "<성당 저격수 연기자>가 더 이상 출현하지 않음"
+    },
+    "act42side_ex04": {
+      "name": "파울비스트 휴식대",
+      "event": "act42side",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "act42side_ex05": {
+      "name": "성도 기도 구역",
+      "event": "act42side",
+      "challenge": "<성도 기도상> 및 <'대주교'>의 보호막 제공 속도 증가"
+    },
+    "act42side_ex06": {
+      "name": "신앙 증류실",
+      "event": "act42side",
+      "challenge": "<베테랑 성당 선교사>의 스킬 지속 시간 증가"
+    },
+    "act42side_ex07": {
+      "name": "원초의 육아실",
+      "event": "act42side",
+      "challenge": "배치 가능 인원수 -2"
+    },
+    "act42side_ex08": {
+      "name": "'라테라노 퍼즐'",
+      "event": "act42side",
+      "challenge": "캐스터, 메딕 오퍼레이터의 배치 코스트가 2배로 증가"
+    },
+    "act42side_s01": {
+      "name": "디저트 전시회",
+      "event": "act42side",
+      "challenge": "적 추가 등장, 일부 <젤라토 머신>의 초기 진영 변경"
+    },
+    "act42side_s02": {
+      "name": "포교 연습",
+      "event": "act42side",
+      "challenge": "적 추가 등장 및 <황야의 강도 정예>가 은신 효과 획득"
+    },
+    "act42side_s03": {
+      "name": "전민 열병",
+      "event": "act42side",
+      "challenge": "적 추가 등장, <베테랑 성당 보육사>의 HP 증가"
+    },
+    "act42side_s04": {
+      "name": "만국 정상회담",
+      "event": "act42side",
+      "challenge": "<부패한 응집 사도>의 위치 및 이동 경로 변경"
+    },
+    "act42side_s05": {
+      "name": "콘클라베",
+      "event": "act42side",
+      "challenge": "<'성도'>가 추가로 [근원 탐구 성사] 1회 진행"
+    },
+    "act42side_tr01": {
+      "name": "신성한 도시의 이변",
+      "event": "act42side"
+    },
+    "act43side_01": {
+      "name": "리허설",
+      "event": "act43side"
+    },
+    "act43side_02": {
+      "name": "비극 연습",
+      "event": "act43side"
+    },
+    "act43side_03": {
+      "name": "드라마틱",
+      "event": "act43side"
+    },
+    "act43side_04": {
+      "name": "터무니없는 아침",
+      "event": "act43side"
+    },
+    "act43side_05": {
+      "name": "언젠가 재회",
+      "event": "act43side"
+    },
+    "act43side_06": {
+      "name": "독백 되감기",
+      "event": "act43side"
+    },
+    "act43side_07": {
+      "name": "'블러드 다이아몬드'의 노래",
+      "event": "act43side"
+    },
+    "act43side_08": {
+      "name": "무대 인사",
+      "event": "act43side"
+    },
+    "act43side_ex01": {
+      "name": "소품실",
+      "event": "act43side",
+      "challenge": "배치 코스트의 자연 회복 속도 감소"
+    },
+    "act43side_ex02": {
+      "name": "분장실",
+      "event": "act43side",
+      "challenge": "스페셜리스트 오퍼레이터의 배치 코스트가 1.5배로 증가"
+    },
+    "act43side_ex03": {
+      "name": "스튜디오",
+      "event": "act43side",
+      "challenge": "마음에 순응한 디자이너 추가 등장"
+    },
+    "act43side_ex04": {
+      "name": "야외 촬영지",
+      "event": "act43side",
+      "challenge": "예술에 심취한 엑스트라 추가 등장, 은신 효과 획득"
+    },
+    "act43side_ex05": {
+      "name": "방영실",
+      "event": "act43side",
+      "challenge": "전장에 <조명 도구> 추가 생성"
+    },
+    "act43side_ex06": {
+      "name": "이동식 셀프바",
+      "event": "act43side",
+      "challenge": "<조명 도구>의 HP 증가"
+    },
+    "act43side_ex07": {
+      "name": "엑스트라 대기 구역",
+      "event": "act43side",
+      "challenge": "전장 내 1개 위치에 아군 유닛 배치 불가, 자유의지의 마네킹의 이동 속도 증가"
+    },
+    "act43side_ex08": {
+      "name": "무대와 끝없는 계단",
+      "event": "act43side",
+      "challenge": "일부 적이 변경"
+    },
+    "act43side_tr01": {
+      "name": "간주곡",
+      "event": "act43side"
+    },
+    "act44side_01": {
+      "name": "야쿠자 스타일",
+      "event": "act44side"
+    },
+    "act44side_02": {
+      "name": "기묘한 이야기",
+      "event": "act44side"
+    },
+    "act44side_03": {
+      "name": "야반도주 통보",
+      "event": "act44side"
+    },
+    "act44side_04": {
+      "name": "백 가지 괴담",
+      "event": "act44side"
+    },
+    "act44side_05": {
+      "name": "남겨진 화",
+      "event": "act44side"
+    },
+    "act44side_06": {
+      "name": "소용돌이",
+      "event": "act44side"
+    },
+    "act44side_07": {
+      "name": "차가운 달",
+      "event": "act44side"
+    },
+    "act44side_08": {
+      "name": "흘러간 강물",
+      "event": "act44side"
+    },
+    "act44side_ex01": {
+      "name": "아오바 당구장",
+      "event": "act44side",
+      "challenge": "'어떤 운명'이 적과 부딪힐 시 획득하는 '은총' 대폭 감소"
+    },
+    "act44side_ex02": {
+      "name": "질풍 활주로",
+      "event": "act44side",
+      "challenge": "풍둔 종사의 이륙 속도 증가"
+    },
+    "act44side_ex03": {
+      "name": "나미키리 목욕탕",
+      "event": "act44side",
+      "challenge": "'강운' 발동에 필요한 '은총' 증가"
+    },
+    "act44side_ex04": {
+      "name": "나키카메자카 볼링장",
+      "event": "act44side",
+      "challenge": "운명의 강림 가동에 필요한 SP 증가"
+    },
+    "act44side_ex05": {
+      "name": "단혼 오락실",
+      "event": "act44side",
+      "challenge": "적 추가 등장"
+    },
+    "act44side_ex06": {
+      "name": "당신의 시대 위에서",
+      "event": "act44side",
+      "challenge": "수둔 종사의 HP 대폭 증가"
+    },
+    "act44side_ex07": {
+      "name": "피어나는 거품",
+      "event": "act44side",
+      "challenge": "미오의 공격력과 HP 증가"
+    },
+    "act44side_ex08": {
+      "name": "부서진 꿈",
+      "event": "act44side",
+      "challenge": "'참'의 배치 코스트 증가"
+    },
+    "act44side_s01": {
+      "name": "신점",
+      "event": "act44side",
+      "challenge": "토둔 종사가 더 일찍 행동함"
+    },
+    "act44side_s02": {
+      "name": "불우",
+      "event": "act44side",
+      "challenge": "뇌둔 종사가 은신 효과 획득"
+    },
+    "act44side_s03": {
+      "name": "봉마",
+      "event": "act44side",
+      "challenge": "전장 내 2개 위치에 아군 유닛 배치 불가"
+    },
+    "act44side_s04": {
+      "name": "죄업",
+      "event": "act44side",
+      "challenge": "미후네 코헤이의 '전략 기획' 사용 빈도 증가"
+    },
+    "act44side_sp01": {
+      "name": "시작점",
+      "event": "act44side"
+    },
+    "act44side_sp02": {
+      "name": "리바운드",
+      "event": "act44side"
+    },
+    "act44side_sp03": {
+      "name": "순환 고리",
+      "event": "act44side"
+    },
+    "act44side_tr01": {
+      "name": "다가오는 운명",
+      "event": "act44side"
+    },
+    "act44side_tr02": {
+      "name": "노이즈 화면",
+      "event": "act44side"
+    },
+    "act45side_01": {
+      "name": "스테인드글라스 옆 꿈",
+      "event": "act45side"
+    },
+    "act45side_02": {
+      "name": "고요한 회랑의 양 끝",
+      "event": "act45side"
+    },
+    "act45side_03": {
+      "name": "음악실의 빛",
+      "event": "act45side"
+    },
+    "act45side_04": {
+      "name": "객실이라는 미궁",
+      "event": "act45side"
+    },
+    "act45side_05": {
+      "name": "매스커레이드 초대장",
+      "event": "act45side"
+    },
+    "act45side_06": {
+      "name": "메아리 가득한 홀",
+      "event": "act45side"
+    },
+    "act45side_07": {
+      "name": "영원히 찬란한 소장품",
+      "event": "act45side"
+    },
+    "act45side_08": {
+      "name": "동화의 서막",
+      "event": "act45side"
+    },
+    "act45side_ex01": {
+      "name": "제1편 캔디 하우스",
+      "event": "act45side",
+      "challenge": "달빛 아래서 적의 공격 속도가 추가로 증가, 배경 마스터가 풍선을 분 후 획득하는 보호막 대폭 증가"
+    },
+    "act45side_ex02": {
+      "name": "제2편 장난감 상자",
+      "event": "act45side",
+      "challenge": "암흑 태엽 하인 추가 등장, 방어력 증가"
+    },
+    "act45side_ex03": {
+      "name": "제3편 빛나는 날개",
+      "event": "act45side",
+      "challenge": "즐거운 칼턴의 HP 대폭 증가"
+    },
+    "act45side_ex04": {
+      "name": "제4편 가벼운 윙크",
+      "event": "act45side",
+      "challenge": "울프의 실루엣 공격 범위 확대, 단 공격 속도 감소"
+    },
+    "act45side_ex05": {
+      "name": "제5편 깃털 이불",
+      "event": "act45side",
+      "challenge": "숙면 동반 비스트의 이동 속도 증가, 전장 내 1개 위치에 아군 유닛 배치 불가"
+    },
+    "act45side_ex06": {
+      "name": "제6편 거울 속 티타임",
+      "event": "act45side",
+      "challenge": "'날아다니는 꿈' 추가 등장"
+    },
+    "act45side_ex07": {
+      "name": "제7편 달빛의 환몽",
+      "event": "act45side",
+      "challenge": "숙면 동반 비스트의 이동 속도 및 최대 HP 대폭 증가"
+    },
+    "act45side_ex08": {
+      "name": "동화의 결말",
+      "event": "act45side",
+      "challenge": "모피어스가 '꿈의 진화'를 통해 획득하는 보호막 대폭 증가, '환몽의 집착' 대미지가 대폭 증가, 쓰러진 아군 유닛의 구속 시간 대폭 연장"
+    },
+    "act45side_tr01": {
+      "name": "현수교 밖 달빛",
+      "event": "act45side"
+    },
+    "act46side_01": {
+      "name": "고함 속에서",
+      "event": "act46side"
+    },
+    "act46side_02": {
+      "name": "달콤한 이웃",
+      "event": "act46side"
+    },
+    "act46side_03": {
+      "name": "눈 쌓인 관목",
+      "event": "act46side"
+    },
+    "act46side_04": {
+      "name": "나란히 피어남",
+      "event": "act46side"
+    },
+    "act46side_05": {
+      "name": "눈 내리는 밤의 독행",
+      "event": "act46side"
+    },
+    "act46side_06": {
+      "name": "에메랄드",
+      "event": "act46side"
+    },
+    "act46side_07": {
+      "name": "불타는 마음",
+      "event": "act46side"
+    },
+    "act46side_08": {
+      "name": "여정 위의 선언",
+      "event": "act46side"
+    },
+    "act46side_09": {
+      "name": "칼집을 떠난 칼",
+      "event": "act46side"
+    },
+    "act46side_10": {
+      "name": "쉐라간드 신이시여",
+      "event": "act46side"
+    },
+    "act46side_ex01": {
+      "name": "맑은 물을 마셔라",
+      "event": "act46side",
+      "challenge": "초기에 <이스빗 고지대> 추가 등장"
+    },
+    "act46side_ex02": {
+      "name": "이웃을 공경하라",
+      "event": "act46side",
+      "challenge": "'얼음 플립셸비스트' 및 '스토리스빗'의 HP가 추가로 증가"
+    },
+    "act46side_ex03": {
+      "name": "외적을 방어하라",
+      "event": "act46side",
+      "challenge": "'얼음 플립셸비스트'의 HP가 추가로 증가"
+    },
+    "act46side_ex04": {
+      "name": "익혀서 먹어라",
+      "event": "act46side",
+      "challenge": "1개 눈사태 금지구역의 초기 눈사태 경보 수치 증가"
+    },
+    "act46side_ex05": {
+      "name": "모피를 둘러라",
+      "event": "act46side",
+      "challenge": "적 추가 등장"
+    },
+    "act46side_ex06": {
+      "name": "때맞춰 경작하라",
+      "event": "act46side",
+      "challenge": "전장 내 5개 위치에 아군 유닛 배치 불가"
+    },
+    "act46side_ex07": {
+      "name": "돌로 돌을 취하라",
+      "event": "act46side",
+      "challenge": "눈사태 금지구역 추가 생성"
+    },
+    "act46side_ex08": {
+      "name": "인간의 이름으로",
+      "event": "act46side",
+      "challenge": "모든 아군 유닛의 공격 속도 -20"
+    },
+    "act46side_s01": {
+      "name": "눈싸움",
+      "event": "act46side",
+      "challenge": "1개 눈사태 금지구역의 위치 변경"
+    },
+    "act46side_s02": {
+      "name": "눈사람",
+      "event": "act46side",
+      "challenge": "초기에 눈사태 금지구역에 눈의 악동 추가 등장"
+    },
+    "act46side_s03": {
+      "name": "눈의 아이",
+      "event": "act46side",
+      "challenge": "1개 눈사태 금지구역의 <성녀상> 방향 변경"
+    },
+    "act46side_s04": {
+      "name": "눈의 노래",
+      "event": "act46side",
+      "challenge": "일부 '붐 캐니스터'가 '환생 눈버섯'으로 변경"
+    },
+    "act46side_s05": {
+      "name": "눈과 나와 눈",
+      "event": "act46side",
+      "challenge": "가드 및 디펜더 오퍼레이터의 배치 코스트가 2배로 증가"
+    },
+    "act46side_tr01": {
+      "name": "첫눈",
+      "event": "act46side"
+    },
+    "act47side_01": {
+      "name": "시끄러운 하늘",
+      "event": "act47side"
+    },
+    "act47side_02": {
+      "name": "난입자",
+      "event": "act47side"
+    },
+    "act47side_03": {
+      "name": "추락 보호",
+      "event": "act47side"
+    },
+    "act47side_04": {
+      "name": "창공의 난기류",
+      "event": "act47side"
+    },
+    "act47side_05": {
+      "name": "주목 경례",
+      "event": "act47side"
+    },
+    "act47side_06": {
+      "name": "교차 항로",
+      "event": "act47side"
+    },
+    "act47side_07": {
+      "name": "계류장",
+      "event": "act47side"
+    },
+    "act47side_08": {
+      "name": "보금자리",
+      "event": "act47side"
+    },
+    "act47side_ex01": {
+      "name": "이색 음료 자판기",
+      "event": "act47side",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "act47side_ex02": {
+      "name": "심야 레스토랑",
+      "event": "act47side",
+      "challenge": "'스카이베일 토스트기 잼 타입' 추가 등장 및 해당 적의 HP 증가"
+    },
+    "act47side_ex03": {
+      "name": "청정 체험캡슐",
+      "event": "act47side",
+      "challenge": "적 추가 등장"
+    },
+    "act47side_ex04": {
+      "name": "풍선 파티",
+      "event": "act47side",
+      "challenge": "'직화구이 프로펠러'가 은신 효과 획득"
+    },
+    "act47side_ex05": {
+      "name": "비행 실험실",
+      "event": "act47side",
+      "challenge": "초기 '강력 열기구' 수량 감소"
+    },
+    "act47side_ex06": {
+      "name": "미래 재배업",
+      "event": "act47side",
+      "challenge": "적 추가 등장"
+    },
+    "act47side_ex07": {
+      "name": "비상 점프대",
+      "event": "act47side",
+      "challenge": "스나이퍼, 캐스터 오퍼레이터의 배치 코스트가 2배로 증가"
+    },
+    "act47side_ex08": {
+      "name": "하늘 우물",
+      "event": "act47side",
+      "challenge": "[망각으로의 귀속]에 적중 시 부유력 1 상실"
+    },
+    "act47side_tr01": {
+      "name": "고공 증후군",
+      "event": "act47side"
+    },
+    "act48side_01": {
+      "name": "일과 날",
+      "event": "act48side"
+    },
+    "act48side_02": {
+      "name": "운명의 종착점",
+      "event": "act48side"
+    },
+    "act48side_03": {
+      "name": "풀리지 않는 수수께끼",
+      "event": "act48side"
+    },
+    "act48side_04": {
+      "name": "실수",
+      "event": "act48side"
+    },
+    "act48side_05": {
+      "name": "합류",
+      "event": "act48side"
+    },
+    "act48side_06": {
+      "name": "지난날의 시",
+      "event": "act48side"
+    },
+    "act48side_07": {
+      "name": "질주",
+      "event": "act48side"
+    },
+    "act48side_08": {
+      "name": "신탁의 계시",
+      "event": "act48side"
+    },
+    "act48side_ex01": {
+      "name": "등장가",
+      "event": "act48side",
+      "challenge": "견습 제사장 수련생 추가 등장"
+    },
+    "act48side_ex02": {
+      "name": "배경",
+      "event": "act48side",
+      "challenge": "배치 가능한 장애물 수량이 대폭 감소"
+    },
+    "act48side_ex03": {
+      "name": "주제",
+      "event": "act48side",
+      "challenge": "실망의 조각상 공격 범위 대폭 확대"
+    },
+    "act48side_ex04": {
+      "name": "반전",
+      "event": "act48side",
+      "challenge": "일리온의 강철 버든비스트 HP 증가"
+    },
+    "act48side_ex05": {
+      "name": "복선",
+      "event": "act48side",
+      "challenge": "적 추가 등장"
+    },
+    "act48side_ex06": {
+      "name": "갈등",
+      "event": "act48side",
+      "challenge": "스나이퍼, 캐스터 오퍼레이터의 배치 코스트가 3배로 증가"
+    },
+    "act48side_ex07": {
+      "name": "고조",
+      "event": "act48side",
+      "challenge": "초기에 실망의 조각상 추가 등장"
+    },
+    "act48side_ex08": {
+      "name": "정립가",
+      "event": "act48side",
+      "challenge": "<크산토스, 복수자>와 '무수한 이타코스'의 이동 경로 변경, 일부 적이 변경"
+    },
+    "act48side_tr01": {
+      "name": "미노스 법대로",
+      "event": "act48side"
+    },
+    "act49side_01": {
+      "name": "격석파",
+      "event": "act49side"
+    },
+    "act49side_02": {
+      "name": "석탑조이기",
+      "event": "act49side"
+    },
+    "act49side_03": {
+      "name": "취묵흔",
+      "event": "act49side"
+    },
+    "act49side_04": {
+      "name": "붕설",
+      "event": "act49side"
+    },
+    "act49side_05": {
+      "name": "양걸침",
+      "event": "act49side"
+    },
+    "act49side_06": {
+      "name": "장봉",
+      "event": "act49side"
+    },
+    "act49side_07": {
+      "name": "양끊음",
+      "event": "act49side"
+    },
+    "act49side_08": {
+      "name": "금착서",
+      "event": "act49side"
+    },
+    "act49side_09": {
+      "name": "기합",
+      "event": "act49side"
+    },
+    "act49side_10": {
+      "name": "양축머리",
+      "event": "act49side"
+    },
+    "act49side_11": {
+      "name": "장생패",
+      "event": "act49side"
+    },
+    "act49side_ex01": {
+      "name": "《담일》",
+      "event": "act49side",
+      "challenge": "적의 HP 대폭 증가"
+    },
+    "act49side_ex02": {
+      "name": "《야화》",
+      "event": "act49side",
+      "challenge": "활자 인장 탁본 시 대미지 증가"
+    },
+    "act49side_ex03": {
+      "name": "《일문》",
+      "event": "act49side",
+      "challenge": "초기에 <부조·귀> 추가 등장"
+    },
+    "act49side_ex04": {
+      "name": "《몽진록》",
+      "event": "act49side",
+      "challenge": "<서도>의 배치 코스트 증가"
+    },
+    "act49side_ex05": {
+      "name": "《발적고》",
+      "event": "act49side",
+      "challenge": "글자 칸의 글자 변경"
+    },
+    "act49side_ex06": {
+      "name": "《양류견문》",
+      "event": "act49side",
+      "challenge": "<상겁·쟁> 추가 등장"
+    },
+    "act49side_ex07": {
+      "name": "《소사적초》",
+      "event": "act49side",
+      "challenge": "글자 칸의 글자 변경"
+    },
+    "act49side_ex08": {
+      "name": "《조야회편》",
+      "event": "act49side",
+      "challenge": "쉐이가 적 추가 소환"
+    },
+    "act49side_mo01": {
+      "name": "비단 주머니",
+      "event": "act49side"
+    },
+    "act49side_s01": {
+      "name": "《악기》",
+      "event": "act49side",
+      "challenge": "일부 글자 칸에 오퍼레이터와 글자 배치 불가"
+    },
+    "act49side_s02": {
+      "name": "《산하군략》",
+      "event": "act49side",
+      "challenge": "오퍼레이터의 스킬 SP 소모량 대폭 증가"
+    },
+    "act49side_s03": {
+      "name": "《변방록》",
+      "event": "act49side",
+      "challenge": "적 추가 등장"
+    },
+    "act49side_s04": {
+      "name": "《경위운주》",
+      "event": "act49side",
+      "challenge": "<춘>의 [대서] 발동 빈도 증가"
+    },
+    "act49side_tr01": {
+      "name": "오금탁",
+      "event": "act49side"
+    },
+    "act4bossrush_01": {
+      "name": "얼음과 전쟁의 불",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_02": {
+      "name": "음률 무관",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_03": {
+      "name": "불타는 더블린",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_04": {
+      "name": "송년",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_fin04": {
+      "name": "송년",
+      "event": "act4bossrush"
+    },
+    "act4d0_01": {
+      "name": "기폭",
+      "event": "act4d0",
+      "challenge": "적 이동 속도 대폭 증가"
+    },
+    "act4d0_02": {
+      "name": "밀집",
+      "event": "act4d0",
+      "challenge": "배치 가능한 오퍼레이터 수 2 감소"
+    },
+    "act4d0_03": {
+      "name": "휘황찬란",
+      "event": "act4d0",
+      "challenge": "적 원거리 공격 오퍼레이터의 사거리 대폭 상승"
+    },
+    "act4d0_04": {
+      "name": "교활한 잔꾀",
+      "event": "act4d0",
+      "challenge": "적의 스킬 범위 대폭 상승"
+    },
+    "act4d0_05": {
+      "name": "지연 섬멸",
+      "event": "act4d0",
+      "challenge": "배치 코스트의 자연 회복 속도 1/3로 감소"
+    },
+    "act50side_01": {
+      "name": "단단한 껍데기 속의 겁쟁이",
+      "event": "act50side"
+    },
+    "act50side_02": {
+      "name": "내 가마솥 돌려줘!",
+      "event": "act50side"
+    },
+    "act50side_03": {
+      "name": "방심은 금물",
+      "event": "act50side"
+    },
+    "act50side_04": {
+      "name": "붉은 눈의 징조",
+      "event": "act50side"
+    },
+    "act50side_05": {
+      "name": "성공은 필수, 실패는 불허",
+      "event": "act50side"
+    },
+    "act50side_06": {
+      "name": "과거에서 온 망령",
+      "event": "act50side"
+    },
+    "act50side_07": {
+      "name": "왜 다들 고집불통이지?",
+      "event": "act50side"
+    },
+    "act50side_08": {
+      "name": "숙명의 굴레, 요동치는 창뢰",
+      "event": "act50side"
+    },
+    "act50side_ex01": {
+      "name": "호우에이국의 미래를 위해?",
+      "event": "act50side",
+      "challenge": "적 추가 등장, 요코즈나 도각충의 보호막이 더 단단해짐"
+    },
+    "act50side_ex02": {
+      "name": "이동의 계절",
+      "event": "act50side",
+      "challenge": "아라가미 대찬괴의 공격력, HP, 이동 속도 증가"
+    },
+    "act50side_ex03": {
+      "name": "완벽한 훈련장",
+      "event": "act50side",
+      "challenge": "반각귀·박의 수량이 더 감소"
+    },
+    "act50side_ex04": {
+      "name": "'교린' 보호",
+      "event": "act50side",
+      "challenge": "영사주·원의 행동이 더 빨라짐"
+    },
+    "act50side_ex05": {
+      "name": "새로운 초소",
+      "event": "act50side",
+      "challenge": "'용 조종: 암갑수'의 배치 코스트 증가, 용 조종으로 만든 바위 봉우는 수동으로 철거 불가"
+    },
+    "act50side_ex06": {
+      "name": "새로운 야수 파도?",
+      "event": "act50side",
+      "challenge": "적 추가 등장"
+    },
+    "act50side_ex07": {
+      "name": "마지막 '저주'",
+      "event": "act50side",
+      "challenge": "일부 적이 더 빨리 움직이기 시작함"
+    },
+    "act50side_ex08": {
+      "name": "산하를 가르는 번개, 울려 퍼지는 천둥",
+      "event": "act50side",
+      "challenge": "'번개의 주인'의 공격력, HP 증가"
+    },
+    "act50side_p-1": {
+      "name": "'백수분행'",
+      "event": "act50side"
+    },
+    "act50side_s01": {
+      "name": "요동치는 산맥, 그리고 백룡야행",
+      "event": "act50side"
+    },
+    "act50side_tr01": {
+      "name": "사냥이 최고다!",
+      "event": "act50side"
+    },
+    "act51side_01": {
+      "name": "“어서 오세요, 카토르가에”",
+      "event": "act51side"
+    },
+    "act51side_02": {
+      "name": "굴레 속에서",
+      "event": "act51side"
+    },
+    "act51side_03": {
+      "name": "햇빛이 비친 도시",
+      "event": "act51side"
+    },
+    "act51side_04": {
+      "name": "담장을 사이에 두고",
+      "event": "act51side"
+    },
+    "act51side_05": {
+      "name": "고상한 배반",
+      "event": "act51side"
+    },
+    "act51side_06": {
+      "name": "각자 망명",
+      "event": "act51side"
+    },
+    "act51side_07": {
+      "name": "옭매듭 양 끝",
+      "event": "act51side"
+    },
+    "act51side_08": {
+      "name": "천 년 후",
+      "event": "act51side"
+    },
+    "act51side_ex01": {
+      "name": "밑바닥에서",
+      "event": "act51side",
+      "challenge": "추가로 경계탑 출현"
+    },
+    "act51side_ex02": {
+      "name": "산송장",
+      "event": "act51side",
+      "challenge": "일부 적이 변경"
+    },
+    "act51side_ex03": {
+      "name": "어머니",
+      "event": "act51side",
+      "challenge": "스나이퍼, 캐스터 오퍼레이터의 배치 코스트가 2배로 증가"
+    },
+    "act51side_ex04": {
+      "name": "큰아들",
+      "event": "act51side",
+      "challenge": "감금소 수량 감소"
+    },
+    "act51side_ex05": {
+      "name": "세 자매",
+      "event": "act51side",
+      "challenge": "3개 위치에 아군 유닛 배치 불가"
+    },
+    "act51side_ex06": {
+      "name": "검찰관",
+      "event": "act51side",
+      "challenge": "적 추가 등장"
+    },
+    "act51side_ex07": {
+      "name": "낙관적인 비극",
+      "event": "act51side",
+      "challenge": "그로모프의 HP 및 이동 속도 대폭 증가"
+    },
+    "act51side_ex08": {
+      "name": "체리 동산",
+      "event": "act51side",
+      "challenge": "스페셜리스트, 뱅가드 오퍼레이터의 배치 코스트가 2배로 증가"
+    },
+    "act51side_tr01": {
+      "name": "비열과 번영",
+      "event": "act51side"
+    },
+    "act5bossrush_01": {
+      "name": "피 끓는 혹한",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_02": {
+      "name": "소리 없는 파열",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_03": {
+      "name": "막간의 그림자",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_04": {
+      "name": "들끓는 바다",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_fin04": {
+      "name": "들끓는 바다",
+      "event": "act5bossrush"
+    },
+    "act5d0_01": {
+      "name": "6:44P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_02": {
+      "name": "7:15P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_03": {
+      "name": "7:22P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_04": {
+      "name": "7:59P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_05": {
+      "name": "8:31P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_06": {
+      "name": "10:26P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_07": {
+      "name": "11:08P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_08": {
+      "name": "11:41P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_09": {
+      "name": "0:01A.M.",
+      "event": "act5d0"
+    },
+    "act5d0_10": {
+      "name": "1:11A.M.",
+      "event": "act5d0"
+    },
+    "act5d0_ex01": {
+      "name": "패싸움의 노하우",
+      "event": "act5d0",
+      "challenge": "아발리스트 리더 공격력 대폭 증가"
+    },
+    "act5d0_ex02": {
+      "name": "우왕좌왕",
+      "event": "act5d0",
+      "challenge": "근거리 전투를 하는 적군의 공격력 대폭 증가"
+    },
+    "act5d0_ex03": {
+      "name": "캐빈 인 더 우즈",
+      "event": "act5d0",
+      "challenge": "편성 가능 오퍼레이터가 5명으로 감소"
+    },
+    "act5d0_ex04": {
+      "name": "공사 현장",
+      "event": "act5d0",
+      "challenge": "아발리스트 리더의 HP가 2배로 증가, 공격 범위 확대"
+    },
+    "act5d0_ex05": {
+      "name": "사거리",
+      "event": "act5d0",
+      "challenge": "캐스터 오퍼레이터 배치 코스트가 3배로 증가"
+    },
+    "act5d0_ex06": {
+      "name": "총돌격",
+      "event": "act5d0",
+      "challenge": "가드 및 뱅가드 오퍼레이터 저지 가능 수 -1"
+    },
+    "act5d0_ex07": {
+      "name": "아침 훈련 시간",
+      "event": "act5d0",
+      "challenge": "전장 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "act5d0_ex08": {
+      "name": "일상",
+      "event": "act5d0",
+      "challenge": "지휘 단말기 스킬 소모 제한이 1.5배로 상승"
+    },
+    "act6bossrush_01": {
+      "name": "밤의 장막",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_02": {
+      "name": "심층 산업",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_03": {
+      "name": "사막의 검영",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_04": {
+      "name": "쇠락한 소나타",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_fin04": {
+      "name": "쇠락한 소나타",
+      "event": "act6bossrush"
+    },
+    "act6d5_01": {
+      "name": "뜻밖의 기쁨",
+      "event": "act6d5",
+      "challenge": "아군 원거리 오퍼레이터 배치 코스트 3배 증가"
+    },
+    "act6d5_02": {
+      "name": "굴러들어온 복",
+      "event": "act6d5",
+      "challenge": "적 공격력 대폭 증가"
+    },
+    "act6d5_03": {
+      "name": "새해맞이 대청소",
+      "event": "act6d5",
+      "challenge": "산성 원석충의 공격력이 저하되지만, 공격 속도가 대폭 상승"
+    },
+    "act6d5_04": {
+      "name": "반갑다 친구야",
+      "event": "act6d5",
+      "challenge": "빅 밥의 HP가 대폭 상승"
+    },
+    "act6d5_05": {
+      "name": "소리없이 젖어드네",
+      "event": "act6d5",
+      "challenge": "스테이지 내 인원을 배치할 수 없는 구역이 1칸 생성"
+    },
+    "act6d5_06": {
+      "name": "70% 세일",
+      "event": "act6d5",
+      "challenge": "저지 가능 수 감소 디버프 지속 시간 대폭 상승"
+    },
+    "act6d5_07": {
+      "name": "송구영신",
+      "event": "act6d5",
+      "challenge": "분쇄돌격병 리더의 HP 대폭 증가"
+    },
+    "act6d5_08": {
+      "name": "근하신년",
+      "event": "act6d5",
+      "challenge": "스테이지 내 인원을 배치할 수 없는 구역이 9칸 생성"
+    },
+    "act7d5_01": {
+      "name": "지름길",
+      "event": "act7d5",
+      "challenge": "모든 적의 방어력 1.5 배 증가"
+    },
+    "act7d5_02": {
+      "name": "교차로",
+      "event": "act7d5",
+      "challenge": "모든 원거리 적의 공격 범위 확대"
+    },
+    "act7d5_03": {
+      "name": "협로",
+      "event": "act7d5",
+      "challenge": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "act7d5_04": {
+      "name": "사면초가",
+      "event": "act7d5",
+      "challenge": "<특수전 캐스터>은신 효과 획득"
+    },
+    "act7d5_05": {
+      "name": "인지제의",
+      "event": "act7d5",
+      "challenge": "<폭주한 숙주 병사> 및 <폭주한 숙주 리더>의 이동 속도 및 공격력 증가"
+    },
+    "act7d5_06": {
+      "name": "새옹지마",
+      "event": "act7d5",
+      "challenge": "편성 가능 인원 최대 10명"
+    },
+    "act7mini_01": {
+      "name": "적진 깊숙이",
+      "event": "act7mini",
+      "challenge": "은신 석궁병의 공격력 증가, 공격 범위 확대"
+    },
+    "act7mini_02": {
+      "name": "엇갈린 초점",
+      "event": "act7mini",
+      "challenge": "디펜더 및 스나이퍼 오퍼레이터 배치 금지"
+    },
+    "act7mini_03": {
+      "name": "사수",
+      "event": "act7mini",
+      "challenge": "우르수스 석궁 돌격병의 공격력 대폭 증가, 공수부대병 리더의 HP와 방어력 대폭 증가"
+    },
+    "act7mini_04": {
+      "name": "피투성이",
+      "event": "act7mini",
+      "challenge": "아군 유닛 저지 가능 수 -2"
+    },
+    "act7mini_05": {
+      "name": "동맹군",
+      "event": "act7mini",
+      "challenge": "전장 내 4개의 <토석 구조물>, 2명의 <방패병> 제거"
+    },
+    "act8mini_01": {
+      "name": "측면 작전",
+      "event": "act8mini",
+      "challenge": "유격대 방패병 수량 감소, 티아카우 챔피온 1명 추가 출현"
+    },
+    "act8mini_02": {
+      "name": "공수 작전",
+      "event": "act8mini",
+      "challenge": "전쟁 유령 1명 추가 출현"
+    },
+    "act8mini_03": {
+      "name": "친자 모임",
+      "event": "act8mini",
+      "challenge": "오리지뉴턴트 꼭두각시, 변이된 바위 거미, 변이된 바위 거미 α의 HP와 공격력 대폭 증가"
+    },
+    "act8mini_04": {
+      "name": "대열 정돈",
+      "event": "act8mini",
+      "challenge": "아군 오퍼레이터의 SP 자연 회복 속도 매우 크게 감소"
+    },
+    "act8mini_05": {
+      "name": "되감기",
+      "event": "act8mini",
+      "challenge": "파우스트의 특수 저격 대미지 증가 및 발동 시간 단축"
+    },
+    "act8mini_06": {
+      "name": "하루 전날",
+      "event": "act8mini",
+      "challenge": "아군 가드 및 캐스터 오퍼레이터의 공격력 대폭 감소"
+    },
+    "act8mini_07": {
+      "name": "아르페잔도",
+      "event": "act8mini",
+      "challenge": "아군 오퍼레이터 및 소환물의 재배치 시간 75% 연장"
+    },
+    "act9d0_01": {
+      "name": "매장",
+      "event": "act9d0"
+    },
+    "act9d0_02": {
+      "name": "우연",
+      "event": "act9d0"
+    },
+    "act9d0_03": {
+      "name": "제압",
+      "event": "act9d0"
+    },
+    "act9d0_04": {
+      "name": "진군",
+      "event": "act9d0"
+    },
+    "act9d0_05": {
+      "name": "깃발",
+      "event": "act9d0"
+    },
+    "act9d0_06": {
+      "name": "멀리 떠나다",
+      "event": "act9d0"
+    },
+    "act9d0_07": {
+      "name": "균열",
+      "event": "act9d0"
+    },
+    "act9d0_08": {
+      "name": "흩어지다",
+      "event": "act9d0"
+    },
+    "act9d0_ex01": {
+      "name": "교전",
+      "event": "act9d0",
+      "challenge": "적의 원거리 유닛의 사거리 대폭 상승"
+    },
+    "act9d0_ex02": {
+      "name": "폭파",
+      "event": "act9d0",
+      "challenge": "살카즈 백부장과 폭파돌격병이 은신 효과 획득"
+    },
+    "act9d0_ex03": {
+      "name": "돌진",
+      "event": "act9d0",
+      "challenge": "살카즈 랜서의 돌진 대미지 대폭 증가"
+    },
+    "act9d0_ex04": {
+      "name": "재판",
+      "event": "act9d0",
+      "challenge": "아군의 최대 HP 대폭 감소"
+    },
+    "act9d0_ex05": {
+      "name": "전쟁 준비",
+      "event": "act9d0",
+      "challenge": "스페셜리스트 및 스나이퍼 오퍼레이터 사용 금지"
+    },
+    "act9d0_ex06": {
+      "name": "대류",
+      "event": "act9d0",
+      "challenge": "살카즈 보초 리더의 이동 속도 증가"
+    },
+    "act9d0_mo01": {
+      "name": "타바 마을",
+      "event": "act9d0"
+    },
+    "act9mini_01": {
+      "name": "변죽을 울리다",
+      "event": "act9mini",
+      "challenge": "모든 적의 HP 대폭 증가"
+    },
+    "act9mini_02": {
+      "name": "모진 비바람",
+      "event": "act9mini",
+      "challenge": "가드 오퍼레이터 배치 불가"
+    },
+    "act9mini_03": {
+      "name": "칼을 갈다",
+      "event": "act9mini",
+      "challenge": "적 추가 등장"
+    },
+    "act9mini_04": {
+      "name": "자멸",
+      "event": "act9mini",
+      "challenge": "모든 아군 오퍼레이터의 HP 감소"
+    },
+    "act9mini_05": {
+      "name": "경쟁",
+      "event": "act9mini",
+      "challenge": "대기갑 보병 리더 4명 추가 출현"
+    },
+    "act9mini_06": {
+      "name": "복식경기",
+      "event": "act9mini",
+      "challenge": "유격대 박격포병 리더 및 '녹슨 구리의 기사' 올머 잉그라가 은신 효과 획득"
+    },
+    "easy_sub_09-1-1": {
+      "name": "폐허에서의 사수",
+      "event": "main:9"
+    },
+    "hard_05-01": {
+      "name": "연옥 작전-1",
+      "event": "main:5"
+    },
+    "hard_05-02": {
+      "name": "연옥 작전-2",
+      "event": "main:5"
+    },
+    "hard_05-03": {
+      "name": "연옥 작전-3",
+      "event": "main:5"
+    },
+    "hard_05-04": {
+      "name": "연옥 작전-4",
+      "event": "main:5"
+    },
+    "hard_06-01": {
+      "name": "얼음 감옥 작전-1",
+      "event": "main:6"
+    },
+    "hard_06-02": {
+      "name": "얼음 감옥 작전-2",
+      "event": "main:6"
+    },
+    "hard_06-03": {
+      "name": "얼음 감옥 작전-3",
+      "event": "main:6"
+    },
+    "hard_06-04": {
+      "name": "얼음 감옥 작전-4",
+      "event": "main:6"
+    },
+    "hard_07-01": {
+      "name": "스타파이어 작전-1",
+      "event": "main:7"
+    },
+    "hard_07-02": {
+      "name": "스타파이어 작전-2",
+      "event": "main:7"
+    },
+    "hard_07-03": {
+      "name": "스타파이어 작전-3",
+      "event": "main:7"
+    },
+    "hard_07-04": {
+      "name": "스타파이어 작전-4",
+      "event": "main:7"
+    },
+    "hard_08-01": {
+      "name": "매드나이트 작전-1",
+      "event": "main:8"
+    },
+    "hard_08-02": {
+      "name": "매드나이트 작전-2",
+      "event": "main:8"
+    },
+    "hard_08-03": {
+      "name": "매드나이트 작전-3",
+      "event": "main:8"
+    },
+    "hard_08-04": {
+      "name": "매드나이트 작전-4",
+      "event": "main:8"
+    },
+    "hard_09-01": {
+      "name": "폭풍 작전-1",
+      "event": "main:9"
+    },
+    "hard_09-02": {
+      "name": "폭풍 작전-2",
+      "event": "main:9"
+    },
+    "hard_09-03": {
+      "name": "폭풍 작전-3",
+      "event": "main:9"
+    },
+    "hard_09-04": {
+      "name": "소나기 작전-1",
+      "event": "main:9"
+    },
+    "hard_09-05": {
+      "name": "소나기 작전-2",
+      "event": "main:9"
+    },
+    "hard_09-06": {
+      "name": "소나기 작전-3",
+      "event": "main:9"
+    },
+    "hard_10-01": {
+      "name": "햇무리 작전-1",
+      "event": "main:10"
+    },
+    "hard_10-02": {
+      "name": "햇무리 작전-2",
+      "event": "main:10"
+    },
+    "hard_10-03": {
+      "name": "햇무리 작전-3",
+      "event": "main:10"
+    },
+    "hard_11-01": {
+      "name": "더스트 작전-1",
+      "event": "main:11"
+    },
+    "hard_11-02": {
+      "name": "더스트 작전-2",
+      "event": "main:11"
+    },
+    "hard_11-03": {
+      "name": "더스트 작전-3",
+      "event": "main:11"
+    },
+    "hard_11-04": {
+      "name": "더스트 작전-4",
+      "event": "main:11"
+    },
+    "hard_12-01": {
+      "name": "천둥 작전-1",
+      "event": "main:12"
+    },
+    "hard_12-02": {
+      "name": "천둥 작전-2",
+      "event": "main:12"
+    },
+    "hard_12-03": {
+      "name": "천둥 작전-3",
+      "event": "main:12"
+    },
+    "hard_12-04": {
+      "name": "천둥 작전-4",
+      "event": "main:12"
+    },
+    "hard_13-01": {
+      "name": "소용돌이 작전-1",
+      "event": "main:13"
+    },
+    "hard_13-02": {
+      "name": "소용돌이 작전-2",
+      "event": "main:13"
+    },
+    "hard_13-03": {
+      "name": "소용돌이 작전-3",
+      "event": "main:13"
+    },
+    "hard_13-04": {
+      "name": "소용돌이 작전-4",
+      "event": "main:13"
+    },
+    "hard_14-01": {
+      "name": "등대 작전-1",
+      "event": "main:14"
+    },
+    "hard_14-02": {
+      "name": "등대 작전-2",
+      "event": "main:14"
+    },
+    "hard_14-03": {
+      "name": "등대 작전-3",
+      "event": "main:14"
+    },
+    "hard_14-04": {
+      "name": "등대 작전-4",
+      "event": "main:14"
+    },
+    "hard_15-01": {
+      "name": "기밀 예안-1",
+      "event": "main:15"
+    },
+    "hard_15-02": {
+      "name": "기밀 예안-2",
+      "event": "main:15"
+    },
+    "hard_15-03": {
+      "name": "기밀 예안-3",
+      "event": "main:15"
+    },
+    "hard_15-04": {
+      "name": "기밀 예안-4",
+      "event": "main:15"
+    },
+    "hard_16-01": {
+      "name": "비정상 대비책-1",
+      "event": "main:16"
+    },
+    "hard_16-02": {
+      "name": "비정상 대비책-2",
+      "event": "main:16"
+    },
+    "hard_16-03": {
+      "name": "비정상 대비책-3",
+      "event": "main:16"
+    },
+    "hard_16-04": {
+      "name": "비정상 대비책-4",
+      "event": "main:16"
+    },
+    "hard_17-01": {
+      "name": "급변 예안-1",
+      "event": "main:17"
+    },
+    "hard_17-02": {
+      "name": "급변 예안-2",
+      "event": "main:17"
+    },
+    "hard_17-03": {
+      "name": "급변 예안-3",
+      "event": "main:17"
+    },
+    "hard_17-04": {
+      "name": "급변 예안-4",
+      "event": "main:17"
+    },
+    "main_00-01": {
+      "name": "붕괴",
+      "event": "main:0",
+      "challenge": "배치 코스트 자연 회복 불가"
+    },
+    "main_00-02": {
+      "name": "방어",
+      "event": "main:0",
+      "challenge": "아군의 모든 유닛 공격력 반감"
+    },
+    "main_00-03": {
+      "name": "추격",
+      "event": "main:0",
+      "challenge": "적 생명력 대폭 상승"
+    },
+    "main_00-04": {
+      "name": "혼전",
+      "event": "main:0",
+      "challenge": "스나이퍼 오퍼레이터 사용 금지"
+    },
+    "main_00-05": {
+      "name": "부식",
+      "event": "main:0",
+      "challenge": "적 공격력 대폭 증가"
+    },
+    "main_00-06": {
+      "name": "강타",
+      "event": "main:0",
+      "challenge": "배치 코스트 자연 회복 속도 반감"
+    },
+    "main_00-07": {
+      "name": "감염",
+      "event": "main:0",
+      "challenge": "캐스터 오퍼레이터 배치 코스트 3배"
+    },
+    "main_00-08": {
+      "name": "사냥",
+      "event": "main:0",
+      "challenge": "아군 모든 유닛 최대 생명력 반감"
+    },
+    "main_00-09": {
+      "name": "니어",
+      "event": "main:0",
+      "challenge": "디펜더 오퍼레이터 사용 금지"
+    },
+    "main_00-10": {
+      "name": "역경",
+      "event": "main:0",
+      "challenge": "모든 아군 유닛의 방어력 50% 감소"
+    },
+    "main_00-11": {
+      "name": "포위망 돌파",
+      "event": "main:0",
+      "challenge": "근거리 공격 오퍼레이터 배치 코스트 3배"
+    },
+    "main_01-01": {
+      "name": "절해고도",
+      "event": "main:1",
+      "challenge": "동시 배치 가능 오퍼레이터 최대 4명"
+    },
+    "main_01-02": {
+      "name": "확산",
+      "event": "main:1"
+    },
+    "main_01-03": {
+      "name": "광분",
+      "event": "main:1",
+      "challenge": "적 생명력 대폭 상승"
+    },
+    "main_01-04": {
+      "name": "전조",
+      "event": "main:1",
+      "challenge": "원거리 공격 유닛 배치 코스트 3배"
+    },
+    "main_01-05": {
+      "name": "마비",
+      "event": "main:1",
+      "challenge": "적의 이동 속도 대폭 증가"
+    },
+    "main_01-06": {
+      "name": "재앙",
+      "event": "main:1",
+      "challenge": "배치 가능한 장애물 수량이 1개로 감소"
+    },
+    "main_01-07": {
+      "name": "폭군",
+      "event": "main:1",
+      "challenge": "배치 코스트 자연 회복 속도 반감"
+    },
+    "main_01-08": {
+      "name": "의지",
+      "event": "main:1",
+      "challenge": "적 리더의 능력 발동에 필요한 시간이 대폭 단축"
+    },
+    "main_01-09": {
+      "name": "패주",
+      "event": "main:1",
+      "challenge": "디펜더 오퍼레이터 사용 금지"
+    },
+    "main_01-10": {
+      "name": "잔류",
+      "event": "main:1",
+      "challenge": "원거리 적의 공격 범위 대폭 확대"
+    },
+    "main_01-11": {
+      "name": "망각",
+      "event": "main:1"
+    },
+    "main_01-12": {
+      "name": "대가",
+      "event": "main:1",
+      "challenge": "메딕 오퍼레이터 배치 코스트 2배"
+    },
+    "main_02-01": {
+      "name": "용문으로",
+      "event": "main:2",
+      "challenge": "캐스터 오퍼레이터 사용 금지"
+    },
+    "main_02-02": {
+      "name": "칼날이 닿기 전에",
+      "event": "main:2",
+      "challenge": "서포터 오퍼레이터 사용 금지"
+    },
+    "main_02-03": {
+      "name": "무죄추정",
+      "event": "main:2",
+      "challenge": "장애물과 근거리 공격 오퍼레이터 배치 코스트 2배"
+    },
+    "main_02-04": {
+      "name": "펭귄 로지스틱스",
+      "event": "main:2",
+      "challenge": "적 생명력 대폭 상승"
+    },
+    "main_02-05": {
+      "name": "낙하물",
+      "event": "main:2",
+      "challenge": "가드 오퍼레이터와 스나이퍼 오퍼레이터 배치 코스트 2배"
+    },
+    "main_02-06": {
+      "name": "손잡이를 꼭 잡고",
+      "event": "main:2",
+      "challenge": "캐스터 오퍼레이터 사용 금지"
+    },
+    "main_02-07": {
+      "name": "위생관리",
+      "event": "main:2",
+      "challenge": "적 원거리 공격 오퍼레이터의 사거리 대폭 상승"
+    },
+    "main_02-08": {
+      "name": "못 지킬 약속",
+      "event": "main:2",
+      "challenge": "적 무게 대폭 상승"
+    },
+    "main_02-09": {
+      "name": "이면공작",
+      "event": "main:2",
+      "challenge": "적 생명력 대폭 상승"
+    },
+    "main_02-10": {
+      "name": "너무 늦어버린",
+      "event": "main:2",
+      "challenge": "캐스터 오퍼레이터 배치 코스트 2배"
+    },
+    "main_03-01": {
+      "name": "합류",
+      "event": "main:3",
+      "challenge": "원거리 공격 오퍼레이터 배치 코스트 2배"
+    },
+    "main_03-02": {
+      "name": "기억",
+      "event": "main:3",
+      "challenge": "배치 코스트의 자연 회복 속도 1/3로 감소"
+    },
+    "main_03-03": {
+      "name": "회전",
+      "event": "main:3",
+      "challenge": "적의 무게가 1 랭크 증가"
+    },
+    "main_03-04": {
+      "name": "균열",
+      "event": "main:3",
+      "challenge": "배치 코스트의 자연 회복 속도 1/3로 감소"
+    },
+    "main_03-05": {
+      "name": "통화",
+      "event": "main:3",
+      "challenge": "메딕 오퍼레이터와 디펜더 오퍼레이터의 공격력 반감"
+    },
+    "main_03-06": {
+      "name": "결정",
+      "event": "main:3",
+      "challenge": "탐지기 사용 불가"
+    },
+    "main_03-07": {
+      "name": "굉음",
+      "event": "main:3",
+      "challenge": "배치 가능한 장애물 수량이 2개 감소"
+    },
+    "main_03-08": {
+      "name": "황혼",
+      "event": "main:3",
+      "challenge": "적 생명력 대폭 상승"
+    },
+    "main_04-01": {
+      "name": "프리 허그",
+      "event": "main:4",
+      "challenge": "적 원거리 공격 오퍼레이터의 사거리 대폭 상승"
+    },
+    "main_04-02": {
+      "name": "빗 속을 거닐며",
+      "event": "main:4",
+      "challenge": "모든 아군 유닛의 방어력 50% 감소"
+    },
+    "main_04-03": {
+      "name": "인공냉각",
+      "event": "main:4",
+      "challenge": "적 공격력 대폭 증가"
+    },
+    "main_04-04": {
+      "name": "두려워하지 마",
+      "event": "main:4",
+      "challenge": "적의 이동 속도 대폭 증가"
+    },
+    "main_04-05": {
+      "name": "관료주의",
+      "event": "main:4",
+      "challenge": "접근전이 특기인 오퍼레이터 생명력 반감"
+    },
+    "main_04-06": {
+      "name": "소견다괴",
+      "event": "main:4",
+      "challenge": "배치 가능 유닛 수 3 감소"
+    },
+    "main_04-07": {
+      "name": "상호이익",
+      "event": "main:4",
+      "challenge": "오리지늄 생물 처치 시 폭발 위력 대폭 상승"
+    },
+    "main_04-08": {
+      "name": "스트레스 반응",
+      "event": "main:4",
+      "challenge": "모든 오퍼레이터 재배치 시간 2배"
+    },
+    "main_04-09": {
+      "name": "뼈에 사무치는",
+      "event": "main:4",
+      "challenge": "적 방어력 대폭 증가"
+    },
+    "main_04-10": {
+      "name": "풍전등화",
+      "event": "main:4",
+      "challenge": "프로스트노바의 공격 및 스킬 범위 대폭 상승"
+    },
+    "main_05-01": {
+      "name": "적의 적은 나의 아군",
+      "event": "main:5",
+      "challenge": "아군 근거리 유닛의 공격력 반감"
+    },
+    "main_05-02": {
+      "name": "유구무언",
+      "event": "main:5",
+      "challenge": "적 유닛의 공격 속도 대폭 증가"
+    },
+    "main_05-03": {
+      "name": "살신성인",
+      "event": "main:5",
+      "challenge": "적 원거리 공격 오퍼레이터의 사거리 대폭 상승"
+    },
+    "main_05-04": {
+      "name": "아무도 없는 집",
+      "event": "main:5",
+      "challenge": "적의 이동 속도 대폭 증가"
+    },
+    "main_05-05": {
+      "name": "끊이지 않는 불길",
+      "event": "main:5",
+      "challenge": "모든 오퍼레이터 재배치 시간 2배"
+    },
+    "main_05-06": {
+      "name": "위장 작전",
+      "event": "main:5",
+      "challenge": "방해장치의 배치 코스트 2배"
+    },
+    "main_05-07": {
+      "name": "생과 사를 함께",
+      "event": "main:5",
+      "challenge": "스나이퍼 및 캐스터 오퍼레이터 사용 금지"
+    },
+    "main_05-08": {
+      "name": "손바닥 보듯이",
+      "event": "main:5",
+      "challenge": "적 방어력 대폭 증가"
+    },
+    "main_05-09": {
+      "name": "악마들",
+      "event": "main:5",
+      "challenge": "적 생명력 대폭 상승"
+    },
+    "main_05-10": {
+      "name": "긴긴밤의 끝",
+      "event": "main:5",
+      "challenge": "메피스토의 HP와 방어력이 초대폭 상승"
+    },
+    "main_06-01": {
+      "name": "교착 상태",
+      "event": "main:6",
+      "challenge": "배치 가능 유닛 수 2 감소"
+    },
+    "main_06-02": {
+      "name": "오해들",
+      "event": "main:6",
+      "challenge": "적 유닛의 공격 속도 대폭 증가"
+    },
+    "main_06-03": {
+      "name": "동시에 길을 잃다",
+      "event": "main:6",
+      "challenge": "폭주한 숙주 병사의 공격력 대폭 증가"
+    },
+    "main_06-04": {
+      "name": "곪아버린 상처",
+      "event": "main:6",
+      "challenge": "폭주한 숙주 투척병의 HP 대폭 증가"
+    },
+    "main_06-05": {
+      "name": "누굴 처리하라고?",
+      "event": "main:6",
+      "challenge": "폭주한 적 유닛들이 더 이상 자연적으로 HP를 잃지 않는다."
+    },
+    "main_06-06": {
+      "name": "끊어진 선",
+      "event": "main:6"
+    },
+    "main_06-07": {
+      "name": "하늘에서 떨어질 뿐!",
+      "event": "main:6",
+      "challenge": "적의 이동 속도 대폭 증가"
+    },
+    "main_06-08": {
+      "name": "각도를 바꿔서",
+      "event": "main:6",
+      "challenge": "눈의 악마 소대와 프로스트팽이 [빙결]당한 유닛을 공격할 때 공격력이 더욱 상승"
+    },
+    "main_06-09": {
+      "name": "방울을 열다",
+      "event": "main:6",
+      "challenge": "눈의 악마 쇄빙자의 HP와 공격력이 대폭 상승"
+    },
+    "main_06-10": {
+      "name": "'이런' 일",
+      "event": "main:6",
+      "challenge": "전장 내 7개 위치에 아군 유닛 배치 불가"
+    },
+    "main_06-11": {
+      "name": "빙원의 눈",
+      "event": "main:6",
+      "challenge": "오리지늄 얼음 결정의 발동 빈도 대폭 상승"
+    },
+    "main_06-12": {
+      "name": "빙원의 서리",
+      "event": "main:6",
+      "challenge": "언리얼 드론의 이동 속도 대폭 증가"
+    },
+    "main_06-13": {
+      "name": "나쁘지 않은 추억",
+      "event": "main:6",
+      "challenge": "언리얼 드론의 사정거리가 감소하지만, 방어력과 HP가 대폭 상승"
+    },
+    "main_06-14": {
+      "name": "검은 토끼와 흰 토끼",
+      "event": "main:6",
+      "challenge": "메딕 오퍼레이터 사용 금지"
+    },
+    "main_06-15": {
+      "name": "겨울이 지다",
+      "event": "main:6"
+    },
+    "main_07-01": {
+      "name": "이별의 밤",
+      "event": "main:7",
+      "challenge": "숙주 방랑자와 숙주 병사 리더의 HP 대폭 증가"
+    },
+    "main_07-02": {
+      "name": "변절의 칼날",
+      "event": "main:7",
+      "challenge": "아군 유닛 방어력 반감"
+    },
+    "main_07-03": {
+      "name": "함께 했던 약속-1",
+      "event": "main:7",
+      "challenge": "적의 이동 속도 증가"
+    },
+    "main_07-04": {
+      "name": "함께 했던 약속-2",
+      "event": "main:7",
+      "challenge": "원거리 유닛의 배치 코스트가 2배까지 상승"
+    },
+    "main_07-05": {
+      "name": "잊혀진 땅",
+      "event": "main:7",
+      "challenge": "모든 적의 HP 증가"
+    },
+    "main_07-06": {
+      "name": "침묵하는 자의 분노-1",
+      "event": "main:7",
+      "challenge": "아군 유닛 저지 가능 수 -1"
+    },
+    "main_07-07": {
+      "name": "침묵하는 자의 분노-2",
+      "event": "main:7",
+      "challenge": "유격대 전령병의 HP 대폭 증가"
+    },
+    "main_07-08": {
+      "name": "암담한 불꽃",
+      "event": "main:7",
+      "challenge": "용병군 살카즈 전사의 공격 속도 대폭 증가"
+    },
+    "main_07-09": {
+      "name": "스며들다-1",
+      "event": "main:7",
+      "challenge": "적의 이동 속도 -60%, HP 및 공격력 대폭 증가"
+    },
+    "main_07-10": {
+      "name": "스며들다-2",
+      "event": "main:7",
+      "challenge": "적 방어력 대폭 증가"
+    },
+    "main_07-11": {
+      "name": "감염자의 방패-1",
+      "event": "main:7",
+      "challenge": "스나이퍼 및 가드 오퍼레이터 사용 금지"
+    },
+    "main_07-12": {
+      "name": "유격-1",
+      "event": "main:7",
+      "challenge": "모든 적의 공격력 대폭 증가"
+    },
+    "main_07-13": {
+      "name": "유격-2",
+      "event": "main:7",
+      "challenge": "유격대 방패병의 HP가 2/3 감소하지만 방어력과 마법 저항이 1.5배 까지 상승"
+    },
+    "main_07-14": {
+      "name": "홀로",
+      "event": "main:7",
+      "challenge": "편성 가능 오퍼레이터가 7명까지 감소"
+    },
+    "main_07-15": {
+      "name": "감염자의 방패-2",
+      "event": "main:7",
+      "challenge": "가드 및 캐스터 오퍼레이터 사용 금지"
+    },
+    "main_07-16": {
+      "name": "애국자의 죽음",
+      "event": "main:7",
+      "challenge": "전장 내 6개 위치에 아군 유닛 배치 불가"
+    },
+    "main_08-01": {
+      "name": "어제, 이삭이 갈라져 버린",
+      "event": "main:8",
+      "challenge": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "main_08-02": {
+      "name": "무고한 혈육",
+      "event": "main:8",
+      "challenge": "아군 유닛 저지 가능 수 -1"
+    },
+    "main_08-03": {
+      "name": "밀짚, 쉽게 타오르는",
+      "event": "main:8",
+      "challenge": "원거리 유닛의 배치 코스트가 2배까지 상승"
+    },
+    "main_08-04": {
+      "name": "불씨, 한순간에 사라질",
+      "event": "main:8",
+      "challenge": "모든 적의 공격 속도 대폭 증가"
+    },
+    "main_08-05": {
+      "name": "추위, 감각으로부터 느껴지는",
+      "event": "main:8",
+      "challenge": "우르수스 돌격자의 공격력 및 방어력 대폭 증가"
+    },
+    "main_08-06": {
+      "name": "전장, 끝없이 번지는",
+      "event": "main:8",
+      "challenge": "우르수스 무장 캐스터의 공격 범위 대폭 확대"
+    },
+    "main_08-07": {
+      "name": "견인된 포화",
+      "event": "main:8",
+      "challenge": "제국 아틸러리 타게티어의 HP 대폭 증가"
+    },
+    "main_08-08": {
+      "name": "인심, 변덕스러운",
+      "event": "main:8",
+      "challenge": "아군 유닛의 공격력 대폭 감소"
+    },
+    "main_08-09": {
+      "name": "안녕, 다시 만나기 위해",
+      "event": "main:8",
+      "challenge": "폭주한 숙주 병사, 폭주한 숙주 리더, 폭주한 숙주 투척병 리더의 공격 속도 증가"
+    },
+    "main_08-10": {
+      "name": "만남, 늘 이별이 함께하는",
+      "event": "main:8",
+      "challenge": "도로 장애물의 HP 대폭 증가"
+    },
+    "main_08-11": {
+      "name": "침묵의 도살자",
+      "event": "main:8",
+      "challenge": "배치 가능 유닛 수 3 감소"
+    },
+    "main_08-12": {
+      "name": "악담, 끝이 좋지 않은",
+      "event": "main:8",
+      "challenge": "살카즈 숙주 백부장의 흡혈 효과 대폭 상승"
+    },
+    "main_08-13": {
+      "name": "눈꽃, 까맣게 영토를 물들인",
+      "event": "main:8",
+      "challenge": "제국 정예 선봉 및 제국 백전 정예 선봉의 공격력 및 HP 증가"
+    },
+    "main_08-14": {
+      "name": "소생, 떠오른 꿈나라에서의",
+      "event": "main:8",
+      "challenge": "메피스토, 노래하는 자의 독먼지 대미지 대폭 증가"
+    },
+    "main_08-15": {
+      "name": "분노, 황야로 흘러나간",
+      "event": "main:8"
+    },
+    "main_08-16": {
+      "name": "두 눈, 해질녘에 떠진",
+      "event": "main:8",
+      "challenge": "탈룰라가 등장 즉시 폭주 상태로 전환"
+    },
+    "main_08-17": {
+      "name": "머리, 불길을 즈려밟고 치켜든",
+      "event": "main:8",
+      "challenge": "소환물 '에너지 중합체'의 마법 대미지 증가"
+    },
+    "main_09-01": {
+      "name": "귀혼대의 위협",
+      "event": "main:9",
+      "adverse": "더블린 정찰견의 HP 대폭 증가"
+    },
+    "main_09-02": {
+      "name": "오락",
+      "event": "main:9",
+      "adverse": "더블린 정찰병, 더블린 중장갑 근위병의 공격력 및 방어력 대폭 증가"
+    },
+    "main_09-03": {
+      "name": "사방에서 일어난 불길",
+      "event": "main:9",
+      "adverse": "더블린 그림자 캐스터가 은신 효과 획득"
+    },
+    "main_09-04": {
+      "name": "임계치",
+      "event": "main:9",
+      "adverse": "스나이퍼 및 가드 오퍼레이터의 공격력 대폭 감소"
+    },
+    "main_09-05": {
+      "name": "더블린",
+      "event": "main:9",
+      "adverse": "모든 아군 유닛의 저지 가능 수 -1"
+    },
+    "main_09-06": {
+      "name": "숨바꼭질",
+      "event": "main:9",
+      "adverse": "전장 내 8개 위치에 아군 유닛 배치 불가"
+    },
+    "main_09-07": {
+      "name": "무고한 자",
+      "event": "main:9",
+      "adverse": "무덤지기 석상의 HP 및 공격력 대폭 증가"
+    },
+    "main_09-08": {
+      "name": "천둥의 울림",
+      "event": "main:9",
+      "adverse": "무덤지기 석상의 이동 속도 대폭 증가"
+    },
+    "main_09-09": {
+      "name": "장기전",
+      "event": "main:9",
+      "adverse": "적의 이동 속도 대폭 증가"
+    },
+    "main_09-10": {
+      "name": "다가오는 그림자",
+      "event": "main:9",
+      "adverse": "적의 이동 속도 대폭 증가, 전장 내 2개 위치에 아군 유닛 배치 불가"
+    },
+    "main_09-11": {
+      "name": "전장에서의 구조",
+      "event": "main:9",
+      "adverse": "배치 코스트가 자동으로 회복되지 않음"
+    },
+    "main_09-12": {
+      "name": "휘날리는 깃발",
+      "event": "main:9",
+      "adverse": "전장 내 망가진 기둥 2개 제거"
+    },
+    "main_09-13": {
+      "name": "뜨겁게 달은 대지",
+      "event": "main:9",
+      "adverse": "적의 이동 속도 대폭 증가"
+    },
+    "main_09-14": {
+      "name": "포위 돌파",
+      "event": "main:9",
+      "adverse": "더블린 강신 캐스터가 시전한 정화의 불덩이가 주는 대미지 감소하지 않음"
+    },
+    "main_09-15": {
+      "name": "빅토리아 병사",
+      "event": "main:9",
+      "adverse": "적의 방어력 대폭 증가"
+    },
+    "main_09-16": {
+      "name": "'동틀 무렵'",
+      "event": "main:9",
+      "adverse": "더블린 헤타이로이 위병대와 더블린 헤타이로이 그림자 칼날의 HP 대폭 증가"
+    },
+    "main_09-17": {
+      "name": "긴 밤의 전투",
+      "event": "main:9",
+      "adverse": "만드라고라의 스킬 대미지 대폭 증가"
+    },
+    "main_10-01": {
+      "name": "목표 탈환",
+      "event": "main:10",
+      "adverse": "살카즈 왕정군 전사의 HP 증가, 가드와 스나이퍼 오퍼레이터의 배치 코스트가 3배로 증가"
+    },
+    "main_10-02": {
+      "name": "고개 숙여",
+      "event": "main:10",
+      "adverse": "생귀나르의 손길 이동 속도 증가 및 은신 효과 획득"
+    },
+    "main_10-03": {
+      "name": "경고 사격",
+      "event": "main:10",
+      "adverse": "런디니움 수성 부포의 초기 에너지 증가, 배치 코스트 자연 회복 속도 감소"
+    },
+    "main_10-04": {
+      "name": "도시의 숨결",
+      "event": "main:10",
+      "adverse": "적 추가 등장, 살카즈 후예 보급차가 환생의 피조물에 대한 공격력 버프 효과 상승"
+    },
+    "main_10-05": {
+      "name": "동족이 아닐지라도",
+      "event": "main:10",
+      "adverse": "살카즈 후예 기술자가 런디니움 수성 부포에 대한 에너지 공급 속도 상승, 생귀나르의 손길 HP 증가"
+    },
+    "main_10-06": {
+      "name": "이어지는 아픔",
+      "event": "main:10",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_10-07": {
+      "name": "애도할 틈도 없이",
+      "event": "main:10",
+      "adverse": "살카즈 후예 체인 캐스터의 공격 범위 확대, 아군 유닛의 재배치 시간 증가"
+    },
+    "main_10-08": {
+      "name": "타향의 옛 친구",
+      "event": "main:10",
+      "adverse": "살카즈 후예 보급차 HP 대폭 증가, 전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "main_10-09": {
+      "name": "지난날의 그림자",
+      "event": "main:10",
+      "adverse": "피에 목마른 후예의 흡혈 효과 대폭 상승, HP 증가"
+    },
+    "main_10-10": {
+      "name": "만신창이",
+      "event": "main:10",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_10-11": {
+      "name": "원한의 끝",
+      "event": "main:10",
+      "adverse": "생귀나르의 손길 및 생귀나르의 축복의 공격력 증가, 디펜더 오퍼레이터의 배치 코스트 증가"
+    },
+    "main_10-12": {
+      "name": "조준",
+      "event": "main:10",
+      "adverse": "살카즈 공사용 드론의 런디니움 수성 부포 에너지 공급 효과 상승"
+    },
+    "main_10-13": {
+      "name": "포화 밖으로",
+      "event": "main:10",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_10-14": {
+      "name": "핏빛의 칼날",
+      "event": "main:10",
+      "adverse": "배치된 오퍼레이터의 HP가 일정 비율 감소, 재배치 시간 증가"
+    },
+    "main_10-15": {
+      "name": "튼튼하고 높은 성벽",
+      "event": "main:10",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_11-01": {
+      "name": "명예를 위하여",
+      "event": "main:11",
+      "adverse": "살카즈 왕정군 캐스터의 공격력 증가"
+    },
+    "main_11-02": {
+      "name": "한 줄기의 빛",
+      "event": "main:11",
+      "adverse": "[오염의 침식]의 대미지 대폭 증가, 살카즈 부패의 전사가 살카즈 부패의 전사 리더로 변경"
+    },
+    "main_11-03": {
+      "name": "피어오르는 증기",
+      "event": "main:11",
+      "adverse": "지형 및 등장하는 적이 변경, 아군 유닛의 방어력 하락"
+    },
+    "main_11-04": {
+      "name": "등가교환",
+      "event": "main:11",
+      "adverse": "전장 내 3개 위치에 아군 유닛 배치 불가, 일부 메마른 씨앗이 부패의 씨앗으로 변경"
+    },
+    "main_11-05": {
+      "name": "문명의 해석",
+      "event": "main:11",
+      "adverse": "적군 유닛의 HP 및 이동 속도 증가"
+    },
+    "main_11-06": {
+      "name": "홍류에 휩쓸려",
+      "event": "main:11",
+      "adverse": "부식된 고목이 추가 등장, 알레데일의 가호 사용 불가"
+    },
+    "main_11-07": {
+      "name": "정체",
+      "event": "main:11",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_11-08": {
+      "name": "목숨을 목숨으로",
+      "event": "main:11",
+      "adverse": "캐스터, 스나이퍼 오퍼레이터 배치 금지, 적 추가 등장"
+    },
+    "main_11-09": {
+      "name": "입장 차이",
+      "event": "main:11",
+      "adverse": "일부 적이 변경, 메마른 씨앗의 공격 범위 확대"
+    },
+    "main_11-10": {
+      "name": "밀려오는 파도",
+      "event": "main:11",
+      "adverse": "지형 및 등장하는 적이 변경, 고정밀 런디니움 방위군 자주포의 HP 증가"
+    },
+    "main_11-11": {
+      "name": "정지 불가",
+      "event": "main:11",
+      "adverse": "일부 적이 변경, 적 추가 등장"
+    },
+    "main_11-12": {
+      "name": "대면",
+      "event": "main:11",
+      "adverse": "적 추가 등장, 아군 유닛 재배치 시간 증가"
+    },
+    "main_11-13": {
+      "name": "요동치는 대지",
+      "event": "main:11",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_11-14": {
+      "name": "영광의 사냥터",
+      "event": "main:11",
+      "adverse": "적의 이동 속도 증가, 일부 적이 변경"
+    },
+    "main_11-15": {
+      "name": "대답해",
+      "event": "main:11"
+    },
+    "main_11-16": {
+      "name": "바람과는 다른",
+      "event": "main:11",
+      "adverse": "메딕 및 스페셜리스트 오퍼레이터 배치 불가"
+    },
+    "main_11-17": {
+      "name": "운명을 향해",
+      "event": "main:11"
+    },
+    "main_11-18": {
+      "name": "마지막 증기 기사",
+      "event": "main:11",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_12-01": {
+      "name": "조용한 기다림",
+      "event": "main:12",
+      "adverse": "적군 유닛 이동 속도 증가, 전장 내 9개 위치에 아군 유닛 배치 불가"
+    },
+    "main_12-02": {
+      "name": "선의의 배신",
+      "event": "main:12",
+      "adverse": "아군 유닛의 저지 가능 수 -1, 적군 유닛 방어력 대폭 증가"
+    },
+    "main_12-03": {
+      "name": "단결은 과욕",
+      "event": "main:12",
+      "adverse": "배치 가능 인원수 -2, 적 추가 등장"
+    },
+    "main_12-04": {
+      "name": "취약한 강철",
+      "event": "main:12",
+      "adverse": "초기 최대 배치 코스트 감소, 무장한 밀정 공격력 증가"
+    },
+    "main_12-05": {
+      "name": "누구의 전쟁인가",
+      "event": "main:12",
+      "adverse": "적군 유닛의 공격 속도 및 이동 속도 증가, 일부 적이 변경"
+    },
+    "main_12-06": {
+      "name": "생사 논의",
+      "event": "main:12",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_12-07": {
+      "name": "전장에서의 재회",
+      "event": "main:12",
+      "adverse": "아군 원거리 오퍼레이터 최대 HP 대폭 감소, 일부 적이 변경"
+    },
+    "main_12-08": {
+      "name": "열정이 넘치던 날들",
+      "event": "main:12",
+      "adverse": "<길거리 보급품> 수량 감소, 일부 적이 변경"
+    },
+    "main_12-09": {
+      "name": "분주한 라디오 핫라인",
+      "event": "main:12",
+      "adverse": "<길거리 보급품> 수량 감소, 전장 내 5개 위치에 아군 유닛 배치 불가"
+    },
+    "main_12-10": {
+      "name": "모자를 벗고 경례",
+      "event": "main:12",
+      "adverse": "아군 유닛 재배치 시간이 연장되며 적군 유닛 이동 속도 증가"
+    },
+    "main_12-11": {
+      "name": "역광의 그림자",
+      "event": "main:12",
+      "adverse": "지형 및 등장하는 적이 변경\n일부 등장 캐릭터 사용 불가"
+    },
+    "main_12-12": {
+      "name": "귀를 막고",
+      "event": "main:12",
+      "adverse": "'견습 회색 모자' HP 증가, 모든 고지대 위치에 아군 유닛 배치 불가"
+    },
+    "main_12-13": {
+      "name": "만신창이",
+      "event": "main:12",
+      "adverse": "적의 HP 대폭 증가, 어긋난 살카즈 분열 견습생의 공격력 대폭 증가"
+    },
+    "main_12-14": {
+      "name": "하늘가의 노을",
+      "event": "main:12"
+    },
+    "main_12-15": {
+      "name": "버려진 사람",
+      "event": "main:12",
+      "adverse": "배치 코스트 자연 회복 속도 감소, 적 추가 등장"
+    },
+    "main_12-16": {
+      "name": "굿 나잇",
+      "event": "main:12",
+      "adverse": "초기 코스트 및 최대 배치 코스트 감소, 일부 적이 변경"
+    },
+    "main_12-17": {
+      "name": "도약, 불꽃",
+      "event": "main:12",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_12-18": {
+      "name": "진지한 초대",
+      "event": "main:12",
+      "adverse": "지형 및 등장하는 적이 변경"
+    },
+    "main_13-01": {
+      "name": "눈앞의 상처",
+      "event": "main:13",
+      "adverse": "생귀나르의 손길의 HP 대폭 증가"
+    },
+    "main_13-02": {
+      "name": "쉴 새 없이",
+      "event": "main:13",
+      "adverse": "적 추가 등장, 살카즈 후예 보급차가 환생의 피조물에 대한 공격력 버프 효과 상승"
+    },
+    "main_13-03": {
+      "name": "용병의 하루",
+      "event": "main:13",
+      "adverse": "전장 내 3개 위치에 아군 유닛 배치 불가"
+    },
+    "main_13-04": {
+      "name": "배회하는 액운",
+      "event": "main:13",
+      "adverse": "적이 <런디니움 수성 부포>의 에너지 공급 속도 증가"
+    },
+    "main_13-05": {
+      "name": "모범의 이름",
+      "event": "main:13",
+      "adverse": "생귀나르의 손길의 HP 증가, 신생 혈족의 공격 속도 증가"
+    },
+    "main_13-06": {
+      "name": "피의 부름 제단",
+      "event": "main:13",
+      "adverse": "아군 유닛의 재배치 시간 증가, 살카즈 후예 폭격자의 HP와 방어력 증가"
+    },
+    "main_13-07": {
+      "name": "뜻밖의 만남",
+      "event": "main:13",
+      "adverse": "전장 내 12개 위치에 아군 유닛 배치 불가"
+    },
+    "main_13-08": {
+      "name": "환상의 흐름",
+      "event": "main:13",
+      "adverse": "아군 유닛의 재배치 시간 증가"
+    },
+    "main_13-09": {
+      "name": "구름 낀 마을",
+      "event": "main:13",
+      "adverse": "지형과 일부 적이 변경, 전장 내 5개 위치에 아군 유닛 배치 불가"
+    },
+    "main_13-10": {
+      "name": "부서진 온실",
+      "event": "main:13",
+      "adverse": "아군 원거리 유닛의 최대 HP 감소"
+    },
+    "main_13-11": {
+      "name": "유골 속에서",
+      "event": "main:13",
+      "adverse": "살카즈 본가드 처형관의 HP와 공격력 대폭 증가"
+    },
+    "main_13-12": {
+      "name": "핏빛의 연기",
+      "event": "main:13",
+      "adverse": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "main_13-13": {
+      "name": "짧은 모임",
+      "event": "main:13",
+      "adverse": "전장에 피의 부름 제단 1개 추가 출현"
+    },
+    "main_13-14": {
+      "name": "'우리'",
+      "event": "main:13",
+      "adverse": "적의 이동 속도 증가"
+    },
+    "main_13-15": {
+      "name": "누가 하소연하리",
+      "event": "main:13",
+      "adverse": "전장 내 2개 위치에 아군 유닛 배치 불가, 적 추가 등장"
+    },
+    "main_13-16": {
+      "name": "가슴을 펴고",
+      "event": "main:13",
+      "adverse": "지형과 일부 적이 변경, 지휘관 울술라의 HP와 공격력 증가"
+    },
+    "main_13-17": {
+      "name": "유골의 회랑",
+      "event": "main:13",
+      "adverse": "살카즈 후예 처벌자의 HP 증가"
+    },
+    "main_13-18": {
+      "name": "들끓는 피바다",
+      "event": "main:13",
+      "adverse": "살카즈 후예 폭격자가 은신 효과 획득, 배치 코스트 자연 회복 속도 감소"
+    },
+    "main_13-19": {
+      "name": "진홍의 군주",
+      "event": "main:13",
+      "adverse": "지형과 일부 적이 변경"
+    },
+    "main_14-01": {
+      "name": "작전 대책 회의",
+      "event": "main:14",
+      "adverse": "적의 이동 속도 증가, 일부 적이 변경"
+    },
+    "main_14-02": {
+      "name": "망치와 모루 전술 타파",
+      "event": "main:14",
+      "adverse": "전장 내 4개 위치에 아군 유닛 배치 불가, 일부 적이 변경"
+    },
+    "main_14-03": {
+      "name": "통신 방해 해제",
+      "event": "main:14",
+      "adverse": "살카즈 부패의 호위병 추가 등장, 일부 적이 변경"
+    },
+    "main_14-04": {
+      "name": "바위 동굴 정찰",
+      "event": "main:14",
+      "adverse": "오리지늄 오염 구역 추가 등장, '영장'의 HP 증가, 일부 적이 변경"
+    },
+    "main_14-05": {
+      "name": "교전 시야 확인",
+      "event": "main:14",
+      "adverse": "활성 오리지늄 폭풍의 범위 대폭 증가"
+    },
+    "main_14-06": {
+      "name": "반격 작전 수행",
+      "event": "main:14",
+      "adverse": "전장 내 4개 위치에 아군 유닛 배치 불가"
+    },
+    "main_14-07": {
+      "name": "근접 지원 작전",
+      "event": "main:14",
+      "adverse": "적의 HP가 증가, 일부 적이 변경"
+    },
+    "main_14-08": {
+      "name": "집중 타격 대응",
+      "event": "main:14",
+      "adverse": "살카즈 제단 수호자의 HP와 이동 속도 증가"
+    },
+    "main_14-09": {
+      "name": "광휘 속의 비상",
+      "event": "main:14"
+    },
+    "main_14-10": {
+      "name": "영웅이라는 것",
+      "event": "main:14",
+      "adverse": "'부패의 영장'의 공격력 대폭 증가"
+    },
+    "main_14-11": {
+      "name": "사도",
+      "event": "main:14",
+      "adverse": "악성 분진 원석충이 사망 시 입히는 대미지 증가, 일부 적이 변경"
+    },
+    "main_14-12": {
+      "name": "고공 저지 작전",
+      "event": "main:14",
+      "adverse": "전장 내 2개 위치에 아군 유닛 배치 불가, 일부 적이 변경, 영혼의 소용돌이가 은신 효과 획득"
+    },
+    "main_14-13": {
+      "name": "외곽 방어선 돌파",
+      "event": "main:14",
+      "adverse": "영혼의 소용돌이의 방어력 증가"
+    },
+    "main_14-14": {
+      "name": "선측 구역 점령",
+      "event": "main:14",
+      "adverse": "순수한 그림자 영혼의 유해의 공격 속도 증가, 일부 적이 변경"
+    },
+    "main_14-15": {
+      "name": "메인 선실 공방전",
+      "event": "main:14",
+      "adverse": "아군 유닛의 재배치 시간 연장, 일부 적이 변경"
+    },
+    "main_14-16": {
+      "name": "불길 속의 포효",
+      "event": "main:14",
+      "adverse": "적의 HP, 공격력, 방어력 증가"
+    },
+    "main_14-17": {
+      "name": "결정의 내부",
+      "event": "main:14",
+      "adverse": "순수한 그림자 영혼의 유해의 HP, 공격력, 방어력 대폭 증가"
+    },
+    "main_14-18": {
+      "name": "역대 왕의 행적",
+      "event": "main:14",
+      "adverse": "일부 적이 변경"
+    },
+    "main_14-19": {
+      "name": "수많은 미래",
+      "event": "main:14",
+      "adverse": "적의 HP, 공격력, 방어력 증가"
+    },
+    "main_14-20": {
+      "name": "애수가 피어나는 때",
+      "event": "main:14"
+    },
+    "main_15-01": {
+      "name": "칼을 잡은 자",
+      "event": "main:15"
+    },
+    "main_15-02": {
+      "name": "이른바 기적",
+      "event": "main:15",
+      "adverse": "적의 이동 속도 증가",
+      "modifiers": {
+        "1a": "음료 냉각기의 공격 속도 대폭 증가",
+        "1b": "음료 냉각기의 HP 대폭 증가",
+        "2a": "전장에 새로운 적이 등장",
+        "2b": "전장 내 4개 위치에 아군 유닛 배치 불가"
+      }
+    },
+    "main_15-03": {
+      "name": "심연의 곁",
+      "event": "main:15",
+      "adverse": "적의 이동 속도 증가",
+      "modifiers": {
+        "1a": "무사고 수송 보조의 HP 대폭 증가",
+        "1b": "무사고 수송 보조의 공격력 대폭 증가",
+        "2a": "일부 위치에 오리지늄 결정 군집이 생성해 범위 대미지를 입힘",
+        "2b": "전장에 새로운 적이 등장"
+      }
+    },
+    "main_15-04": {
+      "name": "소란스런 분쟁",
+      "event": "main:15",
+      "adverse": "일부 적이 변경",
+      "modifiers": {
+        "1a": "스나이퍼, 가드 오퍼레이터 사용 불가",
+        "1b": "캐스터, 스페셜리스트 오퍼레이터 사용 불가",
+        "2a": "전장 내 4개 위치에 아군 유닛 배치 불가",
+        "2b": "배치 가능 인원수 -2"
+      }
+    },
+    "main_15-05": {
+      "name": "뼛속에 각인",
+      "event": "main:15",
+      "adverse": "자동 배식기 베타 버전의 소환 스킬 쿨타임 감소",
+      "modifiers": {
+        "1a": "배치 가능 인원수 -2",
+        "1b": "아군 유닛의 저지 가능 수 -1",
+        "2a": "자동 배식기 베타 버전의 소환 스킬 쿨타임이 더 많이 감소",
+        "2b": "자동 배식기 베타 버전 및 방황하는 수리 보조가 <은신> 효과 획득"
+      }
+    },
+    "main_15-06": {
+      "name": "임계 순간",
+      "event": "main:15",
+      "adverse": "자동 배식기 베타 버전의 소환 스킬 쿨타임 감소",
+      "modifiers": {
+        "1a": "활성 오리지늄의 공격력 증가 효과가 2배로 증가",
+        "1b": "뱅가드, 디펜더, 가드, 스페셜리스트 오퍼레이터의 재배치 시간 대폭 증가",
+        "2a": "아군 유닛이 HP가 50% 미만 시 받는 대미지 증가",
+        "2b": "전장에 새로운 적이 등장"
+      }
+    },
+    "main_15-07": {
+      "name": "부서진 메아리",
+      "event": "main:15",
+      "adverse": "안정 상태의 살카즈 캐스터 결정의 방어력 대폭 증가",
+      "modifiers": {
+        "1a": "일부 적이 변경",
+        "1b": "음료 냉각기의 공격 범위 확대",
+        "2a": "아군 유닛의 배치 코스트 +3",
+        "2b": "아군 유닛의 재배치 시간 대폭 증가"
+      }
+    },
+    "main_15-08": {
+      "name": "감압 증상",
+      "event": "main:15",
+      "adverse": "전장 내 4개 위치에 아군 유닛 배치 불가",
+      "modifiers": {
+        "1a": "통제 불능 수리 보조의 이동 속도 증가",
+        "1b": "통제 불능 수리 보조의 방어력 증가",
+        "2a": "스나이퍼 오퍼레이터의 배치 코스트가 2배로 증가",
+        "2b": "캐스터 오퍼레이터의 배치 코스트가 2배로 증가"
+      }
+    },
+    "main_15-09": {
+      "name": "클린존",
+      "event": "main:15",
+      "adverse": "적의 방어력 대폭 증가",
+      "modifiers": {
+        "1a": "가드 오퍼레이터 사용 불가",
+        "1b": "PRTS가 약화 패널 추가 배치",
+        "2a": "안정 상태의 살카즈 캐스터 결정 주변에 다른 적이 없으면 공격력 증가",
+        "2b": "안정 상태의 살카즈 캐스터 결정의 배치 코스트 자연 회복 봉인 시간 증가"
+      }
+    },
+    "main_15-10": {
+      "name": "곧 깨어날 꿈",
+      "event": "main:15",
+      "adverse": "배치 코스트의 자연 회복 속도 감소",
+      "modifiers": {
+        "1a": "전장 내 4개 위치에 아군 유닛 배치 불가",
+        "1b": "전장에 새로운 적이 등장",
+        "2a": "가드, 디펜더 오퍼레이터의 배치 코스트가 2배로 증가",
+        "2b": "캐스터, 스나이퍼 오퍼레이터의 배치 코스트가 2배로 증가"
+      }
+    },
+    "main_15-11": {
+      "name": "신들의 죽음을 목격한 황야",
+      "event": "main:15",
+      "adverse": "일부 적이 변경",
+      "modifiers": {
+        "1a": "스나이퍼 오퍼레이터 사용 불가",
+        "1b": "'프로스트 디재스터의 울림'의 공격 범위 확대",
+        "2a": "아군 유닛의 저지 가능 수 -1",
+        "2b": "'프로스트 디재스터의 울림'이 서서히 HP 회복"
+      }
+    },
+    "main_15-12": {
+      "name": "너의 눈이 되리라",
+      "event": "main:15",
+      "adverse": "아군 유닛의 공격력 감소",
+      "modifiers": {
+        "1a": "전장 내 2개 지상 위치에 아군 유닛 배치 불가",
+        "1b": "전장 내 2개 고지대 위치에 아군 유닛 배치 불가",
+        "2a": "경화 오리지늄 거대 석상의 HP 증가",
+        "2b": "전장에 새로운 적이 등장"
+      }
+    },
+    "main_15-13": {
+      "name": "먼지 혹은 핏속에서",
+      "event": "main:15",
+      "adverse": "일부 위치에 오리지늄 결정 군집이 생성해 범위 대미지를 입힘",
+      "modifiers": {
+        "1a": "오리지늄 결정 군집의 생성 시간 감소",
+        "1b": "오리지늄 결정 군집이 입히는 대미지 증가",
+        "2a": "'프로스트 디재스터의 울림'의 공격 속도 증가",
+        "2b": "적 주변에 다른 적이 없으면 공격력 증가"
+      }
+    },
+    "main_15-14": {
+      "name": "애도 거절",
+      "event": "main:15",
+      "adverse": "일부 적이 변경",
+      "modifiers": {
+        "1a": "변형의 베이스 β가 변형에 필요한 공격 횟수 증가",
+        "1b": "변형의 베이스 β가 변형 후 공격 속도 증가",
+        "2a": "전장 내 2개 지상 위치에 아군 유닛 배치 불가",
+        "2b": "전장 내 2개 고지대 위치에 아군 유닛 배치 불가"
+      }
+    },
+    "main_15-15": {
+      "name": "'그녀'",
+      "event": "main:15",
+      "adverse": "적의 공격력 대폭 증가",
+      "modifiers": {
+        "1a": "배치 코스트의 자연 회복 속도 감소",
+        "1b": "배치 가능 인원수 -3",
+        "2a": "PRTS가 '프로스트 디재스터의 울림'을 배치하는 위치가 변경",
+        "2b": "변형의 베이스 β가 HP 50% 미만인 목표에게 입히는 대미지 증가"
+      }
+    },
+    "main_15-16": {
+      "name": "의심한 적도, 떠난 적도",
+      "event": "main:15",
+      "adverse": "아군 유닛의 방어력 감소",
+      "modifiers": {
+        "1a": "변형의 베이스 β의 이동 속도 증가",
+        "1b": "변형의 베이스 β의 HP 증가",
+        "2a": "배치 코스트의 자연 회복 속도 감소",
+        "2b": "서포터, 캐스터 오퍼레이터 배치 불가"
+      }
+    },
+    "main_15-17": {
+      "name": "지금, 이 순간",
+      "event": "main:15"
+    },
+    "main_15-18": {
+      "name": "돌아갈 기회",
+      "event": "main:15",
+      "adverse": "적의 이동 속도 증가",
+      "modifiers": {
+        "1a": "스나이퍼, 가드 오퍼레이터의 배치 코스트가 2배로 증가",
+        "1b": "캐스터, 스페셜리스트 오퍼레이터의 배치 코스트가 2배로 증가",
+        "2a": "전장에 새로운 적이 등장",
+        "2b": "적 주변에 다른 적이 없으면 공격력 증가"
+      }
+    },
+    "main_16-01": {
+      "name": "아득한 새벽빛",
+      "event": "main:16",
+      "adverse": "광부 유격대의 HP 감소",
+      "modifiers": {
+        "1a": "감염자 감시관과 감염자 감시관 리더의 HP 증가",
+        "1b": "감염자 감시관과 감염자 감시관 리더의 공격력 증가",
+        "2a": "배치 가능 인원수 -2",
+        "2b": "모든 아군 유닛의 저지 가능 수 -1"
+      }
+    },
+    "main_16-02": {
+      "name": "도로이목",
+      "event": "main:16",
+      "adverse": "아군 유닛의 재배치 시간 대폭 증가",
+      "modifiers": {
+        "1a": "우르수스 석궁 돌격병의 공격력 증가",
+        "1b": "군단 잠입병의 HP 증가",
+        "2a": "우르수스 석궁 돌격병의 공격 범위 확대",
+        "2b": "군단 잠입병 추가 등장"
+      }
+    },
+    "main_16-03": {
+      "name": "우정 무리",
+      "event": "main:16",
+      "adverse": "원거리 오퍼레이터의 배치 코스트 증가",
+      "modifiers": {
+        "1a": "군단 기동 석궁병의 공격 속도 증가",
+        "1b": "군단 기동 석궁병의 공격력 증가",
+        "2a": "아군 유닛의 공격 속도 감소",
+        "2b": "아군 유닛의 공격력 감소"
+      }
+    },
+    "main_16-04": {
+      "name": "분수령",
+      "event": "main:16",
+      "adverse": "아군 유닛의 최대 HP 감소",
+      "modifiers": {
+        "1a": "모든 아군 유닛의 배치 코스트 +3",
+        "1b": "아군 유닛의 재배치 시간 대폭 증가",
+        "2a": "군단 경량형 화포의 공격 속도 증가",
+        "2b": "군단 경량형 화포의 HP 대폭 증가"
+      }
+    },
+    "main_16-05": {
+      "name": "통각 명멸",
+      "event": "main:16",
+      "adverse": "아군 오퍼레이터의 방어력 감소",
+      "modifiers": {
+        "1a": "배치 코스트 자연 회복 속도 감소",
+        "1b": "포트브레이커 추가 등장",
+        "2a": "디펜더 오퍼레이터의 배치 코스트가 3배로 증가",
+        "2b": "포트브레이커의 스킬 시전 빈도 증가"
+      }
+    },
+    "main_16-06": {
+      "name": "마지막 기쁨",
+      "event": "main:16",
+      "adverse": "군단 전선 지휘관의 HP 대폭 증가",
+      "modifiers": {
+        "1a": "군단 잠입병 추가 등장",
+        "1b": "군단 경량형 화포 추가 등장",
+        "2a": "전장 내 좌측 4개 지상 위치에 아군 유닛 배치 불가",
+        "2b": "전장 내 중앙 4개 지상 위치에 아군 유닛 배치 불가"
+      }
+    },
+    "main_16-07": {
+      "name": "사라진 흔적",
+      "event": "main:16",
+      "adverse": "변종 원석충의 보호막 수치 대폭 증가",
+      "modifiers": {
+        "1a": "초기 전장에 있는 변종 원석충이 더 빨리 진격",
+        "1b": "변종 원석충의 HP 대폭 증가",
+        "2a": "아군 유닛의 최대 HP 감소",
+        "2b": "전장 내 2개 지상 위치에 아군 유닛 배치 불가"
+      }
+    },
+    "main_16-08": {
+      "name": "미치광이의 변론",
+      "event": "main:16"
+    },
+    "main_16-09": {
+      "name": "잦아든 울음소리",
+      "event": "main:16",
+      "adverse": "배치 가능 인원수 -2",
+      "modifiers": {
+        "1a": "변종 원석충의 껍데기가 광부 유격대의 공격을 더 여러 번 받아야 파괴됨",
+        "1b": "변종 원석충의 껍데기의 대미지 반사 효과 증가",
+        "2a": "변종 맹글러비스트의 껍데기가 광부 유격대의 공격을 더 여러 번 받아야 파괴됨",
+        "2b": "군단 유령병이 광부 유격대 2명 저지 가능으로 변경"
+      }
+    },
+    "main_16-10": {
+      "name": "무덤 앞",
+      "event": "main:16",
+      "adverse": "적 추가 등장",
+      "modifiers": {
+        "1a": "변종 원석충의 껍데기의 대미지 반사 효과 증가",
+        "1b": "변종 맹글러비스트의 껍데기가 받는 물리 및 마법 대미지가 추가로 감소",
+        "2a": "전장 내 3개 지상 위치에 아군 유닛 배치 불가",
+        "2b": "아군 유닛의 공격력 감소"
+      }
+    },
+    "main_16-11": {
+      "name": "깊이 매장",
+      "event": "main:16",
+      "adverse": "광란의 변종 맹글러비스트의 HP 대폭 증가",
+      "modifiers": {
+        "1a": "광란의 변종 맹글러비스트의 공격력 증가",
+        "1b": "광란의 변종 맹글러비스트가 최초 도주 시 더 많은 HP 유지",
+        "2a": "스나이퍼 및 캐스터 오퍼레이터 사용 금지",
+        "2b": "메딕 및 디펜더 오퍼레이터 사용 금지"
+      }
+    },
+    "main_16-12": {
+      "name": "불망",
+      "event": "main:16",
+      "adverse": "고위험 오염 시설의 HP 대폭 증가",
+      "modifiers": {
+        "1a": "군단 방패병 추가 등장",
+        "1b": "배치 가능 인원수 -2",
+        "2a": "고위험 오염 시설 추가 생성",
+        "2b": "'망핵'의 공격력 대폭 증가"
+      }
+    },
+    "main_16-13": {
+      "name": "오로지 순탄한 길뿐",
+      "event": "main:16",
+      "adverse": "군단 중견 방패병 추가 등장",
+      "modifiers": {
+        "1a": "군단 유령병의 HP 증가",
+        "1b": "군단 중견 방패병의 HP 증가",
+        "2a": "전장 내 우측 2개 고지대 위치에 아군 유닛 배치 불가",
+        "2b": "변종 맹글러비스트 α의 공격력 증가"
+      }
+    },
+    "main_16-14": {
+      "name": "광야의 굉음",
+      "event": "main:16",
+      "adverse": "군단 중형 화포 추가 등장",
+      "modifiers": {
+        "1a": "배치 코스트 자연 회복 속도 감소",
+        "1b": "전장 내 3개 위치에 아군 유닛 배치 불가",
+        "2a": "군단 중형 화포의 공격 속도 증가",
+        "2b": "변종 맹글러비스트 α의 공격력 증가"
+      }
+    },
+    "main_16-15": {
+      "name": "진실의 계시",
+      "event": "main:16",
+      "adverse": "'망핵'이 은신 효과 획득",
+      "modifiers": {
+        "1a": "스나이퍼, 서포터 오퍼레이터의 배치 코스트가 3배로 증가",
+        "1b": "스페셜리스트, 캐스터 오퍼레이터의 배치 코스트가 3배로 증가",
+        "2a": "유로지비의 HP, 공격 속도 증가",
+        "2b": "포트브레이커 Ⅱ형 추가 등장"
+      }
+    },
+    "main_16-16": {
+      "name": "처절한 절규",
+      "event": "main:16",
+      "adverse": "배치 코스트 자연 회복 불가, 단 초기 배치 코스트 증가",
+      "modifiers": {
+        "1a": "차단암벽의 HP 대폭 증가",
+        "1b": "전장 내 8개 지상 위치에 아군 유닛 배치 불가",
+        "2a": "모든 적의 HP 증가",
+        "2b": "제국 아틸러리 코어 타게티어 대기 시간 감소"
+      }
+    },
+    "main_16-17": {
+      "name": "붉은 해가 머무는 곳",
+      "event": "main:16"
+    },
+    "main_17-01": {
+      "name": "뒤늦은 구원",
+      "event": "main:17",
+      "adverse": "아군 유닛의 방어력 감소",
+      "modifiers": {
+        "1a": "실험체 F-009의 HP 증가",
+        "1b": "실험체 F-009의 공격력 증가",
+        "2a": "실험체 R-044의 HP 증가",
+        "2b": "실험체 R-044의 공격 범위 확대"
+      }
+    },
+    "main_17-02": {
+      "name": "양심의 가시",
+      "event": "main:17",
+      "adverse": "아군 유닛의 최대 HP 감소",
+      "modifiers": {
+        "1a": "이종균의 HP 증가",
+        "1b": "이종균의 충전 효율 증가",
+        "2a": "이종균의 공격력 증가",
+        "2b": "누출원의 공격력 증가"
+      }
+    },
+    "main_17-03": {
+      "name": "침묵의 중생",
+      "event": "main:17",
+      "adverse": "아군 유닛의 공격력 감소",
+      "modifiers": {
+        "1a": "파석초의 HP 증가",
+        "1b": "파석초의 방어력 증가",
+        "2a": "파석초 추가 등장",
+        "2b": "파석초의 무게 등급 3 증가"
+      }
+    },
+    "main_17-04": {
+      "name": "빈 껍데기",
+      "event": "main:17",
+      "adverse": "적 추가 등장",
+      "modifiers": {
+        "1a": "초기에 누출원 추가 출현",
+        "1b": "누출원의 공격력 증가",
+        "2a": "실험체 A-000의 HP 증가",
+        "2b": "스나이퍼 및 캐스터 오퍼레이터의 배치 코스트가 3배로 증가"
+      }
+    },
+    "main_17-05": {
+      "name": "파란의 소용돌이",
+      "event": "main:17",
+      "adverse": "누출원 추가 출현",
+      "modifiers": {
+        "1a": "실험체 A-000의 이동 속도 증가",
+        "1b": "파석초의 HP 증가",
+        "2a": "실험체 A-000의 공격력 증가",
+        "2b": "아군 유닛의 저지 가능 수 -1"
+      }
+    },
+    "main_17-06": {
+      "name": "흔들리는 이성",
+      "event": "main:17",
+      "adverse": "삼생화의 HP 대폭 증가",
+      "modifiers": {
+        "1a": "초기에 삼생화 추가 등장",
+        "1b": "후반에 삼생화 추가 등장, 수량 증가",
+        "2a": "누출원의 영향을 받은 삼생화가 피격될 시 입히는 대미지 증가",
+        "2b": "누출원의 영향을 받은 삼생화가 피격될 시 입히는 대미지의 스플래시 범위 확대"
+      }
+    },
+    "main_17-07": {
+      "name": "역사의 홍수",
+      "event": "main:17",
+      "adverse": "디펜더 오퍼레이터 배치 금지",
+      "modifiers": {
+        "1a": "배치 가능한 장애물 수량 대폭 감소",
+        "1b": "'시시가'의 공격력 증가",
+        "2a": "'시시가' 추가 등장",
+        "2b": "'시시가'의 HP 증가"
+      }
+    },
+    "main_17-08": {
+      "name": "결코 기도하지 않으리",
+      "event": "main:17",
+      "adverse": "'리호' 추가 등장",
+      "modifiers": {
+        "1a": "삼생화 추가 등장",
+        "1b": "'시시가' 추가 등장",
+        "2a": "전장 아래쪽 3개 고지대 위치에 아군 유닛 배치 불가",
+        "2b": "전장 중앙의 2개 고지대 위치에 아군 유닛 배치 불가"
+      }
+    },
+    "main_17-09": {
+      "name": "사랑의 척도",
+      "event": "main:17",
+      "adverse": "'루살카' 추가 등장",
+      "modifiers": {
+        "1a": "'루살카'의 이동 속도 증가",
+        "1b": "'리호'의 HP 증가",
+        "2a": "배치 코스트 자연 회복 속도 감소",
+        "2b": "'루살카'의 공격력 증가"
+      }
+    },
+    "main_17-10": {
+      "name": "외롭고 낯선 땅",
+      "event": "main:17",
+      "adverse": "아군 유닛의 최대 HP 감소",
+      "modifiers": {
+        "1a": "아군 유닛의 배치 코스트 +3",
+        "1b": "아군 유닛의 재배치 시간 증가",
+        "2a": "누출원의 공격력 증가",
+        "2b": "누출원 제거에 필요한 시간 증가"
+      }
+    },
+    "main_17-11": {
+      "name": "첫 악수",
+      "event": "main:17",
+      "adverse": "'리호'의 HP 대폭 증가",
+      "modifiers": {
+        "1a": "실험체 A-000의 HP 증가",
+        "1b": "실험체 A-000의 공격력 증가",
+        "2a": "'루살카'의 이동 속도 증가",
+        "2b": "'루살카'의 공격력 증가"
+      }
+    },
+    "main_17-12": {
+      "name": "결코 혼자가 아닌",
+      "event": "main:17",
+      "adverse": "아군 유닛의 공격력 감소",
+      "modifiers": {
+        "1a": "모든 적의 무게 등급 1 증가",
+        "1b": "모든 적의 HP 증가",
+        "2a": "편성 가능 인원수가 7로 감소",
+        "2b": "배치 가능 인원수 -3"
+      }
+    },
+    "main_17-13": {
+      "name": "폭설과도 같은 시련",
+      "event": "main:17"
+    },
+    "main_17-14": {
+      "name": "인간의 가치",
+      "event": "main:17",
+      "adverse": "우르수스 전쟁 캐스터의 HP 대폭 증가",
+      "modifiers": {
+        "1a": "우르수스 전쟁 캐스터가 탈취하는 공격력 증가",
+        "1b": "우르수스 전쟁 캐스터가 실드를 보유하고 있을 시의 방어력 및 마법 저항 증가",
+        "2a": "우르수스 전쟁 캐스터의 대기 시간 감소",
+        "2b": "우르수스 전쟁 캐스터 추가 등장"
+      }
+    },
+    "main_17-15": {
+      "name": "앞으로 나아갈 수밖에",
+      "event": "main:17"
+    },
+    "main_17-16": {
+      "name": "의심한 적 없어",
+      "event": "main:17",
+      "adverse": "초기에 등장하는 적 변경",
+      "modifiers": {
+        "1a": "메딕 및 캐스터 오퍼레이터의 배치 코스트가 3배로 증가",
+        "1b": "스나이퍼 및 스페셜리스트 오퍼레이터의 배치 코스트가 3배로 증가",
+        "2a": "전장 좌측 2개 고지대 위치에 아군 유닛 배치 불가",
+        "2b": "전장 우측 3개 고지대 위치에 아군 유닛 배치 불가"
+      }
+    },
+    "main_17-17": {
+      "name": "소리 없이 스러지는 영혼",
+      "event": "main:17"
+    },
+    "pro_a_1": {
+      "name": "방어",
+      "event": "zone:weekly_1"
+    },
+    "pro_a_2": {
+      "name": "사수",
+      "event": "zone:weekly_1"
+    },
+    "pro_b_1": {
+      "name": "방해",
+      "event": "zone:weekly_2"
+    },
+    "pro_b_2": {
+      "name": "공격",
+      "event": "zone:weekly_2"
+    },
+    "pro_c_1": {
+      "name": "신속",
+      "event": "zone:weekly_3"
+    },
+    "pro_c_2": {
+      "name": "돌격",
+      "event": "zone:weekly_3"
+    },
+    "pro_d_1": {
+      "name": "돌파",
+      "event": "zone:weekly_4"
+    },
+    "pro_d_2": {
+      "name": "맹공",
+      "event": "zone:weekly_4"
+    },
+    "sub_02-01": {
+      "name": "지연-1",
+      "event": "main:2"
+    },
+    "sub_02-02": {
+      "name": "지연-2",
+      "event": "main:2"
+    },
+    "sub_02-03": {
+      "name": "봉쇄-1",
+      "event": "main:2"
+    },
+    "sub_02-04": {
+      "name": "봉쇄-2",
+      "event": "main:2"
+    },
+    "sub_02-05": {
+      "name": "캐스터-1",
+      "event": "main:2"
+    },
+    "sub_02-06": {
+      "name": "캐스터-2",
+      "event": "main:2"
+    },
+    "sub_02-07": {
+      "name": "캐스터-3",
+      "event": "main:2"
+    },
+    "sub_02-08": {
+      "name": "함정-1",
+      "event": "main:2"
+    },
+    "sub_02-09": {
+      "name": "함정-2",
+      "event": "main:2"
+    },
+    "sub_02-10": {
+      "name": "질식-1",
+      "event": "main:2"
+    },
+    "sub_02-11": {
+      "name": "질식-2",
+      "event": "main:2"
+    },
+    "sub_02-12": {
+      "name": "질식-3",
+      "event": "main:2"
+    },
+    "sub_03-1-1": {
+      "name": "잠복-1",
+      "event": "main:3"
+    },
+    "sub_03-1-2": {
+      "name": "잠복-2",
+      "event": "main:3"
+    },
+    "sub_03-2-1": {
+      "name": "정찰-1",
+      "event": "main:3"
+    },
+    "sub_03-2-2": {
+      "name": "정찰-2",
+      "event": "main:3"
+    },
+    "sub_03-2-3": {
+      "name": "정찰-3",
+      "event": "main:3"
+    },
+    "sub_03-3-1": {
+      "name": "화력 집중-1",
+      "event": "main:3"
+    },
+    "sub_03-3-2": {
+      "name": "은닉-1",
+      "event": "main:3"
+    },
+    "sub_04-1-1": {
+      "name": "결정-1",
+      "event": "main:4"
+    },
+    "sub_04-1-2": {
+      "name": "결정-2",
+      "event": "main:4"
+    },
+    "sub_04-1-3": {
+      "name": "결정-3",
+      "event": "main:4"
+    },
+    "sub_04-2-1": {
+      "name": "다지류-1",
+      "event": "main:4"
+    },
+    "sub_04-2-2": {
+      "name": "다지류-2",
+      "event": "main:4"
+    },
+    "sub_04-2-3": {
+      "name": "다지류-3",
+      "event": "main:4"
+    },
+    "sub_04-3-1": {
+      "name": "분노-1",
+      "event": "main:4"
+    },
+    "sub_04-3-2": {
+      "name": "분노-2",
+      "event": "main:4"
+    },
+    "sub_04-3-3": {
+      "name": "분노-3",
+      "event": "main:4"
+    },
+    "sub_04-4-1": {
+      "name": "견고한 수비-1",
+      "event": "main:4"
+    },
+    "sub_05-1-1": {
+      "name": "웅거-1",
+      "event": "main:5"
+    },
+    "sub_05-1-2": {
+      "name": "웅거-2",
+      "event": "main:5"
+    },
+    "sub_05-2-1": {
+      "name": "오한-1",
+      "event": "main:5"
+    },
+    "sub_05-2-2": {
+      "name": "오한-2",
+      "event": "main:5"
+    },
+    "sub_05-3-1": {
+      "name": "공황-1",
+      "event": "main:5"
+    },
+    "sub_05-3-2": {
+      "name": "공황-2",
+      "event": "main:5"
+    },
+    "sub_05-4-1": {
+      "name": "선회-1",
+      "event": "main:5"
+    },
+    "sub_05-4-2": {
+      "name": "선회-2",
+      "event": "main:5"
+    },
+    "sub_05-4-3": {
+      "name": "이상 징후-1",
+      "event": "main:5"
+    },
+    "sub_06-1-1": {
+      "name": "응결-1",
+      "event": "main:6"
+    },
+    "sub_06-1-2": {
+      "name": "응결-2",
+      "event": "main:6"
+    },
+    "sub_06-2-1": {
+      "name": "냉각-1",
+      "event": "main:6"
+    },
+    "sub_06-2-2": {
+      "name": "냉각-2",
+      "event": "main:6"
+    },
+    "sub_07-1-1": {
+      "name": "매복-1",
+      "event": "main:7"
+    },
+    "sub_07-1-2": {
+      "name": "매복-2",
+      "event": "main:7"
+    },
+    "sub_09-1-2": {
+      "name": "불꽃을 등지고",
+      "event": "main:9"
+    },
+    "sub_09-1-3": {
+      "name": "잿더미 아래",
+      "event": "main:9"
+    },
+    "sub_09-1-4": {
+      "name": "배수의 진",
+      "event": "main:9"
+    },
+    "tr_02": {
+      "name": "정밀조준",
+      "event": "zone:main_0"
+    },
+    "tr_03": {
+      "name": "정확한 타격",
+      "event": "zone:main_0"
+    },
+    "tr_04": {
+      "name": "뱅가드",
+      "event": "zone:main_0"
+    },
+    "tr_05": {
+      "name": "오리지늄 아츠",
+      "event": "zone:main_0"
+    },
+    "tr_06": {
+      "name": "범위 공격",
+      "event": "zone:main_0"
+    },
+    "tr_07": {
+      "name": "전투기술",
+      "event": "zone:main_0"
+    },
+    "tr_08": {
+      "name": "장애물",
+      "event": "zone:main_1"
+    },
+    "tr_09": {
+      "name": "간접방어",
+      "event": "zone:main_1"
+    },
+    "tr_10": {
+      "name": "디펜더",
+      "event": "zone:main_1"
+    },
+    "tr_11": {
+      "name": "지연전술",
+      "event": "zone:main_2"
+    },
+    "tr_12": {
+      "name": "아츠 유닛",
+      "event": "zone:main_2"
+    },
+    "tr_13": {
+      "name": "기선제압",
+      "event": "zone:main_2"
+    },
+    "tr_14": {
+      "name": "지형공격",
+      "event": "zone:main_2"
+    },
+    "tr_15": {
+      "name": "전략상 후퇴",
+      "event": "zone:main_3"
+    },
+    "tr_16": {
+      "name": "열악한 환경",
+      "event": "zone:main_6"
+    },
+    "tr_17": {
+      "name": "중점 타격",
+      "event": "zone:main_7"
+    },
+    "tr_18": {
+      "name": "민간인 소산",
+      "event": "zone:main_8"
+    },
+    "tr_19": {
+      "name": "폐허 작전",
+      "event": "zone:main_9"
+    },
+    "tr_20": {
+      "name": "성벽 아래",
+      "event": "zone:main_10"
+    },
+    "tr_21": {
+      "name": "마른 가지",
+      "event": "zone:main_11"
+    },
+    "tr_22": {
+      "name": "시시비비",
+      "event": "zone:main_12"
+    },
+    "tr_23": {
+      "name": "악마의 유혹",
+      "event": "zone:main_12"
+    },
+    "tr_24": {
+      "name": "흔적을 찾아",
+      "event": "zone:main_13"
+    },
+    "tr_25": {
+      "name": "특수 환경 적응 작전",
+      "event": "act1mainss"
+    },
+    "tr_26": {
+      "name": "내적 위협",
+      "event": "act2mainss"
+    },
+    "tr_27": {
+      "name": "종적",
+      "event": "act3mainss"
+    },
+    "tr_28": {
+      "name": "문책 불가",
+      "event": "act4mainss"
+    },
+    "wk_armor_1": {
+      "name": "폐허 소탕",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_2": {
+      "name": "은닉처 소탕",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_3": {
+      "name": "초소 소탕",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_4": {
+      "name": "기지 소탕",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_5": {
+      "name": "요새 소탕",
+      "event": "zone:weekly_8"
+    },
+    "wk_fly_1": {
+      "name": "요양지 정리",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_2": {
+      "name": "탐사기지 정리",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_3": {
+      "name": "순찰로 정리",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_4": {
+      "name": "임무구역 정리",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_5": {
+      "name": "요충지 정리",
+      "event": "zone:weekly_6"
+    },
+    "wk_kc_1": {
+      "name": "조우전 연습",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_2": {
+      "name": "게릴라전 연습",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_3": {
+      "name": "진지전 연습",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_4": {
+      "name": "특수전 연습",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_5": {
+      "name": "섬멸전 연습",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_6": {
+      "name": "기동 작전 훈련",
+      "event": "zone:weekly_7"
+    },
+    "wk_melee_1": {
+      "name": "개인 가구 호송",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_2": {
+      "name": "공업 설비 호송",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_3": {
+      "name": "희귀 원료 호송",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_4": {
+      "name": "국제범죄자 호송",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_5": {
+      "name": "기밀정보 호송",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_6": {
+      "name": "실험 원본 호송",
+      "event": "zone:weekly_9"
+    },
+    "wk_toxic_1": {
+      "name": "채굴 엄호",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_2": {
+      "name": "수송 엄호",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_3": {
+      "name": "정련 자재 엄호",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_4": {
+      "name": "광물창고 엄호",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_5": {
+      "name": "정련 공장 엄호",
+      "event": "zone:weekly_5"
+    }
+  },
+  "events": {
+    "act13d2": "기병과 사냥꾼",
+    "act11d7": "파란 불꽃의 마음",
+    "act10d5": "우르수스의 아이들",
+    "act10mini": "어 라이트 스파크 인 다크니스",
+    "act11d0": "월루몽드의 황혼",
+    "act11mini": "투 비 컨티뉴",
+    "act12d0": "위대한 족장 가비알 리턴즈",
+    "act12mini": "무명의 방랑자",
+    "act12side": "도솔레스 홀리데이",
+    "act13d0": "리와인딩 브리즈",
+    "act13d5": "마리아 니어",
+    "act13mini": "오랜만",
+    "act13side": "니어 라이트",
+    "act14mini": "숙명",
+    "act14side": "브레이크 디 아이스",
+    "act15d0": "맨스필드 브레이크",
+    "act15d5": "비욘드 히어",
+    "act15mini": "나무 그늘 속에 잠들다",
+    "act15side": "장진주",
+    "act16d5": "화중인",
+    "act16mini": "그리닝 밸리를 향해",
+    "act16side": "가이딩 어헤드",
+    "act17d0": "오리지늄 더스트",
+    "act17mini": "카즈델리안 레스큐",
+    "act17side": "스툴티페라 나비스",
+    "act18d0": "워크 인 더 더스트",
+    "act18d3": "언더 타이즈",
+    "act18mini": "다시 만나자",
+    "act18side": "링거링 에코스",
+    "act19mini": "경중집",
+    "act19side": "도로시의 비전",
+    "act1bossrush": "인도자의 시련",
+    "act1break": "벡터 돌파: 무기물",
+    "act1lock": "힘노이의 지혜",
+    "act1vecb": "벡터 돌파",
+    "act20mini": "교차지점",
+    "act20side": "이상적인 도시: 엔드리스 카니발",
+    "act21side": "시라쿠사인",
+    "act22side": "불로 비춰주소서",
+    "act23side": "등림의",
+    "act24side": "불을 쫓는 낙엽",
+    "act25side": "론 트레일",
+    "act26side": "공상의 정원",
+    "act27side": "화산의 꿈 여행",
+    "act28side": "부정축재",
+    "act29side": "츠빌링슈튀르메의 가을",
+    "act2bossrush": "인도자의 시련",
+    "act2break": "벡터 돌파#2 주술의 밤",
+    "act30side": "은심호 열차",
+    "act31side": "회서리",
+    "act32side": "루센트 애로우헤드",
+    "act33side": "바벨",
+    "act34side": "삶의 길",
+    "act35side": "태양을 뿌리쳐라",
+    "act36side": "테라밥",
+    "act37side": "위대한 서곡의 끝",
+    "act38side": "막을 여는 자들",
+    "act39side": "창백한 바다로부터의 탈출",
+    "act3bossrush": "인도자의 시련",
+    "act40side": "상견환",
+    "act41side": "불타버린 엘레지여",
+    "act42side": "중생의 여정",
+    "act43side": "붉게 물든 벨벳",
+    "act44side": "폐허",
+    "act45side": "편안한 잠꼬대",
+    "act46side": "설산 강림 1101",
+    "act47side": "허락받지 못한 땅",
+    "act48side": "아테누스 복수록",
+    "act49side": "사세행",
+    "act4bossrush": "인도자의 시련",
+    "act4d0": "전장의 비화",
+    "act50side": "포영을 뚫는 창뢰",
+    "act51side": "사람들, 우리들",
+    "act5bossrush": "인도자의 시련",
+    "act5d0": "소란의 법칙",
+    "act6bossrush": "인도자의 시련",
+    "act6d5": "에인션트 포지",
+    "act7d5": "오후의 일화",
+    "act7mini": "프렐류딩 라이츠",
+    "act8mini": "비질로",
+    "act9d0": "흑야의 회고록",
+    "act9mini": "피누스 실베스트리스",
+    "main:9": "스톰워치",
+    "main:5": "표적치료",
+    "main:6": "부분괴사",
+    "main:7": "고난의 요람",
+    "main:8": "울부짖는 광명",
+    "main:10": "섀터 포인트",
+    "main:11": "리턴 투 미스트",
+    "main:12": "천둥 속의 고요",
+    "main:13": "흉조의 소용돌이",
+    "main:14": "자비의 등대",
+    "main:15": "해리성 결합",
+    "main:16": "비정상 스펙트럼",
+    "main:17": "임계 상전이",
+    "main:0": "암흑 시대·상",
+    "main:1": "암흑 시대·하",
+    "main:2": "같지만 다른",
+    "main:3": "세컨드 윈드",
+    "main:4": "급성쇠약",
+    "zone:weekly_1": "난공불락",
+    "zone:weekly_2": "추풍낙엽",
+    "zone:weekly_3": "질풍노도",
+    "zone:weekly_4": "솔선수범",
+    "zone:main_0": "암흑 시대·상",
+    "zone:main_1": "암흑 시대·하",
+    "zone:main_2": "같지만 다른",
+    "zone:main_3": "세컨드 윈드",
+    "zone:main_6": "부분괴사",
+    "zone:main_7": "고난의 요람",
+    "zone:main_8": "울부짖는 광명",
+    "zone:main_9": "스톰워치",
+    "zone:main_10": "섀터 포인트",
+    "zone:main_11": "리턴 투 미스트",
+    "zone:main_12": "천둥 속의 고요",
+    "zone:main_13": "흉조의 소용돌이",
+    "act1mainss": "자비의 등대",
+    "act2mainss": "해리성 결합",
+    "act3mainss": "비정상 스펙트럼",
+    "act4mainss": "임계 상전이",
+    "zone:weekly_8": "자원 보장",
+    "zone:weekly_6": "공중 위협",
+    "zone:weekly_7": "전술 연습",
+    "zone:weekly_9": "화물 운송",
+    "zone:weekly_5": "방어 분쇄"
+  },
+  "bosses": {
+    "enemy_1001_bigbo": "빅 밥",
+    "enemy_1001_bigbo_2": "빅 아담",
+    "enemy_1050_lslime": "'폼페이'",
+    "enemy_1511_mdrock": "머드락",
+    "enemy_1512_mcmstr": "'거대하고 못생긴 것'",
+    "enemy_1513_dekght": "부패한 기사",
+    "enemy_1513_dekght_2": "쇠퇴한 기사",
+    "enemy_1524_bldkgt": "피의 기사 디카이오폴리스",
+    "enemy_1516_jakill": "제셀톤 윌리엄스",
+    "enemy_1527_martyr": "'순교자', 안도아인",
+    "enemy_1529_dsdevr": "신탁 도살자, 위매니의 의지",
+    "enemy_1520_empgrd": "'황제의 칼날', 사냥꾼",
+    "enemy_1535_wlfmster": "자로, '늑대 군주'",
+    "enemy_1543_cstlrs": "크리스틴",
+    "enemy_1546_cliff": "'클립' 클리프",
+    "enemy_1509_mousek": "래트킹",
+    "enemy_1528_manfri": "맨프레드",
+    "enemy_1547_blord": "두카렐, '군주의 진홍빛'",
+    "enemy_1510_frstar2": "프로스트노바-겨울의 상처",
+    "enemy_1506_patrt": "패트리어트",
+    "enemy_1523_mandra": "만드라고라",
+    "enemy_1533_stmkgt": "'마지막 증기 기사'"
+  }
+}

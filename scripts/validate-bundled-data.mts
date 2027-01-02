@@ -1,20 +1,20 @@
-import { buildArtworkInventory } from '../src/shared/artworkInventory.ts'
+import { buildArtworkInventory } from '../src/shared/artwork/artworkInventory.ts'
 import { access, readFile } from 'node:fs/promises'
 import { constants } from 'node:fs'
 import { join } from 'node:path'
 import {
   upgradeLegacyOperatorDataset,
   validateOperatorDataset,
-} from '../src/shared/operatorData.ts'
+} from '../src/shared/operators/operatorData.ts'
 import {
   CLASS_ICON_FILES,
   factionIconFile,
   subclassIconFile,
-} from '../src/shared/operatorAssets.ts'
-import type { OperatorDataset } from '../src/shared/operator.ts'
+} from '../src/shared/operators/operatorAssets.ts'
+import type { OperatorDataset } from '../src/shared/operators/operator.ts'
 import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
-import { parseDataPackageArtifact } from '../src/shared/dataPackageDistribution.ts'
-import { dataSha256, canonicalPackageJson } from '../src/shared/dataPackageJson.ts'
+import { parseDataPackageArtifact } from '../src/shared/data-package/dataPackageDistribution.ts'
+import { dataSha256, canonicalPackageJson } from '../src/shared/data-package/dataPackageJson.ts'
 
 const operatorRoot = join(process.cwd(), 'resources', 'bundled-data', 'operators')
 const path = join(operatorRoot, 'operators.json')

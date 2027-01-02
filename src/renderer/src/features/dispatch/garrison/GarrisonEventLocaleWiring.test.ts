@@ -1,0 +1,38 @@
+import { readComponentSource as readFileSync } from '../../../test-support/readComponentSource'
+import { describe, expect, it } from 'vitest'
+
+const feature = readFileSync(new URL('./GarrisonPage.tsx', import.meta.url), 'utf8')
+const app = readFileSync(new URL('../../../app/App.tsx', import.meta.url), 'utf8')
+const options = readFileSync(new URL('../../settings/SettingsPage.tsx', import.meta.url), 'utf8')
+const loader = readFileSync(
+  new URL('../../../../../shared/garrison/loadGarrisonEvents.ts', import.meta.url),
+  'utf8',
+)
+const main = readFileSync(new URL('../../../../../main/index.ts', import.meta.url), 'utf8')
+
+describe('Garrison event region vs App Localization integration', () => {
+  it('uses distinct preferences and reloads when either preference or the dataset changes', () => {
+    expect(app).toContain('metadataRegion={operatorPreferences.metadataRegion}')
+    expect(app).toContain('gameLocale={operatorPreferences.gameLocale}')
+    expect(feature).toContain('useRegionalEvents(operators, metadataRegion, gameLocale, active)')
+    expect(feature).toContain("setEventId('')")
+    expect(feature).toContain("'Quick add event'")
+    expect(feature).toContain('<EventSelectorDropdown')
+  })
+
+  it('uses separate labels for metadata, game language and interface language', () => {
+    expect(options).toContain("t('settings.metadata')")
+    expect(options).toContain("t('settings.game')")
+    expect(options).toContain("t('settings.ui')")
+    expect(options).not.toContain('<span>Game localization</span>')
+  })
+
+  it('uses CN game data to choose CN events/stages regardless of label language', () => {
+    expect(loader).toContain("region === 'cn' ? 'cn' : 'en'")
+    expect(loader).toContain("fetchGameTable(sourceLocale, 'stage_table.json')")
+    expect(loader).toContain(
+      'localizeGarrisonEventNames(sourceEvents, localizedActivities, localizedZones)',
+    )
+    expect(main).toContain('requireMetadataRegion(region), requireGameLocale(locale)')
+  })
+})

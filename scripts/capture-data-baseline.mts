@@ -1,15 +1,24 @@
+import { cliOptions } from './lib/cliOptions.ts'
 import { execFileSync } from 'node:child_process'
 import { access, mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { performance } from 'node:perf_hooks'
 import { createServer } from 'vite'
-import { gameLocales, type OperatorDataset, type ReleaseServer } from '../src/shared/operator.ts'
-import { gameDataExcelPath, UPSTREAM, validateOperatorDataset } from '../src/shared/operatorData.ts'
+import {
+  gameLocales,
+  type OperatorDataset,
+  type ReleaseServer,
+} from '../src/shared/operators/operator.ts'
+import {
+  gameDataExcelPath,
+  UPSTREAM,
+  validateOperatorDataset,
+} from '../src/shared/operators/operatorData.ts'
 import {
   fetchAndBuildOperatorDataset,
   fetchLatestOperatorDatasetSources,
-} from '../src/shared/operatorDataPipeline.ts'
+} from '../src/shared/data-pipeline/operatorDataPipeline.ts'
 import {
   canonicalJson,
   compareJson,
@@ -21,12 +30,7 @@ import {
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-function option(name: string, fallback?: string): string | undefined {
-  const index = args.indexOf(name)
-  if (index < 0) return fallback
-  if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error(`${name} needs a value`)
-  return args[index + 1]
-}
+const { option } = cliOptions(args)
 if (args.includes('--help')) {
   console.log(
     'Capture: node --experimental-transform-types scripts/capture-data-baseline.mts --online --output .tmp/data-baseline/capture',
@@ -64,7 +68,11 @@ interface CachedInput {
 async function input(
   url: string,
   init?: RequestInit,
-): Promise<{ metadata: CachedInput; bytes: Uint8Array; source: 'network' | 'cache' }> {
+): Promise<{
+  metadata: CachedInput
+  bytes: Uint8Array
+  source: 'network' | 'cache'
+}> {
   const parsedUrl = new URL(url)
   if (
     parsedUrl.protocol !== 'https:' ||
@@ -88,7 +96,10 @@ async function input(
     if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error
   }
   if (!online) throw new Error(`Offline baseline input is missing: ${url}`)
-  const response = await fetch(url, { ...init, signal: AbortSignal.timeout(120_000) })
+  const response = await fetch(url, {
+    ...init,
+    signal: AbortSignal.timeout(120_000),
+  })
   const bytes = new Uint8Array(await response.arrayBuffer())
   const length = response.headers.get('content-length')
   const metadata: CachedInput = {
@@ -121,7 +132,11 @@ function measuredFetch(phase: string): typeof fetch {
     try {
       result = await input(url, init)
     } catch (error) {
-      failures.push({ phase, url, error: error instanceof Error ? error.message : String(error) })
+      failures.push({
+        phase,
+        url,
+        error: error instanceof Error ? error.message : String(error),
+      })
       throw error
     }
     const { metadata, bytes, source } = result
@@ -167,7 +182,9 @@ async function main(): Promise<void> {
   const dataset = JSON.parse(originalBytes.toString('utf8')) as OperatorDataset
   const readParseMs = performance.now() - readStarted
   const validationStarted = performance.now()
-  const validation = validateOperatorDataset(dataset, { requireSourceCommits: true })
+  const validation = validateOperatorDataset(dataset, {
+    requireSourceCommits: true,
+  })
   const validationMs = performance.now() - validationStarted
   if (!validation.valid) throw new Error(`Local dataset invalid: ${validation.errors.join('; ')}`)
 
@@ -183,14 +200,14 @@ async function main(): Promise<void> {
   })
   try {
     const { localizeOperatorDataset } = (await server.ssrLoadModule(
-      '/src/shared/gameLocalization.ts',
-    )) as typeof import('../src/shared/gameLocalization.ts')
+      '/src/shared/operators/gameLocalization.ts',
+    )) as typeof import('../src/shared/operators/gameLocalization.ts')
     const { loadGarrisonEvents } = (await server.ssrLoadModule(
-      '/src/shared/loadGarrisonEvents.ts',
-    )) as typeof import('../src/shared/loadGarrisonEvents.ts')
+      '/src/shared/garrison/loadGarrisonEvents.ts',
+    )) as typeof import('../src/shared/garrison/loadGarrisonEvents.ts')
     const { garrisonEventHelperOperator } = (await server.ssrLoadModule(
-      '/src/shared/garrisonEventHelper.ts',
-    )) as typeof import('../src/shared/garrisonEventHelper.ts')
+      '/src/shared/garrison/garrisonEventHelper.ts',
+    )) as typeof import('../src/shared/garrison/garrisonEventHelper.ts')
     const snapshots: Array<{ path: string; bytes: number; sha256: string }> = []
     function behavior(value: OperatorDataset) {
       return {
@@ -270,7 +287,11 @@ async function main(): Promise<void> {
       }))
       const elapsedMs = performance.now() - catalogStarted
       snapshots.push(
-        await saveJson(`catalogs/${region}-${locale}.json`, { region, locale, events }),
+        await saveJson(`catalogs/${region}-${locale}.json`, {
+          region,
+          locale,
+          events,
+        }),
       )
       const summary = {
         region,
@@ -334,23 +355,23 @@ async function main(): Promise<void> {
       }
     }
     const trackedSourcePaths = [
-      'src/shared/operatorDataPipeline.ts',
-      'src/shared/operatorData.ts',
-      'src/shared/operatorAssets.ts',
-      'src/shared/dataCorrections.ts',
-      'src/shared/operator.ts',
-      'src/shared/releaseMetadata.ts',
-      'src/shared/acquisitionMetadata.ts',
-      'src/shared/operatorMetadata.ts',
-      'src/shared/skinMetadata.ts',
-      'src/shared/raceMetadata.ts',
-      'src/shared/genderMetadata.ts',
-      'src/shared/bundledOperatorGenders.ts',
-      'src/shared/gameLocalization.ts',
-      'src/shared/releaseEventNames.ts',
-      'src/shared/loadGarrisonEvents.ts',
-      'src/shared/garrisonEventCatalog.ts',
-      'src/shared/garrisonEventHelper.ts',
+      'src/shared/data-pipeline/operatorDataPipeline.ts',
+      'src/shared/operators/operatorData.ts',
+      'src/shared/operators/operatorAssets.ts',
+      'src/shared/data-pipeline/dataCorrections.ts',
+      'src/shared/operators/operator.ts',
+      'src/shared/operators/releaseMetadata.ts',
+      'src/shared/operators/acquisitionMetadata.ts',
+      'src/shared/operators/operatorMetadata.ts',
+      'src/shared/artwork/skinMetadata.ts',
+      'src/shared/operators/raceMetadata.ts',
+      'src/shared/operators/genderMetadata.ts',
+      'src/shared/operators/bundledOperatorGenders.ts',
+      'src/shared/operators/gameLocalization.ts',
+      'src/shared/operators/releaseEventNames.ts',
+      'src/shared/garrison/loadGarrisonEvents.ts',
+      'src/shared/garrison/garrisonEventCatalog.ts',
+      'src/shared/garrison/garrisonEventHelper.ts',
       'scripts/capture-data-baseline.mts',
       'scripts/lib/dataBaseline.ts',
     ]

@@ -1,4 +1,4 @@
-import type { DesktopApi } from '../shared/desktop'
+import type { DesktopApi } from '../shared/platform/desktop'
 
 export {}
 

@@ -1,0 +1,47 @@
+export {
+  RENDERER_PERSISTENCE_KEY,
+  RENDERER_PERSISTENCE_VERSION,
+  type RulebookOrigin,
+  type AppTheme,
+  type RulebookLibraryEntry,
+  type RendererPersistenceState,
+  type StorageLike,
+} from './rendererPersistenceTypes'
+export {
+  createDefaultRendererPersistenceState,
+  normalizeRendererPersistence,
+  migrateLegacyRendererPersistence,
+} from './rendererPersistenceMigration'
+export {
+  loadRendererPersistence,
+  loadRendererOperatorPreferences,
+  saveRendererPersistence,
+  updateRendererPersistence,
+} from './rendererPersistenceStorage'
+export {
+  loadAppTheme,
+  saveAppTheme,
+  saveRendererOperatorPreferences,
+  loadUserSquadPresets,
+  loadSquadHistory,
+  saveSquadHistoryEntry,
+  saveUserSquadPresets,
+  loadSavedGarrisons,
+  saveSavedGarrisons,
+  warningIsDismissed,
+  dismissWarning,
+  loadSelectedDraftRulebookId,
+  saveSelectedDraftRulebookId,
+  loadRaceExclusions,
+  loadGenderExclusions,
+  saveGenderExclusions,
+  saveRaceExclusions,
+  loadOperatorArtwork,
+  saveOperatorArtwork,
+  loadDraftConfirmationMode,
+  saveDraftConfirmationMode,
+  loadDailyChallengeLog,
+  appendDailyChallengeLog,
+  removeDailyChallengeLog,
+  setDailyChallengeCompleted,
+} from './rendererPersistenceSelectors'

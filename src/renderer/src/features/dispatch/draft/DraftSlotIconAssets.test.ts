@@ -1,0 +1,37 @@
+import { readFileSync } from 'node:fs'
+import { describe, expect, it } from 'vitest'
+
+const read = (name: string): string => readFileSync(new URL(name, import.meta.url), 'utf8')
+
+describe('Draft and Standard slot icon assets', () => {
+  it('wires custom Draft action assets for Hold and Forfeit', () => {
+    const source = read('./DraftDecisionPlane.tsx')
+    const styles = read('./DraftDecisionPlane.css')
+    expect(source).toContain('../../../assets/draft/hold-icon.png')
+    expect(source).toContain('../../../assets/draft/forfeit-icon.png')
+    expect(source).toContain('className="draft-action-artwork"')
+    expect(styles).toContain('object-fit: contain;')
+  })
+
+  it('uses the custom open and locked slot icons in Current Draft', () => {
+    const source = read('./DraftSquadGrid.tsx')
+    const styles = read('./DraftSquadGrid.css')
+    expect(source).toContain('../../../assets/draft/open-slot-icon.png')
+    expect(source).toContain('../../../assets/draft/locked-slot-icon.png')
+    expect(source).toContain('className="draft-squad-slot__icon"')
+    expect(styles).toContain('.draft-squad-slot__icon {')
+  })
+
+  it('reuses the Open and Locked icons for Standard Squad placeholders', () => {
+    const source = read('../standard/StandardPage.tsx')
+    const styles = read('../../../components/operators/RandomOperatorCard.css')
+    expect(source).toContain('<UnavailableOperatorCard slot={slot} />')
+    expect(read('../../../components/operators/UnavailableOperatorCard.tsx')).toContain(
+      '<DraftEmptySlotFrame',
+    )
+    expect(read('../../../components/operators/UnavailableOperatorCard.tsx')).toContain(
+      'variant="locked"',
+    )
+    expect(styles).toContain("url('../../assets/draft/open-slot-icon.png')")
+  })
+})

@@ -1,22 +1,22 @@
-import { restoreChallenges } from './challengeDownloads'
+import { restoreChallenges } from './features/daily-challenge/challengeDownloads'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import App from './App'
-import ViewportBadge from './ViewportBadge'
-import { AppDialogProvider } from './AppDialogs'
-import { browserApi } from './browserApi'
-import './styles.css'
-import './DraftPanel.css'
-import './GarrisonSquadFeature.css'
-import './GlobalPoolFeature.css'
-import './StandardSquadFeature.css'
-import './PresentationPreferences.css'
-import './RendererTheme.css'
-import './StrongholdTheme.css'
-import './CompactDispatch.css'
-import './OperatorCardSurfaces.css'
-import './ModeToolbar.css'
-import './MiniOperatorCard.css'
+import App from './app/App'
+import { InterfaceLanguage } from './app/interfaceLanguage'
+import { AppDialogProvider } from './app/AppDialogs'
+import { browserApi } from './platform/browser/browserApi'
+import './styles/styles.css'
+import './features/dispatch/draft/DraftPage.css'
+import './features/dispatch/garrison/GarrisonPage.css'
+import './features/operators/OperatorsPage.css'
+import './features/dispatch/standard/StandardPage.css'
+import './styles/PresentationPreferences.css'
+import './styles/RendererTheme.css'
+import './styles/StrongholdTheme.css'
+import './styles/CompactDispatch.css'
+import './components/operators/OperatorCardSurfaces.css'
+import './components/dispatch/ModeToolbar.css'
+import './components/operators/MiniOperatorCard.css'
 
 const rootElement = document.getElementById('root')!
 if (__WEB_BUILD__) window.desktop ??= browserApi
@@ -25,10 +25,11 @@ if (!window.desktop) {
   rootElement.textContent = 'The Windows app could not start. Close it and try again.'
 } else {
   const app = (
-    <AppDialogProvider>
-      <App />
-      {import.meta.env.DEV && <ViewportBadge />}
-    </AppDialogProvider>
+    <InterfaceLanguage>
+      <AppDialogProvider>
+        <App />
+      </AppDialogProvider>
+    </InterfaceLanguage>
   )
   rootElement.textContent = 'Loading ZOOT Squad Dispatcher…'
   void restoreChallenges()

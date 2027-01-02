@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from 'vitest'
 import * as fs from 'node:fs/promises'
-import { join, resolve, sep } from 'node:path'
+import { dirname, join, resolve, sep } from 'node:path'
 import { createHash } from 'node:crypto'
-import type { DataPackageInputSnapshot } from '../../src/shared/dataPackage'
+import type { DataPackageInputSnapshot } from '../../src/shared/data-package/dataPackage'
 import {
   artworkSyncSince,
   waitForArtworkMirror,
@@ -22,6 +22,7 @@ import {
   fetchArtworkRevision,
   validateArtworkAdvance,
   writeArtworkRevision,
+  dataSelectionPaths,
 } from './dailyDataRefresh'
 
 const oldSelection = {
@@ -67,7 +68,8 @@ async function repositories() {
   git(root, ['clone', origin, seed])
   git(seed, ['config', 'user.name', 'Test'])
   git(seed, ['config', 'user.email', 'test@example.com'])
-  await fs.mkdir(join(seed, 'src/shared'), { recursive: true })
+  await fs.mkdir(dirname(join(seed, DATA_PIN_PATH)), { recursive: true })
+  await fs.mkdir(dirname(join(seed, ARTWORK_PIN_PATH)), { recursive: true })
   await fs.writeFile(join(seed, DATA_PIN_PATH), source.replace("'preview'", "'production'"))
   await fs.writeFile(join(seed, ARTWORK_PIN_PATH), artworkSource)
   await fs.writeFile(join(seed, 'application.txt'), 'released main code\n')
@@ -95,6 +97,58 @@ async function repositories() {
 }
 
 describe('daily data-only updates', { timeout: 30_000 }, () => {
+  it('updates mixed branch layouts with separate allowlists and rejects duplicate pin paths', async () => {
+    const { origin, targets } = await repositories()
+    const main = targets[0].root
+    const grouped = {
+      data: 'src/shared/data-package/dataPackagePin.ts',
+      artwork: 'src/shared/artwork/artworkSources.ts',
+    }
+    await fs.mkdir(dirname(join(main, grouped.data)), { recursive: true })
+    await fs.mkdir(dirname(join(main, grouped.artwork)), { recursive: true })
+    git(main, ['mv', DATA_PIN_PATH, grouped.data])
+    git(main, ['mv', ARTWORK_PIN_PATH, grouped.artwork])
+    git(main, [
+      '-c',
+      'user.name=Test',
+      '-c',
+      'user.email=test@example.com',
+      'commit',
+      '-m',
+      'Represent released layout',
+    ])
+    git(main, ['push', 'origin', 'main'])
+    const updates: Array<{ root: string; branch: string; commit: string }> = []
+    for (const target of targets.slice(0, 2)) {
+      const paths = await dataSelectionPaths(target.root)
+      expect(paths).toEqual(
+        target.branch === 'main' ? grouped : { data: DATA_PIN_PATH, artwork: ARTWORK_PIN_PATH },
+      )
+      const parent = git(target.root, ['rev-parse', 'HEAD'])
+      await writeDataSelection(target.root, nextSelection)
+      await writeArtworkRevision(target.root, artworkRepository, 'b'.repeat(40))
+      const commit = commitDataChanges(
+        target.root,
+        parent,
+        Object.values(paths),
+        'Refresh branch-owned selections',
+      )
+      updates.push({ ...target, commit })
+      expect(git(target.root, ['diff', '--name-only', parent, commit]).split('\n').sort()).toEqual(
+        Object.values(paths).sort(),
+      )
+    }
+    pushDataCommits(main, updates)
+    expect(readDataSelection(git(origin, ['show', `main:${grouped.data}`]))).toEqual(nextSelection)
+    expect(readDataSelection(git(origin, ['show', `dev:${DATA_PIN_PATH}`]))).toEqual(nextSelection)
+    expect(git(origin, ['show', `main:${grouped.data}`])).toContain("updateChannel: 'production'")
+    await fs.mkdir(dirname(join(main, DATA_PIN_PATH)), { recursive: true })
+    await fs.writeFile(join(main, DATA_PIN_PATH), source)
+    await expect(writeDataSelection(main, oldSelection)).rejects.toThrow(/one branch-owned file/)
+    expect(readDataSelection(await fs.readFile(join(main, grouped.data), 'utf8'))).toEqual(
+      nextSelection,
+    )
+  })
   it('replaces only four data values, preserving branch settings and formatting', () => {
     const next = replaceDataSelection(source, nextSelection)
     expect(readDataSelection(next)).toEqual(nextSelection)
@@ -275,7 +329,10 @@ describe('daily PRTS detection', () => {
     return {
       formatVersion: 1,
       generatedAt: '2026-12-01T00:00:00Z',
-      sources: { gamedataCommit: 'a'.repeat(40), releaseMetadataCommit: 'b'.repeat(40) },
+      sources: {
+        gamedataCommit: 'a'.repeat(40),
+        releaseMetadataCommit: 'b'.repeat(40),
+      },
       inputs: [
         {
           url,
@@ -302,7 +359,9 @@ describe('daily PRTS detection', () => {
       await publishedDatesChanged(snapshot(body), async (input) => {
         requests.push(String(input))
         return new Response(
-          JSON.stringify({ cargoquery: requests.length === 1 ? Array(500).fill(row) : [row] }),
+          JSON.stringify({
+            cargoquery: requests.length === 1 ? Array(500).fill(row) : [row],
+          }),
         )
       }),
     ).toBe(true)
@@ -339,7 +398,9 @@ describe('protected-main CI gate', () => {
         if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
         if (url.includes('/statuses/')) return Response.json({}, { status: 201 })
         if (url.endsWith('/jobs'))
-          return Response.json({ jobs: [{ name: 'validate', conclusion: 'success' }] })
+          return Response.json({
+            jobs: [{ name: 'validate', conclusion: 'success' }],
+          })
         polls++
         return Response.json({
           workflow_runs: [
@@ -408,7 +469,9 @@ describe('protected-main CI gate', () => {
           const url = String(input)
           if (url.endsWith('/dispatches')) return new Response(null, { status: 204 })
           if (url.endsWith('/jobs'))
-            return Response.json({ jobs: [{ name: 'validate', conclusion: 'success' }] })
+            return Response.json({
+              jobs: [{ name: 'validate', conclusion: 'success' }],
+            })
           if (url.includes('/statuses/')) return new Response('', { status: 403 })
           return Response.json({
             workflow_runs: [
@@ -507,7 +570,10 @@ describe('artwork prerequisite for daily metadata', () => {
   it('fails closed when sync status cannot be verified', async () => {
     await expect(waitForArtworkMirror({ since, timeoutMs: 0 })).rejects.toThrow(/Timed out/)
     await expect(
-      waitForArtworkMirror({ since, fetchImpl: async () => new Response('', { status: 403 }) }),
+      waitForArtworkMirror({
+        since,
+        fetchImpl: async () => new Response('', { status: 403 }),
+      }),
     ).rejects.toThrow(/403/)
   })
 })

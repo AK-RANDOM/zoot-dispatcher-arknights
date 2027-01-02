@@ -1,0 +1,6 @@
+.squad-result-empty {
+  height: 100%;
+  border: 1px solid var(--theme-line, #3a3a41);
+  border-radius: 4px;
+  background: var(--theme-inset, #171719);
+}

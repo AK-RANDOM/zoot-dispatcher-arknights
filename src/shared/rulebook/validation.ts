@@ -1,11 +1,11 @@
-import { resolveDraftConfiguration, validateDraftConfiguration } from '../draft'
-import { operatorRarities, type OperatorRarity } from '../operator'
+import { resolveDraftConfiguration, validateDraftConfiguration } from '../draft/draft'
+import { operatorRarities, type OperatorRarity } from '../operators/operator'
 import {
   DRAFT_RULEBOOK_SCHEMA_VERSION,
   type DraftRulebook,
   type DraftRulebookValidationResult,
 } from './types'
-import { validateDraftRulebookEligibility, validateDraftRulebookSelector } from './selectors'
+import { validateDraftRulebookEligibility } from './selectors'
 import { checkKeys, isRecord, nonEmptyString, validateStringList } from './validationHelpers'
 
 function finiteNumber(value: unknown): value is number {
@@ -29,86 +29,31 @@ function validatePool(value: unknown, errors: string[]): void {
   errors.push('rulebook.pool.source must be inherit-global, global-restrictions, or rulebook-pool.')
 }
 
-function validateLimitedAction(
-  value: unknown,
-  path: string,
-  errors: string[],
-  extraBoolean?: 'discardOffer' | 'discardUnheldOffer',
-): void {
-  if (!isRecord(value)) {
-    errors.push(`${path} must be an object.`)
-    return
-  }
-  const keys = ['enabled', 'perRoundLimit', 'perDraftLimit', 'cooldownRounds']
-  if (extraBoolean) keys.push(extraBoolean)
-  checkKeys(value, keys, path, errors)
-  if (value.enabled !== undefined && typeof value.enabled !== 'boolean') {
-    errors.push(`${path}.enabled must be boolean.`)
-  }
-  for (const key of ['perRoundLimit', 'perDraftLimit'] as const) {
-    const limit = value[key]
-    if (
-      limit !== undefined &&
-      limit !== null &&
-      (!Number.isInteger(limit) || (limit as number) < 1)
-    ) {
-      errors.push(`${path}.${key} must be null or a positive integer.`)
-    }
-  }
-  if (
-    value.cooldownRounds !== undefined &&
-    (!Number.isInteger(value.cooldownRounds) || (value.cooldownRounds as number) < 0)
-  ) {
-    errors.push(`${path}.cooldownRounds must be a non-negative integer.`)
-  }
-  if (
-    extraBoolean &&
-    value[extraBoolean] !== undefined &&
-    typeof value[extraBoolean] !== 'boolean'
-  ) {
-    errors.push(`${path}.${extraBoolean} must be boolean.`)
-  }
-}
-
 function validateActionRules(value: unknown, errors: string[]): void {
   const path = 'rulebook.generalRules.actionRules'
   if (!isRecord(value)) {
-    errors.push(`${path} must be an object.`)
+    errors.push(path + ' must be an object.')
     return
   }
-  checkKeys(value, ['hold', 'forfeit', 'reroll', 'slotExpansion'], path, errors)
-  if (value.hold !== undefined)
-    validateLimitedAction(value.hold, `${path}.hold`, errors, 'discardUnheldOffer')
-  if (value.forfeit !== undefined)
-    validateLimitedAction(value.forfeit, `${path}.forfeit`, errors, 'discardOffer')
-  if (value.reroll !== undefined)
-    validateLimitedAction(value.reroll, `${path}.reroll`, errors, 'discardOffer')
-  if (value.slotExpansion !== undefined)
-    validateLimitedAction(value.slotExpansion, `${path}.slotExpansion`, errors)
-}
-
-function validateCapacityRules(value: unknown, errors: string[]): void {
-  const path = 'rulebook.generalRules.capacityRules'
-  if (!isRecord(value)) {
-    errors.push(`${path} must be an object.`)
-    return
-  }
-  checkKeys(
-    value,
-    ['enabled', 'startingActiveSlots', 'overflowSlots', 'maxActiveSlots'],
-    path,
-    errors,
-  )
-  if (value.enabled !== undefined && typeof value.enabled !== 'boolean')
-    errors.push(`${path}.enabled must be boolean.`)
-  for (const key of ['startingActiveSlots', 'overflowSlots', 'maxActiveSlots'] as const) {
-    const count = value[key]
-    if (count !== undefined && (!Number.isInteger(count) || (count as number) < 0)) {
-      errors.push(`${path}.${key} must be a non-negative integer.`)
+  checkKeys(value, ['hold', 'forfeit', 'reroll'], path, errors)
+  for (const key of ['hold', 'forfeit', 'reroll'] as const) {
+    const rule = value[key]
+    if (rule === undefined) continue
+    const name = path + '.' + key
+    if (!isRecord(rule)) {
+      errors.push(name + ' must be an object.')
+      continue
+    }
+    if (key === 'reroll') {
+      checkKeys(rule, ['charges'], name, errors)
+      if (!Number.isSafeInteger(rule.charges) || Number(rule.charges) < 0)
+        errors.push(name + '.charges must be a non-negative integer.')
+    } else {
+      checkKeys(rule, ['enabled'], name, errors)
+      if (typeof rule.enabled !== 'boolean') errors.push(name + '.enabled must be boolean.')
     }
   }
 }
-
 function validateRateUp(value: unknown, path: string, errors: string[]): void {
   if (!isRecord(value)) {
     errors.push(`${path} must be an object.`)
@@ -202,52 +147,6 @@ function validateDistribution(value: unknown, errors: string[]): void {
     errors.push(`${path} requires at least one non-empty positive-weight bucket.`)
 }
 
-function validateHoldUpkeep(value: unknown, path: string, errors: string[]): void {
-  if (!isRecord(value)) {
-    errors.push(`${path} must be an object.`)
-    return
-  }
-  if (value.mode === 'none') {
-    checkKeys(value, ['mode'], path, errors)
-    return
-  }
-  if (value.mode === 'static') {
-    checkKeys(value, ['mode', 'cost', 'includeForfeit'], path, errors)
-    if (value.includeForfeit !== undefined && typeof value.includeForfeit !== 'boolean') errors.push(path + '.includeForfeit must be boolean.')
-    if (!finiteNumber(value.cost) || value.cost > 0) {
-      errors.push(`${path}.cost must be a non-positive finite number.`)
-    }
-    return
-  }
-  if (value.mode === 'escalating') {
-    checkKeys(value, ['mode', 'baseCost', 'escalation'], path, errors)
-    if (!finiteNumber(value.baseCost) || value.baseCost > 0) {
-      errors.push(`${path}.baseCost must be a non-positive finite number.`)
-    }
-    if (!finiteNumber(value.escalation) || value.escalation > 0) {
-      errors.push(`${path}.escalation must be a non-positive finite number.`)
-    }
-    return
-  }
-  if (value.mode === 'schedule') {
-    checkKeys(value, ['mode', 'costs', 'repeatLast'], path, errors)
-    if (!Array.isArray(value.costs) || value.costs.length === 0) {
-      errors.push(`${path}.costs must be a non-empty array.`)
-    } else {
-      value.costs.forEach((cost, index) => {
-        if (!finiteNumber(cost) || cost > 0) {
-          errors.push(`${path}.costs[${index}] must be a non-positive finite number.`)
-        }
-      })
-    }
-    if (typeof value.repeatLast !== 'boolean') {
-      errors.push(`${path}.repeatLast must be boolean.`)
-    }
-    return
-  }
-  errors.push(`${path}.mode must be none, static, escalating, or schedule.`)
-}
-
 function validateEconomyRules(value: unknown, errors: string[]): void {
   const path = 'rulebook.generalRules.economyRules'
   if (!isRecord(value)) {
@@ -256,35 +155,21 @@ function validateEconomyRules(value: unknown, errors: string[]): void {
   }
   checkKeys(
     value,
-    [
-      'enabled',
-      'startingPoints',
-      'rarityCosts',
-      'forfeitRebate',
-      'rerollCost',
-      'holdCost',
-      'holdUpkeep',
-      'slotExpansionCost',
-    ],
+    ['enabled', 'startingPoints', 'rarityCosts', 'forfeitRebate', 'holdCost', 'holdUpkeep'],
     path,
     errors,
   )
   if (value.enabled !== undefined && typeof value.enabled !== 'boolean')
     errors.push(`${path}.enabled must be boolean.`)
-  for (const key of [
-    'startingPoints',
-    'forfeitRebate',
-    'rerollCost',
-    'holdCost',
-    'slotExpansionCost',
-  ] as const) {
+  for (const key of ['startingPoints', 'forfeitRebate', 'holdCost', 'holdUpkeep'] as const) {
     const amount = value[key]
-    if (amount !== undefined && (!finiteNumber(amount) || (key === 'startingPoints' || key === 'forfeitRebate' ? amount < 0 : amount > 0))) {
+    if (
+      amount !== undefined &&
+      (!finiteNumber(amount) ||
+        (key === 'startingPoints' || key === 'forfeitRebate' ? amount < 0 : amount > 0))
+    ) {
       errors.push(`${path}.${key} has an invalid signed Budget value.`)
     }
-  }
-  if (value.holdUpkeep !== undefined) {
-    validateHoldUpkeep(value.holdUpkeep, `${path}.holdUpkeep`, errors)
   }
   if (value.rarityCosts !== undefined) {
     if (!isRecord(value.rarityCosts)) errors.push(`${path}.rarityCosts must be an object.`)
@@ -306,27 +191,12 @@ function validateGeneralRules(value: unknown, errors: string[]): void {
   }
   checkKeys(
     value,
-    [
-      'offerSize',
-      'pricingProfileId',
-      'maxRounds',
-      'actionRules',
-      'capacityRules',
-      'economyRules',
-      'pullDistribution',
-    ],
+    ['offerSize', 'maxRounds', 'actionRules', 'economyRules', 'pullDistribution'],
     'rulebook.generalRules',
     errors,
   )
   if (!Number.isInteger(value.offerSize) || (value.offerSize as number) < 1) {
     errors.push('rulebook.generalRules.offerSize must be a positive integer.')
-  }
-  if (
-    value.pricingProfileId !== undefined &&
-    value.pricingProfileId !== null &&
-    !nonEmptyString(value.pricingProfileId)
-  ) {
-    errors.push('rulebook.generalRules.pricingProfileId must be null or a non-empty string.')
   }
   if (
     value.maxRounds !== undefined &&
@@ -336,7 +206,6 @@ function validateGeneralRules(value: unknown, errors: string[]): void {
     errors.push('rulebook.generalRules.maxRounds must be null or a positive integer.')
   }
   if (value.actionRules !== undefined) validateActionRules(value.actionRules, errors)
-  if (value.capacityRules !== undefined) validateCapacityRules(value.capacityRules, errors)
   if (value.economyRules !== undefined) validateEconomyRules(value.economyRules, errors)
   if (value.pullDistribution !== undefined) validateDistribution(value.pullDistribution, errors)
 }
@@ -385,96 +254,25 @@ function validateOverrides(value: unknown, errors: string[]): void {
   }
 }
 
-function validateInteractions(value: unknown, errors: string[]): void {
-  if (!Array.isArray(value)) {
-    errors.push('rulebook.interactions must be an array.')
-    return
-  }
-  const ids = new Set<string>()
-  value.forEach((interaction, index) => {
-    const path = `rulebook.interactions[${index}]`
-    if (!isRecord(interaction)) {
-      errors.push(`${path} must be an object.`)
-      return
-    }
-    if (!nonEmptyString(interaction.id)) errors.push(`${path}.id must be a non-empty string.`)
-    else if (ids.has(interaction.id))
-      errors.push(`rulebook.interactions must use unique IDs; duplicate ${interaction.id}.`)
-    else ids.add(interaction.id)
-
-    if (interaction.type === 'anchor') {
-      checkKeys(interaction, ['id', 'type', 'source', 'target', 'modifier'], path, errors)
-      validateDraftRulebookSelector(interaction.source, `${path}.source`, errors)
-      validateDraftRulebookSelector(interaction.target, `${path}.target`, errors)
-      if (!finiteNumber(interaction.modifier)) {
-        errors.push(`${path}.modifier must be a finite number.`)
-      }
-      return
-    }
-    if (interaction.type === 'progressive') {
-      checkKeys(interaction, ['id', 'type', 'group', 'steps'], path, errors)
-      validateDraftRulebookSelector(interaction.group, `${path}.group`, errors)
-      if (!Array.isArray(interaction.steps) || interaction.steps.length === 0) {
-        errors.push(`${path}.steps must be a non-empty array.`)
-        return
-      }
-      let previousCount = 0
-      interaction.steps.forEach((step, stepIndex) => {
-        const stepPath = `${path}.steps[${stepIndex}]`
-        if (!isRecord(step)) {
-          errors.push(`${stepPath} must be an object.`)
-          return
-        }
-        checkKeys(step, ['memberCount', 'modifier'], stepPath, errors)
-        if (!Number.isInteger(step.memberCount) || (step.memberCount as number) <= previousCount) {
-          errors.push(`${stepPath}.memberCount must be a positive, strictly increasing integer.`)
-        } else previousCount = step.memberCount as number
-        if (!finiteNumber(step.modifier)) {
-          errors.push(`${stepPath}.modifier must be a finite number.`)
-        }
-      })
-      return
-    }
-    if (interaction.type === 'threshold') {
-      checkKeys(
-        interaction,
-        ['id', 'type', 'group', 'threshold', 'modifier', 'anchor'],
-        path,
-        errors,
-      )
-      validateDraftRulebookSelector(interaction.group, `${path}.group`, errors)
-      if (!Number.isInteger(interaction.threshold) || (interaction.threshold as number) < 1) {
-        errors.push(`${path}.threshold must be a positive integer.`)
-      }
-      if (!finiteNumber(interaction.modifier)) {
-        errors.push(`${path}.modifier must be a finite number.`)
-      }
-      if (interaction.anchor !== undefined)
-        validateDraftRulebookSelector(interaction.anchor, `${path}.anchor`, errors)
-      return
-    }
-    errors.push(`${path}.type must be anchor, progressive, or threshold.`)
-  })
-}
-
 export function validateDraftRulebook(value: unknown): DraftRulebookValidationResult {
   const errors: string[] = []
   if (!isRecord(value)) return { valid: false, errors: ['Draft Rulebook must be an object.'] }
 
   checkKeys(
     value,
-    ['schemaVersion', 'identifier', 'generalRules', 'pool', 'overrides', 'interactions'],
+    ['schemaVersion', 'identifier', 'generalRules', 'pool', 'overrides'],
     'rulebook',
     errors,
   )
   if (value.schemaVersion !== DRAFT_RULEBOOK_SCHEMA_VERSION) {
-    errors.push(`rulebook.schemaVersion must be ${DRAFT_RULEBOOK_SCHEMA_VERSION}.`)
+    errors.push(
+      `Unsupported Draft Rulebook version. rulebook.schemaVersion must be ${DRAFT_RULEBOOK_SCHEMA_VERSION}.`,
+    )
   }
   validateIdentifier(value.identifier, errors)
   validateGeneralRules(value.generalRules, errors)
   validatePool(value.pool, errors)
   validateOverrides(value.overrides, errors)
-  validateInteractions(value.interactions, errors)
 
   if (errors.length === 0) {
     const rulebook = value as unknown as DraftRulebook
@@ -484,7 +282,6 @@ export function validateDraftRulebook(value: unknown): DraftRulebookValidationRe
           offerSize: rulebook.generalRules.offerSize,
           maxRounds: rulebook.generalRules.maxRounds,
           actionRules: rulebook.generalRules.actionRules,
-          capacityRules: rulebook.generalRules.capacityRules,
           economyRules: {
             ...rulebook.generalRules.economyRules,
             operatorCostOverrides: rulebook.overrides.operatorCosts,

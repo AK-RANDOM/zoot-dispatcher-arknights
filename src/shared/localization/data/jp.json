@@ -1,0 +1,8316 @@
+{
+  "stages": {
+    "a001_01": {
+      "name": "真昼の太陽",
+      "event": "act13d2"
+    },
+    "a001_02": {
+      "name": "八方美人",
+      "event": "act13d2"
+    },
+    "a001_03": {
+      "name": "思わぬ旅",
+      "event": "act13d2"
+    },
+    "a001_04": {
+      "name": "共犯証言",
+      "event": "act13d2"
+    },
+    "a001_05": {
+      "name": "話が平行線",
+      "event": "act13d2"
+    },
+    "a001_06": {
+      "name": "黄金三角",
+      "event": "act13d2"
+    },
+    "a001_ex01": {
+      "name": "青天霹靂",
+      "event": "act13d2"
+    },
+    "a001_ex02": {
+      "name": "余生孤独",
+      "event": "act13d2"
+    },
+    "a001_ex03": {
+      "name": "狼と踊る",
+      "event": "act13d2"
+    },
+    "a001_ex04": {
+      "name": "碧血金砂",
+      "event": "act13d2",
+      "challenge": "全ての味方遠距離ユニットの配置コストが3倍"
+    },
+    "a001_ex05": {
+      "name": "百舎重繭",
+      "event": "act13d2",
+      "challenge": "全ての敵の攻撃速度が大幅に上昇"
+    },
+    "a001_ex06": {
+      "name": "昔々西部で",
+      "event": "act13d2",
+      "challenge": "障害物の配置コストが3倍"
+    },
+    "a003_01": {
+      "name": "Made in Volcano",
+      "event": "act11d7"
+    },
+    "a003_02": {
+      "name": "ステージ続行",
+      "event": "act11d7"
+    },
+    "a003_03": {
+      "name": "徒競走",
+      "event": "act11d7"
+    },
+    "a003_04": {
+      "name": "ザ・ジェネラル",
+      "event": "act11d7"
+    },
+    "a003_05": {
+      "name": "止めないで",
+      "event": "act11d7"
+    },
+    "a003_06": {
+      "name": "キラークイーン",
+      "event": "act11d7"
+    },
+    "a003_07": {
+      "name": "下される鉄槌",
+      "event": "act11d7"
+    },
+    "a003_08": {
+      "name": "シエスタ狂想曲",
+      "event": "act11d7"
+    },
+    "a003_ex01": {
+      "name": "ウォームアップ",
+      "event": "act11d7",
+      "challenge": "敵遠距離ユニットの射程が大幅に拡大。"
+    },
+    "a003_ex02": {
+      "name": "盛大なる幕開け",
+      "event": "act11d7",
+      "challenge": "敵の防御力が大幅に上昇。"
+    },
+    "a003_ex03": {
+      "name": "MCタイム",
+      "event": "act11d7",
+      "challenge": "敵の攻撃速度が大幅に上昇。"
+    },
+    "a003_ex04": {
+      "name": "佳境へ",
+      "event": "act11d7",
+      "challenge": "医療オペレーターのコストが3倍に増加。"
+    },
+    "a003_ex05": {
+      "name": "クライマックス",
+      "event": "act11d7",
+      "challenge": "コストの回復スピードが3分の1に減速。"
+    },
+    "a003_ex06": {
+      "name": "完璧なる幕引き",
+      "event": "act11d7",
+      "challenge": "配置可能な障害物の数が半分に減少。"
+    },
+    "a003_f01": {
+      "name": "水上すべり台",
+      "event": "act11d7"
+    },
+    "a003_f02": {
+      "name": "激流下り",
+      "event": "act11d7"
+    },
+    "a003_f03": {
+      "name": "メリーゴーランド",
+      "event": "act11d7"
+    },
+    "a003_f04": {
+      "name": "火山登攀",
+      "event": "act11d7"
+    },
+    "act10d5_01": {
+      "name": "四方奇襲",
+      "event": "act10d5",
+      "challenge": "敵の重量が大幅に増加。"
+    },
+    "act10d5_02": {
+      "name": "平行線",
+      "event": "act10d5",
+      "challenge": "スキル発動に必要なSPが大幅に増加。"
+    },
+    "act10d5_03": {
+      "name": "大波",
+      "event": "act10d5",
+      "challenge": "敵のHPが大幅に上昇。"
+    },
+    "act10d5_04": {
+      "name": "100mスパート",
+      "event": "act10d5",
+      "challenge": "敵の移動速度が上昇。"
+    },
+    "act10d5_05": {
+      "name": "突破口",
+      "event": "act10d5",
+      "challenge": "<ボンバークラッシャー>の攻撃余波ダメージの威力が攻撃力の100%に上昇。"
+    },
+    "act10d5_06": {
+      "name": "ボロをまとう",
+      "event": "act10d5",
+      "challenge": "<スカルシュレッダー>と<アシッドムシ>の攻撃範囲が拡大。"
+    },
+    "act10d5_07": {
+      "name": "空からの来客",
+      "event": "act10d5",
+      "challenge": "敵の攻撃範囲が大幅に拡大。"
+    },
+    "act10mini_01": {
+      "name": "古びた通路",
+      "event": "act10mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act10mini_02": {
+      "name": "秘密倉庫",
+      "event": "act10mini",
+      "challenge": "戦場中の7つのマスが配置不可になり、全ての敵のHPが大幅に上昇"
+    },
+    "act10mini_03": {
+      "name": "ボイルクラブ",
+      "event": "act10mini",
+      "challenge": "味方の攻撃力が低下"
+    },
+    "act10mini_04": {
+      "name": "流賊一派",
+      "event": "act10mini",
+      "challenge": "戦場中の1つのマスが配置不可になり、<凶悪クラッシャー>のHPが大幅に上昇"
+    },
+    "act10mini_05": {
+      "name": "リブスープ小路",
+      "event": "act10mini",
+      "challenge": "<サルカズ魔剣士>がステルス状態になる"
+    },
+    "act10mini_06": {
+      "name": "ベシリン商会",
+      "event": "act10mini",
+      "challenge": "戦場中の8つのマスが配置不可になる"
+    },
+    "act10mini_07": {
+      "name": "バタイエフ醸造所",
+      "event": "act10mini",
+      "challenge": "全ての敵のステータスが上昇、移動速度が低下"
+    },
+    "act10mini_08": {
+      "name": "秘密結社「タラクシス」",
+      "event": "act10mini",
+      "challenge": "<リターニア術師>の「蓄音機」奪取効果が大幅に上昇"
+    },
+    "act10mini_09": {
+      "name": "バー・ホワイトハット",
+      "event": "act10mini"
+    },
+    "act10mini_10": {
+      "name": "半額骨董店",
+      "event": "act10mini"
+    },
+    "act11d0_01": {
+      "name": "黙して語らず",
+      "event": "act11d0"
+    },
+    "act11d0_02": {
+      "name": "反乱の前哨",
+      "event": "act11d0"
+    },
+    "act11d0_03": {
+      "name": "高塔の花火",
+      "event": "act11d0"
+    },
+    "act11d0_04": {
+      "name": "復讐の魂",
+      "event": "act11d0"
+    },
+    "act11d0_05": {
+      "name": "冬霊挽歌",
+      "event": "act11d0"
+    },
+    "act11d0_06": {
+      "name": "蔓延する怒り",
+      "event": "act11d0"
+    },
+    "act11d0_07": {
+      "name": "山脈の崩落",
+      "event": "act11d0"
+    },
+    "act11d0_08": {
+      "name": "月光の零落",
+      "event": "act11d0"
+    },
+    "act11d0_ex01": {
+      "name": "外周警備",
+      "event": "act11d0",
+      "challenge": "マップ上の4つのマスが配置不可に"
+    },
+    "act11d0_ex02": {
+      "name": "歩みを止める",
+      "event": "act11d0",
+      "challenge": "全ての敵の移動速度が上昇。"
+    },
+    "act11d0_ex03": {
+      "name": "街の僻地",
+      "event": "act11d0",
+      "challenge": "全ての味方のブロック数-1"
+    },
+    "act11d0_ex04": {
+      "name": "メロディー戦線",
+      "event": "act11d0",
+      "challenge": "全ての味方の攻撃力が大幅に低下"
+    },
+    "act11d0_ex05": {
+      "name": "集中防御",
+      "event": "act11d0",
+      "challenge": "<リターニア上級術師>の攻撃範囲と「蓄音機」奪取効果が大幅に上昇"
+    },
+    "act11d0_ex06": {
+      "name": "広場の戦い",
+      "event": "act11d0",
+      "challenge": "最初から敵に占領された状態の「蓄音機」が4つまで増加。<巫術の巨像>と<マドロック隊実働部隊長>の最大HPが大幅に上昇"
+    },
+    "act11d0_ex07": {
+      "name": "各個撃破",
+      "event": "act11d0",
+      "challenge": "全ての味方の防御力が大幅に低下"
+    },
+    "act11d0_ex08": {
+      "name": "遠方より響く足音",
+      "event": "act11d0",
+      "challenge": "編成可能数が最大10人に減少"
+    },
+    "act11d0_mo01": {
+      "name": "ウォルモンド",
+      "event": "act11d0"
+    },
+    "act11d0_s01": {
+      "name": "三体の巨像",
+      "event": "act11d0",
+      "challenge": "編成が固定される"
+    },
+    "act11d0_s02": {
+      "name": "一束の哀悼",
+      "event": "act11d0",
+      "challenge": "編成が固定される"
+    },
+    "act11d0_tr01": {
+      "name": "装置争奪",
+      "event": "act11d0"
+    },
+    "act11mini_01": {
+      "name": "氷雪の地",
+      "event": "act11mini",
+      "challenge": "全ての敵のHPが大幅に上昇"
+    },
+    "act11mini_02": {
+      "name": "芝居見物",
+      "event": "act11mini",
+      "challenge": "全ての味方のブロック数-1"
+    },
+    "act11mini_03": {
+      "name": "砂嵐",
+      "event": "act11mini",
+      "challenge": "<可動式戦術格納庫>の位置が変更"
+    },
+    "act11mini_04": {
+      "name": "ラスト・ラズライト",
+      "event": "act11mini",
+      "challenge": "<「ラズライト」ロイ>と<「ラズライト」モニーク>の攻撃速度が上昇"
+    },
+    "act11mini_05": {
+      "name": "バカンス",
+      "event": "act11mini",
+      "challenge": "全ての敵の移動速度が上昇"
+    },
+    "act11mini_06": {
+      "name": "波濤を越えて",
+      "event": "act11mini",
+      "challenge": "全ての味方の最大HPが減少"
+    },
+    "act11mini_07": {
+      "name": "事ここに至る",
+      "event": "act11mini",
+      "challenge": "全ての敵のHPが大幅に上昇"
+    },
+    "act11mini_08": {
+      "name": "衆人環視",
+      "event": "act11mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act12d0_01": {
+      "name": "墜落",
+      "event": "act12d0"
+    },
+    "act12d0_02": {
+      "name": "太さ比べ",
+      "event": "act12d0"
+    },
+    "act12d0_03": {
+      "name": "昔話",
+      "event": "act12d0"
+    },
+    "act12d0_04": {
+      "name": "機械獣の咆哮",
+      "event": "act12d0"
+    },
+    "act12d0_05": {
+      "name": "それぞれの長所",
+      "event": "act12d0"
+    },
+    "act12d0_06": {
+      "name": "邂逅",
+      "event": "act12d0"
+    },
+    "act12d0_07": {
+      "name": "先客",
+      "event": "act12d0"
+    },
+    "act12d0_08": {
+      "name": "ガヴィルの拳",
+      "event": "act12d0"
+    },
+    "act12d0_09": {
+      "name": "さらば密林",
+      "event": "act12d0"
+    },
+    "act12d0_ex01": {
+      "name": "東に声して西を撃つ",
+      "event": "act12d0",
+      "challenge": "<ティアカウ猛攻兵>がステルス状態になる"
+    },
+    "act12d0_ex02": {
+      "name": "徘徊",
+      "event": "act12d0",
+      "challenge": "<ティアカウ投槍名人>の攻撃速度が低下するが、攻撃力が大幅に上昇"
+    },
+    "act12d0_ex03": {
+      "name": "ひしめくおばけ茸",
+      "event": "act12d0",
+      "challenge": "全ての味方の最大HPが大幅に減少"
+    },
+    "act12d0_ex04": {
+      "name": "板挟み",
+      "event": "act12d0",
+      "challenge": "全ての敵の術耐性が上昇"
+    },
+    "act12d0_ex05": {
+      "name": "木陰のトラップ",
+      "event": "act12d0",
+      "challenge": "同時配置可能数-2"
+    },
+    "act12d0_ex06": {
+      "name": "激流",
+      "event": "act12d0",
+      "challenge": "<伐採作業員>の配置可能数-6、敵の特殊能力が無効化しない"
+    },
+    "act12d0_ex07": {
+      "name": "ぬかるみ",
+      "event": "act12d0",
+      "challenge": "【重装】使用禁止"
+    },
+    "act12d0_ex08": {
+      "name": "鰐突猛進",
+      "event": "act12d0",
+      "challenge": "\\戦場中の7つのマスが配置不可になる。敵の特殊能力が無効化しない"
+    },
+    "act12d0_tr01": {
+      "name": "おばけ茸",
+      "event": "act12d0"
+    },
+    "act12mini_01": {
+      "name": "隘路迂回",
+      "event": "act12mini",
+      "challenge": "ロンディニウム都市防衛副砲が出現\n<ロンディニウム都市防衛副砲>チャージ完了時、ブロック数が最も多い味方ユニットを中心とした一定範囲内の敵味方全員に確定ダメージを与える。"
+    },
+    "act12mini_02": {
+      "name": "離心徘徊",
+      "event": "act12mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act12mini_03": {
+      "name": "徒労の灯り",
+      "event": "act12mini",
+      "challenge": "「燭騎士」ヴィヴィアナの攻撃力が上昇"
+    },
+    "act12mini_04": {
+      "name": "不意の出現",
+      "event": "act12mini",
+      "challenge": "全ての敵の最大HPが上昇"
+    },
+    "act12mini_05": {
+      "name": "どこもかしこも",
+      "event": "act12mini",
+      "challenge": "全ての味方のブロック数が減少"
+    },
+    "act12mini_06": {
+      "name": "墓穴を掘る",
+      "event": "act12mini",
+      "challenge": "パワードスーツの起動に必要な実験産物の数が減少"
+    },
+    "act12mini_07": {
+      "name": "進路改竄",
+      "event": "act12mini",
+      "challenge": "全ての味方の最大HPが減少"
+    },
+    "act12mini_08": {
+      "name": "耐え忍ぶ",
+      "event": "act12mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act12mini_s01": {
+      "name": "納剣",
+      "event": "act12mini"
+    },
+    "act12mini_s02": {
+      "name": "道を行く",
+      "event": "act12mini"
+    },
+    "act12side_01": {
+      "name": "思いがけぬ参戦",
+      "event": "act12side"
+    },
+    "act12side_02": {
+      "name": "第一ラウンド",
+      "event": "act12side"
+    },
+    "act12side_03": {
+      "name": "銃を手に",
+      "event": "act12side"
+    },
+    "act12side_04": {
+      "name": "トライアスロン",
+      "event": "act12side"
+    },
+    "act12side_05": {
+      "name": "急がば回れ",
+      "event": "act12side"
+    },
+    "act12side_06": {
+      "name": "後発先至",
+      "event": "act12side"
+    },
+    "act12side_07": {
+      "name": "ビーチでの攻防",
+      "event": "act12side"
+    },
+    "act12side_08": {
+      "name": "ゴールを目指せ",
+      "event": "act12side"
+    },
+    "act12side_09": {
+      "name": "龍威鼠心",
+      "event": "act12side"
+    },
+    "act12side_ex01": {
+      "name": "8号商店街",
+      "event": "act12side",
+      "challenge": "<造波術師>と<造波術師隊長>の攻撃範囲が拡大"
+    },
+    "act12side_ex02": {
+      "name": "サンシャインビーチ",
+      "event": "act12side",
+      "challenge": "<水兵長>と<水兵長搭乗クルーザー>の攻撃力と最大HPが上昇"
+    },
+    "act12side_ex03": {
+      "name": "かくれんぼ",
+      "event": "act12side",
+      "challenge": "マップ上の3つのマスが配置不可になり、<カイト>の射撃間隔が短くなる"
+    },
+    "act12side_ex04": {
+      "name": "境界の防衛線",
+      "event": "act12side",
+      "challenge": "【重装】の配置コストが4倍"
+    },
+    "act12side_ex05": {
+      "name": "海辺の展望台",
+      "event": "act12side",
+      "challenge": "<無人爆弾ボート改>の爆発の威力が上昇"
+    },
+    "act12side_ex06": {
+      "name": "ビーチパーティ",
+      "event": "act12side",
+      "challenge": "【水蝕】による侵蝕損傷が上昇"
+    },
+    "act12side_ex07": {
+      "name": "ウェーブプール",
+      "event": "act12side",
+      "challenge": "マップ上の6つのマスが配置不可に"
+    },
+    "act12side_ex08": {
+      "name": "欲擒姑縦",
+      "event": "act12side",
+      "challenge": "全ての味方の最大HP-50％"
+    },
+    "act12side_mo01": {
+      "name": "ドッソレス北郊外",
+      "event": "act12side"
+    },
+    "act12side_s01": {
+      "name": "すれ違い",
+      "event": "act12side",
+      "challenge": "全ての味方のブロック数-1"
+    },
+    "act12side_s02": {
+      "name": "龍争鼠闘",
+      "event": "act12side",
+      "challenge": "<無人爆弾ボート改>のHP減少速度が大幅に低下、全ての敵のステータスが大幅に上昇"
+    },
+    "act12side_s03": {
+      "name": "旧友との再会",
+      "event": "act12side",
+      "challenge": "特設ボート使用不可"
+    },
+    "act12side_s04": {
+      "name": "最終捜査",
+      "event": "act12side",
+      "challenge": "<水兵長>の最大HPが上昇し、【水蝕】状態でもHPが減少しない"
+    },
+    "act12side_tr01": {
+      "name": "初めましてドッソレス",
+      "event": "act12side"
+    },
+    "act12side_tr02": {
+      "name": "寸歩難行",
+      "event": "act12side"
+    },
+    "act13d0_01": {
+      "name": "慢性中毒",
+      "event": "act13d0",
+      "challenge": "毒性ガスの与えるダメージが大幅に上昇。"
+    },
+    "act13d0_02": {
+      "name": "勇猛無策",
+      "event": "act13d0",
+      "challenge": "<術師隊長>がステルス状態になる"
+    },
+    "act13d0_03": {
+      "name": "夢のサーキット",
+      "event": "act13d0",
+      "challenge": "オペレーター配置可能数が1体減少。"
+    },
+    "act13d0_04": {
+      "name": "遮蔽戦術",
+      "event": "act13d0",
+      "challenge": "敵の防御力が大幅に上昇。"
+    },
+    "act13d0_05": {
+      "name": "幻覚狂乱",
+      "event": "act13d0",
+      "challenge": "伐採作業員が使用不可に。"
+    },
+    "act13d0_06": {
+      "name": "燎原",
+      "event": "act13d0",
+      "challenge": "敵の最大HPが上昇。"
+    },
+    "act13d0_07": {
+      "name": "大集結",
+      "event": "act13d0",
+      "challenge": "「ゴースト兵」と「ゴースト隊長」の最大HPが上昇。"
+    },
+    "act13d0_08": {
+      "name": "不落の要害",
+      "event": "act13d0",
+      "challenge": "追加の敵が出現。"
+    },
+    "act13d5_01": {
+      "name": "エレンズチョイス",
+      "event": "act13d5"
+    },
+    "act13d5_02": {
+      "name": "ロアーガード",
+      "event": "act13d5"
+    },
+    "act13d5_03": {
+      "name": "ローズ新聞",
+      "event": "act13d5"
+    },
+    "act13d5_04": {
+      "name": "グローリーシールド",
+      "event": "act13d5"
+    },
+    "act13d5_05": {
+      "name": "スウォマー食品",
+      "event": "act13d5"
+    },
+    "act13d5_06": {
+      "name": "ブルーイヤー酒造",
+      "event": "act13d5"
+    },
+    "act13d5_07": {
+      "name": "ミェシュコグループ",
+      "event": "act13d5"
+    },
+    "act13d5_08": {
+      "name": "商業連合会",
+      "event": "act13d5"
+    },
+    "act13d5_ex01": {
+      "name": "通電試験",
+      "event": "act13d5",
+      "challenge": "全ての敵の最大HPが上昇"
+    },
+    "act13d5_ex02": {
+      "name": "氷河スタジアム",
+      "event": "act13d5",
+      "challenge": "<源石氷晶>が衝撃波を放つ間隔が短縮される"
+    },
+    "act13d5_ex03": {
+      "name": "VIP専用通路",
+      "event": "act13d5",
+      "challenge": "全ての敵の移動速度が上昇"
+    },
+    "act13d5_ex04": {
+      "name": "左から右から",
+      "event": "act13d5",
+      "challenge": "<ブラッドボイル精鋭騎士>の最大HPが大幅に上昇"
+    },
+    "act13d5_ex05": {
+      "name": "声なき合唱",
+      "event": "act13d5",
+      "challenge": "2台の<「蓄音機」>が敵に奪取された状態で任務開始"
+    },
+    "act13d5_ex06": {
+      "name": "爆弾迷宮",
+      "event": "act13d5",
+      "challenge": "全ての敵の移動速度が上昇"
+    },
+    "act13d5_ex07": {
+      "name": "左腕の戦い",
+      "event": "act13d5",
+      "challenge": "<飛龍>の攻撃範囲が大幅に拡大"
+    },
+    "act13d5_ex08": {
+      "name": "古の対決",
+      "event": "act13d5",
+      "challenge": "戦場中の6つのマスが配置不可になる"
+    },
+    "act13d5_tr01": {
+      "name": "練習試合",
+      "event": "act13d5"
+    },
+    "act13mini_01": {
+      "name": "崩れゆくビル",
+      "event": "act13mini",
+      "challenge": "敵の重量が大幅に増加"
+    },
+    "act13mini_02": {
+      "name": "矢と砲弾",
+      "event": "act13mini",
+      "challenge": "【重装】・【特殊】の配置コストが2倍"
+    },
+    "act13mini_03": {
+      "name": "岐路を彷徨う",
+      "event": "act13mini",
+      "challenge": "<サルカズ魔剣隊長>が<サルカズ呪術師>に変化"
+    },
+    "act13mini_04": {
+      "name": "ネオンの夜",
+      "event": "act13mini",
+      "challenge": "<ロードローラー>がステルス状態になる"
+    },
+    "act13mini_05": {
+      "name": "万夫不当",
+      "event": "act13mini",
+      "challenge": "<ヴェンデッタ>の攻撃力が大幅に上昇"
+    },
+    "act13mini_06": {
+      "name": "雨の中の蜃気楼",
+      "event": "act13mini",
+      "challenge": "<真面目な「クヒツム」>の最大HPが大幅に上昇"
+    },
+    "act13mini_07": {
+      "name": "滑りやすい雪の日",
+      "event": "act13mini",
+      "challenge": "<ヒョウバクムシ>の特殊能力が無効化しない"
+    },
+    "act13mini_08": {
+      "name": "空高くよぎる",
+      "event": "act13mini",
+      "challenge": "<バリスタ>の与ダメージが上昇"
+    },
+    "act13mini_s01": {
+      "name": "アグンを守れ",
+      "event": "act13mini"
+    },
+    "act13side_01": {
+      "name": "カレンデュラ",
+      "event": "act13side"
+    },
+    "act13side_02": {
+      "name": "瀕死な棘",
+      "event": "act13side"
+    },
+    "act13side_03": {
+      "name": "それぞれの準備",
+      "event": "act13side"
+    },
+    "act13side_04": {
+      "name": "詩の容貌",
+      "event": "act13side"
+    },
+    "act13side_05": {
+      "name": "世論の裏側",
+      "event": "act13side"
+    },
+    "act13side_06": {
+      "name": "包囲された者",
+      "event": "act13side"
+    },
+    "act13side_07": {
+      "name": "夢の余韻",
+      "event": "act13side"
+    },
+    "act13side_08": {
+      "name": "最後のケシク",
+      "event": "act13side"
+    },
+    "act13side_09": {
+      "name": "溜息",
+      "event": "act13side"
+    },
+    "act13side_10": {
+      "name": "耀騎士",
+      "event": "act13side"
+    },
+    "act13side_ex01": {
+      "name": "都市怪談",
+      "event": "act13side",
+      "challenge": "全ての味方の最大HPが減少"
+    },
+    "act13side_ex02": {
+      "name": "合理的推測",
+      "event": "act13side",
+      "challenge": "<無冑盟刺客隊長>の攻撃力増加の速度が上昇"
+    },
+    "act13side_ex03": {
+      "name": "有効活用",
+      "event": "act13side",
+      "challenge": "戦場中の6つのマスが配置不可になる"
+    },
+    "act13side_ex04": {
+      "name": "商売自由",
+      "event": "act13side",
+      "challenge": "【前衛】と【重装】の配置コストが3倍"
+    },
+    "act13side_ex05": {
+      "name": "熱狂的ファン",
+      "event": "act13side",
+      "challenge": "騎士の紋章の数が減少し、かつコストの自然回復速度が低下する"
+    },
+    "act13side_ex06": {
+      "name": "パフォーマンスアート",
+      "event": "act13side",
+      "challenge": "全ての敵の攻撃力が上昇"
+    },
+    "act13side_ex07": {
+      "name": "後援交歓会",
+      "event": "act13side",
+      "challenge": "<シロアリ>と<シロアリ隊長>の最大HPが大幅に増加"
+    },
+    "act13side_ex08": {
+      "name": "独占インタビュー",
+      "event": "act13side",
+      "challenge": "<「ブラッディブレード」>の攻撃力と最大HPが上昇"
+    },
+    "act13side_s01": {
+      "name": "連合会の隠し通路",
+      "event": "act13side",
+      "challenge": "追加の敵が出現"
+    },
+    "act13side_s02": {
+      "name": "チャンピオンズロード",
+      "event": "act13side",
+      "challenge": "騎士の紋章の数が減少し、全ての敵のステータスが上昇"
+    },
+    "act13side_s03": {
+      "name": "ノヴァ駐屯地",
+      "event": "act13side",
+      "challenge": "ノヴァ騎士団全員のスキル発動間隔が短縮し、最大HPが大幅に上昇"
+    },
+    "act13side_s04": {
+      "name": "ブラッドゴブレット駐屯地",
+      "event": "act13side",
+      "challenge": "追加の敵が出現"
+    },
+    "act13side_s05": {
+      "name": "無冑盟据点",
+      "event": "act13side",
+      "challenge": "<「ラズライト」モニーク>及びその部下と、<「ラズライト」ロイ>及びその部下の攻撃速度が上昇"
+    },
+    "act13side_tr01": {
+      "name": "都市の光",
+      "event": "act13side"
+    },
+    "act13side_tr02": {
+      "name": "ならず者",
+      "event": "act13side"
+    },
+    "act14mini_01": {
+      "name": "先の長い行路",
+      "event": "act14mini",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act14mini_02": {
+      "name": "止まらぬ逃げ足",
+      "event": "act14mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act14mini_03": {
+      "name": "池に足をとられ",
+      "event": "act14mini",
+      "challenge": "敵が<深水区域>のHP減少効果を受けなくなる"
+    },
+    "act14mini_04": {
+      "name": "逃げ場は無し",
+      "event": "act14mini",
+      "challenge": "<射手>がステルス状態になる"
+    },
+    "act14mini_05": {
+      "name": "行きつ止まりつ",
+      "event": "act14mini",
+      "challenge": "<サルカズ寄生ケントゥリオ>の攻撃力が上昇"
+    },
+    "act14mini_06": {
+      "name": "枯れ木に芽吹く",
+      "event": "act14mini",
+      "challenge": "<サルカズ眷属補給車>が【再生造物】に対するの攻撃力上昇効果が増加"
+    },
+    "act14mini_07": {
+      "name": "凍土に堅石",
+      "event": "act14mini",
+      "challenge": "<帝国精鋭先鋒>の攻撃力と最大HPが上昇"
+    },
+    "act14mini_08": {
+      "name": "立ち昇る硝煙",
+      "event": "act14mini",
+      "challenge": "<「皇帝の利刃」>が【国土】を発動するために必要なHP減少量が低下"
+    },
+    "act14mini_s01": {
+      "name": "水悠々たりて",
+      "event": "act14mini"
+    },
+    "act14mini_s02": {
+      "name": "路遥かなり",
+      "event": "act14mini"
+    },
+    "act14side_01": {
+      "name": "三家会議",
+      "event": "act14side"
+    },
+    "act14side_02": {
+      "name": "鎮静化",
+      "event": "act14side"
+    },
+    "act14side_03": {
+      "name": "測り難きは人心",
+      "event": "act14side"
+    },
+    "act14side_04": {
+      "name": "風雪の道途",
+      "event": "act14side"
+    },
+    "act14side_05": {
+      "name": "狩場",
+      "event": "act14side"
+    },
+    "act14side_06": {
+      "name": "岐路",
+      "event": "act14side"
+    },
+    "act14side_07": {
+      "name": "砕氷",
+      "event": "act14side"
+    },
+    "act14side_08": {
+      "name": "チェックメイト",
+      "event": "act14side"
+    },
+    "act14side_ex01": {
+      "name": "アイソレーテッドポーン",
+      "event": "act14side",
+      "challenge": "<氷原の狩人隊長>の攻撃力が上昇、攻撃速度が低下"
+    },
+    "act14side_ex02": {
+      "name": "オーバーエクステンション",
+      "event": "act14side",
+      "challenge": "<氷原の護法隊長>の倒れた際の範囲ダメージが大幅に上昇"
+    },
+    "act14side_ex03": {
+      "name": "アンパッサン",
+      "event": "act14side",
+      "challenge": "全ての敵の攻撃速度が上昇"
+    },
+    "act14side_ex04": {
+      "name": "ダブルポーン",
+      "event": "act14side",
+      "challenge": "<氷原の術師隊長>の重量が増加、最大HPが上昇、さらに凍結無効に"
+    },
+    "act14side_ex05": {
+      "name": "ディスカバードチェック",
+      "event": "act14side",
+      "challenge": "<氷原の護法隊長>の最大HPが上昇し、さらに多く出現"
+    },
+    "act14side_ex06": {
+      "name": "バックワードポーン",
+      "event": "act14side",
+      "challenge": "コストの回復速度が低下"
+    },
+    "act14side_ex07": {
+      "name": "スマザードメイト",
+      "event": "act14side",
+      "challenge": "戦場中の8つのマスが配置不可になる"
+    },
+    "act14side_ex08": {
+      "name": "クイーンズギャンビット",
+      "event": "act14side",
+      "challenge": "<Degenbrecher>の【速殺】の移動距離とダメージが上昇し、発動間隔も短縮される"
+    },
+    "act14side_tr01": {
+      "name": "足下注意",
+      "event": "act14side"
+    },
+    "act14side_tr02": {
+      "name": "用氷の道",
+      "event": "act14side"
+    },
+    "act15d0_01": {
+      "name": "密会",
+      "event": "act15d0"
+    },
+    "act15d0_02": {
+      "name": "別の視点から",
+      "event": "act15d0"
+    },
+    "act15d0_03": {
+      "name": "最初の襲撃",
+      "event": "act15d0"
+    },
+    "act15d0_04": {
+      "name": "勇敢、かつ無鉄砲",
+      "event": "act15d0"
+    },
+    "act15d0_05": {
+      "name": "危険な取引",
+      "event": "act15d0"
+    },
+    "act15d0_06": {
+      "name": "計画の制定",
+      "event": "act15d0"
+    },
+    "act15d0_07": {
+      "name": "裏切り",
+      "event": "act15d0"
+    },
+    "act15d0_08": {
+      "name": "激戦の末",
+      "event": "act15d0"
+    },
+    "act15d0_ex01": {
+      "name": "大混戦",
+      "event": "act15d0",
+      "challenge": "禁固装置の向き変更"
+    },
+    "act15d0_ex02": {
+      "name": "三面楚歌",
+      "event": "act15d0",
+      "challenge": "<重罪射手囚人>がステルス状態になる"
+    },
+    "act15d0_ex03": {
+      "name": "工事の抜け穴",
+      "event": "act15d0",
+      "challenge": "禁固装置の数が減少"
+    },
+    "act15d0_ex04": {
+      "name": "監獄の廊下",
+      "event": "act15d0",
+      "challenge": "<重罪巨漢囚人>の攻撃速度が大幅に上昇"
+    },
+    "act15d0_ex05": {
+      "name": "挟み撃ち",
+      "event": "act15d0",
+      "challenge": "戦場中の4つのマスが配置不可になる"
+    },
+    "act15d0_ex06": {
+      "name": "工場",
+      "event": "act15d0",
+      "challenge": "全ての味方の最大HPが大幅に減少"
+    },
+    "act15d0_ex07": {
+      "name": "工事中",
+      "event": "act15d0",
+      "challenge": "全ての味方の防御力が大幅に低下"
+    },
+    "act15d0_ex08": {
+      "name": "早い者勝ち",
+      "event": "act15d0",
+      "challenge": "追加の敵が出現"
+    },
+    "act15d0_tr01": {
+      "name": "枷と舞踏",
+      "event": "act15d0"
+    },
+    "act15d5_01": {
+      "name": "異常集結",
+      "event": "act15d5",
+      "challenge": "<アシッドムシ>の攻撃範囲が拡大"
+    },
+    "act15d5_02": {
+      "name": "強風",
+      "event": "act15d5",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act15d5_03": {
+      "name": "致命的誤り",
+      "event": "act15d5",
+      "challenge": "敵の移動速度が大幅に上昇。"
+    },
+    "act15d5_04": {
+      "name": "連携戦術",
+      "event": "act15d5",
+      "challenge": "<クラウンスレイヤー>の重量が大幅に上昇。<スカルシュレッダー>の最大HPが大幅に上昇。"
+    },
+    "act15d5_05": {
+      "name": "斉唱",
+      "event": "act15d5",
+      "challenge": "<特戦術師>がステルス状態になる"
+    },
+    "act15d5_06": {
+      "name": "栄光ある助力",
+      "event": "act15d5",
+      "challenge": "敵の術耐性が大幅に上昇。"
+    },
+    "act15d5_07": {
+      "name": "陣地堅守",
+      "event": "act15d5",
+      "challenge": "<冬霊シャーマン>と<上級冬霊シャーマン>の移動速度が大幅に上昇。"
+    },
+    "act15d5_08": {
+      "name": "自然のままに",
+      "event": "act15d5",
+      "challenge": "オペレーター配置上限が2体減少。"
+    },
+    "act15mini_01": {
+      "name": "繫栄滋養",
+      "event": "act15mini",
+      "challenge": "コストの回復速度が低下"
+    },
+    "act15mini_02": {
+      "name": "辺境警邏",
+      "event": "act15mini",
+      "challenge": "<帝国砲撃誘導機>の最大HPが上昇"
+    },
+    "act15mini_03": {
+      "name": "飛び交う祝砲",
+      "event": "act15mini",
+      "challenge": "敵の攻撃速度が上昇"
+    },
+    "act15mini_04": {
+      "name": "暗中模索",
+      "event": "act15mini",
+      "challenge": "同時配置可能数-2"
+    },
+    "act15mini_05": {
+      "name": "凍結する痛覚",
+      "event": "act15mini",
+      "challenge": "<氷原の狂戦士>の攻撃力と防御力が上昇"
+    },
+    "act15mini_06": {
+      "name": "古のうた",
+      "event": "act15mini",
+      "challenge": "全ての味方ユニットの再配置時間が上昇"
+    },
+    "act15mini_07": {
+      "name": "ルールに背いて",
+      "event": "act15mini",
+      "challenge": "<都市のネオン>の数と位置が変化"
+    },
+    "act15mini_08": {
+      "name": "光の方へ",
+      "event": "act15mini",
+      "challenge": "<「殉教者」アンドアイン>の【苦難に光を】の回避効果が上昇"
+    },
+    "act15mini_s01": {
+      "name": "凍土境域",
+      "event": "act15mini"
+    },
+    "act15mini_s02": {
+      "name": "非自然知覚",
+      "event": "act15mini"
+    },
+    "act15side_01": {
+      "name": "化物",
+      "event": "act15side"
+    },
+    "act15side_02": {
+      "name": "尋ぬる処無し",
+      "event": "act15side"
+    },
+    "act15side_03": {
+      "name": "光と影",
+      "event": "act15side"
+    },
+    "act15side_04": {
+      "name": "持燭人",
+      "event": "act15side"
+    },
+    "act15side_05": {
+      "name": "荷と人と",
+      "event": "act15side"
+    },
+    "act15side_06": {
+      "name": "伝説",
+      "event": "act15side"
+    },
+    "act15side_07": {
+      "name": "混乱",
+      "event": "act15side"
+    },
+    "act15side_08": {
+      "name": "執念",
+      "event": "act15side"
+    },
+    "act15side_09": {
+      "name": "歳相",
+      "event": "act15side"
+    },
+    "act15side_ex01": {
+      "name": "入蜀",
+      "event": "act15side",
+      "challenge": "<磨礱>が倒されたときに生成される<木製瑞印>の数が増加"
+    },
+    "act15side_ex02": {
+      "name": "蜀道難し",
+      "event": "act15side",
+      "challenge": "器鬼の本体以外の敵の最大HPが大幅に上昇"
+    },
+    "act15side_ex03": {
+      "name": "老舗",
+      "event": "act15side",
+      "challenge": "器鬼の本体を倒すための必要ダメージ回数が増加"
+    },
+    "act15side_ex04": {
+      "name": "茶棚",
+      "event": "act15side",
+      "challenge": "味方ユニットの最大HP減少"
+    },
+    "act15side_ex05": {
+      "name": "梁府",
+      "event": "act15side",
+      "challenge": "戦場中の8つのマスが配置不可になる"
+    },
+    "act15side_ex06": {
+      "name": "辺境",
+      "event": "act15side",
+      "challenge": "【前衛】・【術師】の配置コストが上昇"
+    },
+    "act15side_ex07": {
+      "name": "尋日峰",
+      "event": "act15side",
+      "challenge": "追加の敵が出現"
+    },
+    "act15side_ex08": {
+      "name": "忘水坪",
+      "event": "act15side",
+      "challenge": "<燐火>を撃破するための必要ダメージ回数が増加"
+    },
+    "act16d5_01": {
+      "name": "目覚め",
+      "event": "act16d5"
+    },
+    "act16d5_02": {
+      "name": "墨魎",
+      "event": "act16d5"
+    },
+    "act16d5_03": {
+      "name": "陽を目指す",
+      "event": "act16d5"
+    },
+    "act16d5_04": {
+      "name": "女将",
+      "event": "act16d5"
+    },
+    "act16d5_05": {
+      "name": "拙山",
+      "event": "act16d5"
+    },
+    "act16d5_06": {
+      "name": "画中",
+      "event": "act16d5"
+    },
+    "act16d5_07": {
+      "name": "善悪",
+      "event": "act16d5"
+    },
+    "act16d5_08": {
+      "name": "夢幻",
+      "event": "act16d5"
+    },
+    "act16d5_09": {
+      "name": "花見",
+      "event": "act16d5"
+    },
+    "act16d5_10": {
+      "name": "夕",
+      "event": "act16d5"
+    },
+    "act16d5_ex01": {
+      "name": "調和",
+      "event": "act16d5",
+      "challenge": "全ての味方遠距離ユニットの最大HPが大幅に減少"
+    },
+    "act16d5_ex02": {
+      "name": "怨嗟",
+      "event": "act16d5",
+      "challenge": "<複雑な「ソネミ」>の特殊攻撃の発動頻度が上昇"
+    },
+    "act16d5_ex03": {
+      "name": "布陣",
+      "event": "act16d5",
+      "challenge": "<恍惚の「オニビ」>の移動速度が大幅に上昇"
+    },
+    "act16d5_ex04": {
+      "name": "美感",
+      "event": "act16d5",
+      "challenge": "<恍惚の「オニビ」>の最大HPが大幅に上昇"
+    },
+    "act16d5_ex05": {
+      "name": "桟道",
+      "event": "act16d5",
+      "challenge": "全ての味方のブロック数-2"
+    },
+    "act16d5_ex06": {
+      "name": "死守",
+      "event": "act16d5",
+      "challenge": "味方近距離ユニットの攻撃速度が低下する代わりに防御力が上昇する。戦場に障害物が3つ追加される"
+    },
+    "act16d5_ex07": {
+      "name": "迷路",
+      "event": "act16d5",
+      "challenge": "戦場中の9つのマスが配置不可になる"
+    },
+    "act16d5_ex08": {
+      "name": "摂理",
+      "event": "act16d5",
+      "challenge": "同属性の敵を攻撃する時、味方の攻撃力が大幅に低下"
+    },
+    "act16d5_tr01": {
+      "name": "寝言",
+      "event": "act16d5"
+    },
+    "act16mini_01": {
+      "name": "坑内通気",
+      "event": "act16mini",
+      "challenge": "【術師】使用禁止"
+    },
+    "act16mini_02": {
+      "name": "溶融製錬",
+      "event": "act16mini",
+      "challenge": "戦場中の7つのマスが配置不可になる"
+    },
+    "act16mini_03": {
+      "name": "不適切な出口",
+      "event": "act16mini",
+      "challenge": "<訓練用鉗獣>と<訓練用狂暴鉗獣>の攻撃力が大幅に上昇"
+    },
+    "act16mini_04": {
+      "name": "凍土壁造成",
+      "event": "act16mini",
+      "challenge": "全ての味方の防御力-50%"
+    },
+    "act16mini_05": {
+      "name": "自由面発破",
+      "event": "act16mini",
+      "challenge": "全ての味方の攻撃力が低下"
+    },
+    "act16mini_06": {
+      "name": "最小抵抗線",
+      "event": "act16mini",
+      "challenge": "<「オニビ」>の自爆の与ダメージが大幅に上昇"
+    },
+    "act16mini_07": {
+      "name": "岩石牽引",
+      "event": "act16mini",
+      "challenge": "<キバタケリ>がさらに凶暴になる"
+    },
+    "act16mini_08": {
+      "name": "メイン坑道",
+      "event": "act16mini",
+      "challenge": "<「長塵」>の出現数が増加し、ステルス状態になる"
+    },
+    "act16mini_s01": {
+      "name": "ロープアクセス技術解説",
+      "event": "act16mini"
+    },
+    "act16mini_s02": {
+      "name": "昇降ゴンドラ注意事項",
+      "event": "act16mini"
+    },
+    "act16side_01": {
+      "name": "灯台下暗し",
+      "event": "act16side"
+    },
+    "act16side_02": {
+      "name": "散歩の時間",
+      "event": "act16side"
+    },
+    "act16side_03": {
+      "name": "混血児",
+      "event": "act16side"
+    },
+    "act16side_04": {
+      "name": "安魂教会",
+      "event": "act16side"
+    },
+    "act16side_05": {
+      "name": "葬儀",
+      "event": "act16side"
+    },
+    "act16side_06": {
+      "name": "レクイエム",
+      "event": "act16side"
+    },
+    "act16side_07": {
+      "name": "光と影",
+      "event": "act16side"
+    },
+    "act16side_08": {
+      "name": "影と灰",
+      "event": "act16side"
+    },
+    "act16side_ex01": {
+      "name": "チョコレートクッキー",
+      "event": "act16side",
+      "challenge": "<精鋭求道狙撃手>の弾薬消費時の攻撃力が大幅に上昇"
+    },
+    "act16side_ex02": {
+      "name": "限定モンブラン",
+      "event": "act16side",
+      "challenge": "マップ上の3つのマスが配置不可になる"
+    },
+    "act16side_ex03": {
+      "name": "バニラサンデー",
+      "event": "act16side",
+      "challenge": "マップ上の全ての<「ジェラート供給所」> が敵に占領された状態で開始"
+    },
+    "act16side_ex04": {
+      "name": "キャラメルプリン",
+      "event": "act16side",
+      "challenge": "<「ジェラート供給所」>のHPが大幅に上昇"
+    },
+    "act16side_ex05": {
+      "name": "バウムクーヘン",
+      "event": "act16side",
+      "challenge": "<「人気キャンディカート」>の爆発による術ダメージが上昇"
+    },
+    "act16side_ex06": {
+      "name": "アイスクリーム",
+      "event": "act16side",
+      "challenge": "最大編成可能人数が8名に"
+    },
+    "act16side_ex07": {
+      "name": "アップルパイ",
+      "event": "act16side",
+      "challenge": "追加の敵が出現"
+    },
+    "act16side_ex08": {
+      "name": "ミルクレープ",
+      "event": "act16side",
+      "challenge": "【苦難に光を】上にいる敵ユニットが受ける物理・術ダメージを大幅に軽減"
+    },
+    "act16side_tr01": {
+      "name": "スイーツタイム",
+      "event": "act16side"
+    },
+    "act17d0_01": {
+      "name": "外勤記録",
+      "event": "act17d0"
+    },
+    "act17d0_02": {
+      "name": "防衛範囲拡大",
+      "event": "act17d0"
+    },
+    "act17d0_03": {
+      "name": "セーフハウス攻防戦",
+      "event": "act17d0"
+    },
+    "act17d0_04": {
+      "name": "陣地掃討戦",
+      "event": "act17d0"
+    },
+    "act17d0_05": {
+      "name": "物資回収計画",
+      "event": "act17d0"
+    },
+    "act17d0_06": {
+      "name": "領主邸攻防戦",
+      "event": "act17d0"
+    },
+    "act17d0_07": {
+      "name": "最終防衛線",
+      "event": "act17d0"
+    },
+    "act17d0_08": {
+      "name": "浸透作戦",
+      "event": "act17d0"
+    },
+    "act17d0_ex01": {
+      "name": "集団",
+      "event": "act17d0",
+      "challenge": "<変異体傀儡>が撃破された際、分裂する<変異腫瘍>の数が増加"
+    },
+    "act17d0_ex02": {
+      "name": "戦場の重圧",
+      "event": "act17d0",
+      "challenge": "<土石構造>の最大HPが減少"
+    },
+    "act17d0_ex03": {
+      "name": "待ち伏せ",
+      "event": "act17d0",
+      "challenge": "<「レッドラベル」浸透尖兵>の移動速度上昇"
+    },
+    "act17d0_ex04": {
+      "name": "爆破戦術",
+      "event": "act17d0",
+      "challenge": "味方の攻撃力が大幅に低下"
+    },
+    "act17d0_ex05": {
+      "name": "地の利",
+      "event": "act17d0",
+      "challenge": "戦闘開始時に2つの<土石構造>が破壊される"
+    },
+    "act17d0_ex06": {
+      "name": "待ち伏せ対策",
+      "event": "act17d0",
+      "challenge": "<オリジニュータントα>がステルス状態になる"
+    },
+    "act17d0_ex07": {
+      "name": "要塞",
+      "event": "act17d0",
+      "challenge": "<戦術ホログラムMK2>の攻撃力と最大HPが大幅に上昇"
+    },
+    "act17d0_ex08": {
+      "name": "もう一つの可能性",
+      "event": "act17d0",
+      "challenge": "戦場中の5つのマスが配置不可になる"
+    },
+    "act17d0_tr01": {
+      "name": "サルゴン岩石荒野",
+      "event": "act17d0"
+    },
+    "act17mini_01": {
+      "name": "玉門：砂丘のバカ騒ぎ",
+      "event": "act17mini",
+      "challenge": "<切り込み兵>が<切り込み隊長>に変化"
+    },
+    "act17mini_02": {
+      "name": "オルツィムガ：地下の旅",
+      "event": "act17mini",
+      "challenge": "一部の<暴徒>が<ゴースト兵>に変化"
+    },
+    "act17mini_03": {
+      "name": "ソレント：ファミリーの集会",
+      "event": "act17mini",
+      "challenge": "<マフィアの専用車>が撃破されると、より多くの<マフィアの準構成員>を召喚する"
+    },
+    "act17mini_04": {
+      "name": "ドッソレス：ビーチの宝探し",
+      "event": "act17mini",
+      "challenge": "<水兵長>のHPが「水蝕」状態でも減少しなくなる"
+    },
+    "act17mini_05": {
+      "name": "ハイベリー：民兵演習",
+      "event": "act17mini",
+      "challenge": "<都市防衛自走砲>2体の初期位置が変化"
+    },
+    "act17mini_06": {
+      "name": "シエスタ：頂上のパーティー",
+      "event": "act17mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act17mini_07": {
+      "name": "ノーポート：後始末と再建",
+      "event": "act17mini",
+      "challenge": "<サルカズ眷属改造補給車>の再生造物への付与効果が2倍に強化される"
+    },
+    "act17mini_08": {
+      "name": "「ドッソレスエスケープ」",
+      "event": "act17mini",
+      "challenge": "<「カイト」>の最大HPと攻撃力が大幅に上昇"
+    },
+    "act17mini_s01": {
+      "name": "カズデル：衣食足りて",
+      "event": "act17mini"
+    },
+    "act17mini_s02": {
+      "name": "カズデル：精神教育",
+      "event": "act17mini"
+    },
+    "act17side_01": {
+      "name": "中央広場",
+      "event": "act17side"
+    },
+    "act17side_02": {
+      "name": "広場南の道",
+      "event": "act17side"
+    },
+    "act17side_03": {
+      "name": "静かな遊歩道",
+      "event": "act17side"
+    },
+    "act17side_04": {
+      "name": "灯台入口",
+      "event": "act17side"
+    },
+    "act17side_05": {
+      "name": "灯台制御室",
+      "event": "act17side"
+    },
+    "act17side_06": {
+      "name": "中央通路",
+      "event": "act17side"
+    },
+    "act17side_07": {
+      "name": "黄金の回廊",
+      "event": "act17side"
+    },
+    "act17side_08": {
+      "name": "観測所",
+      "event": "act17side"
+    },
+    "act17side_09": {
+      "name": "信号灯",
+      "event": "act17side"
+    },
+    "act17side_10": {
+      "name": "儀礼広場",
+      "event": "act17side"
+    },
+    "act17side_ex01": {
+      "name": "初上陸",
+      "event": "act17side",
+      "challenge": "敵の移動速度上昇"
+    },
+    "act17side_ex02": {
+      "name": "荒野の旅路",
+      "event": "act17side",
+      "challenge": "所持コストの自然回復速度が減少"
+    },
+    "act17side_ex03": {
+      "name": "代理人",
+      "event": "act17side",
+      "challenge": "障害物の再配置時間が上昇"
+    },
+    "act17side_ex04": {
+      "name": "絢爛なる宮殿",
+      "event": "act17side",
+      "challenge": "追加の敵が出現"
+    },
+    "act17side_ex05": {
+      "name": "狂人共の船",
+      "event": "act17side",
+      "challenge": "全ての敵の最大HPが上昇"
+    },
+    "act17side_ex06": {
+      "name": "遠望する灯台",
+      "event": "act17side",
+      "challenge": "マップ上の7つのマスが配置不可に"
+    },
+    "act17side_ex07": {
+      "name": "波砕く港",
+      "event": "act17side",
+      "challenge": "<富栄養化したスピュワー>がステルス状態になる"
+    },
+    "act17side_ex08": {
+      "name": "静謐の断章",
+      "event": "act17side",
+      "challenge": "<「ディヴィニティエンド」、大群の意思>の最大HP、攻撃力、防御力が上昇"
+    },
+    "act17side_s01_a": {
+      "name": "破れぬ一局",
+      "event": "act17side"
+    },
+    "act17side_s01_b": {
+      "name": "報われぬ志",
+      "event": "act17side"
+    },
+    "act17side_s02_a": {
+      "name": "選ばれぬ道",
+      "event": "act17side"
+    },
+    "act17side_s02_b": {
+      "name": "見知らぬ人",
+      "event": "act17side"
+    },
+    "act17side_s03_a": {
+      "name": "果たされぬ責務",
+      "event": "act17side"
+    },
+    "act17side_s03_b": {
+      "name": "終わらぬ憎しみ",
+      "event": "act17side"
+    },
+    "act17side_s04_a": {
+      "name": "触れられぬ夢",
+      "event": "act17side"
+    },
+    "act17side_s04_b": {
+      "name": "成しえぬ願い",
+      "event": "act17side"
+    },
+    "act17side_s05": {
+      "name": "一幕の死",
+      "event": "act17side"
+    },
+    "act17side_tr01": {
+      "name": "懲罰軍前線基地",
+      "event": "act17side"
+    },
+    "act18d0_01": {
+      "name": "包囲されたレッドホーン",
+      "event": "act18d0"
+    },
+    "act18d0_02": {
+      "name": "オアシスの霹靂",
+      "event": "act18d0"
+    },
+    "act18d0_03": {
+      "name": "サボテンの丘",
+      "event": "act18d0"
+    },
+    "act18d0_04": {
+      "name": "鳴砂阻止戦",
+      "event": "act18d0"
+    },
+    "act18d0_05": {
+      "name": "沁礁の地",
+      "event": "act18d0"
+    },
+    "act18d0_06": {
+      "name": "パーディシャーの夢",
+      "event": "act18d0"
+    },
+    "act18d0_07": {
+      "name": "故郷",
+      "event": "act18d0"
+    },
+    "act18d0_08": {
+      "name": "大雪来たれり",
+      "event": "act18d0"
+    },
+    "act18d0_ex01": {
+      "name": "群獣戦術",
+      "event": "act18d0",
+      "challenge": "可動式戦術格納庫の位置が変更"
+    },
+    "act18d0_ex02": {
+      "name": "両面戦線",
+      "event": "act18d0",
+      "challenge": "<鉄砧タイプB>の最大HPが大幅に上昇"
+    },
+    "act18d0_ex03": {
+      "name": "遠距離攻撃",
+      "event": "act18d0",
+      "challenge": "追加の敵が出現"
+    },
+    "act18d0_ex04": {
+      "name": "強行突入",
+      "event": "act18d0",
+      "challenge": "<破片>・<破片タイプU>・<鉄砧>・<鉄砧タイプB>の航続時間が大幅に延長"
+    },
+    "act18d0_ex05": {
+      "name": "十字砲火支援",
+      "event": "act18d0",
+      "challenge": "同時配置可能数-1"
+    },
+    "act18d0_ex06": {
+      "name": "小隊長",
+      "event": "act18d0",
+      "challenge": "可動式戦術格納庫の位置が変更"
+    },
+    "act18d0_ex07": {
+      "name": "熟練",
+      "event": "act18d0",
+      "challenge": "<破片タイプU>の攻撃力が大幅に上昇、攻撃範囲が大幅に拡大"
+    },
+    "act18d0_ex08": {
+      "name": "帝国の影の如く",
+      "event": "act18d0",
+      "challenge": "マップ上の7つのマスが配置不可に"
+    },
+    "act18d0_tr01": {
+      "name": "空中支援対応訓練",
+      "event": "act18d0"
+    },
+    "act18d3_01": {
+      "name": "侵入者",
+      "event": "act18d3"
+    },
+    "act18d3_02": {
+      "name": "歌い手",
+      "event": "act18d3"
+    },
+    "act18d3_03": {
+      "name": "異邦人",
+      "event": "act18d3"
+    },
+    "act18d3_04": {
+      "name": "海洋",
+      "event": "act18d3"
+    },
+    "act18d3_05": {
+      "name": "捨て去られし者",
+      "event": "act18d3"
+    },
+    "act18d3_06": {
+      "name": "拒食",
+      "event": "act18d3"
+    },
+    "act18d3_07": {
+      "name": "守護者",
+      "event": "act18d3"
+    },
+    "act18d3_08": {
+      "name": "血族",
+      "event": "act18d3"
+    },
+    "act18d3_09": {
+      "name": "信仰者",
+      "event": "act18d3"
+    },
+    "act18d3_ex01": {
+      "name": "噴出",
+      "event": "act18d3",
+      "challenge": "全ての敵の最大HPと攻撃力が上昇"
+    },
+    "act18d3_ex02": {
+      "name": "迅速な失敗",
+      "event": "act18d3",
+      "challenge": "コストの自然回復速度が低下"
+    },
+    "act18d3_ex03": {
+      "name": "触らぬ魚に祟りなし",
+      "event": "act18d3",
+      "challenge": "全ての味方の最大HPが低下"
+    },
+    "act18d3_ex04": {
+      "name": "崩壊寸前",
+      "event": "act18d3",
+      "challenge": "戦場中の8つのマスが配置不可になる"
+    },
+    "act18d3_ex05": {
+      "name": "氾濫",
+      "event": "act18d3",
+      "challenge": "<富栄養化したリーパー>の攻撃力と与える神経損傷が上昇"
+    },
+    "act18d3_ex06": {
+      "name": "鋭利なる肢体",
+      "event": "act18d3",
+      "challenge": "<富栄養化したリーパー>の最大HPと防御力が大幅に上昇"
+    },
+    "act18d3_ex07": {
+      "name": "相容れぬ",
+      "event": "act18d3",
+      "challenge": "<ファースト・トーカー>の最大HPが上昇、攻撃範囲が拡大"
+    },
+    "act18d3_ex08": {
+      "name": "自由意志",
+      "event": "act18d3",
+      "challenge": "戦場の応急治療施設が2か所減少"
+    },
+    "act18d3_tr01": {
+      "name": "痛みの増幅",
+      "event": "act18d3"
+    },
+    "act18mini_01": {
+      "name": "灼熱の風",
+      "event": "act18mini",
+      "challenge": "<源石汚染エリア>の位置が変化"
+    },
+    "act18mini_02": {
+      "name": "薪に生まれた命",
+      "event": "act18mini",
+      "challenge": "追加の<ダブリン追炎戦士>が出現"
+    },
+    "act18mini_03": {
+      "name": "燃え盛る枯れ草",
+      "event": "act18mini",
+      "challenge": "3箇所の<葦の群生>が燃えた状態で開始"
+    },
+    "act18mini_04": {
+      "name": "邪悪なる嘆き",
+      "event": "act18mini",
+      "challenge": "<大罪のキメラ>が<冒涜のキメラ>に変化"
+    },
+    "act18mini_05": {
+      "name": "訪れぬ安息",
+      "event": "act18mini",
+      "challenge": "戦場に<活性源石の嵐>が出現"
+    },
+    "act18mini_06": {
+      "name": "苦難の行軍",
+      "event": "act18mini",
+      "challenge": "障害物の配置可能数-2"
+    },
+    "act18mini_07": {
+      "name": "逆流する鮮血",
+      "event": "act18mini",
+      "challenge": "すべての<サルカズ骨骸衛士>がステルス状態になる"
+    },
+    "act18mini_08": {
+      "name": "共鳴せし血河",
+      "event": "act18mini",
+      "challenge": "<サルカズ骨骸衛士>が撃破された際に落とす<血珀>の数+2"
+    },
+    "act18mini_s01": {
+      "name": "軟弱なる金属",
+      "event": "act18mini"
+    },
+    "act18mini_s02": {
+      "name": "暴走する血肉",
+      "event": "act18mini"
+    },
+    "act18side_01": {
+      "name": "トリッチ・トラッチ・ポルカ",
+      "event": "act18side"
+    },
+    "act18side_02": {
+      "name": "熱情、あるいは悲愴",
+      "event": "act18side"
+    },
+    "act18side_03": {
+      "name": "魔弾の射手",
+      "event": "act18side"
+    },
+    "act18side_04": {
+      "name": "驚愕",
+      "event": "act18side"
+    },
+    "act18side_05": {
+      "name": "月光",
+      "event": "act18side"
+    },
+    "act18side_06": {
+      "name": "死者の舞踏",
+      "event": "act18side"
+    },
+    "act18side_07": {
+      "name": "浄夜",
+      "event": "act18side"
+    },
+    "act18side_08": {
+      "name": "運命",
+      "event": "act18side"
+    },
+    "act18side_ex01": {
+      "name": "モノフォニー",
+      "event": "act18side",
+      "challenge": "【前衛】・【重装】使用禁止"
+    },
+    "act18side_ex02": {
+      "name": "変奏曲",
+      "event": "act18side",
+      "challenge": "全ての味方の攻撃力が低下"
+    },
+    "act18side_ex03": {
+      "name": "トライアングル",
+      "event": "act18side",
+      "challenge": "<ドブオリジムシ>と<ドブオリジムシα>に代わって<バクダンムシ>が登場する"
+    },
+    "act18side_ex04": {
+      "name": "両手練習",
+      "event": "act18side",
+      "challenge": "追加の敵が出現"
+    },
+    "act18side_ex05": {
+      "name": "複合拍子",
+      "event": "act18side",
+      "challenge": "全ての敵の攻撃速度が上昇"
+    },
+    "act18side_ex06": {
+      "name": "四部合唱",
+      "event": "act18side",
+      "challenge": "最大編成可能人数が7名になる"
+    },
+    "act18side_ex07": {
+      "name": "メヌエット",
+      "event": "act18side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act18side_ex08": {
+      "name": "変終止",
+      "event": "act18side",
+      "challenge": "戦場中の8つのマスが配置不可になる"
+    },
+    "act18side_tr01": {
+      "name": "作品599",
+      "event": "act18side"
+    },
+    "act18side_tr02": {
+      "name": "作品849",
+      "event": "act18side"
+    },
+    "act19mini_01": {
+      "name": "同を求むれば則ち塞がる",
+      "event": "act19mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act19mini_02": {
+      "name": "異を求むれば則ち悖る",
+      "event": "act19mini",
+      "challenge": "<「オニビ」>の移動速度が大幅に上昇"
+    },
+    "act19mini_03": {
+      "name": "遠きを求むれば則ち失う",
+      "event": "act19mini",
+      "challenge": "<水田>の汚染によるダメージが上昇"
+    },
+    "act19mini_04": {
+      "name": "近きを求むれば則ち乱る",
+      "event": "act19mini",
+      "challenge": "<田鼷>と<軽業田鼷>の最大HPと移動速度が大幅に上昇"
+    },
+    "act19mini_05": {
+      "name": "緩きを求むれば則ち遅る",
+      "event": "act19mini",
+      "challenge": "味方近距離ユニットのブロック数-1、味方遠距離ユニットのブロック数+1"
+    },
+    "act19mini_06": {
+      "name": "速きを求むれば則ち貪る",
+      "event": "act19mini",
+      "challenge": "配置可能人数-2"
+    },
+    "act19mini_07": {
+      "name": "退くを求むれば則ち惑う",
+      "event": "act19mini",
+      "challenge": "<給水ポンプ>が使用不可になる"
+    },
+    "act19mini_08": {
+      "name": "進むを求むれば則ち愎る",
+      "event": "act19mini",
+      "challenge": "<「ジザイ」>のスキル【桎梏打破】によるバリアの被ダメージ吸収量が上昇、【緯地経天】の与ダメージが大幅に上昇"
+    },
+    "act19mini_s01": {
+      "name": "求むる有れば則ち苦なり",
+      "event": "act19mini"
+    },
+    "act19mini_s02": {
+      "name": "外に求むるなかれ",
+      "event": "act19mini"
+    },
+    "act19side_01": {
+      "name": "トリマウンツ街道",
+      "event": "act19side"
+    },
+    "act19side_02": {
+      "name": "開拓者の小屋",
+      "event": "act19side"
+    },
+    "act19side_03": {
+      "name": "パワードスーツ",
+      "event": "act19side"
+    },
+    "act19side_04": {
+      "name": "無人の路地",
+      "event": "act19side"
+    },
+    "act19side_05": {
+      "name": "ドロシーの約束",
+      "event": "act19side"
+    },
+    "act19side_06": {
+      "name": "夢からの解放",
+      "event": "act19side"
+    },
+    "act19side_07": {
+      "name": "狂えるシグナル",
+      "event": "act19side"
+    },
+    "act19side_08": {
+      "name": "繋がれた心",
+      "event": "act19side"
+    },
+    "act19side_ex01": {
+      "name": "正確性",
+      "event": "act19side",
+      "challenge": "味方全員の最大HPが減少"
+    },
+    "act19side_ex02": {
+      "name": "メソッド検証",
+      "event": "act19side",
+      "challenge": "追加の<Rシリーズパワードスーツ>が出現"
+    },
+    "act19side_ex03": {
+      "name": "マトリックス効果",
+      "event": "act19side",
+      "challenge": "<Rシリーズパワードスーツ>の出現位置が変化"
+    },
+    "act19side_ex04": {
+      "name": "精度",
+      "event": "act19side",
+      "challenge": "【前衛】・【重装】の配置コストが2倍"
+    },
+    "act19side_ex05": {
+      "name": "選択性",
+      "event": "act19side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act19side_ex06": {
+      "name": "許容限界",
+      "event": "act19side",
+      "challenge": "味方全員の防御力が大幅に減少"
+    },
+    "act19side_ex07": {
+      "name": "スクリーニング法",
+      "event": "act19side",
+      "challenge": "<Dorothy>がステルス状態になる"
+    },
+    "act19side_ex08": {
+      "name": "最終実験",
+      "event": "act19side",
+      "challenge": "追加の敵が出現"
+    },
+    "act19side_s01": {
+      "name": "心に困しみ",
+      "event": "act19side"
+    },
+    "act19side_s02": {
+      "name": "慮い衡る",
+      "event": "act19side"
+    },
+    "act19side_tr01": {
+      "name": "実験基地の廊下",
+      "event": "act19side"
+    },
+    "act1bossrush_01": {
+      "name": "無尽の炎と破壊の鋸",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_02": {
+      "name": "捲土重来",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_03": {
+      "name": "塵旋風とどろく",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_04": {
+      "name": "理念の戦",
+      "event": "act1bossrush"
+    },
+    "act1bossrush_fin04": {
+      "name": "理念の戦",
+      "event": "act1bossrush"
+    },
+    "act1break_01": {
+      "name": "まっしぐら",
+      "event": "act1break"
+    },
+    "act1break_02": {
+      "name": "交通検問",
+      "event": "act1break"
+    },
+    "act1break_03": {
+      "name": "轟く潮声",
+      "event": "act1break"
+    },
+    "act1break_04": {
+      "name": "誤謬：軽率な一般化",
+      "event": "act1break"
+    },
+    "act1break_05": {
+      "name": "足を止めるな",
+      "event": "act1break"
+    },
+    "act1break_06": {
+      "name": "二度焼き",
+      "event": "act1break"
+    },
+    "act1break_07": {
+      "name": "果物と野菜のごった煮",
+      "event": "act1break"
+    },
+    "act1break_08": {
+      "name": "構造化思考",
+      "event": "act1break"
+    },
+    "act1break_09": {
+      "name": "傷心の砂城",
+      "event": "act1break"
+    },
+    "act1break_10": {
+      "name": "両脇を彩る",
+      "event": "act1break"
+    },
+    "act1break_11": {
+      "name": "寒暑混同",
+      "event": "act1break"
+    },
+    "act1break_12": {
+      "name": "存在性論証",
+      "event": "act1break"
+    },
+    "act1break_h01": {
+      "name": "迫る情熱",
+      "event": "act1break"
+    },
+    "act1break_h02": {
+      "name": "車輪ごろごろ",
+      "event": "act1break"
+    },
+    "act1break_h03": {
+      "name": "感情倒影",
+      "event": "act1break"
+    },
+    "act1break_h04": {
+      "name": "有限性原理",
+      "event": "act1break"
+    },
+    "act1break_sp01": {
+      "name": "のんびり行こう",
+      "event": "act1break"
+    },
+    "act1break_sp02": {
+      "name": "気を逸らすな",
+      "event": "act1break"
+    },
+    "act1break_sp03": {
+      "name": "火力援護",
+      "event": "act1break"
+    },
+    "act1break_sp04": {
+      "name": "飛び出すげっ歯類",
+      "event": "act1break"
+    },
+    "act1break_sp05": {
+      "name": "押し寄せるげっ歯類",
+      "event": "act1break"
+    },
+    "act1break_sp06": {
+      "name": "迫る悪食",
+      "event": "act1break"
+    },
+    "act1break_sp07": {
+      "name": "投資収益",
+      "event": "act1break"
+    },
+    "act1break_sp08": {
+      "name": "博打投資",
+      "event": "act1break"
+    },
+    "act1break_sp09": {
+      "name": "てんてこまい",
+      "event": "act1break"
+    },
+    "act1break_sp10": {
+      "name": "てんやわんや",
+      "event": "act1break"
+    },
+    "act1break_sp11": {
+      "name": "爆発現場",
+      "event": "act1break"
+    },
+    "act1break_sp12": {
+      "name": "巫術リハーサル",
+      "event": "act1break"
+    },
+    "act1break_sp13": {
+      "name": "巫術コンサート",
+      "event": "act1break"
+    },
+    "act1break_sp14": {
+      "name": "袋小路",
+      "event": "act1break"
+    },
+    "act1break_sp15": {
+      "name": "障壁を破って",
+      "event": "act1break"
+    },
+    "act1break_sp16": {
+      "name": "活路を開いて",
+      "event": "act1break"
+    },
+    "act1lock_a-01": {
+      "name": "黎明の域-認識",
+      "event": "act1lock"
+    },
+    "act1lock_a-02": {
+      "name": "黎明の域-理想",
+      "event": "act1lock"
+    },
+    "act1lock_a-03": {
+      "name": "黎明の域-感官",
+      "event": "act1lock"
+    },
+    "act1lock_a-04": {
+      "name": "黎明の域-本質",
+      "event": "act1lock"
+    },
+    "act1lock_b-01": {
+      "name": "白昼の地-処世",
+      "event": "act1lock"
+    },
+    "act1lock_b-02": {
+      "name": "白昼の地-幻像",
+      "event": "act1lock"
+    },
+    "act1lock_b-03": {
+      "name": "白昼の地-深慮",
+      "event": "act1lock"
+    },
+    "act1lock_b-04": {
+      "name": "白昼の地-堅守",
+      "event": "act1lock"
+    },
+    "act1lock_c-01": {
+      "name": "黄昏の秘境",
+      "event": "act1lock"
+    },
+    "act1vecb_01": {
+      "name": "風立つ拳",
+      "event": "act1vecb"
+    },
+    "act1vecb_02": {
+      "name": "低温の兆し",
+      "event": "act1vecb"
+    },
+    "act1vecb_03": {
+      "name": "重荷",
+      "event": "act1vecb"
+    },
+    "act1vecb_04": {
+      "name": "巨鎚と鋭槍",
+      "event": "act1vecb"
+    },
+    "act1vecb_05": {
+      "name": "心に刻んで",
+      "event": "act1vecb"
+    },
+    "act1vecb_06": {
+      "name": "遠方より来たる",
+      "event": "act1vecb"
+    },
+    "act1vecb_07": {
+      "name": "深紅の氷",
+      "event": "act1vecb"
+    },
+    "act1vecb_08": {
+      "name": "思考のはざま",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp01": {
+      "name": "ジャングルの頂",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp02": {
+      "name": "凶漢包囲網",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp03": {
+      "name": "まとわりつく巫術",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp04": {
+      "name": "バリア対防衛陣形",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp05": {
+      "name": "ヘタイロイの影",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp06": {
+      "name": "醸造場の英傑",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp07": {
+      "name": "異質なるものの群れ",
+      "event": "act1vecb"
+    },
+    "act1vecb_sp08": {
+      "name": "砲火の泥沼",
+      "event": "act1vecb"
+    },
+    "act20mini_01": {
+      "name": "喝采の外で",
+      "event": "act20mini",
+      "challenge": "戦闘開始時に追加の<バリスタ>が出現"
+    },
+    "act20mini_02": {
+      "name": "グラスの中の泡",
+      "event": "act20mini",
+      "challenge": "<シチリアーノ>が<マフィアの準構成員>に変化"
+    },
+    "act20mini_03": {
+      "name": "契約の美学",
+      "event": "act20mini",
+      "challenge": "<射手>の攻撃力が上昇"
+    },
+    "act20mini_04": {
+      "name": "酔いが醒めたら",
+      "event": "act20mini",
+      "challenge": "<野盗ディフェンダー>の最大HPが大幅に上昇"
+    },
+    "act20mini_05": {
+      "name": "種まく者と刈る者",
+      "event": "act20mini",
+      "challenge": "<造波術師>が<造波術師搭乗ボート>に変化"
+    },
+    "act20mini_06": {
+      "name": "定価",
+      "event": "act20mini",
+      "challenge": "<マフィアの幹部>の周囲一定範囲内で敵が倒された場合の「血債」増加量がさらに増す"
+    },
+    "act20mini_07": {
+      "name": "軽い荷物",
+      "event": "act20mini",
+      "challenge": "戦闘開始時に追加の<特設ボート>が出現"
+    },
+    "act20mini_08": {
+      "name": "受け入れ許可",
+      "event": "act20mini",
+      "challenge": "追加の<バリスタ>が出現し、<バリスタ>の与ダメージが上昇"
+    },
+    "act20mini_s01": {
+      "name": "新たな風向き",
+      "event": "act20mini"
+    },
+    "act20mini_s02": {
+      "name": "信を置かれる者",
+      "event": "act20mini"
+    },
+    "act20side_01": {
+      "name": "没入型ツアー",
+      "event": "act20side"
+    },
+    "act20side_02": {
+      "name": "落下",
+      "event": "act20side"
+    },
+    "act20side_03": {
+      "name": "奇談怪論",
+      "event": "act20side"
+    },
+    "act20side_04": {
+      "name": "「どでかい水たまり」",
+      "event": "act20side"
+    },
+    "act20side_05": {
+      "name": "ラストスパート",
+      "event": "act20side"
+    },
+    "act20side_06": {
+      "name": "戦うか逃げるか",
+      "event": "act20side"
+    },
+    "act20side_07": {
+      "name": "生きる道",
+      "event": "act20side"
+    },
+    "act20side_08": {
+      "name": "金属臭",
+      "event": "act20side"
+    },
+    "act20side_09": {
+      "name": "ドームの上",
+      "event": "act20side"
+    },
+    "act20side_ex01": {
+      "name": "T字路",
+      "event": "act20side",
+      "challenge": "追加の敵が出現"
+    },
+    "act20side_ex02": {
+      "name": "冷房中",
+      "event": "act20side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act20side_ex03": {
+      "name": "長蛇の列",
+      "event": "act20side",
+      "challenge": "追加の敵が出現"
+    },
+    "act20side_ex04": {
+      "name": "場所取り戦争",
+      "event": "act20side",
+      "challenge": "戦場中の4つのマスが配置不可になる"
+    },
+    "act20side_ex05": {
+      "name": "招かれざる客",
+      "event": "act20side",
+      "challenge": "<シロアリ隊長>の最大HPが大幅に上昇"
+    },
+    "act20side_ex06": {
+      "name": "連続コーナリング",
+      "event": "act20side",
+      "challenge": "全ての敵の移動速度が大幅に上昇"
+    },
+    "act20side_ex07": {
+      "name": "危険物輸送",
+      "event": "act20side",
+      "challenge": "<スピリッツ級ソバーロボ>の能力継続時間が大幅に上昇"
+    },
+    "act20side_ex08": {
+      "name": "理想都市",
+      "event": "act20side",
+      "challenge": "戦場中の9つのマスが配置不可になる"
+    },
+    "act20side_mo01": {
+      "name": "熱狂の頂",
+      "event": "act20side"
+    },
+    "act20side_s01": {
+      "name": "作業再開前",
+      "event": "act20side",
+      "challenge": "<酒類愛好協会員>の能力継続時間が大幅に上昇、追加の敵が出現"
+    },
+    "act20side_s02": {
+      "name": "障害物除去",
+      "event": "act20side",
+      "challenge": "戦場中の4つのマスが配置不可になる"
+    },
+    "act20side_s03": {
+      "name": "ありがた迷惑",
+      "event": "act20side",
+      "challenge": "<レーシングサンドバギー>と<スピリッツ級ソバーロボ>がステルス状態になる"
+    },
+    "act20side_s04": {
+      "name": "簡素化工事",
+      "event": "act20side",
+      "challenge": "<「物欲の拮抗者」>がスディチ形態になった際に受けるスタンの継続時間が大幅に減少"
+    },
+    "act20side_sp01": {
+      "name": "エキシビションコース",
+      "event": "act20side"
+    },
+    "act20side_sp02": {
+      "name": "アルティメットコース",
+      "event": "act20side"
+    },
+    "act20side_tr01": {
+      "name": "トレンドの先駆け",
+      "event": "act20side"
+    },
+    "act21side_01": {
+      "name": "静かなる雨",
+      "event": "act21side"
+    },
+    "act21side_02": {
+      "name": "誉れある者",
+      "event": "act21side"
+    },
+    "act21side_03": {
+      "name": "衆矢の的",
+      "event": "act21side"
+    },
+    "act21side_04": {
+      "name": "雷鳴の夜",
+      "event": "act21side"
+    },
+    "act21side_05": {
+      "name": "変わらざる掟",
+      "event": "act21side"
+    },
+    "act21side_06": {
+      "name": "迫りくる過去",
+      "event": "act21side"
+    },
+    "act21side_07": {
+      "name": "忘れえぬ記憶",
+      "event": "act21side"
+    },
+    "act21side_08": {
+      "name": "累卵の危機",
+      "event": "act21side"
+    },
+    "act21side_09": {
+      "name": "偽りの文明",
+      "event": "act21side"
+    },
+    "act21side_10": {
+      "name": "「狼の主」",
+      "event": "act21side"
+    },
+    "act21side_ex01": {
+      "name": "声なきにわか雨",
+      "event": "act21side",
+      "challenge": "<シラクーザの市民>の数が減少"
+    },
+    "act21side_ex02": {
+      "name": "連綿と続く雨",
+      "event": "act21side",
+      "challenge": "追加の敵が出現"
+    },
+    "act21side_ex03": {
+      "name": "豪雨の前兆",
+      "event": "act21side",
+      "challenge": "【前衛】・【重装】・【特殊】のブロック数-1"
+    },
+    "act21side_ex04": {
+      "name": "暗澹たる風雨",
+      "event": "act21side",
+      "challenge": "<マフィアの専用高級車>の攻撃力が大幅に上昇"
+    },
+    "act21side_ex05": {
+      "name": "雨降らぬ先の傘",
+      "event": "act21side",
+      "challenge": "<マフィアの精鋭狙撃手>・<マフィアの精鋭術師>の攻撃範囲が大幅に拡大"
+    },
+    "act21side_ex06": {
+      "name": "雨に打たれて",
+      "event": "act21side",
+      "challenge": "戦場中の6つのマスが配置不可になる"
+    },
+    "act21side_ex07": {
+      "name": "雨音が歌う夜",
+      "event": "act21side",
+      "challenge": "味方ユニットの再配置時間+100%"
+    },
+    "act21side_ex08": {
+      "name": "毛皮を捌き雨を断つ",
+      "event": "act21side",
+      "challenge": "<シラクーザの市民>の数が減少"
+    },
+    "act21side_s01": {
+      "name": "謀殺",
+      "event": "act21side",
+      "challenge": "追加の敵が出現"
+    },
+    "act21side_s02": {
+      "name": "翻弄",
+      "event": "act21side",
+      "challenge": "<マフィアの敏腕幹部>の周囲一定範囲内で敵が倒された場合の「血債」増加量がさらに増す"
+    },
+    "act21side_s03": {
+      "name": "報復",
+      "event": "act21side",
+      "challenge": "<マフィアの一流掃除人>の攻撃範囲が大幅に拡大"
+    },
+    "act21side_s04": {
+      "name": "褒賞",
+      "event": "act21side",
+      "challenge": "追加の敵が出現"
+    },
+    "act21side_s05": {
+      "name": "懺悔",
+      "event": "act21side",
+      "challenge": "「狼主」が第二形態に入った時、攻撃力が大幅に上昇する"
+    },
+    "act21side_tr01": {
+      "name": "歯には歯を",
+      "event": "act21side"
+    },
+    "act22side_01": {
+      "name": "逃げる者に追う者",
+      "event": "act22side"
+    },
+    "act22side_02": {
+      "name": "不幸な再会",
+      "event": "act22side"
+    },
+    "act22side_03": {
+      "name": "引火",
+      "event": "act22side"
+    },
+    "act22side_04": {
+      "name": "灼熱の夢",
+      "event": "act22side"
+    },
+    "act22side_05": {
+      "name": "祝福の歌",
+      "event": "act22side"
+    },
+    "act22side_06": {
+      "name": "知る者はなし",
+      "event": "act22side"
+    },
+    "act22side_07": {
+      "name": "マナスパーク",
+      "event": "act22side"
+    },
+    "act22side_08": {
+      "name": "彼女の影",
+      "event": "act22side"
+    },
+    "act22side_ex01": {
+      "name": "泥濘んだ道",
+      "event": "act22side",
+      "challenge": "敵全員の最大HPが大幅に上昇"
+    },
+    "act22side_ex02": {
+      "name": "夜間巡回",
+      "event": "act22side",
+      "challenge": "<ダブリン爆撃隊隊長>の攻撃力が大幅に上昇"
+    },
+    "act22side_ex03": {
+      "name": "昔に倣う者",
+      "event": "act22side",
+      "challenge": "<ダブリン精鋭追炎戦士>の攻撃力が大幅に上昇"
+    },
+    "act22side_ex04": {
+      "name": "目の前の灯り",
+      "event": "act22side",
+      "challenge": "追加で1箇所の<葦の群生>が燃えた状態で開始"
+    },
+    "act22side_ex05": {
+      "name": "死なぬ限り",
+      "event": "act22side",
+      "challenge": "燃える<葦の群生>が与える術ダメージと灼熱損傷が上昇"
+    },
+    "act22side_ex06": {
+      "name": "新生を得る",
+      "event": "act22side",
+      "challenge": "<ダブリン精鋭追炎従兵>の攻撃力が大幅に上昇"
+    },
+    "act22side_ex07": {
+      "name": "亡霊部隊",
+      "event": "act22side",
+      "challenge": "<ダブリン精鋭追炎従兵>と<「将校」>がステルス状態になる"
+    },
+    "act22side_ex08": {
+      "name": "彼女の焔",
+      "event": "act22side",
+      "challenge": "6箇所の<葦の群生>が燃えた状態で開始"
+    },
+    "act22side_tr01": {
+      "name": "湿った土壌",
+      "event": "act22side"
+    },
+    "act22side_tr02": {
+      "name": "蔓延",
+      "event": "act22side"
+    },
+    "act23side_01": {
+      "name": "春の芽生え",
+      "event": "act23side"
+    },
+    "act23side_02": {
+      "name": "黄砂の荒波",
+      "event": "act23side"
+    },
+    "act23side_03": {
+      "name": "樹も今や",
+      "event": "act23side"
+    },
+    "act23side_04": {
+      "name": "往昔を念はず",
+      "event": "act23side"
+    },
+    "act23side_05": {
+      "name": "風雨来たらんと欲す",
+      "event": "act23side"
+    },
+    "act23side_06": {
+      "name": "瑟々たる秋の華",
+      "event": "act23side"
+    },
+    "act23side_07": {
+      "name": "「屛風衛」",
+      "event": "act23side"
+    },
+    "act23side_08": {
+      "name": "未曽有の一戦",
+      "event": "act23side"
+    },
+    "act23side_09": {
+      "name": "「冬蔵」",
+      "event": "act23side"
+    },
+    "act23side_ex01": {
+      "name": "榜上に名あり",
+      "event": "act23side",
+      "challenge": "<山海衆精鋭>及び<山海衆密使>の攻撃力が上昇"
+    },
+    "act23side_ex02": {
+      "name": "年始一番",
+      "event": "act23side",
+      "challenge": "追加の<都市防衛柵>が出現"
+    },
+    "act23side_ex03": {
+      "name": "鳴鞘激情",
+      "event": "act23side",
+      "challenge": "戦場中の4つのマスが配置不可になる"
+    },
+    "act23side_ex04": {
+      "name": "砂海の渠",
+      "event": "act23side",
+      "challenge": "マップ上の6つのマスが配置不可に"
+    },
+    "act23side_ex05": {
+      "name": "壺中天",
+      "event": "act23side",
+      "challenge": "全ての敵の攻撃速度が上昇"
+    },
+    "act23side_ex06": {
+      "name": "複登臨",
+      "event": "act23side",
+      "challenge": "<「砕壁」>及び<山海衆連陣守護者>の防御力が大幅に上昇"
+    },
+    "act23side_ex07": {
+      "name": "鼓声尽",
+      "event": "act23side",
+      "challenge": "<「長塵」>の最大HPが上昇"
+    },
+    "act23side_ex08": {
+      "name": "問歳",
+      "event": "act23side",
+      "challenge": "全ての味方のブロック数-1、<妄境>のHPが上昇"
+    },
+    "act23side_tr01": {
+      "name": "辺塞の孤城",
+      "event": "act23side"
+    },
+    "act24side_01": {
+      "name": "森の厄介者",
+      "event": "act24side"
+    },
+    "act24side_02": {
+      "name": "盤石の守り",
+      "event": "act24side"
+    },
+    "act24side_03": {
+      "name": "向き合いて斬れ",
+      "event": "act24side"
+    },
+    "act24side_04": {
+      "name": "風掴む羽",
+      "event": "act24side"
+    },
+    "act24side_05": {
+      "name": "猛る荒くれ者",
+      "event": "act24side"
+    },
+    "act24side_06": {
+      "name": "「飛ぶな」の禁",
+      "event": "act24side"
+    },
+    "act24side_07": {
+      "name": "心刺す棘",
+      "event": "act24side"
+    },
+    "act24side_08": {
+      "name": "悪童への報い",
+      "event": "act24side"
+    },
+    "act24side_09": {
+      "name": "決戦！燃える狩猟魂！",
+      "event": "act24side"
+    },
+    "act24side_ex01": {
+      "name": "山地鳴動",
+      "event": "act24side",
+      "challenge": "追加の敵が出現"
+    },
+    "act24side_ex02": {
+      "name": "森奥の大大大暴動！",
+      "event": "act24side",
+      "challenge": "<猛焔オリジムシ>の最大HPが大幅に上昇し、追加の敵が出現"
+    },
+    "act24side_ex03": {
+      "name": "ガンガン、ドッカン！",
+      "event": "act24side",
+      "challenge": "<イワカムリ亜種>と<キッコウソウ亜種>に対する弱点以外の部位への攻撃の与ダメージ量がさらに低下"
+    },
+    "act24side_ex04": {
+      "name": "墜落注意",
+      "event": "act24side",
+      "challenge": "敵の攻撃速度が低下し、最大HP・攻撃力が大幅に上昇\n<噴気口>周期的に高温ガスが吹き出し、乗っている敵味方ユニット全員に大ダメージを与える"
+    },
+    "act24side_ex05": {
+      "name": "通行禁止",
+      "event": "act24side",
+      "challenge": "全ての味方のブロック数-1、追加の敵が出現"
+    },
+    "act24side_ex06": {
+      "name": "高みへの険路",
+      "event": "act24side",
+      "challenge": "<カゼツカミ亜種>の最大HP・攻撃力が上昇し、戦場中の15箇所のマスが配置不可になる"
+    },
+    "act24side_ex07": {
+      "name": "英雄の誕生",
+      "event": "act24side",
+      "challenge": "戦場中の8つのマスが配置不可になり、追加の敵が出現"
+    },
+    "act24side_ex08": {
+      "name": "かがり火は大地を焼いて",
+      "event": "act24side",
+      "challenge": "<リオレウス>の最大HP・攻撃力が上昇、狩猟道具の再配置時間が大幅に増加"
+    },
+    "act24side_s01": {
+      "name": "極限闘技の宴",
+      "event": "act24side"
+    },
+    "act24side_tr01": {
+      "name": "襲来！天空の王者！",
+      "event": "act24side"
+    },
+    "act25side_01": {
+      "name": "深い霧",
+      "event": "act25side"
+    },
+    "act25side_02": {
+      "name": "追跡不能",
+      "event": "act25side"
+    },
+    "act25side_03": {
+      "name": "表舞台と舞台裏",
+      "event": "act25side"
+    },
+    "act25side_04": {
+      "name": "荒波再び",
+      "event": "act25side"
+    },
+    "act25side_05": {
+      "name": "開く活路",
+      "event": "act25side"
+    },
+    "act25side_06": {
+      "name": "集う者たち",
+      "event": "act25side"
+    },
+    "act25side_07": {
+      "name": "空に浮かぶ城",
+      "event": "act25side"
+    },
+    "act25side_08": {
+      "name": "交差する今昔",
+      "event": "act25side"
+    },
+    "act25side_09": {
+      "name": "渦巻く恩讐",
+      "event": "act25side"
+    },
+    "act25side_10": {
+      "name": "星間に散る",
+      "event": "act25side"
+    },
+    "act25side_ex01": {
+      "name": "犬も歩けば石に当たる",
+      "event": "act25side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act25side_ex02": {
+      "name": "未来戦争",
+      "event": "act25side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act25side_ex03": {
+      "name": "同時進行",
+      "event": "act25side",
+      "challenge": "追加の敵が出現"
+    },
+    "act25side_ex04": {
+      "name": "行き止まり",
+      "event": "act25side",
+      "challenge": "同時配置可能数-2"
+    },
+    "act25side_ex05": {
+      "name": "切符を切る",
+      "event": "act25side",
+      "challenge": "全ての味方のブロック数-1"
+    },
+    "act25side_ex06": {
+      "name": "交通の要衝",
+      "event": "act25side",
+      "challenge": "<「クロスロード」試作型>の攻撃力が大幅に上昇"
+    },
+    "act25side_ex07": {
+      "name": "前線シミュレート",
+      "event": "act25side",
+      "challenge": "全ての味方の攻撃力と最大HPが大幅に低下"
+    },
+    "act25side_ex08": {
+      "name": "寂寥の光",
+      "event": "act25side",
+      "challenge": "【重装】・【前衛】の配置コストが3倍"
+    },
+    "act25side_s01_a": {
+      "name": "フィギュアスケートα",
+      "event": "act25side"
+    },
+    "act25side_s01_b": {
+      "name": "フィギュアスケートβ",
+      "event": "act25side"
+    },
+    "act25side_s02_a": {
+      "name": "塹壕α",
+      "event": "act25side"
+    },
+    "act25side_s02_b": {
+      "name": "塹壕β",
+      "event": "act25side"
+    },
+    "act25side_s03_a": {
+      "name": "シーソーゲームα",
+      "event": "act25side"
+    },
+    "act25side_s03_b": {
+      "name": "シーソーゲームβ",
+      "event": "act25side"
+    },
+    "act25side_s04": {
+      "name": "スーパーノヴァ",
+      "event": "act25side",
+      "challenge": "<スターリング>の周囲8マスにいる味方ユニットの攻撃速度が大幅に低下。それぞれの<スターリング>が<クリステン>に付与する被ダメージ軽減効果が上昇"
+    },
+    "act25side_sp01": {
+      "name": "崖っぷち",
+      "event": "act25side"
+    },
+    "act25side_sp02": {
+      "name": "背水の陣",
+      "event": "act25side"
+    },
+    "act25side_tr01": {
+      "name": "最先端建築",
+      "event": "act25side"
+    },
+    "act25side_tr02": {
+      "name": "ハイテクノロジー",
+      "event": "act25side"
+    },
+    "act26side_01": {
+      "name": "麗しの我が故郷",
+      "event": "act26side"
+    },
+    "act26side_02": {
+      "name": "生命の運河",
+      "event": "act26side"
+    },
+    "act26side_03": {
+      "name": "徒手では天へ還られぬ",
+      "event": "act26side"
+    },
+    "act26side_04": {
+      "name": "命を懸けし者",
+      "event": "act26side"
+    },
+    "act26side_05": {
+      "name": "主は御座におられる",
+      "event": "act26side"
+    },
+    "act26side_06": {
+      "name": "夜半の歌声",
+      "event": "act26side"
+    },
+    "act26side_07": {
+      "name": "愛に結び合いし",
+      "event": "act26side"
+    },
+    "act26side_08": {
+      "name": "主に従い行くは",
+      "event": "act26side"
+    },
+    "act26side_ex01": {
+      "name": "信じる者よ、来たれ",
+      "event": "act26side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act26side_ex02": {
+      "name": "帰途を示し給え",
+      "event": "act26side",
+      "challenge": "【重装】・【補助】使用禁止"
+    },
+    "act26side_ex03": {
+      "name": "ちとせの岩よ",
+      "event": "act26side",
+      "challenge": "戦場中の8つのマスが配置不可になる"
+    },
+    "act26side_ex04": {
+      "name": "受難の地",
+      "event": "act26side",
+      "challenge": "追加で<崩れた壁>が2箇所出現"
+    },
+    "act26side_ex05": {
+      "name": "恵みの高き嶺",
+      "event": "act26side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act26side_ex06": {
+      "name": "主は罪人を赦し贖う",
+      "event": "act26side",
+      "challenge": "<荒野の精鋭盗賊>がステルス状態になる"
+    },
+    "act26side_ex07": {
+      "name": "全き愛",
+      "event": "act26side",
+      "challenge": "追加で<崩れた壁>が1箇所出現"
+    },
+    "act26side_ex08": {
+      "name": "日暮れて四方は暗く",
+      "event": "act26side",
+      "challenge": "落石による味方ユニットの受けるダメージが大幅に上昇"
+    },
+    "act26side_tr01": {
+      "name": "静けき祈りの",
+      "event": "act26side"
+    },
+    "act26side_tr02": {
+      "name": "賜れし安けさは",
+      "event": "act26side"
+    },
+    "act27side_01": {
+      "name": "お耳を垂らせる？",
+      "event": "act27side"
+    },
+    "act27side_02": {
+      "name": "リトル・ボーイ・ブルー",
+      "event": "act27side"
+    },
+    "act27side_03": {
+      "name": "指の家族",
+      "event": "act27side"
+    },
+    "act27side_04": {
+      "name": "船乗りが海へ",
+      "event": "act27side"
+    },
+    "act27side_05": {
+      "name": "虹を歌おう",
+      "event": "act27side"
+    },
+    "act27side_06": {
+      "name": "森の中の小屋",
+      "event": "act27side"
+    },
+    "act27side_07": {
+      "name": "泣くときは私の肩で",
+      "event": "act27side"
+    },
+    "act27side_08": {
+      "name": "愛してる",
+      "event": "act27side"
+    },
+    "act27side_ex01": {
+      "name": "薔薇と黄金",
+      "event": "act27side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act27side_ex02": {
+      "name": "軽装の旅",
+      "event": "act27side",
+      "challenge": "戦場中の4つのマスが配置不可になる"
+    },
+    "act27side_ex03": {
+      "name": "汚れた古い町",
+      "event": "act27side",
+      "challenge": "<スチームサイダー>の配置コストが大幅に増加"
+    },
+    "act27side_ex04": {
+      "name": "船出",
+      "event": "act27side",
+      "challenge": "追加の敵が出現"
+    },
+    "act27side_ex05": {
+      "name": "時間を瓶に詰められたら",
+      "event": "act27side",
+      "challenge": "<商店街「クラウドフライヤー」>の移動速度が大幅に上昇"
+    },
+    "act27side_ex06": {
+      "name": "綿畑",
+      "event": "act27side",
+      "challenge": "<都市「トルネードランナー」>の与ダメージが大幅に上昇"
+    },
+    "act27side_ex07": {
+      "name": "500マイル",
+      "event": "act27side",
+      "challenge": "<商店街「メテオマジシャン」>の攻撃速度が大幅に上昇"
+    },
+    "act27side_ex08": {
+      "name": "常緑樹",
+      "event": "act27side",
+      "challenge": "<「羊主」ドリー>の浮遊状態時のスキル発動頻度が増加"
+    },
+    "act27side_mo01": {
+      "name": "カントリーロード",
+      "event": "act27side"
+    },
+    "act27side_s01": {
+      "name": "東行きのスローボード",
+      "event": "act27side",
+      "challenge": "<都市「トルネードランナー」>の与ダメージが大幅に上昇"
+    },
+    "act27side_s02": {
+      "name": "南の空は青いまま",
+      "event": "act27side",
+      "challenge": "<スチームサイダー>の最大HPが大幅に上昇"
+    },
+    "act27side_s03": {
+      "name": "西へ向かおう",
+      "event": "act27side",
+      "challenge": "全ての敵の移動速度が上昇"
+    },
+    "act27side_s04": {
+      "name": "北国の森",
+      "event": "act27side",
+      "challenge": "一部の敵が変化"
+    },
+    "act27side_s05": {
+      "name": "答えは風の中",
+      "event": "act27side",
+      "challenge": "<「羊主」ドリー>の浮遊状態時のもこもこシールド値が上昇"
+    },
+    "act27side_sp01": {
+      "name": "メリーさんのめーちゃん",
+      "event": "act27side"
+    },
+    "act27side_sp02": {
+      "name": "小さな谷の農夫",
+      "event": "act27side"
+    },
+    "act27side_sp03": {
+      "name": "ボートを漕ごう",
+      "event": "act27side"
+    },
+    "act27side_tr01": {
+      "name": "黒いめーちゃん",
+      "event": "act27side"
+    },
+    "act27side_tr02": {
+      "name": "一緒に手を叩こう",
+      "event": "act27side"
+    },
+    "act28side_01": {
+      "name": "孤独の地",
+      "event": "act28side"
+    },
+    "act28side_02": {
+      "name": "二重の備え",
+      "event": "act28side"
+    },
+    "act28side_03": {
+      "name": "罠",
+      "event": "act28side"
+    },
+    "act28side_04": {
+      "name": "席を立つ者",
+      "event": "act28side"
+    },
+    "act28side_05": {
+      "name": "深まる疑惑",
+      "event": "act28side"
+    },
+    "act28side_06": {
+      "name": "狩人の夜",
+      "event": "act28side"
+    },
+    "act28side_07": {
+      "name": "白熱",
+      "event": "act28side"
+    },
+    "act28side_08": {
+      "name": "過去との決別",
+      "event": "act28side"
+    },
+    "act28side_ex01": {
+      "name": "グリップを握る",
+      "event": "act28side",
+      "challenge": "<廃熱噴出口>攻撃を受けた時のSP回復効率が低下"
+    },
+    "act28side_ex02": {
+      "name": "セーフティ解除",
+      "event": "act28side",
+      "challenge": "<廃熱噴出口>の発動間隔が大幅に延長"
+    },
+    "act28side_ex03": {
+      "name": "起こされる撃鉄",
+      "event": "act28side",
+      "challenge": "追加の<廃熱噴出口>が出現"
+    },
+    "act28side_ex04": {
+      "name": "照準を合わせる",
+      "event": "act28side",
+      "challenge": "<廃熱噴出口>攻撃を受けた時のSP回復効率が低下、ストックSPが減少"
+    },
+    "act28side_ex05": {
+      "name": "トリガーを引け",
+      "event": "act28side",
+      "challenge": "追加の<廃熱噴出口>が出現"
+    },
+    "act28side_ex06": {
+      "name": "スライド後退",
+      "event": "act28side",
+      "challenge": "<ホウシャムシα>が撃破された際に敵にチャージされるエネルギーが増加する"
+    },
+    "act28side_ex07": {
+      "name": "飛び出す弾丸",
+      "event": "act28side",
+      "challenge": "追加の<廃熱噴出口>が出現"
+    },
+    "act28side_ex08": {
+      "name": "目標命中",
+      "event": "act28side",
+      "challenge": "<「クリップ」クリフ>のスキル発動頻度が増加"
+    },
+    "act28side_tr01": {
+      "name": "熱き市街戦",
+      "event": "act28side"
+    },
+    "act29side_01": {
+      "name": "衆賛歌「青空の歌」",
+      "event": "act29side"
+    },
+    "act29side_02": {
+      "name": "序曲「歩哨」",
+      "event": "act29side"
+    },
+    "act29side_03": {
+      "name": "練習曲「奇遇」",
+      "event": "act29side"
+    },
+    "act29side_04": {
+      "name": "狂想曲「想望」",
+      "event": "act29side"
+    },
+    "act29side_05": {
+      "name": "奏鳴曲「秋の日」",
+      "event": "act29side"
+    },
+    "act29side_06": {
+      "name": "円舞曲「仮面」",
+      "event": "act29side"
+    },
+    "act29side_07": {
+      "name": "協奏曲「復活」",
+      "event": "act29side"
+    },
+    "act29side_08": {
+      "name": "夜想曲「まだ見ぬ高塔」",
+      "event": "act29side"
+    },
+    "act29side_09": {
+      "name": "幻想曲「贈答」",
+      "event": "act29side"
+    },
+    "act29side_10": {
+      "name": "弥撒曲「君王」",
+      "event": "act29side"
+    },
+    "act29side_ex01": {
+      "name": "プレスト",
+      "event": "act29side",
+      "challenge": "戦場中の1つのマスが配置不可になる"
+    },
+    "act29side_ex02": {
+      "name": "対位法",
+      "event": "act29side",
+      "challenge": "<湮滅の相>の再配置時間が上昇"
+    },
+    "act29side_ex03": {
+      "name": "跳躍進行",
+      "event": "act29side",
+      "challenge": "<調律器>が指向性シールドを獲得"
+    },
+    "act29side_ex04": {
+      "name": "音列主義",
+      "event": "act29side",
+      "challenge": "全ての敵の攻撃力が大幅に上昇"
+    },
+    "act29side_ex05": {
+      "name": "調和",
+      "event": "act29side",
+      "challenge": "<調律器>が指向性シールドを獲得"
+    },
+    "act29side_ex06": {
+      "name": "術式転換",
+      "event": "act29side",
+      "challenge": "<巫王楽団トランペット奏者>の最大HPと攻撃力が大幅に上昇"
+    },
+    "act29side_ex07": {
+      "name": "無調性",
+      "event": "act29side",
+      "challenge": "<巫王楽団指揮者>の攻撃力が大幅に上昇"
+    },
+    "act29side_ex08": {
+      "name": "永遠のテーマ",
+      "event": "act29side",
+      "challenge": "<Herkunftshorn・「巫王」>のスキル【庸劣の懲戒】の発動頻度が増加、「庸劣の印」の撃破に必要な攻撃回数増加"
+    },
+    "act29side_s01": {
+      "name": "音律を司る者",
+      "event": "act29side",
+      "challenge": "【特殊】使用禁止"
+    },
+    "act29side_s02": {
+      "name": "管楽合奏団",
+      "event": "act29side",
+      "challenge": "【トーンアップ】中の<巫王楽団クラリネット奏者>の移動速度がさらに上昇"
+    },
+    "act29side_s03": {
+      "name": "謁見への道",
+      "event": "act29side",
+      "challenge": "<巫王楽団チェロ奏者>の最大HPが大幅に上昇、【トーンダウン】中はシールドでの反撃ダメージが大幅に上昇"
+    },
+    "act29side_s04": {
+      "name": "六重奏",
+      "event": "act29side",
+      "challenge": "<調律器>のスキル発動に必要なSPが増加"
+    },
+    "act29side_s05": {
+      "name": "玉座の間",
+      "event": "act29side",
+      "challenge": "<Herkunftshorn・「巫王」>は第一形態時、瞬間移動の発動間隔が大幅に短縮"
+    },
+    "act29side_tr01": {
+      "name": "指揮のテクニック",
+      "event": "act29side"
+    },
+    "act29side_tr02": {
+      "name": "作曲の心得",
+      "event": "act29side"
+    },
+    "act2bossrush_01": {
+      "name": "困窮する囚人",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_02": {
+      "name": "デカとチビ",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_03": {
+      "name": "大地割れる一撃",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_04": {
+      "name": "燦陽の影",
+      "event": "act2bossrush"
+    },
+    "act2bossrush_fin04": {
+      "name": "燦陽の影",
+      "event": "act2bossrush"
+    },
+    "act2break_01": {
+      "name": "天地無用",
+      "event": "act2break"
+    },
+    "act2break_02": {
+      "name": "鼓動高鳴る追撃",
+      "event": "act2break"
+    },
+    "act2break_03": {
+      "name": "蛇行する一本道",
+      "event": "act2break"
+    },
+    "act2break_04": {
+      "name": "空間の盲点",
+      "event": "act2break"
+    },
+    "act2break_05": {
+      "name": "一筋の勝機",
+      "event": "act2break"
+    },
+    "act2break_06": {
+      "name": "灰燼の行進団",
+      "event": "act2break"
+    },
+    "act2break_07": {
+      "name": "有光層の下",
+      "event": "act2break"
+    },
+    "act2break_08": {
+      "name": "パルス遮断術",
+      "event": "act2break"
+    },
+    "act2break_09": {
+      "name": "緊急脱出",
+      "event": "act2break"
+    },
+    "act2break_10": {
+      "name": "散漫な喧噪",
+      "event": "act2break"
+    },
+    "act2break_11": {
+      "name": "生者近寄るべからず",
+      "event": "act2break"
+    },
+    "act2break_12": {
+      "name": "次元的錯覚",
+      "event": "act2break"
+    },
+    "act2break_h01": {
+      "name": "可変性方程式",
+      "event": "act2break"
+    },
+    "act2break_h02": {
+      "name": "十九番車道",
+      "event": "act2break"
+    },
+    "act2break_h03": {
+      "name": "自己適応パラドックス",
+      "event": "act2break"
+    },
+    "act2break_h04": {
+      "name": "認知剥離領域",
+      "event": "act2break"
+    },
+    "act2break_sp01": {
+      "name": "円を描く理",
+      "event": "act2break"
+    },
+    "act2break_sp02": {
+      "name": "持ち主のもとへ",
+      "event": "act2break"
+    },
+    "act2break_sp03": {
+      "name": "明鏡止水",
+      "event": "act2break"
+    },
+    "act2break_sp04": {
+      "name": "止まない鳴き声",
+      "event": "act2break"
+    },
+    "act2break_sp05": {
+      "name": "汚染の危機",
+      "event": "act2break"
+    },
+    "act2break_sp06": {
+      "name": "衝動的突進",
+      "event": "act2break"
+    },
+    "act2break_sp07": {
+      "name": "鋭い観察眼",
+      "event": "act2break"
+    },
+    "act2break_sp08": {
+      "name": "あべこべ",
+      "event": "act2break"
+    },
+    "act2break_sp09": {
+      "name": "骨を刺す苦難",
+      "event": "act2break"
+    },
+    "act2break_sp10": {
+      "name": "速達怪談",
+      "event": "act2break"
+    },
+    "act2break_sp11": {
+      "name": "死との対峙",
+      "event": "act2break"
+    },
+    "act2break_sp12": {
+      "name": "狭き岸での衝突",
+      "event": "act2break"
+    },
+    "act2break_sp13": {
+      "name": "過剰な熱狂",
+      "event": "act2break"
+    },
+    "act2break_sp14": {
+      "name": "水が合わず",
+      "event": "act2break"
+    },
+    "act2break_sp15": {
+      "name": "異路同帰",
+      "event": "act2break"
+    },
+    "act2break_sp16": {
+      "name": "命を奪う光",
+      "event": "act2break"
+    },
+    "act30side_01": {
+      "name": "注意事項",
+      "event": "act30side"
+    },
+    "act30side_02": {
+      "name": "同乗異心",
+      "event": "act30side"
+    },
+    "act30side_03": {
+      "name": "臨時停車",
+      "event": "act30side"
+    },
+    "act30side_04": {
+      "name": "軌道修正",
+      "event": "act30side"
+    },
+    "act30side_05": {
+      "name": "不正乗車？",
+      "event": "act30side"
+    },
+    "act30side_06": {
+      "name": "不正乗車の代償",
+      "event": "act30side"
+    },
+    "act30side_07": {
+      "name": "壊れたブレーキ",
+      "event": "act30side"
+    },
+    "act30side_08": {
+      "name": "トップスピード",
+      "event": "act30side"
+    },
+    "act30side_ex01": {
+      "name": "枕木",
+      "event": "act30side",
+      "challenge": "全ての敵の移動速度が大幅に上昇"
+    },
+    "act30side_ex02": {
+      "name": "信号",
+      "event": "act30side",
+      "challenge": "【前衛】・【重装】・【特殊】のブロック数-1"
+    },
+    "act30side_ex03": {
+      "name": "待避駅",
+      "event": "act30side",
+      "challenge": "<訪問団の盾兵長>の特性の効果上限数が上昇"
+    },
+    "act30side_ex04": {
+      "name": "ストッパー",
+      "event": "act30side",
+      "challenge": "【先鋒】・【前衛】・【重装】の配置コストが2倍"
+    },
+    "act30side_ex05": {
+      "name": "ループ線",
+      "event": "act30side",
+      "challenge": "戦闘開始時に追加の敵が出現"
+    },
+    "act30side_ex06": {
+      "name": "踏切",
+      "event": "act30side",
+      "challenge": "<ガチガチ高山駄獣>の初期位置が変化する"
+    },
+    "act30side_ex07": {
+      "name": "転轍機",
+      "event": "act30side",
+      "challenge": "戦場中の6つのマスが配置不可になる"
+    },
+    "act30side_ex08": {
+      "name": "ロータリーループ",
+      "event": "act30side",
+      "challenge": "<火打ち石>の配置コストが20になる"
+    },
+    "act30side_tr01": {
+      "name": "黄色い線の内側",
+      "event": "act30side"
+    },
+    "act31side_01": {
+      "name": "大荒へ",
+      "event": "act31side"
+    },
+    "act31side_02": {
+      "name": "神農祭",
+      "event": "act31side"
+    },
+    "act31side_03": {
+      "name": "早芒種",
+      "event": "act31side"
+    },
+    "act31side_04": {
+      "name": "桑麻の交",
+      "event": "act31side"
+    },
+    "act31side_05": {
+      "name": "綾羅紡ぎ",
+      "event": "act31side"
+    },
+    "act31side_06": {
+      "name": "赤霞逆巻く",
+      "event": "act31side"
+    },
+    "act31side_07": {
+      "name": "四季を思う",
+      "event": "act31side"
+    },
+    "act31side_08": {
+      "name": "植因",
+      "event": "act31side"
+    },
+    "act31side_09": {
+      "name": "得果",
+      "event": "act31side"
+    },
+    "act31side_ex01": {
+      "name": "整地",
+      "event": "act31side",
+      "challenge": "初期配置されている<給水ポンプ>の向きが変更"
+    },
+    "act31side_ex02": {
+      "name": "催芽",
+      "event": "act31side",
+      "challenge": "<狂暴田鼷>の最大HPが大幅に上昇"
+    },
+    "act31side_ex03": {
+      "name": "育苗",
+      "event": "act31side",
+      "challenge": "一部の<水田>が汚染に侵された状態で開始"
+    },
+    "act31side_ex04": {
+      "name": "田植",
+      "event": "act31side",
+      "challenge": "<勿玷>の汚染された<水田>マス上からの攻撃時に発生する術ダメージが上昇する"
+    },
+    "act31side_ex05": {
+      "name": "灌漑",
+      "event": "act31side",
+      "challenge": "追加の敵が出現"
+    },
+    "act31side_ex06": {
+      "name": "追肥",
+      "event": "act31side",
+      "challenge": "<給水ポンプ>が使用不可になる"
+    },
+    "act31side_ex07": {
+      "name": "防除",
+      "event": "act31side",
+      "challenge": "<除穢>・<厭骯>が倒された際の汚染拡散範囲が大幅に拡大"
+    },
+    "act31side_ex08": {
+      "name": "刈入",
+      "event": "act31side",
+      "challenge": "一部の<水田>が汚染に侵された状態で開始"
+    },
+    "act31side_mo01": {
+      "name": "『争天時』",
+      "event": "act31side"
+    },
+    "act31side_s01": {
+      "name": "作物栽培庫",
+      "event": "act31side",
+      "challenge": "一部の<水田>が汚染に侵された状態で開始"
+    },
+    "act31side_s02": {
+      "name": "田地実験所",
+      "event": "act31side",
+      "challenge": "<水門>の所持数が減少"
+    },
+    "act31side_s03": {
+      "name": "環境観測所",
+      "event": "act31side",
+      "challenge": "追加の敵が出現"
+    },
+    "act31side_s04": {
+      "name": "育種実験室",
+      "event": "act31side",
+      "challenge": "<「祟」>のスキル【梭の如く】の発動に必要な汚染度が大幅に低下"
+    },
+    "act31side_tr01": {
+      "name": "農家の心得",
+      "event": "act31side"
+    },
+    "act31side_tr02": {
+      "name": "引水と浚渫",
+      "event": "act31side"
+    },
+    "act32side_01": {
+      "name": "近代都市テーマ展",
+      "event": "act32side"
+    },
+    "act32side_02": {
+      "name": "アシンメトリー庭園",
+      "event": "act32side"
+    },
+    "act32side_03": {
+      "name": "仮面舞踏会",
+      "event": "act32side"
+    },
+    "act32side_04": {
+      "name": "非伝統的芸術空間",
+      "event": "act32side"
+    },
+    "act32side_05": {
+      "name": "消防用通路",
+      "event": "act32side"
+    },
+    "act32side_06": {
+      "name": "反芸術運動",
+      "event": "act32side"
+    },
+    "act32side_07": {
+      "name": "非常口",
+      "event": "act32side"
+    },
+    "act32side_08": {
+      "name": "ダイビング",
+      "event": "act32side"
+    },
+    "act32side_ex01": {
+      "name": "ルーフバルコニー",
+      "event": "act32side",
+      "challenge": "戦場中の5つのマスが配置不可になる"
+    },
+    "act32side_ex02": {
+      "name": "展望回廊",
+      "event": "act32side",
+      "challenge": "追加の<源石爆弾>が出現し、上部のバリケードの補強がなくなる"
+    },
+    "act32side_ex03": {
+      "name": "壊れた壁",
+      "event": "act32side",
+      "challenge": "追加で<不敵な擲弾兵>が出現"
+    },
+    "act32side_ex04": {
+      "name": "突貫工事",
+      "event": "act32side",
+      "challenge": "初期所持コストが多くなる代わりに、自然回復しなくなる"
+    },
+    "act32side_ex05": {
+      "name": "入り組んだ廃墟",
+      "event": "act32side",
+      "challenge": "追加で<不敵な擲弾兵>が出現"
+    },
+    "act32side_ex06": {
+      "name": "危険物倉庫",
+      "event": "act32side",
+      "challenge": "【前衛】・【特殊】の配置コストが2倍"
+    },
+    "act32side_ex07": {
+      "name": "特別展示エリア",
+      "event": "act32side",
+      "challenge": "<マッテオの近衛兵>がブロックされていないとき、物理・術の被ダメージがさらに低下する"
+    },
+    "act32side_ex08": {
+      "name": "地に足つけて",
+      "event": "act32side",
+      "challenge": "追加で敵【エリート】が出現"
+    },
+    "act32side_mo01": {
+      "name": "突撃レポート",
+      "event": "act32side"
+    },
+    "act32side_tr01": {
+      "name": "「順序よくご入場ください」",
+      "event": "act32side"
+    },
+    "act33side_01": {
+      "name": "壮大な未来図",
+      "event": "act33side"
+    },
+    "act33side_02": {
+      "name": "運命は何処",
+      "event": "act33side"
+    },
+    "act33side_03": {
+      "name": "静かなる決別",
+      "event": "act33side"
+    },
+    "act33side_04": {
+      "name": "長き旅路",
+      "event": "act33side"
+    },
+    "act33side_05": {
+      "name": "激変する烽煙",
+      "event": "act33side"
+    },
+    "act33side_06": {
+      "name": "明滅する灯火",
+      "event": "act33side"
+    },
+    "act33side_07": {
+      "name": "顕現せし影",
+      "event": "act33side"
+    },
+    "act33side_08": {
+      "name": "結末へのカウントダウン",
+      "event": "act33side"
+    },
+    "act33side_09": {
+      "name": "物語の結末",
+      "event": "act33side"
+    },
+    "act33side_10": {
+      "name": "さようなら、さようなら",
+      "event": "act33side"
+    },
+    "act33side_ex01": {
+      "name": "旅の支度",
+      "event": "act33side",
+      "challenge": "追加の<サルカズ刀術隊長>が出現"
+    },
+    "act33side_ex02": {
+      "name": "息を殺して",
+      "event": "act33side",
+      "challenge": "敵の移動速度上昇"
+    },
+    "act33side_ex03": {
+      "name": "角を切り落として",
+      "event": "act33side",
+      "challenge": "追加の<放浪傭兵「ウィーバー」>が出現"
+    },
+    "act33side_ex04": {
+      "name": "全身を覆って",
+      "event": "act33side",
+      "challenge": "<賞金稼ぎ「大騎士」>の攻撃力とHPが大幅に上昇"
+    },
+    "act33side_ex05": {
+      "name": "荒野を抜けて",
+      "event": "act33side",
+      "challenge": "同時配置可能人数が6人まで減少"
+    },
+    "act33side_ex06": {
+      "name": "障害を越えて",
+      "event": "act33side",
+      "challenge": "戦場中の8つのマスが配置不可になる"
+    },
+    "act33side_ex07": {
+      "name": "艦船へと乗り込み",
+      "event": "act33side",
+      "challenge": "<フリー傭兵「リードギター」>の攻撃力と最大HPが大幅に上昇"
+    },
+    "act33side_ex08": {
+      "name": "死へと向かう",
+      "event": "act33side",
+      "challenge": "<障害物>の配置コストが大幅に増加"
+    },
+    "act33side_mo01": {
+      "name": "市街地掃討",
+      "event": "act33side"
+    },
+    "act33side_s01": {
+      "name": "暗殺作戦シミュレーション-1",
+      "event": "act33side",
+      "challenge": "追加の<放浪傭兵「ウィーバー」>が出現し、<放浪傭兵「ウィーバー」>のHPが大幅に上昇"
+    },
+    "act33side_s02": {
+      "name": "暗殺作戦シミュレーション-2",
+      "event": "act33side",
+      "challenge": "戦場中の6つのマスが配置不可になる"
+    },
+    "act33side_s03": {
+      "name": "暗殺作戦シミュレーション-3",
+      "event": "act33side",
+      "challenge": "<巫術バリスタ>が強化される"
+    },
+    "act33side_s04": {
+      "name": "暗殺作戦シミュレーション-4",
+      "event": "act33side",
+      "challenge": "戦場中の5つのマスが配置不可になる"
+    },
+    "act33side_tr01": {
+      "name": "カズデル実戦演習",
+      "event": "act33side"
+    },
+    "act34side_01": {
+      "name": "ファーストコンタクト",
+      "event": "act34side"
+    },
+    "act34side_02": {
+      "name": "評議による出迎え",
+      "event": "act34side"
+    },
+    "act34side_03": {
+      "name": "海雪の如く散る",
+      "event": "act34side"
+    },
+    "act34side_04": {
+      "name": "犠牲と代償",
+      "event": "act34side"
+    },
+    "act34side_05": {
+      "name": "不治の運命",
+      "event": "act34side"
+    },
+    "act34side_06": {
+      "name": "エーギル失格",
+      "event": "act34side"
+    },
+    "act34side_07": {
+      "name": "歴史の中より来たる",
+      "event": "act34side"
+    },
+    "act34side_08": {
+      "name": "「存続とは何か」",
+      "event": "act34side"
+    },
+    "act34side_09": {
+      "name": "文明の防壁",
+      "event": "act34side"
+    },
+    "act34side_ex01": {
+      "name": "屈辱を記す柱：無意味な争い",
+      "event": "act34side",
+      "challenge": "追加の敵が出現"
+    },
+    "act34side_ex02": {
+      "name": "記念台：エーギルの平和",
+      "event": "act34side",
+      "challenge": "<異光体ナース>の攻撃速度・移動速度・最大HPが上昇"
+    },
+    "act34side_ex03": {
+      "name": "大浴場：知識交わる地",
+      "event": "act34side",
+      "challenge": "一部の敵が変化"
+    },
+    "act34side_ex04": {
+      "name": "マグマ誘導橋：マントル脈動",
+      "event": "act34side",
+      "challenge": "戦闘開始時に追加の敵が出現"
+    },
+    "act34side_ex05": {
+      "name": "水脈ハブ：海流噴水",
+      "event": "act34side",
+      "challenge": "戦闘開始時に存在する<増殖甲羅>の数が減少"
+    },
+    "act34side_ex06": {
+      "name": "探査基地局：神秘の扉",
+      "event": "act34side",
+      "challenge": "<「呪われし者」>の攻撃力と最大HPが上昇"
+    },
+    "act34side_ex07": {
+      "name": "遺伝資源バンク：万物の宮殿",
+      "event": "act34side",
+      "challenge": "戦場中の1つのマスが配置不可になる"
+    },
+    "act34side_ex08": {
+      "name": "マルトゥスの闘智場",
+      "event": "act34side",
+      "challenge": "<「シーボーン」マルトゥス>の【進化への導き】により進化した個体の与える神経損傷が大幅に上昇、【人間性の捕虜】の発動頻度が上昇"
+    },
+    "act34side_tr01": {
+      "name": "ビーコン設置演習",
+      "event": "act34side"
+    },
+    "act35side_01": {
+      "name": "お祭り前の肩慣らし",
+      "event": "act35side"
+    },
+    "act35side_02": {
+      "name": "館内特殊作戦",
+      "event": "act35side"
+    },
+    "act35side_03": {
+      "name": "グランドバザールで会おう",
+      "event": "act35side"
+    },
+    "act35side_04": {
+      "name": "伝家の黄金サンダル",
+      "event": "act35side"
+    },
+    "act35side_05": {
+      "name": "働く展示物",
+      "event": "act35side"
+    },
+    "act35side_06": {
+      "name": "霧散する過去",
+      "event": "act35side"
+    },
+    "act35side_07": {
+      "name": "どっちがペット？",
+      "event": "act35side"
+    },
+    "act35side_08": {
+      "name": "黄砂の果てに",
+      "event": "act35side"
+    },
+    "act35side_09": {
+      "name": "過去に別れを",
+      "event": "act35side"
+    },
+    "act35side_ex01": {
+      "name": "泥棒と徴収係",
+      "event": "act35side",
+      "challenge": "<障害物>の所持数が大幅に減少"
+    },
+    "act35side_ex02": {
+      "name": "風に砕ける鏡",
+      "event": "act35side",
+      "challenge": "結晶除去の効率が大幅に低下"
+    },
+    "act35side_ex03": {
+      "name": "ひとすくいの宝石",
+      "event": "act35side",
+      "challenge": "<「飛び跳ねる一輪車」>の攻撃速度が大幅に上昇"
+    },
+    "act35side_ex04": {
+      "name": "盗まれた財布",
+      "event": "act35side",
+      "challenge": "戦闘開始時に追加の<「飛び跳ねる一輪車」>が出現"
+    },
+    "act35side_ex05": {
+      "name": "不幸な兵士",
+      "event": "act35side",
+      "challenge": "追加の<シロアリ隊長>が出現"
+    },
+    "act35side_ex06": {
+      "name": "偽パーディシャー",
+      "event": "act35side",
+      "challenge": "<地域文化エリアの大型カート>がステルス状態になる"
+    },
+    "act35side_ex07": {
+      "name": "狂ったペット",
+      "event": "act35side",
+      "challenge": "結晶除去の効率が大幅に低下"
+    },
+    "act35side_ex08": {
+      "name": "無冠の王と巡礼者",
+      "event": "act35side",
+      "challenge": "【特殊】使用禁止"
+    },
+    "act35side_mo01": {
+      "name": "平穏の訪れを願って",
+      "event": "act35side"
+    },
+    "act35side_s01": {
+      "name": "新生の中で歌い継がれる哲理",
+      "event": "act35side",
+      "challenge": "<ミオ、試練を与えし者>が結晶から得るバフ効果が大幅に強化される。<壊れた大きな壺>のHP減少速度が低下"
+    },
+    "act35side_s02": {
+      "name": "豊かさの中で花開く精神",
+      "event": "act35side",
+      "challenge": "<壊れた大きな壺>の進行ルートが変化。戦場中の2つのマスが配置不可になる"
+    },
+    "act35side_s03": {
+      "name": "ペン先に集まるビジョン",
+      "event": "act35side",
+      "challenge": "<「飛び跳ねる一輪車」>がステルス状態になる。戦場中の1つのマスが配置不可になる"
+    },
+    "act35side_s04": {
+      "name": "希望滴るレトリック",
+      "event": "act35side",
+      "challenge": "結晶マスに配置されている味方ユニットの攻撃速度がさらに低下"
+    },
+    "act35side_tr01": {
+      "name": "警備隊の演習",
+      "event": "act35side"
+    },
+    "act36side_01": {
+      "name": "オリジムシの田舎風",
+      "event": "act36side"
+    },
+    "act36side_02": {
+      "name": "密林解毒スープ",
+      "event": "act36side"
+    },
+    "act36side_03": {
+      "name": "黄金ニンジン",
+      "event": "act36side"
+    },
+    "act36side_04": {
+      "name": "串焼きと予言",
+      "event": "act36side"
+    },
+    "act36side_05": {
+      "name": "饗宴の図",
+      "event": "act36side"
+    },
+    "act36side_06": {
+      "name": "海鮮盛り",
+      "event": "act36side"
+    },
+    "act36side_07": {
+      "name": "ヘルシースナック",
+      "event": "act36side"
+    },
+    "act36side_08": {
+      "name": "ロドス大食堂",
+      "event": "act36side"
+    },
+    "act36side_ex01": {
+      "name": "フルーツ大収穫",
+      "event": "act36side",
+      "challenge": "空腹時にさらに多くのHPを失う。全ての敵の最大HPが大幅に上昇"
+    },
+    "act36side_ex02": {
+      "name": "スタミナサラダ",
+      "event": "act36side",
+      "challenge": "追加の<暴走食人花>が出現"
+    },
+    "act36side_ex03": {
+      "name": "グミの詰め合わせ",
+      "event": "act36side",
+      "challenge": "<簡易飼育オリジムシ>と<丹精飼育オリジムシ>がステルス状態になる"
+    },
+    "act36side_ex04": {
+      "name": "氷原ビュッフェ",
+      "event": "act36side",
+      "challenge": "空腹時にさらに多くのHPを失う"
+    },
+    "act36side_ex05": {
+      "name": "大酒宴",
+      "event": "act36side",
+      "challenge": "戦闘開始時に<完熟フルーツムシ>が出現しない"
+    },
+    "act36side_ex06": {
+      "name": "「殻」の中に潜む海",
+      "event": "act36side",
+      "challenge": "全ての敵の最大HPと攻撃力が大幅に上昇。<大鍋>の起動に必要な食材量が大幅に上昇"
+    },
+    "act36side_ex07": {
+      "name": "大地の味わい",
+      "event": "act36side",
+      "challenge": "<道路障害物>が出現"
+    },
+    "act36side_ex08": {
+      "name": "大食い王は誰だ",
+      "event": "act36side",
+      "challenge": "狂暴化状態の<「ケルベロス」>の攻撃力と移動速度が大幅に上昇"
+    },
+    "act36side_tr01": {
+      "name": "グルメガイド",
+      "event": "act36side"
+    },
+    "act37side_01": {
+      "name": "怨恨の残滓",
+      "event": "act37side"
+    },
+    "act37side_02": {
+      "name": "纏わりつく持病",
+      "event": "act37side"
+    },
+    "act37side_03": {
+      "name": "議会の決議",
+      "event": "act37side"
+    },
+    "act37side_04": {
+      "name": "アルコールと偽薬",
+      "event": "act37side"
+    },
+    "act37side_05": {
+      "name": "鉄クズとリベット",
+      "event": "act37side"
+    },
+    "act37side_06": {
+      "name": "「晩餐宣言」",
+      "event": "act37side"
+    },
+    "act37side_07": {
+      "name": "錆びた王冠",
+      "event": "act37side"
+    },
+    "act37side_08": {
+      "name": "戦火が鋳直した剣",
+      "event": "act37side"
+    },
+    "act37side_09": {
+      "name": "英雄の幕引き",
+      "event": "act37side"
+    },
+    "act37side_ex01": {
+      "name": "城壁機動戦",
+      "event": "act37side",
+      "challenge": "全ての敵が出現時に<組み立て前の刃>を所持"
+    },
+    "act37side_ex02": {
+      "name": "秘密通路突撃",
+      "event": "act37side",
+      "challenge": "<「町内自治団」隊長>の攻撃力が上昇し、ステルス状態になる"
+    },
+    "act37side_ex03": {
+      "name": "祭壇破壊",
+      "event": "act37side",
+      "challenge": "<「町内自治団」隊長>の攻撃力が上昇"
+    },
+    "act37side_ex04": {
+      "name": "通信帯域干渉",
+      "event": "act37side",
+      "challenge": "<「ミルスカー」の精鋭傭兵>と<大容量物資輸送艇>の最大HPが増加"
+    },
+    "act37side_ex05": {
+      "name": "工場原料確保",
+      "event": "act37side",
+      "challenge": "一部の<軍事工場指令基地>が消滅する"
+    },
+    "act37side_ex06": {
+      "name": "中央区正面にて",
+      "event": "act37side",
+      "challenge": "<「ゴーグル」の荒くれ者>が<アーツユニットの部品>を所持した状態で出現"
+    },
+    "act37side_ex07": {
+      "name": "「安息角作戦」",
+      "event": "act37side",
+      "challenge": "追加の<大容量物資輸送艇>が出現し、一部の<大容量物資輸送艇>の初期位置が変化"
+    },
+    "act37side_ex08": {
+      "name": "玉座の前",
+      "event": "act37side",
+      "challenge": "<「帝国の残光」アリステア>の攻撃範囲が戦場全体まで拡大"
+    },
+    "act37side_tr01": {
+      "name": "補給問題",
+      "event": "act37side"
+    },
+    "act38side_01": {
+      "name": "迷走",
+      "event": "act38side"
+    },
+    "act38side_02": {
+      "name": "選択の余地",
+      "event": "act38side"
+    },
+    "act38side_03": {
+      "name": "悪客万来",
+      "event": "act38side"
+    },
+    "act38side_04": {
+      "name": "体裁ある来客",
+      "event": "act38side"
+    },
+    "act38side_05": {
+      "name": "「新しい人生へ」",
+      "event": "act38side"
+    },
+    "act38side_06": {
+      "name": "「復讐するは我にあり」",
+      "event": "act38side"
+    },
+    "act38side_07": {
+      "name": "幕開けの時",
+      "event": "act38side"
+    },
+    "act38side_08": {
+      "name": "無私の鉄茨",
+      "event": "act38side"
+    },
+    "act38side_09": {
+      "name": "狼群と群狼",
+      "event": "act38side"
+    },
+    "act38side_10": {
+      "name": "銃声",
+      "event": "act38side"
+    },
+    "act38side_ex01": {
+      "name": "おやつの配達",
+      "event": "act38side",
+      "challenge": "<花火打上装置>の最大HPが大幅に減少"
+    },
+    "act38side_ex02": {
+      "name": "熱狂のパレード",
+      "event": "act38side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act38side_ex03": {
+      "name": "移動遊園地",
+      "event": "act38side",
+      "challenge": "<パレードのおやつカート>の攻撃力が大幅に上昇"
+    },
+    "act38side_ex04": {
+      "name": "貧民街",
+      "event": "act38side",
+      "challenge": "全ての味方のブロック数-1"
+    },
+    "act38side_ex05": {
+      "name": "火花の行進曲",
+      "event": "act38side",
+      "challenge": "戦闘開始時に<「グルメデリバリー」>が出現"
+    },
+    "act38side_ex06": {
+      "name": "街頭パフォーマンス",
+      "event": "act38side",
+      "challenge": "<花火打上装置>の導火線の火が弱まる"
+    },
+    "act38side_ex07": {
+      "name": "花火を望む展望台",
+      "event": "act38side",
+      "challenge": "初期配置されている<プロの競演者>の進行ルートが変化"
+    },
+    "act38side_ex08": {
+      "name": "狂宴の主",
+      "event": "act38side",
+      "challenge": "全ての味方ユニットの再配置時間が増加"
+    },
+    "act38side_s01": {
+      "name": "果てなき悪戯",
+      "event": "act38side",
+      "challenge": "<グルメデリバリー>が<「泥酔お祭り」号>に変化し、全ての味方のブロック数-1"
+    },
+    "act38side_s02": {
+      "name": "混沌の共謀者",
+      "event": "act38side",
+      "challenge": "<パレードのジャズ奏者>が<「グルメデリバリー」>に変化"
+    },
+    "act38side_s03": {
+      "name": "慌ただしいステップ",
+      "event": "act38side",
+      "challenge": "<花火打上装置>の導火線燃焼速度が低下"
+    },
+    "act38side_s04": {
+      "name": "ゲームの終わり",
+      "event": "act38side",
+      "challenge": "追加の<パレードのおやつカート>が出現"
+    },
+    "act38side_s05": {
+      "name": "荒蕪なるカーテンコール",
+      "event": "act38side",
+      "challenge": "追加の<熱烈リードダンサー>が出現し、<プロの競演者>が<パレードのおやつカート>に変化"
+    },
+    "act38side_sp01": {
+      "name": "花火ショーのリハーサル",
+      "event": "act38side"
+    },
+    "act38side_sp02": {
+      "name": "即興花火ショー",
+      "event": "act38side"
+    },
+    "act38side_sp03": {
+      "name": "カルネヴァーレ花火ショー",
+      "event": "act38side"
+    },
+    "act38side_tr01": {
+      "name": "『花火取締規則』",
+      "event": "act38side"
+    },
+    "act39side_01": {
+      "name": "白き海に吊るされて",
+      "event": "act39side"
+    },
+    "act39side_02": {
+      "name": "脚部切断療法",
+      "event": "act39side"
+    },
+    "act39side_03": {
+      "name": "血塗れのダンス",
+      "event": "act39side"
+    },
+    "act39side_04": {
+      "name": "驚きに満ちた再会",
+      "event": "act39side"
+    },
+    "act39side_05": {
+      "name": "過去の灯りを消して",
+      "event": "act39side"
+    },
+    "act39side_06": {
+      "name": "退路燃えぬれば",
+      "event": "act39side"
+    },
+    "act39side_07": {
+      "name": "我がコンパス",
+      "event": "act39side"
+    },
+    "act39side_08": {
+      "name": "目撃、征服、定義",
+      "event": "act39side"
+    },
+    "act39side_ex01": {
+      "name": "アーロン旧跡",
+      "event": "act39side",
+      "challenge": "<無鉄砲水夫>がステルス状態になる"
+    },
+    "act39side_ex02": {
+      "name": "陸港遺跡",
+      "event": "act39side",
+      "challenge": "<ソルトキャノン>の攻撃力が大幅に上昇"
+    },
+    "act39side_ex03": {
+      "name": "塩花の畑",
+      "event": "act39side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act39side_ex04": {
+      "name": "鳴鱗の原野",
+      "event": "act39side",
+      "challenge": "戦場に追加で<ホラーコック>が2体出現"
+    },
+    "act39side_ex05": {
+      "name": "星河の水鏡",
+      "event": "act39side",
+      "challenge": "<ホラーコック>による物理と術のダメージ軽減率が上昇"
+    },
+    "act39side_ex06": {
+      "name": "塩鱗獣の墓場",
+      "event": "act39side",
+      "challenge": "【重装】・【特殊】使用禁止"
+    },
+    "act39side_ex07": {
+      "name": "ソルトシップの残骸",
+      "event": "act39side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act39side_ex08": {
+      "name": "塩海の果て",
+      "event": "act39side",
+      "challenge": "<美声水兵長>が<無鉄砲水夫>を召喚する間隔が短縮"
+    },
+    "act39side_tr01": {
+      "name": "海賊の素養",
+      "event": "act39side"
+    },
+    "act3bossrush_01": {
+      "name": "適者生存",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_02": {
+      "name": "恐怖と血色",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_03": {
+      "name": "不測の淵",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_04": {
+      "name": "信ずる者の行方",
+      "event": "act3bossrush"
+    },
+    "act3bossrush_fin04": {
+      "name": "信ずる者の行方",
+      "event": "act3bossrush"
+    },
+    "act40side_01": {
+      "name": "一清二白",
+      "event": "act40side"
+    },
+    "act40side_02": {
+      "name": "糖瓜粘",
+      "event": "act40side"
+    },
+    "act40side_03": {
+      "name": "油潑撦麺",
+      "event": "act40side"
+    },
+    "act40side_04": {
+      "name": "雪裡蕻",
+      "event": "act40side"
+    },
+    "act40side_05": {
+      "name": "醍醐湯",
+      "event": "act40side"
+    },
+    "act40side_06": {
+      "name": "勝肉火方",
+      "event": "act40side"
+    },
+    "act40side_07": {
+      "name": "五省盤",
+      "event": "act40side"
+    },
+    "act40side_08": {
+      "name": "黄玉蔵心",
+      "event": "act40side"
+    },
+    "act40side_09": {
+      "name": "長寿麺",
+      "event": "act40side"
+    },
+    "act40side_ex01": {
+      "name": "酸",
+      "event": "act40side",
+      "challenge": "追加の<「飽食」>が出現"
+    },
+    "act40side_ex02": {
+      "name": "甘",
+      "event": "act40side",
+      "challenge": "追加の<漂香>が出現"
+    },
+    "act40side_ex03": {
+      "name": "苦",
+      "event": "act40side",
+      "challenge": "<障害物>の配置可能数が大幅に減少"
+    },
+    "act40side_ex04": {
+      "name": "辣",
+      "event": "act40side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act40side_ex05": {
+      "name": "鹹",
+      "event": "act40side",
+      "challenge": "追加の<「本音」>が出現"
+    },
+    "act40side_ex06": {
+      "name": "鮮",
+      "event": "act40side",
+      "challenge": "追加の<招財>が出現"
+    },
+    "act40side_ex07": {
+      "name": "渋",
+      "event": "act40side",
+      "challenge": "<竈台>と<破棄された竈台>の位置が変更、一部の敵が変更"
+    },
+    "act40side_ex08": {
+      "name": "百味霊明",
+      "event": "act40side",
+      "challenge": "<竈台>の起動に必要なSPが増加"
+    },
+    "act40side_mo01": {
+      "name": "一日三食",
+      "event": "act40side"
+    },
+    "act40side_s01": {
+      "name": "周歳宴",
+      "event": "act40side",
+      "challenge": "<「廃食」>の召喚スキルのクールタイムが減少"
+    },
+    "act40side_s02": {
+      "name": "新婚宴",
+      "event": "act40side",
+      "challenge": "【補助】・【特殊】の配置コストが3倍"
+    },
+    "act40side_s03": {
+      "name": "寿辰宴",
+      "event": "act40side",
+      "challenge": "<「飲露餐風」>の与ダメージが上昇"
+    },
+    "act40side_s04": {
+      "name": "白事宴",
+      "event": "act40side",
+      "challenge": "<無謂>の最大HPが上昇"
+    },
+    "act40side_tr01": {
+      "name": "翡翠墨玉",
+      "event": "act40side"
+    },
+    "act41side_01": {
+      "name": "巻頭の序文",
+      "event": "act41side"
+    },
+    "act41side_02": {
+      "name": "単なる別れ",
+      "event": "act41side"
+    },
+    "act41side_03": {
+      "name": "不安と衝動",
+      "event": "act41side"
+    },
+    "act41side_04": {
+      "name": "在りし日のステップ",
+      "event": "act41side"
+    },
+    "act41side_05": {
+      "name": "炎に溺れる",
+      "event": "act41side"
+    },
+    "act41side_06": {
+      "name": "迷い人",
+      "event": "act41side"
+    },
+    "act41side_07": {
+      "name": "灯火を燃やす者",
+      "event": "act41side"
+    },
+    "act41side_08": {
+      "name": "夜明けの時",
+      "event": "act41side"
+    },
+    "act41side_ex01": {
+      "name": "幕の向こう",
+      "event": "act41side",
+      "challenge": "<抜け殻>が出現しない"
+    },
+    "act41side_ex02": {
+      "name": "かがり火占い",
+      "event": "act41side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act41side_ex03": {
+      "name": "暖かな春のパレード",
+      "event": "act41side",
+      "challenge": "<ミチビキソウ>がステルス状態になる"
+    },
+    "act41side_ex04": {
+      "name": "窓辺の人形",
+      "event": "act41side",
+      "challenge": "地形や敵が一部変化"
+    },
+    "act41side_ex05": {
+      "name": "五月の樹",
+      "event": "act41side",
+      "challenge": "戦場に追加で<盾と壁>が4体出現"
+    },
+    "act41side_ex06": {
+      "name": "歌うべき時",
+      "event": "act41side",
+      "challenge": "<盾と壁>の初期位置が変化"
+    },
+    "act41side_ex07": {
+      "name": "花輪",
+      "event": "act41side",
+      "challenge": "戦場中の5つのマスが配置不可になる"
+    },
+    "act41side_ex08": {
+      "name": "冠",
+      "event": "act41side",
+      "challenge": "戦場に追加で<盾と壁>が2体出現"
+    },
+    "act41side_tr01": {
+      "name": "霧払う音",
+      "event": "act41side"
+    },
+    "act42side_01": {
+      "name": "叙階",
+      "event": "act42side"
+    },
+    "act42side_02": {
+      "name": "祈り",
+      "event": "act42side"
+    },
+    "act42side_03": {
+      "name": "礼拝",
+      "event": "act42side"
+    },
+    "act42side_04": {
+      "name": "求道",
+      "event": "act42side"
+    },
+    "act42side_05": {
+      "name": "共融",
+      "event": "act42side"
+    },
+    "act42side_06": {
+      "name": "告解",
+      "event": "act42side"
+    },
+    "act42side_07": {
+      "name": "葬儀",
+      "event": "act42side"
+    },
+    "act42side_08": {
+      "name": "巡礼",
+      "event": "act42side"
+    },
+    "act42side_09": {
+      "name": "釈義",
+      "event": "act42side"
+    },
+    "act42side_10": {
+      "name": "降誕",
+      "event": "act42side"
+    },
+    "act42side_ex01": {
+      "name": "サンクタの生態園",
+      "event": "act42side",
+      "challenge": "全ての敵の術耐性が上昇"
+    },
+    "act42side_ex02": {
+      "name": "快夢の大教会堂",
+      "event": "act42side",
+      "challenge": "<「サンクタの仰け反り」>の最大HPが上昇"
+    },
+    "act42side_ex03": {
+      "name": "万民の聖食堂",
+      "event": "act42side",
+      "challenge": "<聖堂射手ごっこ>が出現しない"
+    },
+    "act42side_ex04": {
+      "name": "羽獣の止まり木",
+      "event": "act42side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act42side_ex05": {
+      "name": "聖徒の祈りの場",
+      "event": "act42side",
+      "challenge": "<聖徒祈祷像>と<「総主教」>のバリア付与速度が上昇"
+    },
+    "act42side_ex06": {
+      "name": "信仰蒸留室",
+      "event": "act42side",
+      "challenge": "<ベテラン聖堂宣教師>のスキル継続時間が上昇"
+    },
+    "act42side_ex07": {
+      "name": "最初の育児室",
+      "event": "act42side",
+      "challenge": "同時配置可能人数-2"
+    },
+    "act42side_ex08": {
+      "name": "「ラテラーノという名のパズル」",
+      "event": "act42side",
+      "challenge": "【術師】・【医療】の配置コストが2倍"
+    },
+    "act42side_s01": {
+      "name": "スイーツ博覧会",
+      "event": "act42side",
+      "challenge": "追加の敵が出現、一部の<ジェラート供給所>の初期陣営が変更"
+    },
+    "act42side_s02": {
+      "name": "布教演習",
+      "event": "act42side",
+      "challenge": "追加の敵が出現、<荒野の精鋭盗賊>がステルス状態になる"
+    },
+    "act42side_s03": {
+      "name": "「軍事パレード」",
+      "event": "act42side",
+      "challenge": "追加の敵が出現、<ベテラン聖堂保育士>の最大HPが上昇"
+    },
+    "act42side_s04": {
+      "name": "万国サミット",
+      "event": "act42side",
+      "challenge": "<腐敗凝集使徒>の配置とルートが変化"
+    },
+    "act42side_s05": {
+      "name": "授律の秘跡",
+      "event": "act42side",
+      "challenge": "<「聖徒」>が【根源を辿る儀式】を追加で1回行う"
+    },
+    "act42side_tr01": {
+      "name": "聖都の異常",
+      "event": "act42side"
+    },
+    "act43side_01": {
+      "name": "リハーサルの日",
+      "event": "act43side"
+    },
+    "act43side_02": {
+      "name": "悲劇のリハーサル",
+      "event": "act43side"
+    },
+    "act43side_03": {
+      "name": "ドラマチックに",
+      "event": "act43side"
+    },
+    "act43side_04": {
+      "name": "支離滅裂な早朝",
+      "event": "act43side"
+    },
+    "act43side_05": {
+      "name": "いずれまた逢おう",
+      "event": "act43side"
+    },
+    "act43side_06": {
+      "name": "巻き戻された独白",
+      "event": "act43side"
+    },
+    "act43side_07": {
+      "name": "「緋き貴石」の歌声",
+      "event": "act43side"
+    },
+    "act43side_08": {
+      "name": "舞台上の挨拶",
+      "event": "act43side"
+    },
+    "act43side_ex01": {
+      "name": "埃塗れの小道具部屋",
+      "event": "act43side",
+      "challenge": "所持コストの自然回復速度が低下"
+    },
+    "act43side_ex02": {
+      "name": "楽屋",
+      "event": "act43side",
+      "challenge": "【特殊】の配置コストが1.5倍に増加"
+    },
+    "act43side_ex03": {
+      "name": "撮影スタジオ",
+      "event": "act43side",
+      "challenge": "追加の<本心に従うデザイナー>が出現"
+    },
+    "act43side_ex04": {
+      "name": "ロケ地",
+      "event": "act43side",
+      "challenge": "追加の<芸術に浸るエキストラ>が出現し、さらにステルス状態になる"
+    },
+    "act43side_ex05": {
+      "name": "映写室",
+      "event": "act43side",
+      "challenge": "戦場に追加で<照明機材>が出現"
+    },
+    "act43side_ex06": {
+      "name": "移動式セルフバー",
+      "event": "act43side",
+      "challenge": "<照明機材>の最大HPが上昇"
+    },
+    "act43side_ex07": {
+      "name": "エキストラの集合場所",
+      "event": "act43side",
+      "challenge": "戦場中の1つのマスが配置不可になり、<自我を持つマネキン>の移動速度が上昇"
+    },
+    "act43side_ex08": {
+      "name": "舞台への無限階段",
+      "event": "act43side",
+      "challenge": "一部の敵が変化"
+    },
+    "act43side_tr01": {
+      "name": "間奏曲",
+      "event": "act43side"
+    },
+    "act44side_01": {
+      "name": "極道の流儀",
+      "event": "act44side"
+    },
+    "act44side_02": {
+      "name": "心霊特集",
+      "event": "act44side"
+    },
+    "act44side_03": {
+      "name": "夜逃げの誘い",
+      "event": "act44side"
+    },
+    "act44side_04": {
+      "name": "百物語",
+      "event": "act44side"
+    },
+    "act44side_05": {
+      "name": "遺恨",
+      "event": "act44side"
+    },
+    "act44side_06": {
+      "name": "渦中",
+      "event": "act44side"
+    },
+    "act44side_07": {
+      "name": "冷月",
+      "event": "act44side"
+    },
+    "act44side_08": {
+      "name": "往く川の流れ",
+      "event": "act44side"
+    },
+    "act44side_ex01": {
+      "name": "青葉ビリヤード場",
+      "event": "act44side",
+      "challenge": "「ある種の天命」が敵にぶつかった時に得られる「祝福」が大幅に減少"
+    },
+    "act44side_ex02": {
+      "name": "疾風スケート場",
+      "event": "act44side",
+      "challenge": "<風遁宗師>がより早く飛び上がる"
+    },
+    "act44side_ex03": {
+      "name": "浪切温泉",
+      "event": "act44side",
+      "challenge": "「強運」の発動に必要な「祝福」が増加"
+    },
+    "act44side_ex04": {
+      "name": "鳴瓶坂ボウリング場",
+      "event": "act44side",
+      "challenge": "<天命襲来>の起動に必要なSPが増加"
+    },
+    "act44side_ex05": {
+      "name": "鍛魂ゲームセンター",
+      "event": "act44side",
+      "challenge": "追加の敵が出現"
+    },
+    "act44side_ex06": {
+      "name": "あなたの時代の上に",
+      "event": "act44side",
+      "challenge": "<水遁宗師>の最大HPが大幅に上昇"
+    },
+    "act44side_ex07": {
+      "name": "鮮やかに弾ける泡沫",
+      "event": "act44side",
+      "challenge": "<澪>の攻撃力と最大HPが上昇"
+    },
+    "act44side_ex08": {
+      "name": "砕け散る夢",
+      "event": "act44side",
+      "challenge": "<「斬」>の配置コストが上昇"
+    },
+    "act44side_s01": {
+      "name": "おみくじ",
+      "event": "act44side",
+      "challenge": "<土遁宗師>がより早く動き出す"
+    },
+    "act44side_s02": {
+      "name": "祓えの雨",
+      "event": "act44side",
+      "challenge": "<雷遁宗師>がステルス状態になる"
+    },
+    "act44side_s03": {
+      "name": "逢魔が時",
+      "event": "act44side",
+      "challenge": "戦場中の2つのマスが配置不可になる"
+    },
+    "act44side_s04": {
+      "name": "罪業",
+      "event": "act44side",
+      "challenge": "<三船光平>が【深謀遠慮】を使用する頻度が上昇"
+    },
+    "act44side_sp01": {
+      "name": "起点",
+      "event": "act44side"
+    },
+    "act44side_sp02": {
+      "name": "跳弾の角度",
+      "event": "act44side"
+    },
+    "act44side_sp03": {
+      "name": "弧を描き循環へ",
+      "event": "act44side"
+    },
+    "act44side_tr01": {
+      "name": "迫りくる天命",
+      "event": "act44side"
+    },
+    "act44side_tr02": {
+      "name": "スノーノイズ",
+      "event": "act44side"
+    },
+    "act45side_01": {
+      "name": "窓際で見る夢",
+      "event": "act45side"
+    },
+    "act45side_02": {
+      "name": "静かな廊下の端と端",
+      "event": "act45side"
+    },
+    "act45side_03": {
+      "name": "音楽室を照らす光",
+      "event": "act45side"
+    },
+    "act45side_04": {
+      "name": "客間の迷宮",
+      "event": "act45side"
+    },
+    "act45side_05": {
+      "name": "マスカレードへの招待状",
+      "event": "act45side"
+    },
+    "act45side_06": {
+      "name": "反響する大広間",
+      "event": "act45side"
+    },
+    "act45side_07": {
+      "name": "永遠に輝くアルバム",
+      "event": "act45side"
+    },
+    "act45side_08": {
+      "name": "童話のプロローグ",
+      "event": "act45side"
+    },
+    "act45side_ex01": {
+      "name": "第一章・お菓子の家",
+      "event": "act45side",
+      "challenge": "<月光>に照らされた敵の攻撃速度がさらに上昇、<飾り付けマスター>が風船を最大まで膨らませる際に獲得するバリアの被ダメージ吸収可能量が大幅に上昇"
+    },
+    "act45side_ex02": {
+      "name": "第二章・おもちゃ箱",
+      "event": "act45side",
+      "challenge": "防御力が上昇した追加の<闇のゼンマイ召使い>が出現"
+    },
+    "act45side_ex03": {
+      "name": "第三章・ひらめく翼",
+      "event": "act45side",
+      "challenge": "<うきうきカールトン>の最大HPが大幅に上昇"
+    },
+    "act45side_ex04": {
+      "name": "第四章・やさしい瞬き",
+      "event": "act45side",
+      "challenge": "<ウォルフゴースト>の攻撃範囲が拡大、攻撃速度が低下"
+    },
+    "act45side_ex05": {
+      "name": "第五章・ふかふかの布団",
+      "event": "act45side",
+      "challenge": "<熟睡の随伴獣>の移動速度が上昇、戦場中の1つのマスが配置不可になる"
+    },
+    "act45side_ex06": {
+      "name": "第六章・鏡中のティータイム",
+      "event": "act45side",
+      "challenge": "追加の<「羽化する夢」>が出現"
+    },
+    "act45side_ex07": {
+      "name": "第七章・月下の夢",
+      "event": "act45side",
+      "challenge": "<熟睡の随伴獣>の移動速度と最大HPが大幅に上昇"
+    },
+    "act45side_ex08": {
+      "name": "童話のエピローグ",
+      "event": "act45side",
+      "challenge": "<Morpheus>が【うつろう夢】で獲得するバリアの値が上昇、【絡みつく夢】の攻撃力が上昇し、撃破された味方ユニットが宙吊りにされる時間が増加"
+    },
+    "act45side_tr01": {
+      "name": "城外の月明かり",
+      "event": "act45side"
+    },
+    "act46side_01": {
+      "name": "悲嘆の声",
+      "event": "act46side"
+    },
+    "act46side_02": {
+      "name": "甘き隣人",
+      "event": "act46side"
+    },
+    "act46side_03": {
+      "name": "雪と茂みの中で",
+      "event": "act46side"
+    },
+    "act46side_04": {
+      "name": "同じ茎より出でるもの",
+      "event": "act46side"
+    },
+    "act46side_05": {
+      "name": "雪の夜を独り往く",
+      "event": "act46side"
+    },
+    "act46side_06": {
+      "name": "翡翠の緑",
+      "event": "act46side"
+    },
+    "act46side_07": {
+      "name": "心を焦がす炎",
+      "event": "act46side"
+    },
+    "act46side_08": {
+      "name": "道半ばの宣告",
+      "event": "act46side"
+    },
+    "act46side_09": {
+      "name": "冷たき刃を引き抜いて",
+      "event": "act46side"
+    },
+    "act46side_10": {
+      "name": "我らのイェラガンドに",
+      "event": "act46side"
+    },
+    "act46side_ex01": {
+      "name": "清き水を口にせよ",
+      "event": "act46side",
+      "challenge": "戦闘開始時に追加の<イスビット高台>が出現"
+    },
+    "act46side_ex02": {
+      "name": "隣人を敬うべし",
+      "event": "act46side",
+      "challenge": "<堅氷ひっくり甲羅>と<ストリスビット>のHPが追加で上昇"
+    },
+    "act46side_ex03": {
+      "name": "外敵を御すべし",
+      "event": "act46side",
+      "challenge": "<堅氷ひっくり甲羅>のHPが追加で上昇"
+    },
+    "act46side_ex04": {
+      "name": "熱せば止めよ",
+      "event": "act46side",
+      "challenge": "1つの雪崩警告エリアの初期雪崩警戒値が増加"
+    },
+    "act46side_ex05": {
+      "name": "毛皮を纏うべし",
+      "event": "act46side",
+      "challenge": "追加の敵が出現"
+    },
+    "act46side_ex06": {
+      "name": "季節に合わせ農作すべし",
+      "event": "act46side",
+      "challenge": "戦場中の5つのマスが配置不可になる"
+    },
+    "act46side_ex07": {
+      "name": "石を以て石を取れ",
+      "event": "act46side",
+      "challenge": "追加の雪崩警告エリアが出現"
+    },
+    "act46side_ex08": {
+      "name": "人の名において",
+      "event": "act46side",
+      "challenge": "全ての味方の攻撃速度-20"
+    },
+    "act46side_s01": {
+      "name": "雪合戦",
+      "event": "act46side",
+      "challenge": "1つの雪崩警告エリアの位置が変化"
+    },
+    "act46side_s02": {
+      "name": "雪だるま作り",
+      "event": "act46side",
+      "challenge": "戦闘開始時に追加の<ダダッコ>が雪崩警告エリア内に出現"
+    },
+    "act46side_s03": {
+      "name": "雪っ子",
+      "event": "act46side",
+      "challenge": "1つの雪崩警告エリア内の<巫女像>の向きが変化"
+    },
+    "act46side_s04": {
+      "name": "雪に響く歌",
+      "event": "act46side",
+      "challenge": "一部の<「ジェットボンバー」>が<ツヤツヤユキガサタケ>に変化"
+    },
+    "act46side_s05": {
+      "name": "雪と私と雪",
+      "event": "act46side",
+      "challenge": "【前衛】・【重装】の配置コストが2倍"
+    },
+    "act46side_tr01": {
+      "name": "初めのひとひら",
+      "event": "act46side"
+    },
+    "act47side_01": {
+      "name": "騒がしい空",
+      "event": "act47side"
+    },
+    "act47side_02": {
+      "name": "闖入者",
+      "event": "act47side"
+    },
+    "act47side_03": {
+      "name": "落下保護",
+      "event": "act47side"
+    },
+    "act47side_04": {
+      "name": "晴天の乱流",
+      "event": "act47side"
+    },
+    "act47side_05": {
+      "name": "アイコンタクト",
+      "event": "act47side"
+    },
+    "act47side_06": {
+      "name": "交差した航路",
+      "event": "act47side"
+    },
+    "act47side_07": {
+      "name": "発着場",
+      "event": "act47side"
+    },
+    "act47side_08": {
+      "name": "止まり木",
+      "event": "act47side"
+    },
+    "act47side_ex01": {
+      "name": "名物ドリンクの自販機",
+      "event": "act47side",
+      "challenge": "全ての敵の移動速度が大幅に上昇"
+    },
+    "act47side_ex02": {
+      "name": "深夜のレストラン",
+      "event": "act47side",
+      "challenge": "追加の<空覆うジャム・トースター>が出現、<空覆うジャム・トースター>の最大HPが上昇"
+    },
+    "act47side_ex03": {
+      "name": "お掃除体験カプセル",
+      "event": "act47side",
+      "challenge": "追加の敵が出現"
+    },
+    "act47side_ex04": {
+      "name": "バルーンパーティー",
+      "event": "act47side",
+      "challenge": "<バーンド・プロペラ>がステルス状態になる"
+    },
+    "act47side_ex05": {
+      "name": "フライト・ラボ",
+      "event": "act47side",
+      "challenge": "戦闘開始時に存在する<高性能熱気球>の数が減少"
+    },
+    "act47side_ex06": {
+      "name": "未来の農業",
+      "event": "act47side",
+      "challenge": "追加の敵が出現"
+    },
+    "act47side_ex07": {
+      "name": "緊急ジャンプ台",
+      "event": "act47side",
+      "challenge": "【狙撃】・【術師】の配置コストが2倍"
+    },
+    "act47side_ex08": {
+      "name": "スカイウェル",
+      "event": "act47side",
+      "challenge": "【忘却に帰す】命中時、即座に浮力-1"
+    },
+    "act47side_tr01": {
+      "name": "高空病",
+      "event": "act47side"
+    },
+    "act48side_01": {
+      "name": "仕事と過ぎ行く日々",
+      "event": "act48side"
+    },
+    "act48side_02": {
+      "name": "定められた終点",
+      "event": "act48side"
+    },
+    "act48side_03": {
+      "name": "解けない謎",
+      "event": "act48side"
+    },
+    "act48side_04": {
+      "name": "滑り落ちるもの",
+      "event": "act48side"
+    },
+    "act48side_05": {
+      "name": "合流",
+      "event": "act48side"
+    },
+    "act48side_06": {
+      "name": "往日の詩",
+      "event": "act48side"
+    },
+    "act48side_07": {
+      "name": "急襲",
+      "event": "act48side"
+    },
+    "act48side_08": {
+      "name": "神託の顕現",
+      "event": "act48side"
+    },
+    "act48side_ex01": {
+      "name": "入場曲",
+      "event": "act48side",
+      "challenge": "追加の<祭司学院上級生>が出現"
+    },
+    "act48side_ex02": {
+      "name": "背景",
+      "event": "act48side",
+      "challenge": "<障害物>の所持数が大幅に減少"
+    },
+    "act48side_ex03": {
+      "name": "テーマ",
+      "event": "act48side",
+      "challenge": "<失望した彫像>の攻撃範囲が大幅に拡大"
+    },
+    "act48side_ex04": {
+      "name": "転換",
+      "event": "act48side",
+      "challenge": "<イリオスの鉄駄獣>の最大HPが上昇"
+    },
+    "act48side_ex05": {
+      "name": "陳述",
+      "event": "act48side",
+      "challenge": "追加の敵が出現"
+    },
+    "act48side_ex06": {
+      "name": "反論",
+      "event": "act48side",
+      "challenge": "【狙撃】・【術師】の配置コストが3倍"
+    },
+    "act48side_ex07": {
+      "name": "最高潮",
+      "event": "act48side",
+      "challenge": "戦闘開始時に追加の<失望した彫像>が出現"
+    },
+    "act48side_ex08": {
+      "name": "合唱曲",
+      "event": "act48side",
+      "challenge": "<「復讐者」クサントス>および<「無数のイサコス」>の進行ルートが変化し、一部の敵が変化"
+    },
+    "act48side_tr01": {
+      "name": "郷に入っては郷に従え",
+      "event": "act48side"
+    },
+    "act49side_01": {
+      "name": "激石波",
+      "event": "act49side"
+    },
+    "act49side_02": {
+      "name": "大頭鬼",
+      "event": "act49side"
+    },
+    "act49side_03": {
+      "name": "聚墨痕",
+      "event": "act49side"
+    },
+    "act49side_04": {
+      "name": "小雪崩",
+      "event": "act49side"
+    },
+    "act49side_05": {
+      "name": "双飛燕",
+      "event": "act49side"
+    },
+    "act49side_06": {
+      "name": "裹鋒",
+      "event": "act49side"
+    },
+    "act49side_07": {
+      "name": "相思断",
+      "event": "act49side"
+    },
+    "act49side_08": {
+      "name": "金錯刀",
+      "event": "act49side"
+    },
+    "act49side_09": {
+      "name": "気合",
+      "event": "act49side"
+    },
+    "act49side_10": {
+      "name": "鎮神頭",
+      "event": "act49side"
+    },
+    "act49side_11": {
+      "name": "長生劫",
+      "event": "act49side"
+    },
+    "act49side_ex01": {
+      "name": "『談軼』",
+      "event": "act49side",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act49side_ex02": {
+      "name": "『夜話』",
+      "event": "act49side",
+      "challenge": "活字印が印字する際のダメージが上昇"
+    },
+    "act49side_ex03": {
+      "name": "『逸聞』",
+      "event": "act49side",
+      "challenge": "戦闘開始時に追加の<扶潮・帰>が出現"
+    },
+    "act49side_ex04": {
+      "name": "『蒙塵録』",
+      "event": "act49side",
+      "challenge": "<書刀>の配置コストが増加"
+    },
+    "act49side_ex05": {
+      "name": "『発跡考』",
+      "event": "act49side",
+      "challenge": "字枠マス上の文字が変化"
+    },
+    "act49side_ex06": {
+      "name": "『楊柳見聞』",
+      "event": "act49side",
+      "challenge": "追加の<霜劫・争>が出現"
+    },
+    "act49side_ex07": {
+      "name": "『小史摘鈔』",
+      "event": "act49side",
+      "challenge": "字枠マス上の文字が変化"
+    },
+    "act49side_ex08": {
+      "name": "『朝野匯編』",
+      "event": "act49side",
+      "challenge": "<歳>が追加の敵を召喚"
+    },
+    "act49side_mo01": {
+      "name": "開封を待つ錦囊",
+      "event": "act49side"
+    },
+    "act49side_s01": {
+      "name": "『幄機』",
+      "event": "act49side",
+      "challenge": "一部の字枠マスではオペレーターと文字が配置不可になる"
+    },
+    "act49side_s02": {
+      "name": "『山河武略』",
+      "event": "act49side",
+      "challenge": "全てのオペレーターのスキル発動に必要なSPが大幅に増加"
+    },
+    "act49side_s03": {
+      "name": "『塞語』",
+      "event": "act49side",
+      "challenge": "追加の敵が出現"
+    },
+    "act49side_s04": {
+      "name": "『経緯運籌』",
+      "event": "act49side",
+      "challenge": "<椿>のスキル【代序】の発動頻度が増加"
+    },
+    "act49side_tr01": {
+      "name": "烏金拓",
+      "event": "act49side"
+    },
+    "act4bossrush_01": {
+      "name": "氷霜と戦火",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_02": {
+      "name": "アウトオブチューン",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_03": {
+      "name": "延焼する葦沼",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_04": {
+      "name": "昔歳を送る",
+      "event": "act4bossrush"
+    },
+    "act4bossrush_fin04": {
+      "name": "昔歳を送る",
+      "event": "act4bossrush"
+    },
+    "act4d0_01": {
+      "name": "起爆",
+      "event": "act4d0",
+      "challenge": "敵の移動速度が大幅に上昇。"
+    },
+    "act4d0_02": {
+      "name": "集結",
+      "event": "act4d0",
+      "challenge": "オペレーター配置可能数が2体減少。"
+    },
+    "act4d0_03": {
+      "name": "まだら模様",
+      "event": "act4d0",
+      "challenge": "敵の遠距離攻撃の射程が大幅に拡大。"
+    },
+    "act4d0_04": {
+      "name": "悪知恵",
+      "event": "act4d0",
+      "challenge": "敵のスキル範囲が大幅に拡大。"
+    },
+    "act4d0_05": {
+      "name": "遅延作戦",
+      "event": "act4d0",
+      "challenge": "コストの回復スピードが3分の1に減速。"
+    },
+    "act50side_01": {
+      "name": "殻に隠れた臆病者",
+      "event": "act50side"
+    },
+    "act50side_02": {
+      "name": "鍋泥棒め！",
+      "event": "act50side"
+    },
+    "act50side_03": {
+      "name": "油断大敵",
+      "event": "act50side"
+    },
+    "act50side_04": {
+      "name": "赤き雪の兆し",
+      "event": "act50side"
+    },
+    "act50side_05": {
+      "name": "しくじりは許されない",
+      "event": "act50side"
+    },
+    "act50side_06": {
+      "name": "過去より訪れし亡霊",
+      "event": "act50side"
+    },
+    "act50side_07": {
+      "name": "みんな頭が固すぎだろ",
+      "event": "act50side"
+    },
+    "act50side_08": {
+      "name": "巡る宿命、猛る碧雷",
+      "event": "act50side"
+    },
+    "act50side_ex01": {
+      "name": "ホウエイの未来のために？",
+      "event": "act50side",
+      "challenge": "追加の敵が出現、<横綱ヤドヌスミ>のバリアがより強固になる"
+    },
+    "act50side_ex02": {
+      "name": "渡りの季節",
+      "event": "act50side",
+      "challenge": "<荒神オオグライ>の攻撃力・最大HP・移動速度が上昇"
+    },
+    "act50side_ex03": {
+      "name": "完璧な訓練場",
+      "event": "act50side",
+      "challenge": "<サカサガメ・縛>の数が減少"
+    },
+    "act50side_ex04": {
+      "name": "「御輪」を守れ",
+      "event": "act50side",
+      "challenge": "<カゲグモ・怨>の行動速度が上昇"
+    },
+    "act50side_ex05": {
+      "name": "新たな哨所",
+      "event": "act50side",
+      "challenge": "<「操竜：イワヨロイ」>の配置コストが増加し、操竜によって生成された<そびえ立つ岩峰>が手動で撤退不可となる"
+    },
+    "act50side_ex06": {
+      "name": "新たな群れ？",
+      "event": "act50side",
+      "challenge": "追加の敵が出現"
+    },
+    "act50side_ex07": {
+      "name": "最後の「呪い」",
+      "event": "act50side",
+      "challenge": "一部の敵がより早く動き出す"
+    },
+    "act50side_ex08": {
+      "name": "山河に一閃、響く雷鳴",
+      "event": "act50side",
+      "challenge": "<雷の主>の攻撃力と最大HPが上昇"
+    },
+    "act50side_p-1": {
+      "name": "「百獣奔走」",
+      "event": "act50side"
+    },
+    "act50side_s01": {
+      "name": "群峰震撼、百竜夜行",
+      "event": "act50side"
+    },
+    "act50side_tr01": {
+      "name": "狩猟、最高！",
+      "event": "act50side"
+    },
+    "act51side_01": {
+      "name": "「カトルガ区へようこそ」",
+      "event": "act51side"
+    },
+    "act51side_02": {
+      "name": "枷に繋がれて",
+      "event": "act51side"
+    },
+    "act51side_03": {
+      "name": "陽光照らす我らの帝都",
+      "event": "act51side"
+    },
+    "act51side_04": {
+      "name": "壁一枚の隔たり",
+      "event": "act51side"
+    },
+    "act51side_05": {
+      "name": "崇高な裏切り",
+      "event": "act51side"
+    },
+    "act51side_06": {
+      "name": "それぞれの逃げ道",
+      "event": "act51side"
+    },
+    "act51side_07": {
+      "name": "結び目の両端",
+      "event": "act51side"
+    },
+    "act51side_08": {
+      "name": "千年のあと",
+      "event": "act51side"
+    },
+    "act51side_ex01": {
+      "name": "どん底",
+      "event": "act51side",
+      "challenge": "追加の<警備塔>が出現"
+    },
+    "act51side_ex02": {
+      "name": "生ける屍",
+      "event": "act51side",
+      "challenge": "一部の敵が変化"
+    },
+    "act51side_ex03": {
+      "name": "母",
+      "event": "act51side",
+      "challenge": "【狙撃】・【術師】の配置コストが2倍"
+    },
+    "act51side_ex04": {
+      "name": "長男",
+      "event": "act51side",
+      "challenge": "<監禁施設>の数が減少"
+    },
+    "act51side_ex05": {
+      "name": "三人姉妹",
+      "event": "act51side",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "act51side_ex06": {
+      "name": "検察官",
+      "event": "act51side",
+      "challenge": "追加の敵が出現"
+    },
+    "act51side_ex07": {
+      "name": "楽天的悲劇",
+      "event": "act51side",
+      "challenge": "<グロモフ>の最大HPと移動速度が大幅に上昇"
+    },
+    "act51side_ex08": {
+      "name": "桜の園",
+      "event": "act51side",
+      "challenge": "【特殊】・【先鋒】の配置コストが2倍"
+    },
+    "act51side_tr01": {
+      "name": "卑劣と繁栄",
+      "event": "act51side"
+    },
+    "act5bossrush_01": {
+      "name": "極寒に舞う血しぶき",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_02": {
+      "name": "声なき破滅",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_03": {
+      "name": "幕間の多重像",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_04": {
+      "name": "天覆う沸海",
+      "event": "act5bossrush"
+    },
+    "act5bossrush_fin04": {
+      "name": "天覆う沸海",
+      "event": "act5bossrush"
+    },
+    "act5d0_01": {
+      "name": "6:44P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_02": {
+      "name": "7:15P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_03": {
+      "name": "7:22P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_04": {
+      "name": "7:59P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_05": {
+      "name": "8:31P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_06": {
+      "name": "10:26P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_07": {
+      "name": "11:08P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_08": {
+      "name": "11:41P.M.",
+      "event": "act5d0"
+    },
+    "act5d0_09": {
+      "name": "0:01A.M.",
+      "event": "act5d0"
+    },
+    "act5d0_10": {
+      "name": "1:11A.M.",
+      "event": "act5d0"
+    },
+    "act5d0_ex01": {
+      "name": "集団戦の秘訣",
+      "event": "act5d0",
+      "challenge": "凶悪射手の攻撃力が大幅に上昇"
+    },
+    "act5d0_ex02": {
+      "name": "南轅北轍",
+      "event": "act5d0",
+      "challenge": "敵の近距離戦闘員の攻撃力が大幅に上昇"
+    },
+    "act5d0_ex03": {
+      "name": "林中小屋",
+      "event": "act5d0",
+      "challenge": "編成可能オペレーターは5名まで"
+    },
+    "act5d0_ex04": {
+      "name": "工事現場",
+      "event": "act5d0",
+      "challenge": "凶悪射手のHPが2倍、攻撃範囲が拡大"
+    },
+    "act5d0_ex05": {
+      "name": "十字路",
+      "event": "act5d0",
+      "challenge": "術師オペレーターの配置コストが3倍"
+    },
+    "act5d0_ex06": {
+      "name": "全面衝突",
+      "event": "act5d0",
+      "challenge": "前衛と先鋒オペレーターのブロック数-1"
+    },
+    "act5d0_ex07": {
+      "name": "朝練の時間",
+      "event": "act5d0",
+      "challenge": "戦場中の6つのマスが配置不可になる"
+    },
+    "act5d0_ex08": {
+      "name": "日常",
+      "event": "act5d0",
+      "challenge": "コマンドシステムのスキル発動に必要なSPが1.5倍"
+    },
+    "act6bossrush_01": {
+      "name": "闇夜を覗く",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_02": {
+      "name": "魅惑の産業",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_03": {
+      "name": "砂地の剣影",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_04": {
+      "name": "凋零のソナタ",
+      "event": "act6bossrush"
+    },
+    "act6bossrush_fin04": {
+      "name": "凋零のソナタ",
+      "event": "act6bossrush"
+    },
+    "act6d5_01": {
+      "name": "天の恵み",
+      "event": "act6d5",
+      "challenge": "遠距離オペレーターの配置コストが3倍に増加"
+    },
+    "act6d5_02": {
+      "name": "福来たる",
+      "event": "act6d5",
+      "challenge": "敵の攻撃力が大幅に上昇。"
+    },
+    "act6d5_03": {
+      "name": "大掃除",
+      "event": "act6d5",
+      "challenge": "アシッドムシの攻撃力は下がるが攻撃速度が大幅に上昇。"
+    },
+    "act6d5_04": {
+      "name": "旧友との再会",
+      "event": "act6d5",
+      "challenge": "ビッグボブのHPが大幅に上昇。"
+    },
+    "act6d5_05": {
+      "name": "慶祥慈雨",
+      "event": "act6d5",
+      "challenge": "オペレーター配置不可エリアが1マス増加。"
+    },
+    "act6d5_06": {
+      "name": "初売り3割引",
+      "event": "act6d5",
+      "challenge": "ブロック数減少状態の持続時間が大幅に延長"
+    },
+    "act6d5_07": {
+      "name": "行く年来る年",
+      "event": "act6d5",
+      "challenge": "凶悪クラッシャーのHPが大幅に上昇。"
+    },
+    "act6d5_08": {
+      "name": "謹賀新年",
+      "event": "act6d5",
+      "challenge": "オペレーター配置不可エリアが9マス増加。"
+    },
+    "act7d5_01": {
+      "name": "近道",
+      "event": "act7d5",
+      "challenge": "全敵ユニットの防御力が1.5倍に増加"
+    },
+    "act7d5_02": {
+      "name": "交差点",
+      "event": "act7d5",
+      "challenge": "全敵遠距離ユニットの攻撃範囲が拡大。"
+    },
+    "act7d5_03": {
+      "name": "峡路",
+      "event": "act7d5",
+      "challenge": "戦場中の4つのマスが配置不可になる。"
+    },
+    "act7d5_04": {
+      "name": "四面楚歌",
+      "event": "act7d5",
+      "challenge": "「特戦術師」がステルス特性を持つ。"
+    },
+    "act7d5_05": {
+      "name": "適材適所",
+      "event": "act7d5",
+      "challenge": "「狂化寄生兵」と「狂化寄生隊長」の移動速度と攻撃力が上昇。"
+    },
+    "act7d5_06": {
+      "name": "塞翁が馬",
+      "event": "act7d5",
+      "challenge": "編成可能数が最大10人に。"
+    },
+    "act7mini_01": {
+      "name": "敵陣深く",
+      "event": "act7mini",
+      "challenge": "<迷彩射撃兵>の攻撃力が上昇し、攻撃範囲が拡大"
+    },
+    "act7mini_02": {
+      "name": "虚実混交",
+      "event": "act7mini",
+      "challenge": "【重装】・【狙撃】使用禁止"
+    },
+    "act7mini_03": {
+      "name": "防衛",
+      "event": "act7mini",
+      "challenge": "<ウルサス強襲射撃兵>の攻撃力が大幅に上昇、<空挺隊長>の最大HPと防御力が大幅に上昇"
+    },
+    "act7mini_04": {
+      "name": "血戦",
+      "event": "act7mini",
+      "challenge": "全ての味方のブロック数-2"
+    },
+    "act7mini_05": {
+      "name": "盟友",
+      "event": "act7mini",
+      "challenge": "戦場の<土石構造>が4か所減少、<盾兵>が2体減少"
+    },
+    "act8mini_01": {
+      "name": "援護作戦",
+      "event": "act8mini",
+      "challenge": "<ティアカウチャンピオン>が1体追加出現、戦場の<盾兵>が1体減少"
+    },
+    "act8mini_02": {
+      "name": "天より降る",
+      "event": "act8mini",
+      "challenge": "<ウォーゴースト>が1体追加出現"
+    },
+    "act8mini_03": {
+      "name": "親子の集い",
+      "event": "act8mini",
+      "challenge": "<変異体傀儡>、<変異イワグモ>及び<変異イワグモα>の最大HPと攻撃力が大幅に上昇"
+    },
+    "act8mini_04": {
+      "name": "整列",
+      "event": "act8mini",
+      "challenge": "味方のSP回復速度が超大幅に低下"
+    },
+    "act8mini_05": {
+      "name": "巻き戻し",
+      "event": "act8mini",
+      "challenge": "<ファウスト>の特殊狙撃の威力が上昇し、発動間隔が短縮される"
+    },
+    "act8mini_06": {
+      "name": "昨日",
+      "event": "act8mini",
+      "challenge": "【前衛】・【術師】の攻撃力が大幅に低下"
+    },
+    "act8mini_07": {
+      "name": "アルペジオ",
+      "event": "act8mini",
+      "challenge": "味方ユニットの再配置時間+75%"
+    },
+    "act9d0_01": {
+      "name": "埋蔵",
+      "event": "act9d0"
+    },
+    "act9d0_02": {
+      "name": "偶然",
+      "event": "act9d0"
+    },
+    "act9d0_03": {
+      "name": "圧迫",
+      "event": "act9d0"
+    },
+    "act9d0_04": {
+      "name": "進軍",
+      "event": "act9d0"
+    },
+    "act9d0_05": {
+      "name": "軍旗",
+      "event": "act9d0"
+    },
+    "act9d0_06": {
+      "name": "遁走",
+      "event": "act9d0"
+    },
+    "act9d0_07": {
+      "name": "亀裂",
+      "event": "act9d0"
+    },
+    "act9d0_08": {
+      "name": "離散",
+      "event": "act9d0"
+    },
+    "act9d0_ex01": {
+      "name": "交戦",
+      "event": "act9d0",
+      "challenge": "敵遠距離ユニットの攻撃範囲が大幅に拡大"
+    },
+    "act9d0_ex02": {
+      "name": "爆破",
+      "event": "act9d0",
+      "challenge": "<サルカズケントゥリオ>と<ボンバークラッシャー>が状態になる"
+    },
+    "act9d0_ex03": {
+      "name": "突進",
+      "event": "act9d0",
+      "challenge": "<サルカズ突撃兵>の突撃ダメージが大幅に上昇"
+    },
+    "act9d0_ex04": {
+      "name": "審判",
+      "event": "act9d0",
+      "challenge": "味方ユニットの最大HPが大幅に減少"
+    },
+    "act9d0_ex05": {
+      "name": "軍備",
+      "event": "act9d0",
+      "challenge": "【特殊】・【狙撃】使用禁止"
+    },
+    "act9d0_ex06": {
+      "name": "対流",
+      "event": "act9d0",
+      "challenge": "<サルカズ歩哨隊長>の移動速度が上昇"
+    },
+    "act9d0_mo01": {
+      "name": "ターバ村",
+      "event": "act9d0"
+    },
+    "act9mini_01": {
+      "name": "横やり",
+      "event": "act9mini",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "act9mini_02": {
+      "name": "最前線",
+      "event": "act9mini",
+      "challenge": "【前衛】使用禁止"
+    },
+    "act9mini_03": {
+      "name": "剣を研ぐ",
+      "event": "act9mini",
+      "challenge": "追加の敵が出現"
+    },
+    "act9mini_04": {
+      "name": "自滅",
+      "event": "act9mini",
+      "challenge": "全ての味方の最大HPが減少"
+    },
+    "act9mini_05": {
+      "name": "競走",
+      "event": "act9mini",
+      "challenge": "<対装甲歩兵隊長>が4体追加出現"
+    },
+    "act9mini_06": {
+      "name": "タッグマッチ",
+      "event": "act9mini",
+      "challenge": "<遊撃隊砲兵隊長>と<「錆銅」オルマー・イングラ>がステルス状態になる"
+    },
+    "easy_sub_09-1-1": {
+      "name": "廃墟防戦",
+      "event": "main:9"
+    },
+    "hard_05-01": {
+      "name": "煉獄作戦-1",
+      "event": "main:5"
+    },
+    "hard_05-02": {
+      "name": "煉獄作戦-2",
+      "event": "main:5"
+    },
+    "hard_05-03": {
+      "name": "煉獄作戦-3",
+      "event": "main:5"
+    },
+    "hard_05-04": {
+      "name": "煉獄作戦-4",
+      "event": "main:5"
+    },
+    "hard_06-01": {
+      "name": "氷獄作戦-1",
+      "event": "main:6"
+    },
+    "hard_06-02": {
+      "name": "氷獄作戦-2",
+      "event": "main:6"
+    },
+    "hard_06-03": {
+      "name": "氷獄作戦-3",
+      "event": "main:6"
+    },
+    "hard_06-04": {
+      "name": "氷獄作戦-4",
+      "event": "main:6"
+    },
+    "hard_07-01": {
+      "name": "星火作戦-1",
+      "event": "main:7"
+    },
+    "hard_07-02": {
+      "name": "星火作戦-2",
+      "event": "main:7"
+    },
+    "hard_07-03": {
+      "name": "星火作戦-3",
+      "event": "main:7"
+    },
+    "hard_07-04": {
+      "name": "星火作戦-4",
+      "event": "main:7"
+    },
+    "hard_08-01": {
+      "name": "狂夜作戦-1",
+      "event": "main:8"
+    },
+    "hard_08-02": {
+      "name": "狂夜作戦-2",
+      "event": "main:8"
+    },
+    "hard_08-03": {
+      "name": "狂夜作戦-3",
+      "event": "main:8"
+    },
+    "hard_08-04": {
+      "name": "狂夜作戦-4",
+      "event": "main:8"
+    },
+    "hard_09-01": {
+      "name": "暴風作戦-1",
+      "event": "main:9"
+    },
+    "hard_09-02": {
+      "name": "暴風作戦-2",
+      "event": "main:9"
+    },
+    "hard_09-03": {
+      "name": "暴風作戦-3",
+      "event": "main:9"
+    },
+    "hard_09-04": {
+      "name": "雷雨作戦-1",
+      "event": "main:9"
+    },
+    "hard_09-05": {
+      "name": "雷雨作戦-2",
+      "event": "main:9"
+    },
+    "hard_09-06": {
+      "name": "雷雨作戦-3",
+      "event": "main:9"
+    },
+    "hard_10-01": {
+      "name": "光冠作戦-1",
+      "event": "main:10"
+    },
+    "hard_10-02": {
+      "name": "光冠作戦-2",
+      "event": "main:10"
+    },
+    "hard_10-03": {
+      "name": "光冠作戦-3",
+      "event": "main:10"
+    },
+    "hard_11-01": {
+      "name": "煙塵作戦-1",
+      "event": "main:11"
+    },
+    "hard_11-02": {
+      "name": "煙塵作戦-2",
+      "event": "main:11"
+    },
+    "hard_11-03": {
+      "name": "煙塵作戦-3",
+      "event": "main:11"
+    },
+    "hard_11-04": {
+      "name": "煙塵作戦-4",
+      "event": "main:11"
+    },
+    "hard_12-01": {
+      "name": "驚靂作戦-1",
+      "event": "main:12"
+    },
+    "hard_12-02": {
+      "name": "驚靂作戦‐2",
+      "event": "main:12"
+    },
+    "hard_12-03": {
+      "name": "驚靂作戦‐3",
+      "event": "main:12"
+    },
+    "hard_12-04": {
+      "name": "驚靂作戦‐4",
+      "event": "main:12"
+    },
+    "hard_13-01": {
+      "name": "激流作戦-1",
+      "event": "main:13"
+    },
+    "hard_13-02": {
+      "name": "激流作戦-2",
+      "event": "main:13"
+    },
+    "hard_13-03": {
+      "name": "激流作戦-3",
+      "event": "main:13"
+    },
+    "hard_13-04": {
+      "name": "激流作戦-4",
+      "event": "main:13"
+    },
+    "hard_14-01": {
+      "name": "光塔作戦-1",
+      "event": "main:14"
+    },
+    "hard_14-02": {
+      "name": "光塔作戦-2",
+      "event": "main:14"
+    },
+    "hard_14-03": {
+      "name": "光塔作戦-3",
+      "event": "main:14"
+    },
+    "hard_14-04": {
+      "name": "光塔作戦-4",
+      "event": "main:14"
+    },
+    "hard_15-01": {
+      "name": "機密計画-1",
+      "event": "main:15"
+    },
+    "hard_15-02": {
+      "name": "機密計画-2",
+      "event": "main:15"
+    },
+    "hard_15-03": {
+      "name": "機密計画-3",
+      "event": "main:15"
+    },
+    "hard_15-04": {
+      "name": "機密計画-4",
+      "event": "main:15"
+    },
+    "hard_16-01": {
+      "name": "緊急時対応策-1",
+      "event": "main:16"
+    },
+    "hard_16-02": {
+      "name": "緊急時対応策-2",
+      "event": "main:16"
+    },
+    "hard_16-03": {
+      "name": "緊急時対応策-3",
+      "event": "main:16"
+    },
+    "hard_16-04": {
+      "name": "緊急時対応策-4",
+      "event": "main:16"
+    },
+    "hard_17-01": {
+      "name": "非常時対応策-1",
+      "event": "main:17"
+    },
+    "hard_17-02": {
+      "name": "非常時対応策-2",
+      "event": "main:17"
+    },
+    "hard_17-03": {
+      "name": "非常時対応策-3",
+      "event": "main:17"
+    },
+    "hard_17-04": {
+      "name": "非常時対応策-4",
+      "event": "main:17"
+    },
+    "main_00-01": {
+      "name": "崩落",
+      "event": "main:0",
+      "challenge": "コストが自然回復しない"
+    },
+    "main_00-02": {
+      "name": "防衛",
+      "event": "main:0",
+      "challenge": "全ての味方の攻撃力-50％"
+    },
+    "main_00-03": {
+      "name": "追撃",
+      "event": "main:0",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "main_00-04": {
+      "name": "混戦",
+      "event": "main:0",
+      "challenge": "【狙撃】使用禁止"
+    },
+    "main_00-05": {
+      "name": "腐食",
+      "event": "main:0",
+      "challenge": "全ての敵の攻撃力が大幅に上昇"
+    },
+    "main_00-06": {
+      "name": "強撃",
+      "event": "main:0",
+      "challenge": "コストの自然回復速度-50％"
+    },
+    "main_00-07": {
+      "name": "感染",
+      "event": "main:0",
+      "challenge": "【術師】の配置コストが3倍"
+    },
+    "main_00-08": {
+      "name": "狩猟",
+      "event": "main:0",
+      "challenge": "全ての味方の最大HP-50％"
+    },
+    "main_00-09": {
+      "name": "騎士",
+      "event": "main:0",
+      "challenge": "【重装】使用禁止"
+    },
+    "main_00-10": {
+      "name": "苦境",
+      "event": "main:0",
+      "challenge": "全ての味方の防御力-50％"
+    },
+    "main_00-11": {
+      "name": "突破",
+      "event": "main:0",
+      "challenge": "全ての味方近距離ユニットの配置コストが3倍"
+    },
+    "main_01-01": {
+      "name": "孤島",
+      "event": "main:1",
+      "challenge": "同時配置可能数が4に減少"
+    },
+    "main_01-02": {
+      "name": "蔓延",
+      "event": "main:1"
+    },
+    "main_01-03": {
+      "name": "狂奔",
+      "event": "main:1",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "main_01-04": {
+      "name": "予兆",
+      "event": "main:1",
+      "challenge": "全ての味方遠距離ユニットの配置コストが3倍"
+    },
+    "main_01-05": {
+      "name": "麻痺",
+      "event": "main:1",
+      "challenge": "全ての敵の移動速度が大幅に上昇"
+    },
+    "main_01-06": {
+      "name": "災害",
+      "event": "main:1",
+      "challenge": "障害物の数が1に減少"
+    },
+    "main_01-07": {
+      "name": "暴君",
+      "event": "main:1",
+      "challenge": "コストの自然回復速度-50％"
+    },
+    "main_01-08": {
+      "name": "意志",
+      "event": "main:1",
+      "challenge": "敵リーダーの能力発動間隔が大幅に短縮"
+    },
+    "main_01-09": {
+      "name": "潰走",
+      "event": "main:1",
+      "challenge": "【重装】使用禁止"
+    },
+    "main_01-10": {
+      "name": "残留",
+      "event": "main:1",
+      "challenge": "全ての敵遠距離ユニットの攻撃範囲が大幅に拡大"
+    },
+    "main_01-11": {
+      "name": "忘却",
+      "event": "main:1"
+    },
+    "main_01-12": {
+      "name": "代価",
+      "event": "main:1",
+      "challenge": "【医療】の配置コストが2倍"
+    },
+    "main_02-01": {
+      "name": "龍門",
+      "event": "main:2",
+      "challenge": "【術師】使用禁止"
+    },
+    "main_02-02": {
+      "name": "不戦勝",
+      "event": "main:2",
+      "challenge": "【補助】使用禁止"
+    },
+    "main_02-03": {
+      "name": "推定無罪",
+      "event": "main:2",
+      "challenge": "障害物と味方近距離ユニットの配置コストが2倍"
+    },
+    "main_02-04": {
+      "name": "ペンギン急便",
+      "event": "main:2",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "main_02-05": {
+      "name": "落下物",
+      "event": "main:2",
+      "challenge": "【前衛】・【狙撃】の配置コストが2倍"
+    },
+    "main_02-06": {
+      "name": "手すりを握る",
+      "event": "main:2",
+      "challenge": "【術師】使用禁止"
+    },
+    "main_02-07": {
+      "name": "衛生管理",
+      "event": "main:2",
+      "challenge": "全ての敵遠距離ユニットの攻撃範囲が大幅に拡大"
+    },
+    "main_02-08": {
+      "name": "約束はしない",
+      "event": "main:2",
+      "challenge": "全ての敵の重量が大幅に増加"
+    },
+    "main_02-09": {
+      "name": "裏工作",
+      "event": "main:2",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "main_02-10": {
+      "name": "不治の病",
+      "event": "main:2",
+      "challenge": "【術師】の配置コストが2倍"
+    },
+    "main_03-01": {
+      "name": "合流",
+      "event": "main:3",
+      "challenge": "全ての味方遠距離ユニットの配置コストが2倍"
+    },
+    "main_03-02": {
+      "name": "記憶",
+      "event": "main:3",
+      "challenge": "コストの自然回復速度が2/3"
+    },
+    "main_03-03": {
+      "name": "旋回",
+      "event": "main:3",
+      "challenge": "全ての敵の重量が1ランク上昇"
+    },
+    "main_03-04": {
+      "name": "亀裂",
+      "event": "main:3",
+      "challenge": "コストの自然回復速度が2/3"
+    },
+    "main_03-05": {
+      "name": "コール",
+      "event": "main:3",
+      "challenge": "【医療】・【重装】の攻撃力-50%"
+    },
+    "main_03-06": {
+      "name": "決断",
+      "event": "main:3",
+      "challenge": "探知機使用不可。"
+    },
+    "main_03-07": {
+      "name": "とどろく",
+      "event": "main:3",
+      "challenge": "障害物の配置可能数-2"
+    },
+    "main_03-08": {
+      "name": "たそがれ",
+      "event": "main:3",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "main_04-01": {
+      "name": "フリーハグ",
+      "event": "main:4",
+      "challenge": "全ての敵遠距離ユニットの攻撃範囲が大幅に拡大"
+    },
+    "main_04-02": {
+      "name": "雨の中を歩く",
+      "event": "main:4",
+      "challenge": "全ての味方の防御力-50％"
+    },
+    "main_04-03": {
+      "name": "人工的冷却",
+      "event": "main:4",
+      "challenge": "全ての敵の攻撃力が大幅に上昇"
+    },
+    "main_04-04": {
+      "name": "恐れるなかれ",
+      "event": "main:4",
+      "challenge": "全ての敵の移動速度が大幅に上昇"
+    },
+    "main_04-05": {
+      "name": "官僚主義",
+      "event": "main:4",
+      "challenge": "全ての味方近距離ユニットの最大HP-50％"
+    },
+    "main_04-06": {
+      "name": "見聞少なく怪多し",
+      "event": "main:4",
+      "challenge": "同時配置可能数-3"
+    },
+    "main_04-07": {
+      "name": "それぞれの行動",
+      "event": "main:4",
+      "challenge": "<バクダンムシ>死亡時の爆発の威力が大幅に上昇"
+    },
+    "main_04-08": {
+      "name": "ストレス反応",
+      "event": "main:4",
+      "challenge": "全ての味方の再配置時間が2倍"
+    },
+    "main_04-09": {
+      "name": "骨の髄まで",
+      "event": "main:4",
+      "challenge": "全ての敵の防御力が大幅に上昇"
+    },
+    "main_04-10": {
+      "name": "風前の灯火",
+      "event": "main:4",
+      "challenge": "<FrostNova>の攻撃範囲とスキル効果範囲が大幅に拡大"
+    },
+    "main_05-01": {
+      "name": "犬猿の仲",
+      "event": "main:5",
+      "challenge": "全ての味方近距離ユニットの攻撃力-50％"
+    },
+    "main_05-02": {
+      "name": "言い淀む",
+      "event": "main:5",
+      "challenge": "全ての敵の攻撃速度が大幅に上昇。"
+    },
+    "main_05-03": {
+      "name": "名も無き義人",
+      "event": "main:5",
+      "challenge": "全ての敵遠距離ユニットの攻撃範囲が大幅に拡大"
+    },
+    "main_05-04": {
+      "name": "空っぽの家",
+      "event": "main:5",
+      "challenge": "全ての敵の移動速度が大幅に上昇"
+    },
+    "main_05-05": {
+      "name": "戦火は続く",
+      "event": "main:5",
+      "challenge": "全ての味方の再配置時間が2倍"
+    },
+    "main_05-06": {
+      "name": "疑兵の計",
+      "event": "main:5",
+      "challenge": "妨害装置の配置コストが2倍"
+    },
+    "main_05-07": {
+      "name": "一蓮托生",
+      "event": "main:5",
+      "challenge": "【狙撃】・【術師】使用禁止"
+    },
+    "main_05-08": {
+      "name": "お見通し",
+      "event": "main:5",
+      "challenge": "全ての敵の防御力が大幅に上昇"
+    },
+    "main_05-09": {
+      "name": "業より出でし異形",
+      "event": "main:5",
+      "challenge": "全ての敵の最大HPが大幅に上昇"
+    },
+    "main_05-10": {
+      "name": "長夜の黎明",
+      "event": "main:5",
+      "challenge": "<Mephisto>の最大HPと防御力が超大幅に上昇。"
+    },
+    "main_06-01": {
+      "name": "膠着状態",
+      "event": "main:6",
+      "challenge": "同時配置可能数-2"
+    },
+    "main_06-02": {
+      "name": "いくつかの誤解",
+      "event": "main:6",
+      "challenge": "全ての敵の攻撃速度が大幅に上昇。"
+    },
+    "main_06-03": {
+      "name": "二人の迷い子",
+      "event": "main:6",
+      "challenge": "<狂化寄生兵>の攻撃力が大幅に上昇"
+    },
+    "main_06-04": {
+      "name": "化膿した傷跡",
+      "event": "main:6",
+      "challenge": "<狂化寄生投擲兵>の最大HPが大幅に上昇"
+    },
+    "main_06-05": {
+      "name": "誰を殺る？",
+      "event": "main:6",
+      "challenge": "狂化の敵のHPが自然減少しなくなる"
+    },
+    "main_06-06": {
+      "name": "断弦",
+      "event": "main:6"
+    },
+    "main_06-07": {
+      "name": "上から跳ぶだけ！",
+      "event": "main:6",
+      "challenge": "全ての敵の移動速度が大幅に上昇"
+    },
+    "main_06-08": {
+      "name": "別の角度から",
+      "event": "main:6",
+      "challenge": "<スノーデビル>及び<スノーファング>が【凍結】状態の味方に攻撃する際のダメージが更に増加"
+    },
+    "main_06-09": {
+      "name": "ベルを外して",
+      "event": "main:6",
+      "challenge": "<アイスピッカー>の最大HPと攻撃速度が大幅に上昇"
+    },
+    "main_06-10": {
+      "name": "「こんな事」",
+      "event": "main:6",
+      "challenge": "マップ上の7つのマスが配置不可に"
+    },
+    "main_06-11": {
+      "name": "氷原の雪",
+      "event": "main:6",
+      "challenge": "源石氷晶の発動頻度が大幅に上昇"
+    },
+    "main_06-12": {
+      "name": "氷原の霜",
+      "event": "main:6",
+      "challenge": "<ヒョウバクバチ>の移動速度が大幅に上昇"
+    },
+    "main_06-13": {
+      "name": "悪くない思い出",
+      "event": "main:6",
+      "challenge": "<ヒョウバクバチ>の攻撃範囲が縮小するが、防御力と最大HPが大幅に上昇"
+    },
+    "main_06-14": {
+      "name": "黒うさぎ、白うさぎ",
+      "event": "main:6",
+      "challenge": "【医療】使用禁止"
+    },
+    "main_06-15": {
+      "name": "冬逝",
+      "event": "main:6"
+    },
+    "main_07-01": {
+      "name": "別れの夜",
+      "event": "main:7",
+      "challenge": "<寄生凶悪流れ者>と<寄生隊長>の最大HPが大幅に上昇"
+    },
+    "main_07-02": {
+      "name": "変節の刃",
+      "event": "main:7",
+      "challenge": "全ての味方の防御力-50％"
+    },
+    "main_07-03": {
+      "name": "共闘の誓い-1",
+      "event": "main:7",
+      "challenge": "全ての敵の移動速度が上昇"
+    },
+    "main_07-04": {
+      "name": "共闘の誓い-2",
+      "event": "main:7",
+      "challenge": "全ての味方遠距離ユニットの配置コストが2倍"
+    },
+    "main_07-05": {
+      "name": "忘却の地",
+      "event": "main:7",
+      "challenge": "全ての敵の最大HPが上昇"
+    },
+    "main_07-06": {
+      "name": "沈黙者の憤怒-1",
+      "event": "main:7",
+      "challenge": "全ての味方のブロック数-1"
+    },
+    "main_07-07": {
+      "name": "沈黙者の憤怒-2",
+      "event": "main:7",
+      "challenge": "<遊撃隊伝令兵>の最大HPが大幅に上昇"
+    },
+    "main_07-08": {
+      "name": "暗がりの火",
+      "event": "main:7",
+      "challenge": "<サルカズ傭兵>の攻撃速度が大幅に上昇"
+    },
+    "main_07-09": {
+      "name": "蔓延-1",
+      "event": "main:7",
+      "challenge": "全ての敵の移動速度-60%、最大HPと攻撃力が大幅に上昇"
+    },
+    "main_07-10": {
+      "name": "蔓延-2",
+      "event": "main:7",
+      "challenge": "全ての敵の防御力が大幅に上昇"
+    },
+    "main_07-11": {
+      "name": "感染者の盾-1",
+      "event": "main:7",
+      "challenge": "【狙撃】・【前衛】使用禁止"
+    },
+    "main_07-12": {
+      "name": "遊撃-1",
+      "event": "main:7",
+      "challenge": "全ての敵の攻撃力が大幅に上昇"
+    },
+    "main_07-13": {
+      "name": "遊撃-2",
+      "event": "main:7",
+      "challenge": "<遊撃隊盾兵>の最大HPが1/3になるが、防御力と術耐性+50％"
+    },
+    "main_07-14": {
+      "name": "無比",
+      "event": "main:7",
+      "challenge": "編成可能数が最大7人に減少"
+    },
+    "main_07-15": {
+      "name": "感染者の盾-2",
+      "event": "main:7",
+      "challenge": "【前衛】・【術師】使用禁止"
+    },
+    "main_07-16": {
+      "name": "愛国者の死",
+      "event": "main:7",
+      "challenge": "戦場中の6つのマスが配置不可になる"
+    },
+    "main_08-01": {
+      "name": "殻破りし「昨日」",
+      "event": "main:8",
+      "challenge": "戦場中の3つのマスが配置不可になる"
+    },
+    "main_08-02": {
+      "name": "無辜の血肉",
+      "event": "main:8",
+      "challenge": "全ての味方のブロック数-1"
+    },
+    "main_08-03": {
+      "name": "燃え易き「麦藁」",
+      "event": "main:8",
+      "challenge": "全ての味方遠距離ユニットの配置コストが2倍"
+    },
+    "main_08-04": {
+      "name": "一触即滅の「火種」",
+      "event": "main:8",
+      "challenge": "全ての敵の攻撃速度が大幅に上昇"
+    },
+    "main_08-05": {
+      "name": "心を凍らす「寒気」",
+      "event": "main:8",
+      "challenge": "<ウルサスコマンドー>の攻撃力と防御力が大幅に上昇"
+    },
+    "main_08-06": {
+      "name": "収まらぬ「戦火」",
+      "event": "main:8",
+      "challenge": "<ウルサス重装術師>の攻撃範囲が大幅に拡大"
+    },
+    "main_08-07": {
+      "name": "牽引の砲火",
+      "event": "main:8",
+      "challenge": "<帝国砲撃誘導機>の最大HPが大幅に上昇"
+    },
+    "main_08-08": {
+      "name": "無情に傾く「人心」",
+      "event": "main:8",
+      "challenge": "全ての味方の攻撃力が大幅に低下"
+    },
+    "main_08-09": {
+      "name": "再会の為の「離別」",
+      "event": "main:8",
+      "challenge": "<狂化寄生兵>・<狂化寄生隊長>・<狂化寄生投骨兵>の攻撃速度が上昇"
+    },
+    "main_08-10": {
+      "name": "別れが待つ「邂逅」",
+      "event": "main:8",
+      "challenge": "特殊条件：\n障害物の最大HPが大幅に上昇"
+    },
+    "main_08-11": {
+      "name": "沈黙の殺戮者",
+      "event": "main:8",
+      "challenge": "同時配置可能数-3"
+    },
+    "main_08-12": {
+      "name": "因果応報の「悪態」",
+      "event": "main:8",
+      "challenge": "<サルカズ寄生ケントゥリオ>の回復効果が大幅に上昇"
+    },
+    "main_08-13": {
+      "name": "国土覆う「黒雪」",
+      "event": "main:8",
+      "challenge": "<帝国精鋭先鋒>と<帝国歴戦先鋒>の攻撃力と最大HPが上昇。"
+    },
+    "main_08-14": {
+      "name": "夢からの「覚醒」",
+      "event": "main:8",
+      "challenge": "<Mephisto・歌う者>の毒性粉塵によるダメージが大幅に上昇"
+    },
+    "main_08-15": {
+      "name": "原野に注ぐ「怒火」",
+      "event": "main:8"
+    },
+    "main_08-16": {
+      "name": "瞠目の先に「黄昏」",
+      "event": "main:8",
+      "challenge": "<Talulah>が即時狂化状態となる"
+    },
+    "main_08-17": {
+      "name": "烈炎の中で「邁進」",
+      "event": "main:8",
+      "challenge": "<エネルギー聚合体>による術ダメージが上昇"
+    },
+    "main_09-01": {
+      "name": "亡霊事変",
+      "event": "main:9",
+      "adverse": "<ダブリン偵察犬>の最大HPが大幅に上昇"
+    },
+    "main_09-02": {
+      "name": "ティータイム",
+      "event": "main:9",
+      "adverse": "<ダブリン偵察兵>と<ダブリン重装兵>の攻撃力と防御力が大幅に上昇"
+    },
+    "main_09-03": {
+      "name": "一触即発",
+      "event": "main:9",
+      "adverse": "<ダブリン暗影術師>がステルス状態になる"
+    },
+    "main_09-04": {
+      "name": "臨界点",
+      "event": "main:9",
+      "adverse": "【狙撃】・【前衛】の攻撃力が大幅に低下"
+    },
+    "main_09-05": {
+      "name": "ダブリン",
+      "event": "main:9",
+      "adverse": "全ての味方のブロック数-1"
+    },
+    "main_09-06": {
+      "name": "かくれんぼ",
+      "event": "main:9",
+      "adverse": "戦場中の8つのマスが配置不可になる"
+    },
+    "main_09-07": {
+      "name": "罪無き者",
+      "event": "main:9",
+      "adverse": "<墓守の石像>の最大HPと攻撃力が大幅に上昇"
+    },
+    "main_09-08": {
+      "name": "轟く雷鳴",
+      "event": "main:9",
+      "adverse": "<墓守の石像>の移動速度が大幅に上昇"
+    },
+    "main_09-09": {
+      "name": "拮抗状態",
+      "event": "main:9",
+      "adverse": "全ての敵の移動速度が大幅に上昇"
+    },
+    "main_09-10": {
+      "name": "押し寄せる影",
+      "event": "main:9",
+      "adverse": "全ての敵の移動速度が大幅に上昇。戦場中の2つのマスが配置不可になる"
+    },
+    "main_09-11": {
+      "name": "戦場救護",
+      "event": "main:9",
+      "adverse": "所持コストが自然回復しない"
+    },
+    "main_09-12": {
+      "name": "旗は風に揺れて",
+      "event": "main:9",
+      "adverse": "<脆い石柱>が2箇所消滅"
+    },
+    "main_09-13": {
+      "name": "滾る大地",
+      "event": "main:9",
+      "adverse": "全ての敵の移動速度が大幅に上昇"
+    },
+    "main_09-14": {
+      "name": "包囲網突破",
+      "event": "main:9",
+      "adverse": "<ダブリン喚起術師>の放つ浄化の炎の与ダメージが移動距離により減衰しない"
+    },
+    "main_09-15": {
+      "name": "ヴィクトリアの兵士",
+      "event": "main:9",
+      "adverse": "全ての敵の防御力が大幅に上昇"
+    },
+    "main_09-16": {
+      "name": "「夜明け」",
+      "event": "main:9",
+      "adverse": "<ダブリンヘタイロイ衛兵>と<ダブリンヘタイロイ影刃>の最大HPが大幅に上昇"
+    },
+    "main_09-17": {
+      "name": "長き夜を照らす戦火",
+      "event": "main:9",
+      "adverse": "<Mandragora>のスキルの与ダメージが大幅に上昇"
+    },
+    "main_10-01": {
+      "name": "ターゲット奪取",
+      "event": "main:10",
+      "adverse": "<サルカズ王庭軍戦士>の最大HPが上昇。【前衛】・【狙撃】の配置コストが3倍"
+    },
+    "main_10-02": {
+      "name": "うつむく",
+      "event": "main:10",
+      "adverse": "<大君の触手>の移動速度が上昇、ステルス状態になる"
+    },
+    "main_10-03": {
+      "name": "砲声の警告",
+      "event": "main:10",
+      "adverse": "ロンディニウム都市防衛副砲の初期エネルギー値が上昇。コストの自然回復速度が低下"
+    },
+    "main_10-04": {
+      "name": "都市の呼吸",
+      "event": "main:10",
+      "adverse": "追加の敵が出現、<サルカズ眷属補給車>の<再生造物>に対する攻撃力付与の効果値が上昇"
+    },
+    "main_10-05": {
+      "name": "同族にあらずとも",
+      "event": "main:10",
+      "adverse": "<サルカズ眷属工匠>のロンディニウム都市防衛副砲に対するチャージ速度が上昇。<大君の触手>の最大HPが上昇"
+    },
+    "main_10-06": {
+      "name": "痛みを同じくする",
+      "event": "main:10",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_10-07": {
+      "name": "悲しむ暇なく",
+      "event": "main:10",
+      "adverse": "<サルカズ眷属連鎖術師>の攻撃範囲が拡大。全ての味方ユニットの再配置時間が上昇"
+    },
+    "main_10-08": {
+      "name": "異郷での再会",
+      "event": "main:10",
+      "adverse": "<サルカズ眷属補給車>の最大HPが大幅に上昇。戦場中の4つのマスが配置不可になる"
+    },
+    "main_10-09": {
+      "name": "往日の影",
+      "event": "main:10",
+      "adverse": "<渇血の眷属>の最大HPが上昇し、吸血効果が大幅に上昇"
+    },
+    "main_10-10": {
+      "name": "穴だらけ",
+      "event": "main:10",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_10-11": {
+      "name": "恨みの果て",
+      "event": "main:10",
+      "adverse": "<大君の触手>と<大君の祝福>の攻撃力が上昇。【重装】の配置コストが上昇"
+    },
+    "main_10-12": {
+      "name": "照準",
+      "event": "main:10",
+      "adverse": "ロンディニウム都市防衛副砲に対する<サルカズ徴用作業ドローン>のチャージ効果が上昇。同時配置可能数-1"
+    },
+    "main_10-13": {
+      "name": "砲火より逃れる",
+      "event": "main:10",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_10-14": {
+      "name": "振りかぶられた刃",
+      "event": "main:10",
+      "adverse": "全ての味方ユニットの再配置時間が上昇し、配置された直後で一定割合のHPを失う"
+    },
+    "main_10-15": {
+      "name": "そびえたつ城壁",
+      "event": "main:10",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_11-01": {
+      "name": "栄誉を守り抜く",
+      "event": "main:11",
+      "adverse": "<サルカズ王庭軍術師>の攻撃力が上昇"
+    },
+    "main_11-02": {
+      "name": "一筋の光",
+      "event": "main:11",
+      "adverse": "【蝕む穢れ】によるダメージが大幅に上昇、<枯朽サルカズ戦士>が<枯朽サルカズ戦士隊長>に変化"
+    },
+    "main_11-03": {
+      "name": "蒸気噴出",
+      "event": "main:11",
+      "adverse": "地形や敵が一部変化、味方全員の防御力が低下"
+    },
+    "main_11-04": {
+      "name": "等価交換",
+      "event": "main:11",
+      "adverse": "戦場中の3つのマスが配置不可になり、一部の<枯朽の種>が<腐敗の種>に変化"
+    },
+    "main_11-05": {
+      "name": "文明の変遷",
+      "event": "main:11",
+      "adverse": "敵全員の最大HPと移動速度が上昇"
+    },
+    "main_11-06": {
+      "name": "激流に呑まれる",
+      "event": "main:11",
+      "adverse": "追加で<渇欲の枯枝>が出現、<アラデルの衛護>が使用不可になる"
+    },
+    "main_11-07": {
+      "name": "停滞",
+      "event": "main:11",
+      "adverse": "地形や敵が一部変化する"
+    },
+    "main_11-08": {
+      "name": "この命でもって",
+      "event": "main:11",
+      "adverse": "【術師】・【狙撃】使用禁止、追加の敵が出現"
+    },
+    "main_11-09": {
+      "name": "立場の違い",
+      "event": "main:11",
+      "adverse": "一部の敵が変化、<枯朽の種>の攻撃範囲が拡大"
+    },
+    "main_11-10": {
+      "name": "迫り来る荒波",
+      "event": "main:11",
+      "adverse": "地形や敵が一部変化、<高精度都市防衛自走砲>の最大HPが上昇"
+    },
+    "main_11-11": {
+      "name": "止まらぬ歩み",
+      "event": "main:11",
+      "adverse": "一部の敵が変化、追加の敵が出現"
+    },
+    "main_11-12": {
+      "name": "相まみえる時",
+      "event": "main:11",
+      "adverse": "追加の敵が出現、味方全員の再配置時間が増加"
+    },
+    "main_11-13": {
+      "name": "震える大地",
+      "event": "main:11",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_11-14": {
+      "name": "栄光の狩場",
+      "event": "main:11",
+      "adverse": "敵全員の移動速度が上昇、一部の敵が変化"
+    },
+    "main_11-15": {
+      "name": "答えよ",
+      "event": "main:11"
+    },
+    "main_11-16": {
+      "name": "望まぬこと",
+      "event": "main:11",
+      "adverse": "【医療】・【特殊】使用禁止"
+    },
+    "main_11-17": {
+      "name": "運命に立ち向かう",
+      "event": "main:11"
+    },
+    "main_11-18": {
+      "name": "最後の蒸気騎士",
+      "event": "main:11",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_12-01": {
+      "name": "待ちわびた降臨",
+      "event": "main:12",
+      "adverse": "全ての敵ユニットの移動速度上昇、戦場中の9つのマスが配置不可に"
+    },
+    "main_12-02": {
+      "name": "善意の裏切り",
+      "event": "main:12",
+      "adverse": "全ての味方ユニットのブロック数-1、全ての敵ユニットの防御力が大幅に上昇"
+    },
+    "main_12-03": {
+      "name": "高望みの団結",
+      "event": "main:12",
+      "adverse": "同時配置可能数-2、追加の敵が出現"
+    },
+    "main_12-04": {
+      "name": "脆い鋼",
+      "event": "main:12",
+      "adverse": "初期所持コストの上限値がさらに低下、武装密偵の攻撃力が上昇"
+    },
+    "main_12-05": {
+      "name": "誰が為の戦争",
+      "event": "main:12",
+      "adverse": "全ての敵の攻撃速度と移動速度が上昇、一部の敵が変化"
+    },
+    "main_12-06": {
+      "name": "生死の論争",
+      "event": "main:12",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_12-07": {
+      "name": "前線での再会",
+      "event": "main:12",
+      "adverse": "全ての味方遠距離ユニットの最大HPが大幅に減少、一部の敵が変化"
+    },
+    "main_12-08": {
+      "name": "情熱に満ちた頃",
+      "event": "main:12",
+      "adverse": "<街の緊急用備蓄>の数量減少、一部の敵が変化"
+    },
+    "main_12-09": {
+      "name": "放送線混雑中",
+      "event": "main:12",
+      "adverse": "<街の緊急用備蓄>の数量減少、戦場中の5つのマスが配置不可に"
+    },
+    "main_12-10": {
+      "name": "脱帽の礼",
+      "event": "main:12",
+      "adverse": "全ての味方ユニットの再配置時間が増加、全ての敵ユニットの移動速度が上昇"
+    },
+    "main_12-11": {
+      "name": "逆光の影",
+      "event": "main:12",
+      "adverse": "地形や敵が一部変化\n一部登場オペレーター使用不可"
+    },
+    "main_12-12": {
+      "name": "耳を塞ぐ",
+      "event": "main:12",
+      "adverse": "<「グレーシルクハット見習い」>の最大HPが上昇、全ての高台マスが配置不可になる"
+    },
+    "main_12-13": {
+      "name": "穴だらけ",
+      "event": "main:12",
+      "adverse": "全ての敵の最大HPが大幅に上昇、<サルカズ悖理分裂術師>の攻撃力が大幅に上昇"
+    },
+    "main_12-14": {
+      "name": "空際の夕焼け雲",
+      "event": "main:12"
+    },
+    "main_12-15": {
+      "name": "見捨てられた者",
+      "event": "main:12",
+      "adverse": "コスト自然回復速度が低下、追加の敵が出現"
+    },
+    "main_12-16": {
+      "name": "おやすみなさい",
+      "event": "main:12",
+      "adverse": "初期所持コストと所持コスト上限がさらに低下、一部の敵が変化"
+    },
+    "main_12-17": {
+      "name": "火種、飛び越えて",
+      "event": "main:12",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_12-18": {
+      "name": "真摯な誘い",
+      "event": "main:12",
+      "adverse": "地形や敵が一部変化"
+    },
+    "main_13-01": {
+      "name": "目の前の傷",
+      "event": "main:13",
+      "adverse": "<大君の触手>の最大HPが大幅に上昇"
+    },
+    "main_13-02": {
+      "name": "息つく間もなく",
+      "event": "main:13",
+      "adverse": "<サルカズ眷属補給車>が存在する場合、再生造物はさらに攻撃力が上昇"
+    },
+    "main_13-03": {
+      "name": "傭兵の一日",
+      "event": "main:13",
+      "adverse": "戦場中の3つのマスが配置不可に"
+    },
+    "main_13-04": {
+      "name": "わだかまる苦厄",
+      "event": "main:13",
+      "adverse": "敵の<ロンディニウム都市防衛副砲>に対するチャージ速度が上昇"
+    },
+    "main_13-05": {
+      "name": "模範の名のもと",
+      "event": "main:13",
+      "adverse": "<大君の触手>の最大HPが上昇、<新生の血裔>の攻撃速度が上昇"
+    },
+    "main_13-06": {
+      "name": "血の祭壇",
+      "event": "main:13",
+      "adverse": "味方ユニットの再配置時間が増加、<サルカズ眷属砲撃者>の最大HPと防御力が上昇"
+    },
+    "main_13-07": {
+      "name": "思わぬ再会",
+      "event": "main:13",
+      "adverse": "戦場中の12箇所のマスが配置不可になる"
+    },
+    "main_13-08": {
+      "name": "移り行く幻境",
+      "event": "main:13",
+      "adverse": "味方全員の再配置時間が増加"
+    },
+    "main_13-09": {
+      "name": "町を覆う暗雲",
+      "event": "main:13",
+      "adverse": "地形と一部の敵が変わり、戦場中の5つのマスが配置不可になる"
+    },
+    "main_13-10": {
+      "name": "砕けた温室",
+      "event": "main:13",
+      "adverse": "味方の遠距離ユニットの最大HPが減少"
+    },
+    "main_13-11": {
+      "name": "骸の中",
+      "event": "main:13",
+      "adverse": "<サルカズ骨骸拷問者>の最大HPと攻撃力が大幅に上昇"
+    },
+    "main_13-12": {
+      "name": "紅の花火",
+      "event": "main:13"
+    },
+    "main_13-13": {
+      "name": "束の間の集い",
+      "event": "main:13",
+      "adverse": "マップにさらに血の祭壇が1つ出現"
+    },
+    "main_13-14": {
+      "name": "「我々」",
+      "event": "main:13",
+      "adverse": "敵の移動速度が上昇"
+    },
+    "main_13-15": {
+      "name": "打ち明け話",
+      "event": "main:13",
+      "adverse": "戦場中の2つのマスが配置不可に、追加の敵が出現"
+    },
+    "main_13-16": {
+      "name": "胸の中の矜持",
+      "event": "main:13",
+      "adverse": "地形と一部の敵が変わり、指揮官ウルスラの最大HPと攻撃力が上昇"
+    },
+    "main_13-17": {
+      "name": "骸の回廊",
+      "event": "main:13",
+      "adverse": "<サルカズ眷属責罰者>の最大HPが上昇"
+    },
+    "main_13-18": {
+      "name": "たぎる血潮",
+      "event": "main:13",
+      "adverse": "<サルカズ眷属砲撃者>はステルス状態になる、コストの自然回復速度が低下"
+    },
+    "main_13-19": {
+      "name": "暗紅の君主",
+      "event": "main:13",
+      "adverse": "地形と一部の敵が変わる"
+    },
+    "main_14-01": {
+      "name": "作戦対策会議",
+      "event": "main:14",
+      "adverse": "全ての敵の移動速度が上昇、一部の敵が変化"
+    },
+    "main_14-02": {
+      "name": "鉄床戦術を破れ",
+      "event": "main:14",
+      "adverse": "一部の敵が変化、戦場中の4つのマスが配置不可に"
+    },
+    "main_14-03": {
+      "name": "通信封鎖の解除",
+      "event": "main:14",
+      "adverse": "追加の<サルカズ枯朽宿衛>が出現、一部の敵が変化"
+    },
+    "main_14-04": {
+      "name": "洞窟地区を探索",
+      "event": "main:14",
+      "adverse": "追加の源石汚染エリアが出現、<「霊骸布」>の最大HPが上昇、一部の敵が変化"
+    },
+    "main_14-05": {
+      "name": "交戦視野の確認",
+      "event": "main:14",
+      "adverse": "活性源石の嵐の範囲成長速度が上昇"
+    },
+    "main_14-06": {
+      "name": "反攻作戦を実施",
+      "event": "main:14",
+      "adverse": "戦場中の4つのマスが配置不可に"
+    },
+    "main_14-07": {
+      "name": "近接支援に移行",
+      "event": "main:14",
+      "adverse": "全ての敵の最大HPが上昇、一部の敵が変化"
+    },
+    "main_14-08": {
+      "name": "飽和攻撃に応対",
+      "event": "main:14",
+      "adverse": "<サルカズ祭壇守護者>の最大HPと移動速度が上昇"
+    },
+    "main_14-09": {
+      "name": "輝きから湧き上がるもの",
+      "event": "main:14"
+    },
+    "main_14-10": {
+      "name": "「英雄」とは",
+      "event": "main:14",
+      "adverse": "<「慰撫の霊骸布」>の攻撃力が大幅に上昇"
+    },
+    "main_14-11": {
+      "name": "使徒",
+      "event": "main:14",
+      "adverse": "<悪塵オリジムシ>が死亡時に与えるダメージが上昇、一部の敵が変化"
+    },
+    "main_14-12": {
+      "name": "高空での拒止",
+      "event": "main:14",
+      "adverse": "一部の敵が変化、<ソウルボルテックス>がステルス状態になり、戦場中の2つのマスが配置不可に"
+    },
+    "main_14-13": {
+      "name": "外周包囲網の突破",
+      "event": "main:14",
+      "adverse": "<ソウルボルテックス>の防御力が上昇"
+    },
+    "main_14-14": {
+      "name": "舷側エリアを占拠",
+      "event": "main:14",
+      "adverse": "<集粋せし魂の法骸>の攻撃速度が上昇、一部の敵が変化"
+    },
+    "main_14-15": {
+      "name": "主船倉での攻防",
+      "event": "main:14",
+      "adverse": "全ての味方ユニットの再配置時間が増加、一部の敵が変化"
+    },
+    "main_14-16": {
+      "name": "灼熱より爆ぜる咆哮",
+      "event": "main:14",
+      "adverse": "全ての敵の最大HP、攻撃力、防御力が上昇"
+    },
+    "main_14-17": {
+      "name": "結晶の中",
+      "event": "main:14",
+      "adverse": "<集粋せし魂の法骸>の最大HP・攻撃力・防御力が大幅に上昇"
+    },
+    "main_14-18": {
+      "name": "王たちの行方",
+      "event": "main:14",
+      "adverse": "一部の敵が変化"
+    },
+    "main_14-19": {
+      "name": "それぞれの願う明日",
+      "event": "main:14",
+      "adverse": "全ての敵の最大HP、攻撃力、防御力が上昇"
+    },
+    "main_14-20": {
+      "name": "哀愁が綻びる時に",
+      "event": "main:14"
+    },
+    "main_15-01": {
+      "name": "この剣を執る者",
+      "event": "main:15"
+    },
+    "main_15-02": {
+      "name": "奇跡とは",
+      "event": "main:15",
+      "adverse": "全ての敵の移動速度が上昇",
+      "modifiers": {
+        "1a": "<アイスドリンクマシン>の攻撃速度が大幅に上昇",
+        "1b": "<アイスドリンクマシン>の最大HPが大幅に上昇",
+        "2a": "戦場に新たな敵が出現",
+        "2b": "戦場中の4つのマスが配置不可になる"
+      }
+    },
+    "main_15-03": {
+      "name": "深淵のほとり",
+      "event": "main:15",
+      "adverse": "全ての敵の移動速度が上昇",
+      "modifiers": {
+        "1a": "<安心輸送ヘルパー>の最大HPが大幅に上昇",
+        "1b": "<安心輸送ヘルパー>の攻撃力が大幅に上昇",
+        "2a": "一部のマスに範囲ダメージを与える源石クラスターが出現",
+        "2b": "戦場に新たな敵が出現"
+      }
+    },
+    "main_15-04": {
+      "name": "喧噪の中の争い",
+      "event": "main:15",
+      "adverse": "一部の敵が変化",
+      "modifiers": {
+        "1a": "【狙撃】・【前衛】使用禁止",
+        "1b": "【術師】・【特殊】使用禁止",
+        "2a": "戦場中の4つのマスが配置不可になる",
+        "2b": "同時配置可能数-2"
+      }
+    },
+    "main_15-05": {
+      "name": "骨の髄に刻んで",
+      "event": "main:15",
+      "adverse": "<セルフ配膳端末ベータ版>の召喚スキルのクールタイムが減少",
+      "modifiers": {
+        "1a": "同時配置可能数-2",
+        "1b": "味方ユニットのブロック数-1",
+        "2a": "<セルフ配膳端末ベータ版>の召喚スキルのクールタイムがさらに減少",
+        "2b": "<セルフ配膳端末ベータ版>と<混乱する修理ロボット>がステルス状態になる"
+      }
+    },
+    "main_15-06": {
+      "name": "臨界の時",
+      "event": "main:15",
+      "adverse": "<セルフ配膳端末ベータ版>の召喚スキルのクールタイムが減少",
+      "modifiers": {
+        "1a": "<活性源石>の攻撃力上昇効果が2倍になる",
+        "1b": "【先鋒】、【重装】、【前衛】、【特殊】の再配置時間が大幅に増加",
+        "2a": "全ての味方がHPが50%以下になった際に受けるダメージが増加",
+        "2b": "戦場に新たな敵が出現"
+      }
+    },
+    "main_15-07": {
+      "name": "砕ける残響",
+      "event": "main:15",
+      "adverse": "<定常状態サルカズ術師結晶>の防御力が大幅に上昇",
+      "modifiers": {
+        "1a": "一部の敵が変化",
+        "1b": "<アイスドリンクマシン>の攻撃範囲が拡大",
+        "2a": "全ての味方ユニットの配置コスト+3",
+        "2b": "全ての味方ユニットの再配置時間が大幅に増加"
+      }
+    },
+    "main_15-08": {
+      "name": "減圧症",
+      "event": "main:15",
+      "adverse": "戦場中の4つのマスが配置不可になる",
+      "modifiers": {
+        "1a": "<暴走する修理ロボット>の移動速度が上昇",
+        "1b": "<暴走する修理ロボット>の防御力が上昇",
+        "2a": "【狙撃】の配置コストが2倍に増加",
+        "2b": "【術師】の配置コストが2倍に増加"
+      }
+    },
+    "main_15-09": {
+      "name": "隔離掃討",
+      "event": "main:15",
+      "adverse": "全ての敵の防御力が大幅に上昇",
+      "modifiers": {
+        "1a": "【前衛】使用禁止",
+        "1b": "PRTSが配置する<弱体化ノード>が増加",
+        "2a": "<定常状態サルカズ術師結晶>の周囲に敵がいない場合、攻撃力が上昇",
+        "2b": "<定常状態サルカズ術師結晶>のコスト回復停止の効果時間が増加"
+      }
+    },
+    "main_15-10": {
+      "name": "長き夢からの目覚め",
+      "event": "main:15",
+      "adverse": "所持コストの自然回復速度が低下",
+      "modifiers": {
+        "1a": "戦場中の4つのマスが配置不可になる",
+        "1b": "戦場に新たな敵が出現",
+        "2a": "【前衛】・【重装】の配置コストが2倍に増加",
+        "2b": "【狙撃】・【術師】の配置コストが2倍に増加"
+      }
+    },
+    "main_15-11": {
+      "name": "神々の死を見届けし荒野",
+      "event": "main:15",
+      "adverse": "一部の敵が変化",
+      "modifiers": {
+        "1a": "【狙撃】使用禁止",
+        "1b": "<「寒災の残響」>の攻撃範囲が拡大",
+        "2a": "味方ユニットのブロック数-1",
+        "2b": "<「寒災の残響」>のHPが徐々に回復する"
+      }
+    },
+    "main_15-12": {
+      "name": "あなたの目となって",
+      "event": "main:15",
+      "adverse": "全ての味方の攻撃力が低下",
+      "modifiers": {
+        "1a": "戦場中の2つの地面マスが配置不可になる",
+        "1b": "戦場中の2つの高台マスが配置不可になる",
+        "2a": "<固体化源石巨像>の最大HPが上昇",
+        "2b": "戦場に新たな敵が出現"
+      }
+    },
+    "main_15-13": {
+      "name": "塵、あるいは血の中で",
+      "event": "main:15",
+      "adverse": "一部のマスに範囲ダメージを与える源石クラスターが出現",
+      "modifiers": {
+        "1a": "<源石クラスター>の出現間隔が短縮",
+        "1b": "<源石クラスター>が爆発した際に与えるダメージが増加",
+        "2a": "<「寒災の残響」>の攻撃速度が上昇",
+        "2b": "敵の周囲に他の敵がいない場合、該当の敵の攻撃力が上昇"
+      }
+    },
+    "main_15-14": {
+      "name": "哀悼を拒んで",
+      "event": "main:15",
+      "adverse": "一部の敵が変化",
+      "modifiers": {
+        "1a": "<変換基底β>の形態変化に必要な攻撃回数が増加",
+        "1b": "<変換基底β>の形態変化後の攻撃速度が上昇",
+        "2a": "戦場中の2つの地面マスが配置不可になる",
+        "2b": "戦場中の2つの高台マスが配置不可になる"
+      }
+    },
+    "main_15-15": {
+      "name": "「彼女」",
+      "event": "main:15",
+      "adverse": "全ての敵の攻撃力が大幅に上昇",
+      "modifiers": {
+        "1a": "所持コストの自然回復速度が低下",
+        "1b": "同時配置可能数-3",
+        "2a": "PRTSが配置する<「寒災の残響」>の位置が変化",
+        "2b": "<変換基底β>がHPが50%未満の対象を攻撃時、与ダメージが上昇"
+      }
+    },
+    "main_15-16": {
+      "name": "疑うことなく、離れることなく",
+      "event": "main:15",
+      "adverse": "全ての味方の防御力が低下",
+      "modifiers": {
+        "1a": "<変換基底β>の移動速度が上昇",
+        "1b": "<変換基底β>の最大HPが上昇",
+        "2a": "所持コストの自然回復速度が低下",
+        "2b": "【補助】・【術師】使用禁止"
+      }
+    },
+    "main_15-17": {
+      "name": "今、この時に至るまで",
+      "event": "main:15"
+    },
+    "main_15-18": {
+      "name": "果たされた再帰",
+      "event": "main:15",
+      "adverse": "全ての敵の移動速度が上昇",
+      "modifiers": {
+        "1a": "【狙撃】・【前衛】の配置コストが2倍に増加",
+        "1b": "【術師】・【特殊】の配置コストが2倍に増加",
+        "2a": "戦場に新たな敵が出現",
+        "2b": "敵の周囲に他の敵がいない場合、該当の敵の攻撃力が上昇"
+      }
+    },
+    "main_16-01": {
+      "name": "遥か遠くの曙光",
+      "event": "main:16",
+      "adverse": "<坑夫遊撃隊員>の最大HPが減少",
+      "modifiers": {
+        "1a": "<感染者監視官>と<感染者上級監視官>の最大HPが増加",
+        "1b": "<感染者監視官>と<感染者上級監視官>の攻撃力が上昇",
+        "2a": "同時配置可能数-2",
+        "2b": "味方全員のブロック数-1"
+      }
+    },
+    "main_16-02": {
+      "name": "抑圧",
+      "event": "main:16",
+      "adverse": "味方全員の再配置時間が大幅に延長",
+      "modifiers": {
+        "1a": "<ウルサス強襲射撃兵>の攻撃力が上昇",
+        "1b": "<ウルサス軍スニーク兵>の最大HPが増加",
+        "2a": "<ウルサス強襲射撃兵>の攻撃範囲が拡大",
+        "2b": "追加の<ウルサス軍スニーク兵>が出現"
+      }
+    },
+    "main_16-03": {
+      "name": "友が集まり衆となる",
+      "event": "main:16",
+      "adverse": "遠距離オペレーターの配置コストが増加",
+      "modifiers": {
+        "1a": "<ウルサス軍機動狙撃兵>の攻撃速度が上昇",
+        "1b": "<ウルサス軍機動狙撃兵>の攻撃力が上昇",
+        "2a": "味方全員の攻撃速度が低下",
+        "2b": "味方全員の攻撃力が低下"
+      }
+    },
+    "main_16-04": {
+      "name": "分水嶺",
+      "event": "main:16",
+      "adverse": "味方全員の最大HPが減少",
+      "modifiers": {
+        "1a": "味方全員の配置コスト+3",
+        "1b": "味方全員の再配置時間が大幅に延長",
+        "2a": "<ウルサス軍軽野砲>の攻撃速度が上昇",
+        "2b": "<ウルサス軍軽野砲>の最大HPが大幅に増加"
+      }
+    },
+    "main_16-05": {
+      "name": "明滅する痛覚",
+      "event": "main:16",
+      "adverse": "全てのオペレーターの防御力が低下",
+      "modifiers": {
+        "1a": "コストの自然回復速度が低下",
+        "1b": "追加の<フォートブレイカー>が出現",
+        "2a": "【重装】の配置コストが3倍に上昇",
+        "2b": "<フォートブレイカー>のスキル発動頻度が増加"
+      }
+    },
+    "main_16-06": {
+      "name": "最後の悦び",
+      "event": "main:16",
+      "adverse": "<ウルサス軍前線指揮兵>の最大HPが大幅に増加",
+      "modifiers": {
+        "1a": "追加の<ウルサス軍スニーク兵>が出現",
+        "1b": "追加の<ウルサス軍軽野砲>が出現",
+        "2a": "戦場左側の4つの地面マスが配置不可になる",
+        "2b": "戦場中央の4つの地面マスが配置不可になる"
+      }
+    },
+    "main_16-07": {
+      "name": "行方知れず",
+      "event": "main:16",
+      "adverse": "<変質オリジムシ>のバリアの効果値が大幅に上昇",
+      "modifiers": {
+        "1a": "初めから戦場にいる<変質オリジムシ>がより早く動き出す",
+        "1b": "<変質オリジムシ>の最大HPが大幅に増加",
+        "2a": "味方全員の最大HPが減少",
+        "2b": "戦場中の2つの地面マスが配置不可になる"
+      }
+    },
+    "main_16-08": {
+      "name": "狂人の弁解",
+      "event": "main:16"
+    },
+    "main_16-09": {
+      "name": "静まる泣き声",
+      "event": "main:16",
+      "adverse": "同時配置可能数-2",
+      "modifiers": {
+        "1a": "<変質オリジムシ>の外殻破壊に必要な<坑夫遊撃隊員>の攻撃回数が増加",
+        "1b": "<変質オリジムシ>の外殻の反射ダメージが上昇",
+        "2a": "<変質裂獣>の外殻破壊に必要な<坑夫遊撃隊員>の攻撃回数が増加",
+        "2b": "<ウルサス軍ゴースト兵>が最大2名の<坑夫遊撃隊員>と交戦できるようになる"
+      }
+    },
+    "main_16-10": {
+      "name": "墓に至る",
+      "event": "main:16",
+      "adverse": "追加の敵が出現",
+      "modifiers": {
+        "1a": "<変質オリジムシ>の外殻の反射ダメージが上昇",
+        "1b": "<変質裂獣>の外殻が追加で物理・術ダメージを低下させる",
+        "2a": "戦場中の3つの地面マスが配置不可になる",
+        "2b": "味方全員の攻撃力が低下"
+      }
+    },
+    "main_16-11": {
+      "name": "地の底に",
+      "event": "main:16",
+      "adverse": "<狂乱の変質裂獣>の最大HPが大幅に増加",
+      "modifiers": {
+        "1a": "<狂乱の変質裂獣>の攻撃力が上昇",
+        "1b": "<狂乱の変質裂獣>の初回逃亡時に残るHPが強制的に増加",
+        "2a": "【狙撃】・【術師】使用禁止",
+        "2b": "【重装】・【医療】使用禁止"
+      }
+    },
+    "main_16-12": {
+      "name": "決して忘れない",
+      "event": "main:16",
+      "adverse": "<重度汚染施設>の最大HPが大幅に増加",
+      "modifiers": {
+        "1a": "追加の<ウルサス軍盾兵>が出現",
+        "1b": "同時配置可能数-2",
+        "2a": "追加の<重度汚染施設>が出現",
+        "2b": "<「惘核」>の攻撃力が大幅に上昇"
+      }
+    },
+    "main_16-13": {
+      "name": "平坦な道を",
+      "event": "main:16",
+      "adverse": "追加の<ウルサス軍中堅盾兵>が出現",
+      "modifiers": {
+        "1a": "<ウルサス軍ゴースト兵>の最大HPが増加",
+        "1b": "<ウルサス軍中堅盾兵>の最大HPが増加",
+        "2a": "戦場右側の2つの高台マスが配置不可になる",
+        "2b": "<変質裂獣α>の攻撃力が上昇"
+      }
+    },
+    "main_16-14": {
+      "name": "荒野は轟く",
+      "event": "main:16",
+      "adverse": "追加の<ウルサス軍重野砲>が出現",
+      "modifiers": {
+        "1a": "コストの自然回復速度が低下",
+        "1b": "戦場中の3つのマスが配置不可になる",
+        "2a": "<ウルサス軍重野砲>の攻撃速度が上昇",
+        "2b": "<変質裂獣α>の攻撃力が上昇"
+      }
+    },
+    "main_16-15": {
+      "name": "真を示せ",
+      "event": "main:16",
+      "adverse": "<「惘核」>がステルス状態になる",
+      "modifiers": {
+        "1a": "【狙撃】・【補助】の配置コストが3倍に上昇",
+        "1b": "【特殊】・【術師】の配置コストが3倍に上昇",
+        "2a": "<佯狂者>の最大HPと攻撃速度が上昇",
+        "2b": "追加の<フォートブレイカーⅡ>が出現"
+      }
+    },
+    "main_16-16": {
+      "name": "声が嗄れるまで",
+      "event": "main:16",
+      "adverse": "コストが自然回復しなくなる代わりに、初期所持コストが増加",
+      "modifiers": {
+        "1a": "<道を塞ぐ岩壁>の最大HPが大幅に増加",
+        "1b": "戦場中の8つの地面マスが配置不可になる",
+        "2a": "敵全員の最大HPが増加",
+        "2b": "<帝国砲撃指揮機>の待機時間が短縮"
+      }
+    },
+    "main_16-17": {
+      "name": "赤き陽は沈まず",
+      "event": "main:16"
+    },
+    "main_17-01": {
+      "name": "遅すぎた救済",
+      "event": "main:17",
+      "adverse": "味方全員の防御力が低下",
+      "modifiers": {
+        "1a": "<実験サンプルF-009>の最大HPが増加",
+        "1b": "<実験サンプルF-009>の攻撃力が上昇",
+        "2a": "<実験サンプルR-044>の最大HPが増加",
+        "2b": "<実験サンプルR-044>の攻撃範囲が拡大"
+      }
+    },
+    "main_17-02": {
+      "name": "良心の棘",
+      "event": "main:17",
+      "adverse": "味方全員の最大HPが減少",
+      "modifiers": {
+        "1a": "<変異茸>の最大HPが増加",
+        "1b": "<変異茸>のチャージ効率が上昇",
+        "2a": "<変異茸>の攻撃力が上昇",
+        "2b": "<漏洩源>の攻撃力が上昇"
+      }
+    },
+    "main_17-03": {
+      "name": "静かなる大衆",
+      "event": "main:17",
+      "adverse": "味方全員の攻撃力が低下",
+      "modifiers": {
+        "1a": "<破石苔>の最大HPが増加",
+        "1b": "<破石苔>の防御力が上昇",
+        "2a": "追加の<破石苔>が出現",
+        "2b": "<破石苔>の重量ランク+3"
+      }
+    },
+    "main_17-04": {
+      "name": "抜け殻に過ぎず",
+      "event": "main:17",
+      "adverse": "追加の敵が出現",
+      "modifiers": {
+        "1a": "戦闘開始時に追加の<漏洩源>が出現",
+        "1b": "<漏洩源>の攻撃力が上昇",
+        "2a": "<実験サンプルA-000>の最大HPが増加",
+        "2b": "【狙撃】・【術師】の配置コストが3倍に上昇"
+      }
+    },
+    "main_17-05": {
+      "name": "暗闇に立つ波風",
+      "event": "main:17",
+      "adverse": "追加の<漏洩源>が出現",
+      "modifiers": {
+        "1a": "<実験サンプルA-000>の移動速度が上昇",
+        "1b": "<破石苔>の最大HPが増加",
+        "2a": "<実験サンプルA-000>の攻撃力が上昇",
+        "2b": "味方全員のブロック数-1"
+      }
+    },
+    "main_17-06": {
+      "name": "理性の喪失",
+      "event": "main:17",
+      "adverse": "<三生花>の最大HPが大幅に増加",
+      "modifiers": {
+        "1a": "戦闘開始時に追加の<三生花>が出現",
+        "1b": "戦闘開始後に追加の<三生花>が出現し、さらに数が増加",
+        "2a": "<三生花>が<漏洩源>の影響を受けると、攻撃を受けた際に攻撃者に与えるダメージが上昇",
+        "2b": "<三生花>が<漏洩源>の影響を受けると、攻撃を受けた際に攻撃者に与えるダメージの発生範囲が拡大"
+      }
+    },
+    "main_17-07": {
+      "name": "歴史の奔流",
+      "event": "main:17",
+      "adverse": "【重装】使用禁止",
+      "modifiers": {
+        "1a": "<障害物>の所持数が大幅に減少",
+        "1b": "<「シシガ」>の攻撃力が上昇",
+        "2a": "追加の<「シシガ」>が出現",
+        "2b": "<「シシガ」>の最大HPが増加"
+      }
+    },
+    "main_17-08": {
+      "name": "決して祈ることなく",
+      "event": "main:17",
+      "adverse": "追加の<「リホー」>が出現",
+      "modifiers": {
+        "1a": "追加の<三生花>が出現",
+        "1b": "追加の<「シシガ」>が出現",
+        "2a": "戦場下側の3つの高台マスが配置不可になる",
+        "2b": "戦場中央の2つの高台マスが配置不可になる"
+      }
+    },
+    "main_17-09": {
+      "name": "愛の尺度",
+      "event": "main:17",
+      "adverse": "追加の<「ルサルカ」>が出現",
+      "modifiers": {
+        "1a": "<「ルサルカ」>の移動速度が上昇",
+        "1b": "<「リホー」>の最大HPが増加",
+        "2a": "コストの自然回復速度が低下",
+        "2b": "<「ルサルカ」>の攻撃力が上昇"
+      }
+    },
+    "main_17-10": {
+      "name": "孤独な地",
+      "event": "main:17",
+      "adverse": "味方全員の最大HPが減少",
+      "modifiers": {
+        "1a": "味方全員の配置コスト+3",
+        "1b": "味方全員の再配置時間が延長",
+        "2a": "<漏洩源>の攻撃力が上昇",
+        "2b": "オペレーターが<漏洩源>を排除するまでに必要な時間が増加"
+      }
+    },
+    "main_17-11": {
+      "name": "初めての握手",
+      "event": "main:17",
+      "adverse": "<「リホー」>の最大HPが大幅に増加",
+      "modifiers": {
+        "1a": "<実験サンプルA-000>の最大HPが増加",
+        "1b": "<実験サンプルA-000>の攻撃力が上昇",
+        "2a": "<「ルサルカ」>の移動速度が上昇",
+        "2b": "<「ルサルカ」>の攻撃力が上昇"
+      }
+    },
+    "main_17-12": {
+      "name": "独りではない",
+      "event": "main:17",
+      "adverse": "味方全員の攻撃力が低下",
+      "modifiers": {
+        "1a": "全ての敵の重量ランク+1",
+        "1b": "全ての敵の最大HPが増加",
+        "2a": "編成可能数が最大7人に減少",
+        "2b": "同時配置可能数-3"
+      }
+    },
+    "main_17-13": {
+      "name": "雪は覆いきれず",
+      "event": "main:17"
+    },
+    "main_17-14": {
+      "name": "人間の価値",
+      "event": "main:17",
+      "adverse": "<ウルサス戦争術師>の最大HPが大幅に増加",
+      "modifiers": {
+        "1a": "<ウルサス戦争術師>が奪取する攻撃力の量が上昇",
+        "1b": "<ウルサス戦争術師>がバリア展開時、追加で防御力と術耐性が上昇",
+        "2a": "<ウルサス戦争術師>の待機時間が短縮",
+        "2b": "追加の<ウルサス戦争術師>が出現"
+      }
+    },
+    "main_17-15": {
+      "name": "前進あるのみ",
+      "event": "main:17"
+    },
+    "main_17-16": {
+      "name": "疑うことなく",
+      "event": "main:17",
+      "adverse": "戦闘開始時に出現する一部の敵が変化",
+      "modifiers": {
+        "1a": "【医療】・【術師】の配置コストが3倍に上昇",
+        "1b": "【狙撃】・【特殊】の配置コストが3倍に上昇",
+        "2a": "戦場左側の2つの高台マスが配置不可になる",
+        "2b": "戦場右側の3つの高台マスが配置不可になる"
+      }
+    },
+    "main_17-17": {
+      "name": "魂はひっそりと",
+      "event": "main:17"
+    },
+    "pro_a_1": {
+      "name": "守備",
+      "event": "zone:weekly_1"
+    },
+    "pro_a_2": {
+      "name": "防衛",
+      "event": "zone:weekly_1"
+    },
+    "pro_b_1": {
+      "name": "干渉",
+      "event": "zone:weekly_2"
+    },
+    "pro_b_2": {
+      "name": "打撃",
+      "event": "zone:weekly_2"
+    },
+    "pro_c_1": {
+      "name": "急行",
+      "event": "zone:weekly_3"
+    },
+    "pro_c_2": {
+      "name": "突撃",
+      "event": "zone:weekly_3"
+    },
+    "pro_d_1": {
+      "name": "突破",
+      "event": "zone:weekly_4"
+    },
+    "pro_d_2": {
+      "name": "猛攻",
+      "event": "zone:weekly_4"
+    },
+    "sub_02-01": {
+      "name": "緩慢-1",
+      "event": "main:2"
+    },
+    "sub_02-02": {
+      "name": "緩慢-2",
+      "event": "main:2"
+    },
+    "sub_02-03": {
+      "name": "封鎖-1",
+      "event": "main:2"
+    },
+    "sub_02-04": {
+      "name": "封鎖-2",
+      "event": "main:2"
+    },
+    "sub_02-05": {
+      "name": "術師-1",
+      "event": "main:2"
+    },
+    "sub_02-06": {
+      "name": "術師-2",
+      "event": "main:2"
+    },
+    "sub_02-07": {
+      "name": "術師-3",
+      "event": "main:2"
+    },
+    "sub_02-08": {
+      "name": "罠-1",
+      "event": "main:2"
+    },
+    "sub_02-09": {
+      "name": "罠-2",
+      "event": "main:2"
+    },
+    "sub_02-10": {
+      "name": "窒息-1",
+      "event": "main:2"
+    },
+    "sub_02-11": {
+      "name": "窒息-2",
+      "event": "main:2"
+    },
+    "sub_02-12": {
+      "name": "窒息-3",
+      "event": "main:2"
+    },
+    "sub_03-1-1": {
+      "name": "潜伏-1",
+      "event": "main:3"
+    },
+    "sub_03-1-2": {
+      "name": "潜伏-2",
+      "event": "main:3"
+    },
+    "sub_03-2-1": {
+      "name": "偵察-1",
+      "event": "main:3"
+    },
+    "sub_03-2-2": {
+      "name": "偵察-2",
+      "event": "main:3"
+    },
+    "sub_03-2-3": {
+      "name": "偵察-3",
+      "event": "main:3"
+    },
+    "sub_03-3-1": {
+      "name": "集火-1",
+      "event": "main:3"
+    },
+    "sub_03-3-2": {
+      "name": "隠匿-1",
+      "event": "main:3"
+    },
+    "sub_04-1-1": {
+      "name": "結晶-1",
+      "event": "main:4"
+    },
+    "sub_04-1-2": {
+      "name": "結晶-2",
+      "event": "main:4"
+    },
+    "sub_04-1-3": {
+      "name": "結晶-3",
+      "event": "main:4"
+    },
+    "sub_04-2-1": {
+      "name": "多足類-1",
+      "event": "main:4"
+    },
+    "sub_04-2-2": {
+      "name": "多足類-2",
+      "event": "main:4"
+    },
+    "sub_04-2-3": {
+      "name": "多足類-3",
+      "event": "main:4"
+    },
+    "sub_04-3-1": {
+      "name": "激昂-1",
+      "event": "main:4"
+    },
+    "sub_04-3-2": {
+      "name": "激昂-2",
+      "event": "main:4"
+    },
+    "sub_04-3-3": {
+      "name": "激昂-3",
+      "event": "main:4"
+    },
+    "sub_04-4-1": {
+      "name": "堅守-1",
+      "event": "main:4"
+    },
+    "sub_05-1-1": {
+      "name": "不動-1",
+      "event": "main:5"
+    },
+    "sub_05-1-2": {
+      "name": "不動-2",
+      "event": "main:5"
+    },
+    "sub_05-2-1": {
+      "name": "悪寒-1",
+      "event": "main:5"
+    },
+    "sub_05-2-2": {
+      "name": "悪寒-2",
+      "event": "main:5"
+    },
+    "sub_05-3-1": {
+      "name": "恐慌-1",
+      "event": "main:5"
+    },
+    "sub_05-3-2": {
+      "name": "恐慌-2",
+      "event": "main:5"
+    },
+    "sub_05-4-1": {
+      "name": "旋回-1",
+      "event": "main:5"
+    },
+    "sub_05-4-2": {
+      "name": "旋回-2",
+      "event": "main:5"
+    },
+    "sub_05-4-3": {
+      "name": "奇形-1",
+      "event": "main:5"
+    },
+    "sub_06-1-1": {
+      "name": "凝結-1",
+      "event": "main:6"
+    },
+    "sub_06-1-2": {
+      "name": "凝結-2",
+      "event": "main:6"
+    },
+    "sub_06-2-1": {
+      "name": "氷霜-1",
+      "event": "main:6"
+    },
+    "sub_06-2-2": {
+      "name": "氷霜-2",
+      "event": "main:6"
+    },
+    "sub_07-1-1": {
+      "name": "潜伏-1",
+      "event": "main:7"
+    },
+    "sub_07-1-2": {
+      "name": "潜伏-2",
+      "event": "main:7"
+    },
+    "sub_09-1-2": {
+      "name": "火焔に背を向けて",
+      "event": "main:9"
+    },
+    "sub_09-1-3": {
+      "name": "燃え殻の下",
+      "event": "main:9"
+    },
+    "sub_09-1-4": {
+      "name": "退く道はなし",
+      "event": "main:9"
+    },
+    "tr_02": {
+      "name": "精密射撃",
+      "event": "zone:main_0"
+    },
+    "tr_03": {
+      "name": "狙撃",
+      "event": "zone:main_0"
+    },
+    "tr_04": {
+      "name": "先鋒部隊",
+      "event": "zone:main_0"
+    },
+    "tr_05": {
+      "name": "アーツ攻撃",
+      "event": "zone:main_0"
+    },
+    "tr_06": {
+      "name": "範囲攻撃",
+      "event": "zone:main_0"
+    },
+    "tr_07": {
+      "name": "戦闘技巧",
+      "event": "zone:main_0"
+    },
+    "tr_08": {
+      "name": "障害物",
+      "event": "zone:main_1"
+    },
+    "tr_09": {
+      "name": "間接防御",
+      "event": "zone:main_1"
+    },
+    "tr_10": {
+      "name": "配置順と標的",
+      "event": "zone:main_1"
+    },
+    "tr_11": {
+      "name": "スロウ戦術",
+      "event": "zone:main_2"
+    },
+    "tr_12": {
+      "name": "分散配置",
+      "event": "zone:main_2"
+    },
+    "tr_13": {
+      "name": "先制攻撃",
+      "event": "zone:main_2"
+    },
+    "tr_14": {
+      "name": "地形利用",
+      "event": "zone:main_2"
+    },
+    "tr_15": {
+      "name": "戦略的撤退",
+      "event": "zone:main_3"
+    },
+    "tr_16": {
+      "name": "劣悪な環境",
+      "event": "zone:main_6"
+    },
+    "tr_17": {
+      "name": "最優先目標",
+      "event": "zone:main_7"
+    },
+    "tr_18": {
+      "name": "避難訓練",
+      "event": "zone:main_8"
+    },
+    "tr_19": {
+      "name": "廃墟戦闘訓練",
+      "event": "zone:main_9"
+    },
+    "tr_20": {
+      "name": "城壁の下",
+      "event": "zone:main_10"
+    },
+    "tr_21": {
+      "name": "枯れ枝",
+      "event": "zone:main_11"
+    },
+    "tr_22": {
+      "name": "善悪の判断",
+      "event": "zone:main_12"
+    },
+    "tr_23": {
+      "name": "悪魔の誘惑",
+      "event": "zone:main_12"
+    },
+    "tr_24": {
+      "name": "跡をたどって",
+      "event": "zone:main_13"
+    },
+    "tr_25": {
+      "name": "特殊環境適応作戦",
+      "event": "act1mainss"
+    },
+    "tr_26": {
+      "name": "内在する脅威",
+      "event": "act2mainss"
+    },
+    "tr_27": {
+      "name": "迷い",
+      "event": "act3mainss"
+    },
+    "tr_28": {
+      "name": "責を問えず",
+      "event": "act4mainss"
+    },
+    "wk_armor_1": {
+      "name": "廃墟殲滅",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_2": {
+      "name": "拠点殲滅",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_3": {
+      "name": "秘密基地殲滅",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_4": {
+      "name": "本拠地殲滅",
+      "event": "zone:weekly_8"
+    },
+    "wk_armor_5": {
+      "name": "要塞殲滅",
+      "event": "zone:weekly_8"
+    },
+    "wk_fly_1": {
+      "name": "保養地一掃",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_2": {
+      "name": "探査基地一掃",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_3": {
+      "name": "巡回経路一掃",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_4": {
+      "name": "任務区域一掃",
+      "event": "zone:weekly_6"
+    },
+    "wk_fly_5": {
+      "name": "戦略要路一掃",
+      "event": "zone:weekly_6"
+    },
+    "wk_kc_1": {
+      "name": "遭遇戦演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_2": {
+      "name": "遊撃戦演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_3": {
+      "name": "陣地戦演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_4": {
+      "name": "特殊戦演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_5": {
+      "name": "殲滅戦演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_kc_6": {
+      "name": "機動戦演習",
+      "event": "zone:weekly_7"
+    },
+    "wk_melee_1": {
+      "name": "個人家具護送",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_2": {
+      "name": "工業設備護送",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_3": {
+      "name": "希少原料護送",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_4": {
+      "name": "国際重罪犯護送",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_5": {
+      "name": "機密情報護送",
+      "event": "zone:weekly_9"
+    },
+    "wk_melee_6": {
+      "name": "実験機材護送",
+      "event": "zone:weekly_9"
+    },
+    "wk_toxic_1": {
+      "name": "源石採掘警護",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_2": {
+      "name": "源石運輸警護",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_3": {
+      "name": "製錬器材警護",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_4": {
+      "name": "鉱物倉庫警護",
+      "event": "zone:weekly_5"
+    },
+    "wk_toxic_5": {
+      "name": "製錬所警護",
+      "event": "zone:weekly_5"
+    }
+  },
+  "events": {
+    "act13d2": "騎兵と狩人",
+    "act11d7": "青く燃ゆる心",
+    "act10d5": "ウルサスの子供たち",
+    "act10mini": "闇散らす火花",
+    "act11d0": "ウォルモンドの薄暮",
+    "act11mini": "未完の断章",
+    "act12d0": "帰還！密林の長",
+    "act12mini": "夕景に影ありて",
+    "act12side": "ドッソレスホリデー",
+    "act13d0": "在りし日の風を求めて",
+    "act13d5": "マリア・ニアール",
+    "act13mini": "また会えたね",
+    "act13side": "ニアーライト",
+    "act14mini": "春分",
+    "act14side": "風雪一過",
+    "act15d0": "孤島激震",
+    "act15d5": "彼方を望む",
+    "act15mini": "樹影にて眠る",
+    "act15side": "将進酒",
+    "act16d5": "画中人",
+    "act16mini": "ニヤニヤ谷へ",
+    "act16side": "吾れ先導者たらん",
+    "act17d0": "OP:OD",
+    "act17mini": "溶炉「還魂」譚",
+    "act17side": "狂人号",
+    "act18d0": "遺塵の道を",
+    "act18d3": "潮汐の下",
+    "act18mini": "また明日",
+    "act18side": "塵影に交わる残響",
+    "act19mini": "鏡中集",
+    "act19side": "翠玉の夢",
+    "act1bossrush": "導灯の試練",
+    "act1break": "鋒矢突破：無機物",
+    "act1lock": "ヒュムノイの叡智",
+    "act1vecb": "鋒矢突破",
+    "act20mini": "十字路",
+    "act20side": "理想都市-エンドレスカーニバル-",
+    "act21side": "シラクザーノ",
+    "act22side": "この炎が照らす先",
+    "act23side": "登臨意",
+    "act24side": "紅炎遣らう落葉",
+    "act25side": "孤星",
+    "act26side": "空想の花庭",
+    "act27side": "火山と雲と夢色の旅路",
+    "act28side": "ダーティマネー",
+    "act29side": "ツヴィリングトゥルムの黄金",
+    "act2bossrush": "導灯の試練",
+    "act2break": "鋒矢突破#2：巫術の夜",
+    "act30side": "銀心湖鉄道",
+    "act31side": "懐黍離",
+    "act32side": "OP:LA",
+    "act33side": "バベル",
+    "act34side": "生存航路",
+    "act35side": "太陽すらも追い越して",
+    "act36side": "テラ飯",
+    "act37side": "落日の向こうへ",
+    "act38side": "幕開く者たち",
+    "act39side": "白き海の彼方へ",
+    "act3bossrush": "導灯の試練",
+    "act40side": "相見歓",
+    "act41side": "挽歌が灰に還る時",
+    "act42side": "命ある者の旅",
+    "act43side": "緋染めのビロード",
+    "act44side": "墟",
+    "act45side": "安らかな譫言",
+    "act46side": "聖山降臨1101",
+    "act47side": "約束されざる地",
+    "act48side": "アテヌス復讐記",
+    "act49side": "辞歳行",
+    "act4bossrush": "導灯の試練",
+    "act4d0": "戦地の逸話",
+    "act50side": "泡影を穿つ碧雷",
+    "act51side": "人々、我々",
+    "act5bossrush": "導灯の試練",
+    "act5d0": "喧騒の掟",
+    "act6bossrush": "導灯の試練",
+    "act6d5": "洪炉示歳",
+    "act7d5": "午後の逸話",
+    "act7mini": "灯火序曲",
+    "act8mini": "我が眼に映るまま",
+    "act9d0": "闇夜に生きる",
+    "act9mini": "赤松林",
+    "main:9": "暴風眺望",
+    "main:5": "快刀乱麻",
+    "main:6": "局部壊死",
+    "main:7": "苦難揺籃",
+    "main:8": "怒号光明",
+    "main:10": "光冠残蝕",
+    "main:11": "淬火煙塵",
+    "main:12": "驚靂蕭然",
+    "main:13": "悪兆渦流",
+    "main:14": "慈悲光塔",
+    "main:15": "解離結合",
+    "main:16": "背理分光",
+    "main:17": "相変臨界",
+    "main:0": "暗黒時代・上",
+    "main:1": "暗黒時代・下",
+    "main:2": "相思相殺",
+    "main:3": "起死回生",
+    "main:4": "急転直下",
+    "zone:weekly_1": "重装/医療",
+    "zone:weekly_2": "狙撃/術師",
+    "zone:weekly_3": "先鋒/補助",
+    "zone:weekly_4": "前衛/特殊",
+    "zone:main_0": "暗黒時代・上",
+    "zone:main_1": "暗黒時代・下",
+    "zone:main_2": "相思相殺",
+    "zone:main_3": "起死回生",
+    "zone:main_6": "局部壊死",
+    "zone:main_7": "苦難揺籃",
+    "zone:main_8": "怒号光明",
+    "zone:main_9": "暴風眺望",
+    "zone:main_10": "光冠残蝕",
+    "zone:main_11": "淬火煙塵",
+    "zone:main_12": "驚靂蕭然",
+    "zone:main_13": "悪兆渦流",
+    "act1mainss": "慈悲光塔",
+    "act2mainss": "解離結合",
+    "act3mainss": "背理分光",
+    "act4mainss": "相変臨界",
+    "zone:weekly_8": "資源確保",
+    "zone:weekly_6": "空軍迎撃",
+    "zone:weekly_7": "戦術演習",
+    "zone:weekly_9": "貨物輸送",
+    "zone:weekly_5": "防御突破"
+  },
+  "bosses": {
+    "enemy_1001_bigbo": "Big Bob",
+    "enemy_1001_bigbo_2": "Big Adam",
+    "enemy_1050_lslime": "Pompeii",
+    "enemy_1511_mdrock": "Mudrock",
+    "enemy_1512_mcmstr": "「ビッグアグリー」",
+    "enemy_1513_dekght": "腐敗騎士",
+    "enemy_1513_dekght_2": "凋零騎士",
+    "enemy_1524_bldkgt": "「血騎士」ディカイオポリス",
+    "enemy_1516_jakill": "ジェッセルトン・ウィリアムズ",
+    "enemy_1527_martyr": "「殉教者」アンドアイン",
+    "enemy_1529_dsdevr": "「ディヴィニティエンド」、大群の意思",
+    "enemy_1520_empgrd": "「皇帝の利刃」、追跡者",
+    "enemy_1535_wlfmster": "「狼主」ザーロ",
+    "enemy_1543_cstlrs": "クリステン",
+    "enemy_1546_cliff": "「クリップ」クリフ",
+    "enemy_1509_mousek": "「鼠王」",
+    "enemy_1528_manfri": "Manfred",
+    "enemy_1547_blord": "Duq'arael・「君主の紅」",
+    "enemy_1510_frstar2": "FrostNova・冬痕",
+    "enemy_1506_patrt": "Patriot",
+    "enemy_1523_mandra": "Mandragora",
+    "enemy_1533_stmkgt": "「最後の蒸気騎士」"
+  }
+}

@@ -1,28 +1,10 @@
-import type { DraftCapacityRules, DraftState } from './types'
-
-export function currentDraftOwnershipCapacity(state: DraftState): number {
-  return state.capacityRulesEnabled
-    ? Math.max(
-        0,
-        Math.min(
-          state.targetSize,
-          state.activeCapacity + state.overflowCapacity - state.forfeitedCapacityCount,
-        ),
-      )
-    : state.targetSize
+import type { DraftState } from './types'
+type DraftSlots = Pick<DraftState, 'targetSize' | 'forfeitedCapacityCount'>
+export function currentDraftOwnershipCapacity(state: DraftSlots): number {
+  return Math.max(0, state.targetSize - state.forfeitedCapacityCount)
 }
-
-export function maxAttainableDraftCapacity(
-  state: DraftState,
-  rules: DraftCapacityRules,
+export function remainingDraftSlots(
+  state: DraftSlots & Pick<DraftState, 'draftedOperatorIds'>,
 ): number {
-  return rules.enabled
-    ? Math.max(
-        0,
-        Math.min(
-          state.targetSize,
-          rules.maxActiveSlots + state.overflowCapacity - state.forfeitedCapacityCount,
-        ),
-      )
-    : state.targetSize
+  return Math.max(0, currentDraftOwnershipCapacity(state) - state.draftedOperatorIds.length)
 }

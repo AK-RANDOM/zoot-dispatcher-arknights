@@ -4,7 +4,7 @@ Build randomized Arknights squads, play pick-by-pick drafts, or plan separate sq
 
 [Play in your browser](https://zoot-dispatcher.github.io/) · [Download for Windows (x64)](https://github.com/AK-RANDOM/zoot-dispatcher-arknights/releases/latest)
 
-[1.9.x design guide](docs/DESIGN-1.9.md)
+[1.9.x design guide](docs/architecture/DESIGN-1.9.md)
 
 ## Squad modes
 
@@ -40,7 +40,7 @@ Plan and save squads across multiple stages. Add custom stages or load stages fr
 
 Choose a theme, squad, vouchers and starting Hope. Randomize the opening or adjust individual slots.
 
-![IS Starter with three selected operators](docs/screenshots/is-opening.png)
+![IS Starter with three selected operators](docs/screenshots/is-starter.png)
 
 ## Daily challenges
 
@@ -124,6 +124,8 @@ npm run build:win
 
 ### Preview and deployment
 
+Follow the [release verification checklist](docs/release/VERIFICATION.md) for clean local builds, offline checks, package provenance and deployment order.
+
 Use `dev` for review. GitHub Actions publishes a Windows portable prerelease
 from `dev`. Promote the reviewed changes to `main` only
 after the project owner's explicit approval. A push to `main` publishes the stable Windows release.
@@ -141,11 +143,11 @@ gh workflow run pages.yml --repo zoot-dispatcher/zoot-dispatcher.github.io --ref
 
 The project consumes public Arknights community/game-data sources and normalizes them into its own application schema. Update scripts live in `scripts/`.
 
-Generated data under `resources/bundled-data` is intentionally not part of the application source snapshot. `npm run data:update` installs the exact reviewed data package selected by the source commit and prepares UI icons for development and packaging. The package includes operator metadata and all ten localized CN/Global Garrison catalogs. Windows and web builds use the same selection; manual data updates validate a complete package before activating it. See [data delivery](docs/DATA_PACKAGE_DELIVERY.md) and [data readers](docs/DATA_PACKAGE_READERS.md).
+Generated data under `resources/bundled-data` is intentionally not part of the application source snapshot. `npm run data:update` installs the exact reviewed data package selected by the source commit and prepares UI icons for development and packaging. The package includes operator metadata and all ten localized CN/Global Garrison catalogs. Windows and web builds use the same selection; manual data updates validate a complete package before activating it. See [data delivery](docs/data/DATA_PACKAGE_DELIVERY.md) and [data readers](docs/data/DATA_PACKAGE_READERS.md).
 
 Operator avatars and promotion artwork are not packaged with the public application source. They are downloaded into the persistent user-data artwork cache as needed so an installed copy can continue using cached artwork offline. Missing artwork falls back gracefully instead of making squad generation unavailable.
 
-Artwork has a separate pinned source revision and build inventory. Windows individual requests and **Download All / Resume** share one validated, source-keyed cache; valid files from older cache folders are reused. Bulk downloading is manual, cancellation keeps completed images, and clearing artwork leaves metadata and personal data intact. See [artwork handling](docs/ARTWORK_PIPELINE.md).
+Artwork has a separate pinned source revision and build inventory. Windows individual requests and **Download All / Resume** share one validated, source-keyed cache; valid files from older cache folders are reused. Bulk downloading is manual, cancellation keeps completed images, and clearing artwork leaves metadata and personal data intact. See [artwork handling](docs/artwork/ARTWORK_PIPELINE.md).
 
 Current upstream sources include:
 
@@ -174,8 +176,8 @@ GitHub **Issues** are the active project workboard and source of truth for imple
 
 Useful project documentation:
 
-- `docs/ARCHITECTURE.md` — application architecture baseline;
-- `docs/ITERATION6_DATA.md` — operator-data and filtering model;
+- `docs/architecture/ARCHITECTURE.md` — application architecture baseline;
+- `docs/archive/ITERATION6_DATA.md` — operator-data and filtering model;
 - repository Issues — current implementation and Draft design work.
 
 ## License

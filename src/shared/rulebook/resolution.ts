@@ -1,32 +1,20 @@
-import {
-  resolveDraftConfiguration,
-  validateDraftConfiguration,
-} from '../draft'
-import type { DraftPricingProfile } from '../draftPricingProfile'
-import type {
-  DraftRulebook,
-  ResolvedDraftRulebook,
-} from './types'
+import { resolveDraftConfiguration, validateDraftConfiguration } from '../draft/draft'
+import type { DraftRulebook, ResolvedDraftRulebook } from './types'
 import { assertValidDraftRulebook } from './validation'
 
 function cloneJson<T>(value: T): T {
   return JSON.parse(JSON.stringify(value)) as T
 }
 
-export function resolveDraftRulebook(
-  rulebook: DraftRulebook,
-  pricingProfile?: DraftPricingProfile | null,
-): ResolvedDraftRulebook {
+export function resolveDraftRulebook(rulebook: DraftRulebook): ResolvedDraftRulebook {
   assertValidDraftRulebook(rulebook)
   const configuration = resolveDraftConfiguration({
     offerSize: rulebook.generalRules.offerSize,
     maxRounds: rulebook.generalRules.maxRounds,
     actionRules: rulebook.generalRules.actionRules,
-    capacityRules: rulebook.generalRules.capacityRules,
     economyRules: {
       ...rulebook.generalRules.economyRules,
       operatorCostOverrides: {
-        ...(pricingProfile?.operatorCosts ?? {}),
         ...rulebook.overrides.operatorCosts,
       },
     },
@@ -40,6 +28,5 @@ export function resolveDraftRulebook(
     offerSize: rulebook.generalRules.offerSize,
     configuration,
     pool: cloneJson(rulebook.pool),
-    interactions: cloneJson(rulebook.interactions),
   }
 }

@@ -1,6 +1,6 @@
 {
   "name": "arknights-randomizer",
-  "version": "1.10.1",
+  "version": "2.0.0",
   "private": true,
   "description": "Offline-first Arknights squad randomizer for Windows.",
   "main": "./out/main/index.js",
@@ -25,7 +25,9 @@
     "build:unpack": "npm run data:update && npm run build && electron-builder --dir --publish never",
     "build:win": "npm run data:update && npm run build && electron-builder --win portable --publish never",
     "data:update": "node --experimental-transform-types scripts/install-data-package.mts",
-    "data:update:images": "node --experimental-transform-types scripts/download-artwork.mts --kind avatar",
+    "data:update:images": "npm run data:images --",
+    "stages:sync": "node scripts/sync-stages.mjs",
+    "stages:check": "node scripts/sync-stages.mjs --check",
     "data:validate": "node --experimental-transform-types scripts/validate-bundled-data.mts",
     "build:portable": "npm run build:win",
     "data:images": "node --experimental-transform-types scripts/download-artwork.mts --kind avatar",
@@ -61,6 +63,19 @@
     "typescript-eslint": "^8.71.1",
     "vite": "^8.3.3",
     "vitest": "^5.0.3"
+  },
+  "overrides": {
+    "@electron/universal": {
+      "minimatch@9": "11.0.31"
+    },
+    "app-builder-lib": {
+      "minimatch@10": "11.0.31",
+      "semver@~7.7.3": "7.8.6",
+      "tar@7": "8.2.3"
+    },
+    "node-gyp": {
+      "tar@7": "8.2.3"
+    }
   },
   "build": {
     "appId": "com.arknightsrandomizer.desktop",

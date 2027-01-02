@@ -4,6 +4,9 @@ node_modules/
 out/
 dist/
 release/
+!docs/release/
+docs/release/*
+!docs/release/*.md
 *.log
 .env
 .env.*
@@ -16,3 +19,4 @@ resources/subclass-icons/
 resources/faction-icons/
 .DS_Store
 Thumbs.db
+*.tsbuildinfo

@@ -1,0 +1,543 @@
+.is-opening {
+  container-type: inline-size;
+}
+
+.is-opening__theme-heading {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 6px 12px;
+}
+.is-opening__theme-heading > :first-child {
+  grid-row: span 2;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+.is-opening__theme-heading .eyebrow,
+.is-opening__theme-heading h3 {
+  min-width: 0;
+  margin: 0;
+}
+.is-opening__theme-heading .eyebrow {
+  display: flex;
+  align-items: center;
+  min-height: 24px;
+}
+.is-opening__theme-heading h3 {
+  font-size: 1.35rem;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 520px) {
+  .daily-challenge-panel .is-opening__theme-heading {
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 7px;
+  }
+  .daily-challenge-panel .is-opening__theme-heading > :first-child {
+    grid-row: auto;
+    width: 24px;
+    height: 24px;
+  }
+  .daily-challenge-panel .is-opening__theme-heading .eyebrow {
+    letter-spacing: 0.04em;
+  }
+  .daily-challenge-panel .is-opening__theme-heading h3 {
+    grid-column: 1 / -1;
+    min-height: 22px;
+    font-size: clamp(16px, 6cqi, 18px);
+  }
+}
+
+.is-opening__theme > .release-date-field {
+  flex: 1;
+  min-width: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.is-opening .draft-operator-action.danger-button {
+  color: #ffd9dc;
+  border-color: #8e3f46;
+  background: #3a171b;
+}
+.is-opening .draft-operator-action.danger-button:hover {
+  border-color: #c95863;
+  background: #552027;
+}
+.is-opening .is-opening__voucher-action {
+  color: #202024;
+  border-color: #e8e8ed;
+  background: #d6d6dc;
+}
+.is-opening .is-opening__voucher-action:hover {
+  background: #eeeeef;
+}
+.is-opening .field {
+  min-width: 0;
+}
+.is-opening .field select {
+  width: 100%;
+  min-width: 0;
+}
+.is-opening__hope-stepper {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 38px;
+}
+.is-opening__hope-stepper .secondary-button {
+  width: 38px;
+  min-height: 38px;
+  padding: 0;
+}
+.is-opening__columns {
+  display: grid;
+  grid-template-columns: minmax(220px, 326px) minmax(0, 542px);
+  justify-content: center;
+  align-items: stretch;
+  gap: 12px 24px;
+}
+.is-opening__squad,
+.is-opening__recruitment {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span 3;
+  min-width: 0;
+}
+.is-opening__squad-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  grid-row: span 2;
+  min-width: 0;
+}
+.is-opening__squad-body > .roll-slot {
+  flex: 1;
+  min-height: 0;
+}
+.is-opening__squad-body .roll-layer {
+  height: 100%;
+}
+.is-opening__squad-body .roll-overlay {
+  inset: 1px;
+}
+.is-opening__squad-body .is-opening__squad-details {
+  flex: 1;
+  max-height: none;
+}
+.is-opening__squad-details {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-height: 348px;
+  contain: size;
+  min-height: 0;
+  overflow: hidden;
+  padding: 12px;
+  border: 1px solid var(--theme-line, #2c2c31);
+  border-radius: 5px;
+  background: var(--theme-inset, #111113);
+}
+.is-opening__recruitment-details {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.is-opening__choice {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  color: var(--theme-muted, #a8a8ad);
+  font-weight: 700;
+  font-size: 13px;
+}
+.is-opening__choice-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.is-opening__choice-toolbar .release-date-field {
+  flex: 1;
+  min-width: 0;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.is-opening__choice-toolbar .release-date-dropdown summary {
+  gap: 5px;
+  min-height: 44px;
+  padding: 5px 6px;
+  font-size: 13px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+.is-opening__choice-toolbar .release-date-options {
+  right: auto;
+  width: max(100%, min(300px, 100vw - 100px));
+}
+.is-opening__choice-actions {
+  display: grid;
+  grid-template-columns: 44px 72px;
+  gap: 8px;
+}
+.is-opening__choice-actions .draft-operator-action,
+.is-opening__squad-actions > button {
+  min-height: 44px;
+  font-size: 14px;
+}
+.is-opening__choice-actions .draft-operator-action {
+  min-width: 0;
+  padding: 0;
+  display: grid;
+  place-items: center;
+}
+@media (max-width: 520px) {
+  .is-opening__choice-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .is-opening__choice-actions {
+    grid-template-columns: 44px minmax(0, 1fr);
+  }
+}
+.is-opening__squad-art {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  flex: 1 1 226.8px;
+  background: radial-gradient(ellipse, #29292f, transparent 70%);
+}
+.is-opening__squad-art img {
+  width: 90%;
+  height: 90%;
+  min-height: 0;
+  object-fit: contain;
+}
+.is-opening__squad-description {
+  flex: 0 1 auto;
+  max-height: 110px;
+  min-height: 0;
+  margin: 12px 0 0;
+  overflow-y: auto;
+  scrollbar-width: none;
+  color: #a9a9b2;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.is-opening__squad-description > span {
+  display: block;
+}
+.is-opening__squad-description::-webkit-scrollbar {
+  display: none;
+}
+.is-opening__generation-options,
+.is-opening__hope-summary {
+  border-top: 1px solid var(--theme-line, #2c2c31);
+  padding-top: 14px;
+  font-size: 0.875rem;
+}
+
+.is-opening__hope-summary,
+.is-opening__generation-options {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+.is-opening__generation-options p {
+  margin: 0;
+  color: var(--theme-muted, #aaaab1);
+  line-height: 1.5;
+}
+
+.is-opening__hope-control > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.is-opening__hope-stepper input {
+  width: 54px;
+  min-width: 0;
+  min-height: 38px;
+  color: inherit;
+  background: var(--mode-control-background, #111113);
+  border: 1px solid var(--mode-control-border, #3a3a40);
+  border-radius: 4px;
+  text-align: center;
+  appearance: textfield;
+  -moz-appearance: textfield;
+}
+.is-opening__hope-stepper input::-webkit-inner-spin-button,
+.is-opening__hope-stepper input::-webkit-outer-spin-button {
+  margin: 0;
+  -webkit-appearance: none;
+}
+.is-opening__hope-total {
+  min-width: 0;
+  text-align: right;
+  color: #ffe000;
+  font-size: 0.875rem;
+}
+
+.is-opening__hope-total strong {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.is-opening__hope-icon {
+  width: 24px;
+  height: 28px;
+  object-fit: contain;
+}
+.is-opening__hope-total small {
+  display: block;
+  margin-top: 3px;
+}
+.is-opening__hope-control {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  font-weight: 700;
+}
+
+.is-opening .is-opening__operators {
+  width: 100%;
+  min-width: 0;
+  max-width: 542px;
+  margin: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: auto;
+  grid-auto-flow: row;
+  align-items: start;
+  gap: 10px;
+}
+.is-opening__voucher-card.slot-config-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  padding: 0;
+  color: var(--theme-muted, #d7d7dd);
+  background: #171719;
+  text-align: left;
+}
+.is-opening .is-opening__card-actions {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+.is-opening .is-opening__card-actions > button {
+  flex: 0 0 40px;
+  width: 96px;
+  max-width: 100%;
+  min-height: 40px;
+  height: 40px;
+  margin: 0;
+}
+.is-opening .draft-operator-action[aria-pressed='true'] {
+  border-color: #f2b84d;
+  background: var(--theme-selected, #3a3020);
+}
+.is-opening__padlock {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+  vertical-align: middle;
+  margin-right: 4px;
+}
+.is-opening .is-opening__class-picker {
+  display: grid;
+  padding: 16px var(--slot-gutter);
+  border-top: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+  flex: 1 1 auto;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.is-opening__voucher-image {
+  position: absolute;
+  inset: 32px 12px 12px;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+.is-opening__voucher-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.is-opening__voucher-card strong {
+  font-size: 0.78rem;
+}
+.is-opening__art-unavailable {
+  color: #8f8f95;
+  font-size: 0.75rem;
+}
+.is-opening__squad-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+}
+.is-opening .is-opening__control-box {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.is-opening__control-box .confirmation-checkbox {
+  margin: 0;
+}
+.is-opening button:where(:not(.garrison-operator-picker button)),
+.is-opening select,
+.is-opening summary {
+  font-size: 0.8rem;
+}
+.is-opening .is-opening__card-badges {
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.is-opening__card-badges .operator-padlock {
+  border-bottom-left-radius: 5px;
+}
+.is-opening__hope-cost::before {
+  content: '';
+  width: 14px;
+  height: 14px;
+  background: url('../../../assets/hope.webp') center / contain no-repeat;
+}
+/* Normal cards are (542px - 2 * 10px) / 3 = 174px wide.
+   Stack before recruitment falls below 90%: 3 * 156.6px + 20px,
+   alongside the 326px squad panel and 24px column gap. */
+@container (max-width: 840px) {
+  .is-opening__columns {
+    grid-template-columns: minmax(0, 542px);
+    gap: 20px;
+  }
+  .is-opening__squad {
+    width: 100%;
+    justify-self: center;
+  }
+  .is-opening__squad-body {
+    grid-row: auto;
+  }
+  .is-opening__squad-body > .roll-slot {
+    flex: auto;
+  }
+  .is-opening__squad-details {
+    --squad-art-height: 115px;
+    container: opening-squad / inline-size;
+    height: auto;
+    max-height: none;
+    contain: none;
+    overflow: visible;
+    flex-flow: row wrap;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    gap: 8px;
+  }
+  .is-opening__squad-description {
+    flex: 1 1 156px;
+    min-width: 0;
+    margin: 0;
+    max-height: none;
+    overflow: visible;
+  }
+  .is-opening__squad-art {
+    height: var(--squad-art-height);
+    flex: 0 1 104px;
+    min-width: 0;
+  }
+  .is-opening__squad-art img {
+    width: 100%;
+    height: 100%;
+  }
+  .is-opening__squad,
+  .is-opening__recruitment {
+    grid-template-rows: auto;
+    grid-row: auto;
+    gap: 12px;
+  }
+}
+/* The art, gap and description share a row at 104 + 8 + 156px. */
+@container opening-squad (min-width: 268px) {
+  .is-opening__squad-description {
+    max-height: var(--squad-art-height);
+    overflow-y: auto;
+  }
+}
+
+.is-opening .locked-card-art .is-opening__voucher-image {
+  inset: 32px 8px 56px;
+}
+
+.is-opening__recruitment-details {
+  container: recruitment / inline-size;
+}
+@container recruitment (width < 400px) {
+  .is-opening .is-opening__operators:has(.locked-operator-card) {
+    gap: 4px;
+  }
+  .is-opening .locked-operator-card:not(.locked-operator-card--mini) {
+    min-height: 152px;
+    --locked-padding: 4px;
+  }
+  .is-opening .locked-operator-card .locked-card-actions {
+    padding-inline: 2px;
+  }
+  .is-opening .locked-operator-card .locked-card-actions button {
+    min-width: 0;
+    padding-inline: 2px;
+    gap: 3px;
+    justify-content: center;
+  }
+  .is-opening .locked-card-actions[data-split='true'] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2px;
+  }
+  .is-opening .locked-card-actions[data-split='true'] .draft-operator-actions button:first-of-type {
+    font-size: 0;
+    gap: 0;
+    padding: 0;
+  }
+}
+
+@media (max-width: 520px) {
+  /* Preserve the 100px cards and use the panel gutters before wrapping. */
+  .app-shell .squad-panel.is-opening,
+  .app-shell .daily-challenge-panel:has(.daily-opening) {
+    padding-inline: clamp(5px, 50vw - 175px, 20px);
+  }
+  .is-opening .squad-grid.is-opening__operators:not(.squad-share-grid) {
+    grid-template-columns: repeat(auto-fit, 100px);
+    justify-content: center;
+    gap: 4px;
+  }
+  .is-opening .is-opening__operators:not(.squad-share-grid) .squad-slot {
+    width: 100px;
+    height: auto;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+  .is-opening .locked-operator-card--mini .locked-card-art .is-opening__voucher-image {
+    inset: 14px;
+  }
+}

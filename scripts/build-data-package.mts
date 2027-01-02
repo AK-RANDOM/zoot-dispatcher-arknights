@@ -1,3 +1,5 @@
+import { cliOptions } from './lib/cliOptions.ts'
+import { producerSourceInventory } from './lib/dataProducerInventory.ts'
 import { githubApiFetch } from './lib/githubApiFetch.ts'
 import { access, mkdir, mkdtemp, readFile, rename, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
@@ -7,24 +9,22 @@ import {
   captureDataPackage,
   rebuildDataPackage,
   validatePreparedDataPackage,
-} from '../src/shared/dataPackageProducer.ts'
-import type { DataPackageInput, DataPackageInputSnapshot } from '../src/shared/dataPackage.ts'
-import type { OperatorDataset, OperatorDatasetSources } from '../src/shared/operator.ts'
+} from '../src/shared/data-pipeline/dataPackageProducer.ts'
+import type {
+  DataPackageInput,
+  DataPackageInputSnapshot,
+} from '../src/shared/data-package/dataPackage.ts'
+import type { OperatorDataset, OperatorDatasetSources } from '../src/shared/operators/operator.ts'
 import {
   canonicalPackageJson,
   correctionsSnapshot,
   dataSha256,
-} from '../src/shared/dataPackageJson.ts'
+} from '../src/shared/data-package/dataPackageJson.ts'
 import { compareJson, operatorBehaviorSnapshot } from './lib/dataBaseline.ts'
 
 const projectRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-function option(name: string, fallback?: string): string | undefined {
-  const index = args.indexOf(name)
-  if (index < 0) return fallback
-  if (!args[index + 1] || args[index + 1].startsWith('--')) throw new Error(`${name} needs a value`)
-  return args[index + 1]
-}
+const { option } = cliOptions(args)
 if (args.includes('--help')) {
   console.log(
     'M1 replay: node --experimental-transform-types scripts/build-data-package.mts --from-baseline <capture directory> --output <new directory>',
@@ -37,33 +37,6 @@ if (args.includes('--help')) {
   )
   process.exit(0)
 }
-
-const PRODUCER_FILES = [
-  'src/shared/operator.ts',
-  'src/shared/operatorData.ts',
-  'src/shared/operatorAssets.ts',
-  'src/shared/operatorDataPipeline.ts',
-  'src/shared/acquisitionMetadata.ts',
-  'src/shared/operatorMetadata.ts',
-  'src/shared/releaseMetadata.ts',
-  'src/shared/releaseEventNames.ts',
-  'src/shared/raceMetadata.ts',
-  'src/shared/genderMetadata.ts',
-  'src/shared/bundledOperatorGenders.ts',
-  'src/shared/skinMetadata.ts',
-  'src/shared/garrisonEventCatalog.ts',
-  'src/shared/garrisonEventHelper.ts',
-  'src/shared/loadGarrisonEvents.ts',
-  'src/shared/gameLocalization.ts',
-  'src/shared/dataCorrections.ts',
-  'src/shared/dataPackage.ts',
-  'src/shared/dataPackageJson.ts',
-  'src/shared/dataPackageFormat.ts',
-  'src/shared/dataPackageValidation.ts',
-  'src/shared/dataPackageValidationNode.ts',
-  'src/shared/dataPackageInputs.ts',
-  'src/shared/dataPackageProducer.ts',
-].sort()
 
 async function mustBeNew(path: string): Promise<void> {
   try {
@@ -84,12 +57,7 @@ async function main(): Promise<void> {
   if (modes !== 1) throw new Error('Choose exactly one of --online, --from-baseline or --snapshot.')
   const output = resolve(projectRoot, option('--output', '.tmp/data-package/prepared')!)
   await mustBeNew(output)
-  const sourceFiles = await Promise.all(
-    PRODUCER_FILES.map(async (path) => ({
-      path,
-      sha256: dataSha256(await readFile(join(projectRoot, path))),
-    })),
-  )
+  const sourceFiles = await producerSourceInventory(projectRoot)
   const producerSourceSha256 = dataSha256(canonicalPackageJson(sourceFiles))
   const baselineOption = option('--from-baseline')
   const baselineRoot = baselineOption ? resolve(projectRoot, baselineOption) : undefined
@@ -101,7 +69,12 @@ async function main(): Promise<void> {
     const report = JSON.parse(await readFile(join(baselineRoot, 'report.json'), 'utf8')) as {
       capturedAt: string
       provenance: { detectedSources: OperatorDatasetSources }
-      requests: Array<{ url: string; bodySha256: string; decodedBytes: number; status: number }>
+      requests: Array<{
+        url: string
+        bodySha256: string
+        decodedBytes: number
+        status: number
+      }>
     }
     const unique = new Map<string, DataPackageInput>()
     for (const request of report.requests) {
@@ -160,7 +133,10 @@ async function main(): Promise<void> {
     return githubApiFetch(process.env['GH_TOKEN'])(resource, init)
   }
   const result = snapshot
-    ? await rebuildDataPackage(snapshot, readInput!, { producerSourceSha256, previousDataset })
+    ? await rebuildDataPackage(snapshot, readInput!, {
+        producerSourceSha256,
+        previousDataset,
+      })
     : await captureDataPackage({
         producerSourceSha256,
         previousDataset,
@@ -186,7 +162,10 @@ async function main(): Promise<void> {
       const body = await readFile(join(compareRoot, path))
       if (dataSha256(body) !== expected.sha256)
         throw new Error(`Baseline snapshot checksum mismatch: ${path}`)
-      comparisons.push({ path, ...compareJson(JSON.parse(body.toString('utf8')), value) })
+      comparisons.push({
+        path,
+        ...compareJson(JSON.parse(body.toString('utf8')), value),
+      })
     }
     await compare('rebuilt-operator-behavior.json', operatorBehaviorSnapshot(prepared.dataset))
     for (const catalog of prepared.catalogs)

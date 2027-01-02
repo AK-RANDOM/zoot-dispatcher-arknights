@@ -1,9 +1,9 @@
-import { enumerateArtwork } from '../shared/artwork'
-import { operatorArtworkCache } from './operatorArtwork'
+import { enumerateArtwork } from '../shared/artwork/artwork'
+import { operatorArtworkCache, artworkManifestClient } from './artwork/operatorArtwork'
 import { app, BrowserWindow, ipcMain, shell } from 'electron'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import type { PortraitSyncProgress } from '../shared/desktop'
+import type { PortraitSyncProgress } from '../shared/platform/desktop'
 import {
   DESKTOP_IPC_CHANNELS,
   isAllowedExternalUrl,
@@ -19,32 +19,36 @@ import {
   requirePromotionArt,
   requireSkinId,
   requireArtworkVariant,
-} from '../shared/desktopIpc'
+} from '../shared/platform/desktopIpc'
 import {
   checkOperatorUpdates,
   getOperatorDataInfo,
   getOperatorDataset,
   getOperatorImage,
   updateOperatorData,
-} from './operatorDataService'
+} from './data/operatorDataService'
 import {
   getOperatorPortrait,
   getOperatorSkinAvatar,
   getOperatorSkinPortrait,
-} from './operatorPortraitService'
-import { getOperatorAvatarAsset, getOperatorPromotionAvatar } from './operatorAvatarService'
-import { getBundledClassIcon, getFactionIcon, getSubclassIcon } from './operatorUiAssetService'
-import { ArknightsAccountService } from './arknightsAccount/service'
-import { AccountSnapshotStore } from './arknightsAccount/snapshotStore'
-import { getArknightsProfileAvatar } from './arknightsAccount/avatarService'
-import { getGarrisonEventCatalog } from './garrisonEventCatalogService'
+} from './artwork/operatorPortraitService'
+import { getOperatorAvatarAsset, getOperatorPromotionAvatar } from './artwork/operatorAvatarService'
+import {
+  getBundledClassIcon,
+  getFactionIcon,
+  getSubclassIcon,
+} from './artwork/operatorUiAssetService'
+import { ArknightsAccountService } from './account/service'
+import { AccountSnapshotStore } from './account/snapshotStore'
+import { getArknightsProfileAvatar } from './account/avatarService'
+import { getGarrisonEventCatalog } from './data/garrisonEventCatalogService'
 import {
   artworkRoot,
   clearDownloadedArtwork,
   getArtworkStorageInfo,
   openArtworkStorageFolder,
-} from './artworkStorage'
-import { ensureWritableDirectory, resolvePortableDataPath } from './portableStorage'
+} from './artwork/artworkStorage'
+import { ensureWritableDirectory, resolvePortableDataPath } from './storage/portableStorage'
 
 let portraitSyncProgress: PortraitSyncProgress = {
   status: 'idle',
@@ -127,7 +131,7 @@ async function startPortraitSync(): Promise<PortraitSyncProgress> {
       await mkdir(artworkRoot(), { recursive: true })
       const dataset = await getOperatorDataset()
       controller.signal.throwIfAborted()
-      const assets = enumerateArtwork(dataset)
+      const assets = enumerateArtwork(dataset, await artworkManifestClient().variantIndex())
       const result = await operatorArtworkCache().download(assets, {
         signal: controller.signal,
         onProgress: (counts) =>
@@ -205,6 +209,7 @@ function registerIpc(): void {
   ipcMain.handle(DESKTOP_IPC_CHANNELS.operatorAvatarAsset, (_event, avatarId: unknown) =>
     guardedImageRequest(() => getOperatorAvatarAsset(requireAvatarAssetId(avatarId))),
   )
+  ipcMain.handle(DESKTOP_IPC_CHANNELS.artworkVariants, () => artworkManifestClient().variantIndex())
   ipcMain.handle(
     DESKTOP_IPC_CHANNELS.operatorSkinPortrait,
     (_event, operatorId: unknown, skinId: unknown, artVariant: unknown) =>

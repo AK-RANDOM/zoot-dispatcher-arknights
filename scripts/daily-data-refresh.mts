@@ -1,5 +1,7 @@
+import { cliOptions } from './lib/cliOptions.ts'
+import { producerSourceFingerprint } from './lib/dataProducerInventory.ts'
 import { githubApiFetch } from './lib/githubApiFetch.ts'
-import { OPERATOR_DATA_PIPELINE_VERSION } from '../src/shared/operator.ts'
+import { OPERATOR_DATA_PIPELINE_VERSION } from '../src/shared/operators/operator.ts'
 import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import * as fs from 'node:fs/promises'
@@ -7,26 +9,31 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { DATA_PACKAGE_PIN } from '../src/shared/dataPackagePin.ts'
 import { ARTWORK_SOURCE } from '../src/shared/artworkSources.ts'
-import { validateArtworkManifest, validateArtworkPointer } from '../src/shared/artworkManifest.ts'
-import { requiredOperatorArtwork } from '../src/shared/artworkRequirements.ts'
-import { fetchLatestDataPackageSources } from '../src/shared/dataPackageInputs.ts'
-import { canonicalPackageJson, dataSha256 } from '../src/shared/dataPackageJson.ts'
+import {
+  validateArtworkManifest,
+  validateArtworkPointer,
+} from '../src/shared/artwork/artworkManifest.ts'
+import { requiredOperatorArtwork } from '../src/shared/artwork/artworkRequirements.ts'
+import { fetchLatestDataPackageSources } from '../src/shared/data-pipeline/dataPackageInputs.ts'
+import { canonicalPackageJson, dataSha256 } from '../src/shared/data-package/dataPackageJson.ts'
 import {
   publishPreparedData,
   readDataPackageDirectory,
-} from '../src/shared/dataPackageDistribution.ts'
-import type { DataPackageArtifact, DataPackageInputSnapshot } from '../src/shared/dataPackage.ts'
+} from '../src/shared/data-package/dataPackageDistribution.ts'
+import type {
+  DataPackageArtifact,
+  DataPackageInputSnapshot,
+} from '../src/shared/data-package/dataPackage.ts'
 import {
   assertCleanCheckout,
   commitDataChanges,
-  DATA_PIN_PATH,
+  dataSelectionPaths,
   git,
   publishedDatesChanged,
   pushDataCommits,
   readDataSelection,
   writeDataSelection,
   validateCandidateOnGitHub,
-  ARTWORK_PIN_PATH,
   fetchArtworkRevision,
   readArtworkSelection,
   validateArtworkAdvance,
@@ -37,12 +44,7 @@ import {
 
 const mainRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const args = process.argv.slice(2)
-function option(name: string): string {
-  const index = args.indexOf(name)
-  if (index < 0 || !args[index + 1] || args[index + 1].startsWith('--'))
-    throw new Error(`${name} needs a path`)
-  return resolve(args[index + 1])
-}
+const { requiredPath: option } = cliOptions(args)
 function runNode(root: string, script: string, args: string[]) {
   const result = spawnSync(
     process.execPath,
@@ -109,18 +111,22 @@ async function main() {
   const previousArtifact = JSON.parse(
     await fs.readFile(join(mainRoot, 'resources/bundled-data/data-package.json'), 'utf8'),
   ) as DataPackageArtifact
+  const producerSourceSha256 = await producerSourceFingerprint(mainRoot)
   const normalizationChanged =
+    previousArtifact.manifest.normalization.producerSourceSha256 !== producerSourceSha256 ||
     previousArtifact.manifest.normalization.operatorPipelineVersion !==
-    OPERATOR_DATA_PIPELINE_VERSION
+      OPERATOR_DATA_PIPELINE_VERSION
   const sourceChanged =
     normalizationChanged ||
     datesChanged ||
     sources.gamedataCommit !== previous.sources.gamedataCommit ||
     sources.releaseMetadataCommit !== previous.sources.releaseMetadataCommit
-  const devPinSource = await fs.readFile(join(devRoot, DATA_PIN_PATH), 'utf8')
+  const mainPaths = await dataSelectionPaths(mainRoot)
+  const devPaths = await dataSelectionPaths(devRoot)
+  const devPinSource = await fs.readFile(join(devRoot, devPaths.data), 'utf8')
   const devSelection = readDataSelection(devPinSource)
   const devArtwork = readArtworkSelection(
-    await fs.readFile(join(devRoot, ARTWORK_PIN_PATH), 'utf8'),
+    await fs.readFile(join(devRoot, devPaths.artwork), 'utf8'),
   )
   if (devArtwork.repository !== ARTWORK_SOURCE.repository)
     throw new Error('Target branch uses a different artwork repository.')
@@ -135,8 +141,11 @@ async function main() {
       normalizationChanged,
       metadataChanged,
       artworkChanged,
-      artwork: { repository: ARTWORK_SOURCE.repository, revision: artworkRevision },
-      selection: readDataSelection(await fs.readFile(join(mainRoot, DATA_PIN_PATH), 'utf8')),
+      artwork: {
+        repository: ARTWORK_SOURCE.repository,
+        revision: artworkRevision,
+      },
+      selection: readDataSelection(await fs.readFile(join(mainRoot, mainPaths.data), 'utf8')),
       parents: Object.fromEntries(targets.map(({ branch }, i) => [branch, parents[i]])),
       mode: args.includes('--push') ? 'publish' : 'dry-run',
     }
@@ -192,7 +201,9 @@ async function main() {
   // Check each target using its OWN current reader and previous roster, before publishing anything.
   for (const { root } of targets.slice(0, 2)) {
     runNode(root, 'scripts/install-data-package.mts', ['--store', store, '--skip-ui-assets'])
-    const { DATA_PACKAGE_PIN: pin } = await import(pathToFileURL(join(root, DATA_PIN_PATH)).href)
+    const { DATA_PACKAGE_PIN: pin } = await import(
+      pathToFileURL(join(root, (await dataSelectionPaths(root)).data)).href
+    )
     if (pin.baseUrl !== DATA_PACKAGE_PIN.baseUrl)
       throw new Error('Target branch uses a different metadata feed.')
     const old = JSON.parse(
@@ -226,7 +237,10 @@ async function main() {
     normalizationChanged,
     metadataChanged,
     artworkChanged,
-    artwork: { repository: ARTWORK_SOURCE.repository, revision: artworkRevision },
+    artwork: {
+      repository: ARTWORK_SOURCE.repository,
+      revision: artworkRevision,
+    },
     selection,
     operatorCount: JSON.parse(artifact.files['operators.json']).operators.length,
     parents: Object.fromEntries(targets.map(({ branch }, i) => [branch, parents[i]])),
@@ -261,7 +275,8 @@ async function main() {
         confirmProduction: channel === 'production' ? selection.packageId : undefined,
       })
     } else {
-      const { advanceDataChannel } = await import('../src/shared/dataPackageDistribution.ts')
+      const { advanceDataChannel } =
+        await import('../src/shared/data-package/dataPackageDistribution.ts')
       await advanceDataChannel({
         store,
         channel,
@@ -276,7 +291,8 @@ async function main() {
   await writeArtworkRevision(devRoot, ARTWORK_SOURCE.repository, artworkRevision)
   const message = `Update game data ${selection.packageId.slice(7, 19)} / artwork ${artworkRevision.slice(0, 12)}`
   const digest = selection.packageId.slice(7)
-  const allowed = [DATA_PIN_PATH, ARTWORK_PIN_PATH]
+  const mainAllowed = [mainPaths.data, mainPaths.artwork]
+  const devAllowed = [devPaths.data, devPaths.artwork]
   const feedAllowed = [
     `packages/${digest}/package.json.gz`,
     `packages/${digest}/snapshot.json`,
@@ -301,8 +317,8 @@ async function main() {
     : parents[2]
   if (metadataChanged)
     git(store, ['push', 'origin', `${archiveCommit}:refs/heads/codex/data-packages`])
-  const mainCommit = commitDataChanges(mainRoot, parents[0], allowed, message)
-  const devCommit = commitDataChanges(devRoot, parents[1], allowed, message)
+  const mainCommit = commitDataChanges(mainRoot, parents[0], mainAllowed, message)
+  const devCommit = commitDataChanges(devRoot, parents[1], devAllowed, message)
   const candidateBranch = `codex/daily-data-${randomUUID()}`
   git(mainRoot, ['push', 'origin', `${mainCommit}:refs/heads/${candidateBranch}`])
   try {
