@@ -1,6 +1,9 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, it, vi } from 'vitest'
-import { IS_OPENING_STRATEGIES, IS_OPENING_THEMES } from '../../../../../shared/is-starter/isStarter'
+import {
+  IS_OPENING_STRATEGIES,
+  IS_OPENING_THEMES,
+} from '../../../../../shared/is-starter/isStarter'
 import { OpeningThemeHeading } from './ISStarterDisplay'
 import ISStarterPage from './ISStarterPage'
 
