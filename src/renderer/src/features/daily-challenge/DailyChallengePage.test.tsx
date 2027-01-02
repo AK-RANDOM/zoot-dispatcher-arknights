@@ -1,3 +1,5 @@
+import { isDailyDates } from './dailyISStarter'
+import { bundledMonths } from './challengeMonths'
 import { describe, expect, it, vi } from 'vitest'
 import { renderToStaticMarkup } from 'react-dom/server'
 import DailyChallengePage from './DailyChallengePage'
@@ -26,7 +28,7 @@ describe('Standard Daily Challenge stage', () => {
   )
 
   it('places the encounter details between the map and the squad, with Zoom only in the viewer', () => {
-    const stage = dailyChallenges.find((entry) => entry.stage === 'MB-8')!
+    const stage = bundledMonths.flatMap((m) => m.standard).find((entry) => entry.stage === 'MB-8')!
     const render = (forImage: boolean) =>
       renderToStaticMarkup(
         <DailyChallengeStage challenge={stage} forImage={forImage}>
@@ -54,16 +56,23 @@ describe('Standard Daily Challenge stage', () => {
 
 describe('December Daily Challenge', () => {
   it('selects today during December and the latest unlocked challenge after the calendar ends', () => {
-    expect(initialChallengeDate(new Date(Date.UTC(2026, 11, 18, 11)))).toBe('2026-12-18')
+    expect(initialChallengeDate(new Date(Date.UTC(2026, 11, 23, 11)))).toBe('2026-12-23')
     expect(initialChallengeDate(new Date(Date.UTC(2027, 11, 18, 11)))).toBe('2027-01-31')
     expect(initialChallengeDate(new Date(Date.UTC(2026, 10, 30, 11)))).toBeNull()
   })
 
+  it('starts both calendars at the same reset and retains unused days', () => {
+    expect(initialChallengeDate(new Date('2026-12-23T10:59:59.999Z'))).toBeNull()
+    expect(december[0].date).toBe('2026-12-23')
+    expect(isDailyDates).toEqual(dailyChallenges.map((d) => d.date))
+    expect(bundledMonths.find((m) => m.month === '2026-12')!.standard).toHaveLength(31)
+  })
+
   it('has a complete calendar and mode conditions for every Challenge/Adverse stage', () => {
-    expect(december).toHaveLength(31)
+    expect(december).toHaveLength(9)
     december.forEach((entry, index) => {
-      expect(entry.day).toBe(index + 1)
-      expect(entry.date).toBe(`2026-12-${String(index + 1).padStart(2, '0')}`)
+      expect(entry.day).toBe(index + 23)
+      expect(entry.date).toBe(`2026-12-${String(index + 23).padStart(2, '0')}`)
       expect(entry.squad.length).toBeGreaterThan(0)
       expect(dailyChallengeMapUrl(entry.map)).toBeTruthy()
       entry.bosses.forEach((boss) => expect(dailyChallengeBossUrl(boss.artwork)).toBeTruthy())
@@ -77,7 +86,7 @@ describe('December Daily Challenge', () => {
   it('does not expose the first squad, sharing or completion before the first EN reset', () => {
     vi.useFakeTimers()
     try {
-      vi.setSystemTime(new Date('2026-12-01T17:59:59.999+07:00'))
+      vi.setSystemTime(new Date('2026-12-23T17:59:59.999+07:00'))
       const html = renderToStaticMarkup(<DailyChallengePage operators={[]} />)
       expect(html).toContain('18:00 Jakarta time')
       expect(html).not.toContain('Challenge squad')
@@ -132,11 +141,11 @@ it('uses Garrison chapter names and shows boss artwork only for boss encounters'
     expect(patriot).toContain('Chapter 7 - The Birth of Tragedy')
     expect(patriot).toContain('aria-label="Stage bosses"')
     expect(patriot).toContain('alt="Patriot"')
-    vi.setSystemTime(new Date(Date.UTC(2026, 11, 7, 11)))
-    const knights = renderToStaticMarkup(<DailyChallengePage operators={[]} />)
-    expect(knights).toContain('Corrupted Knight')
-    expect(knights).toContain('Withered Knight')
-    vi.setSystemTime(new Date(Date.UTC(2026, 11, 18, 11)))
+    const archived = bundledMonths.find((m) => m.month === '2026-12')!.standard[6]
+    expect(JSON.stringify(archived.bosses)).toContain('Corrupted Knight')
+    expect(JSON.stringify(archived.bosses)).toContain('Withered Knight')
+    expect(dailyChallenges).not.toContain(archived)
+    vi.setSystemTime(new Date(Date.UTC(2026, 11, 23, 11)))
     expect(renderToStaticMarkup(<DailyChallengePage operators={[]} />)).not.toContain(
       'Stage bosses',
     )
@@ -146,8 +155,8 @@ it('uses Garrison chapter names and shows boss artwork only for boss encounters'
 })
 
 it('includes all January dates with maps, bosses, conditions and selected modifiers', () => {
-  expect(dailyChallenges).toHaveLength(62)
-  expect(new Set(dailyChallenges.map((entry) => entry.date)).size).toBe(62)
+  expect(dailyChallenges).toHaveLength(40)
+  expect(new Set(dailyChallenges.map((entry) => entry.date)).size).toBe(40)
   expect(january).toHaveLength(31)
   for (const entry of january) {
     expect(entry.squad.length).toBeGreaterThan(0)

@@ -3,6 +3,10 @@ import { standardEntry, openingEntry } from '../../../../shared/public/dailyChal
 export { standardEntry, openingEntry } from '../../../../shared/public/dailyChallenge'
 import { resolveStage, type StageDefinition } from '../../../../shared/stages/stageCatalog'
 
+// Keep the complete December source for reuse, including the unpublished days.
+export const dailyLaunchDate = '2026-12-23'
+export const isPublishedDay = (day: { date: string }) => day.date >= dailyLaunchDate
+
 export function expandStandard(
   entry: z.infer<typeof standardEntry>,
   library?: ReadonlyMap<string, StageDefinition>,

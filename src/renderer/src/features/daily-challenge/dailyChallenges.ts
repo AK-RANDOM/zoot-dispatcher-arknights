@@ -1,13 +1,15 @@
-import { bundledMonths } from './challengeMonths'
+import { bundledMonths, isPublishedDay } from './challengeMonths'
 
-export const dailyChallenges = bundledMonths.flatMap((month) => month.standard)
+export const dailyChallenges = bundledMonths
+  .flatMap((month) => month.standard)
+  .filter(isPublishedDay)
 
 export const challengeByDate = new Map(dailyChallenges.map((entry) => [entry.date, entry]))
 export const firstChallengeDate = dailyChallenges[0].date
 export let lastChallengeDate = dailyChallenges[dailyChallenges.length - 1].date
 
 export function mergeChallengeDays(days: typeof dailyChallenges) {
-  for (const day of days) challengeByDate.set(day.date, day)
+  for (const day of days) if (isPublishedDay(day)) challengeByDate.set(day.date, day)
   dailyChallenges.splice(
     0,
     dailyChallenges.length,

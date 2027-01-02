@@ -1,4 +1,4 @@
-import { bundledMonths } from './challengeMonths'
+import { bundledMonths, isPublishedDay } from './challengeMonths'
 import {
   isOpeningThemesForRegion,
   IS_OPENING_DIFFICULTIES,
@@ -11,10 +11,10 @@ import { isOpeningPool } from '../../../../shared/is-starter/isStarterTemporaryO
 import type { Operator } from '../../../../shared/operators/operator'
 import type { SquadShareResult } from '../../components/sharing/squadShare'
 
-const calendar = bundledMonths.flatMap((month) => month.is)
+const calendar = bundledMonths.flatMap((month) => month.is).filter(isPublishedDay)
 export function mergeOpenings(days: typeof calendar) {
   const byDate = new Map(calendar.map((day) => [day.date, day]))
-  for (const day of days) byDate.set(day.date, day)
+  for (const day of days) if (isPublishedDay(day)) byDate.set(day.date, day)
   calendar.splice(
     0,
     calendar.length,

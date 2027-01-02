@@ -22,14 +22,14 @@ describe('Daily Challenge week navigation', () => {
   })
 
   it('centers the viewed day between the previous and next three dates', () => {
-    const week = challengeWeek('2026-12-18', '2027-01-31')
-    expect(week.map((entry) => entry.day)).toEqual([15, 16, 17, 18, 19, 20, 21])
+    const week = challengeWeek('2026-12-25', '2027-01-31')
+    expect(week.map((entry) => entry.day)).toEqual([22, 23, 24, 25, 26, 27, 28])
     expect(week[3].weekday).toBe('Friday')
-    expect(week[3].label).toBe('18 Dec')
+    expect(week[3].label).toBe('25 Dec')
   })
 
   it('disables dates outside the available calendar across both month boundaries', () => {
-    expect(challengeWeek('2026-12-01', '2027-01-31').map((entry) => entry.available)).toEqual([
+    expect(challengeWeek('2026-12-23', '2027-01-31').map((entry) => entry.available)).toEqual([
       false,
       false,
       false,
@@ -87,7 +87,7 @@ describe('Daily Challenge week navigation', () => {
 
   it('renders seven day boxes, selected state and calendar/arrow controls', () => {
     const html = renderToStaticMarkup(
-      <DailyChallengeCalendar date="2026-12-18" onChange={() => {}} />,
+      <DailyChallengeCalendar date="2026-12-25" onChange={() => {}} />,
     )
     expect(html.match(/<strong>/g)).toHaveLength(7)
     expect(html).toContain('aria-pressed="true"')
@@ -100,9 +100,9 @@ describe('Daily Challenge week navigation', () => {
 
 it('marks today independently from the selected date and never reuses last yearâ€™s date', () => {
   vi.useFakeTimers()
-  vi.setSystemTime(new Date(Date.UTC(2026, 11, 18, 11)))
+  vi.setSystemTime(new Date(Date.UTC(2026, 11, 25, 11)))
   try {
-    for (const day of [18, 19]) {
+    for (const day of [25, 26]) {
       const html = renderToStaticMarkup(
         <DailyChallengeCalendar date={'2026-12-' + day} onChange={() => {}} />,
       )
@@ -112,7 +112,7 @@ it('marks today independently from the selected date and never reuses last yearâ
     }
     vi.setSystemTime(new Date(Date.UTC(2027, 11, 18, 11)))
     expect(
-      renderToStaticMarkup(<DailyChallengeCalendar date="2026-12-18" onChange={() => {}} />),
+      renderToStaticMarkup(<DailyChallengeCalendar date="2026-12-25" onChange={() => {}} />),
     ).not.toContain('is-today')
   } finally {
     vi.useRealTimers()
