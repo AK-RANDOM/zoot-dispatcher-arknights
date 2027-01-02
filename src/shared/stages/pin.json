@@ -1,7 +1,11 @@
 {
-  "commit": "303a52d2dca42340b8d29b9e8a5eead5c690ff60",
-  "manifestSha256": "2ec5761e0fbc3e5bb6ec1057d842cc3dbbfa262b69c0933e232f291ccecbedf4",
+  "commit": "b3dc991d643d05c5b273ff78ecf329fc0ad9600e",
+  "manifestSha256": "a367acce0dda14a351e45782ef48f04dfb2f40a57c6676733e84959a7d2f49d8",
   "compatibleDaily": [
+    {
+      "commit": "303a52d2dca42340b8d29b9e8a5eead5c690ff60",
+      "sha256": "9f7a71bfe05274b6e6a80d658380d942f297408608ee4399b61e7dad48617f1c"
+    },
     {
       "commit": "6b1a54e833c0f399cd7cea7a5dbd7b94b518c22d",
       "sha256": "9f7a71bfe05274b6e6a80d658380d942f297408608ee4399b61e7dad48617f1c"
